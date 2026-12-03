@@ -8,7 +8,7 @@
 | 依赖 | I08、I01 |
 | 原文档 | [machines/01 §5](../machines/01-recipe-types.md)、[machines/02 §3 原版设备桥接](../machines/02-architecture.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `platform.recipe`、`platform.mixin`、`recipe`、`manual` |
+| 代码位置 | `platform.purity`、`platform.recipe`、`platform.mixin`、`core.recipe`、`core.recipe.gen`、`content.handcraft`；2026-12-02 重做后的包名 |
 
 ## 目标
 

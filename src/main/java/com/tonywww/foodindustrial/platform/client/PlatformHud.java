@@ -1,5 +1,6 @@
 package com.tonywww.foodindustrial.platform.client;
 
+import com.tonywww.foodindustrial.platform.PlatformEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.Screen;
@@ -9,6 +10,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.IntSupplier;
 //? if forge {
 import net.minecraftforge.client.event.RenderGuiEvent;
@@ -40,6 +43,9 @@ public final class PlatformHud {
     @Nullable
     private static InventoryPanel panel;
     private static boolean open;
+    /** The attribute panel of another mod that shows the mod's modifier icons, or {@code null} (see {@link #setModifierIconPanel}). */
+    @Nullable
+    private static Consumer<Function<String, String>> modifierIconPanel;
     /** Button position inside the inventory (centred 2 pixels above the offhand slot at 77, 62), and its size. */
     private static final int BUTTON_X = 80;
     private static final int BUTTON_Y = 49;
@@ -108,18 +114,22 @@ public final class PlatformHud {
     }
 
     /**
+     * Sets the attribute panel of another mod that shows the mod's modifier icons: Apothic Attributes, wired by the mod
+     * entrypoint when it is installed. Call during mod construction, before {@link #showModifierIcons}.
+     */
+    public static void setModifierIconPanel(Consumer<Function<String, String>> panel) {
+        modifierIconPanel = panel;
+    }
+
+    /**
      * Shows icons for the mod's attribute modifiers in Apothic Attributes' attribute panel when it is installed
      * ({@code iconOf}: a declared modifier id's 16 × 16 icon, or {@code null}).
      */
-    public static void showModifierIcons(java.util.function.Function<String, String> iconOf) {
-        //? if forge {
-        boolean loaded = com.tonywww.foodindustrial.platform.Platform.isModLoaded("attributeslib");
-        //?} else {
-        /*boolean loaded = com.tonywww.foodindustrial.platform.Platform.isModLoaded("apothic_attributes");
-        *///?}
-        if (loaded) {
-            com.tonywww.foodindustrial.platform.PlatformEvents.onClientSetup(() ->
-                com.tonywww.foodindustrial.platform.compat.apothic_attributes.ApothicAttributesCompat.register(iconOf));
+    public static void showModifierIcons(Function<String, String> iconOf) {
+        Consumer<Function<String, String>> panel = modifierIconPanel;
+        if (panel != null) {
+            PlatformEvents.onClientSetup(() ->
+                panel.accept(iconOf));
         }
     }
 

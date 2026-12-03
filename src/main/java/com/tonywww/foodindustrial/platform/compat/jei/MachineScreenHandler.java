@@ -1,10 +1,10 @@
 package com.tonywww.foodindustrial.platform.compat.jei;
 
-import com.tonywww.foodindustrial.gui.MenuActions;
-import com.tonywww.foodindustrial.gui.client.MachineScreen;
-import com.tonywww.foodindustrial.platform.PlatformFluids;
-import com.tonywww.foodindustrial.platform.PlatformTags;
-import com.tonywww.foodindustrial.recipe.ProcessType;
+import com.tonywww.foodindustrial.core.gui.MenuActions;
+import com.tonywww.foodindustrial.core.gui.client.MachineScreen;
+import com.tonywww.foodindustrial.platform.fluid.PlatformFluids;
+import com.tonywww.foodindustrial.platform.data.PlatformTags;
+import com.tonywww.foodindustrial.core.recipe.ProcessType;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.handlers.IGhostIngredientHandler;
 import mezz.jei.api.gui.handlers.IGuiClickableArea;

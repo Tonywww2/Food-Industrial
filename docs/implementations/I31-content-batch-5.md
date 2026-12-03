@@ -7,7 +7,7 @@
 | 依赖 | I30 |
 | 原文档 | [additives/17](../additives/17-batch-5.md)、[additives/18](../additives/18-batch-5-flavors.md)、[additives/19](../additives/19-batch-5-synthetic-flavors.md)、[additives/05 §H](../additives/05-processes.md)、[additives/08 §C](../additives/08-raw-materials.md)、[additives/09 §E](../additives/09-chemical-formulas.md)、[additives/16](../additives/16-batch-5-backlog.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `content.batch5`（非香料，数据生成）、`content.flavors`（香料，按模板生成）、`content.Cultures` |
+| 代码位置 | `content.recipes.additive`、`content.recipes.chemical`（非香料，数据生成）、`content.recipes.flavor`（香料，按模板生成）、`content.recipes.culture.Cultures`；2026-12-02 重做后的包名 |
 
 > 第五批设计已于 2026-11-11 完成（17–19）；设计中提出的问题 29–41 已于同日决定（[additives/11](../additives/11-roadmap.md)），17–19 与 08、09、10、14 已按决定修改。
 

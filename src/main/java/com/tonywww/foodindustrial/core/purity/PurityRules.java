@@ -5,12 +5,13 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import com.mojang.serialization.Codec;
-import com.tonywww.foodindustrial.FoodIndustrial;
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.api.purity.PurityGrade;
 import com.tonywww.foodindustrial.core.data.DataReader;
 import com.tonywww.foodindustrial.core.data.DataWriter;
+import com.tonywww.foodindustrial.platform.Platform;
 import com.tonywww.foodindustrial.platform.PlatformEvents;
-import com.tonywww.foodindustrial.platform.PlatformTags;
+import com.tonywww.foodindustrial.platform.data.PlatformTags;
 import com.tonywww.foodindustrial.platform.network.PlatformNetwork;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -183,7 +184,7 @@ public final class PurityRules {
     }
 
     private static void warnPlain(Rule rule, String id, String plainMaterial) {
-        FoodIndustrial.LOGGER.warn("Purity rule {}: {} belongs to {}, which carries no purity; ignored", rule.source(), id, plainMaterial);
+        ModInfo.LOGGER.warn("Purity rule {}: {} belongs to {}, which carries no purity; ignored", rule.source(), id, plainMaterial);
     }
 
     private static int computeItem(List<Rule> rules, Item item, @Nullable String material) {
@@ -201,7 +202,7 @@ public final class PurityRules {
     private static int lowest(int current, Rule rule, String id, @Nullable String material) {
         int b = rule.value().resolve(material);
         if (b == Purity.NONE) {
-            FoodIndustrial.LOGGER.warn("Purity rule {}: {} {} for {}, ignored", rule.source(), rule.value().text(),
+            ModInfo.LOGGER.warn("Purity rule {}: {} {} for {}, ignored", rule.source(), rule.value().text(),
                 material == null ? "needs a material, but it is in no material tag" : "is not a grade of " + material, id);
             return current;
         }
@@ -252,11 +253,11 @@ public final class PurityRules {
             try {
                 loaded.add(parse(source, json));
             } catch (RuntimeException exception) {
-                FoodIndustrial.LOGGER.error("Skipping purity rule {}: {}", source, exception.getMessage());
+                ModInfo.LOGGER.error("Skipping purity rule {}: {}", source, exception.getMessage());
             }
         });
         apply(loaded);
-        FoodIndustrial.LOGGER.info("Loaded {} external purity rules", loaded.size());
+        ModInfo.LOGGER.info("Loaded {} external purity rules", loaded.size());
     }
 
     /**
@@ -316,8 +317,8 @@ public final class PurityRules {
             }
             if (!entry.startsWith("#") && !exists(id, items)) {
                 // Entries of mods that are not installed (the integrations' rules, I25) are skipped quietly.
-                if (com.tonywww.foodindustrial.platform.Platform.isModLoaded(id.contains(":") ? id.substring(0, id.indexOf(':')) : "minecraft")) {
-                    FoodIndustrial.LOGGER.warn("Purity rule {}: unknown {} {}, ignored", source, items ? "item" : "fluid", id);
+                if (Platform.isModLoaded(id.contains(":") ? id.substring(0, id.indexOf(':')) : "minecraft")) {
+                    ModInfo.LOGGER.warn("Purity rule {}: unknown {} {}, ignored", source, items ? "item" : "fluid", id);
                 }
                 continue;
             }

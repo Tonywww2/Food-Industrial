@@ -3,7 +3,7 @@ package com.tonywww.foodindustrial.platform.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
-import com.tonywww.foodindustrial.platform.PlatformFluids;
+import com.tonywww.foodindustrial.platform.fluid.PlatformFluids;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;

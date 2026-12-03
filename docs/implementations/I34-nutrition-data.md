@@ -7,7 +7,7 @@
 | 依赖 | I01、I04 |
 | 原文档 | [foods/03](../foods/03-nutrition-data.md)、[foods/02 §3](../foods/02-metabolism.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `food.nutrition`（新包）、`platform`（新增方法见任务）、数据生成的输入 `tools/nutrition/<模组 ID>.json` |
+| 代码位置 | `content.food.nutrition`、`platform`（新增方法见任务）、数据生成的输入 `tools/export/nutrition/mods/<模组 ID>.json`；2026-12-02 重做后的包名 |
 
 ## 目标
 

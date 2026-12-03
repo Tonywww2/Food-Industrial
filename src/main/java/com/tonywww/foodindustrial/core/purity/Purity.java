@@ -3,14 +3,13 @@ package com.tonywww.foodindustrial.core.purity;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.tonywww.foodindustrial.FoodIndustrial;
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.api.purity.PurityGrade;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
 import com.tonywww.foodindustrial.core.text.Lang;
-import com.tonywww.foodindustrial.core.text.Tooltips;
 import com.tonywww.foodindustrial.platform.PlatformEvents;
-import com.tonywww.foodindustrial.platform.PlatformTags;
-import com.tonywww.foodindustrial.platform.purity.PlatformPurity;
+import com.tonywww.foodindustrial.platform.data.PlatformTags;
+import com.tonywww.foodindustrial.platform.item.PlatformPurity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
@@ -70,8 +69,8 @@ public final class Purity {
 
     /** Registers the purity texts, data, rules and caches. Call once during mod construction. */
     public static void bootstrap() {
-        Lang.add(Tooltips.PURITY_KEY, "%s（%s%%）", "%s (%s%%)");
-        Lang.add(Tooltips.CONTENT_KEY, "含量 %s%%", "Content %s%%");
+        Lang.add(PurityText.PURITY_KEY, "%s（%s%%）", "%s (%s%%)");
+        Lang.add(PurityText.CONTENT_KEY, "含量 %s%%", "Content %s%%");
         Lang.add(PurityGrade.POOR.translationKey(), "劣质", "Poor");
         Lang.add(PurityGrade.CRUDE.translationKey(), "粗制", "Crude");
         Lang.add(PurityGrade.REFINED.translationKey(), "精制", "Refined");
@@ -79,7 +78,6 @@ public final class Purity {
         Lang.add(PurityGrade.LAB.translationKey(), "实验室级", "Lab Grade");
         PurityData.bootstrap();
         PurityRules.bootstrap();
-        BundledPurityRules.bootstrap();
         PlatformEvents.onTagsUpdated(Purity::invalidate);
         PurityData.onChanged(Purity::invalidate);
     }
@@ -560,6 +558,6 @@ public final class Purity {
     }
 
     static boolean isOwn(String id) {
-        return id.startsWith(FoodIndustrial.MOD_ID + ":");
+        return id.startsWith(ModInfo.MOD_ID + ":");
     }
 }

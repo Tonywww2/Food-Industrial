@@ -1,6 +1,6 @@
 package com.tonywww.foodindustrial.platform;
 
-import com.tonywww.foodindustrial.FoodIndustrial;
+import com.tonywww.foodindustrial.core.ModInfo;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 //? if >=26.1 {
@@ -30,7 +30,7 @@ public final class PlatformIdentifier {
 
     //? if >=26.1 {
     /*public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(FoodIndustrial.MOD_ID, path);
+        return Identifier.fromNamespaceAndPath(ModInfo.MOD_ID, path);
     }
 
     public static Identifier id(String namespace, String path) {
@@ -47,7 +47,7 @@ public final class PlatformIdentifier {
     *///?} else {
     // Forge 47.4.x backports the 1.21 factory methods and deprecates the constructors.
     public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(FoodIndustrial.MOD_ID, path);
+        return ResourceLocation.fromNamespaceAndPath(ModInfo.MOD_ID, path);
     }
 
     public static ResourceLocation id(String namespace, String path) {

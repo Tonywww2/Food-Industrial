@@ -10,7 +10,7 @@ import com.tonywww.foodindustrial.core.purity.Purity;
 import com.tonywww.foodindustrial.core.purity.PurityMatching;
 import com.tonywww.foodindustrial.core.purity.PurityThreshold;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
-import com.tonywww.foodindustrial.platform.PlatformTags;
+import com.tonywww.foodindustrial.platform.data.PlatformTags;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;

@@ -8,7 +8,7 @@
 | 依赖 | I05、I38 |
 | 原文档 | [machines/05 §3、§4](../machines/05-final-design.md)、[foods/05 §5](../foods/05-equipment.md)、[texture-requirements](../texture-requirements.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `food.tool`（新包）、`material`、`registry`、`tools/textures`、`platform.datagen` |
+| 代码位置 | `content.food.tool`、`content.material`、`core.material`、`core.registry`、`tools/art`、`platform.datagen`；2026-12-02 重做后的包名 |
 
 ## 目标
 

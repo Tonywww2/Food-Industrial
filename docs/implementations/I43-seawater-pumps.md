@@ -8,7 +8,7 @@
 | 依赖 | I12、I14 |
 | 原文档 | [additives/07 §H16 手摇海水泵、M54 电动海水泵](../additives/07-manual-crafting.md)、[additives/06 §T1 作坊](../additives/06-machines.md)、[machines/01 §2](../machines/01-recipe-types.md)、[additives/08 §C](../additives/08-raw-materials.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `manual`、`machine.workshop`、`recipe`、`world.interaction`、`platform.world` |
+| 代码位置 | `content.handcraft`、`content.machine.workshop`、`core.recipe`、`core.recipe.gen`、`content.world.interaction`、`platform`、`platform.fluid`、`platform.recipe`、`platform.world`；2026-12-02 重做后的包名 |
 
 ## 目标
 

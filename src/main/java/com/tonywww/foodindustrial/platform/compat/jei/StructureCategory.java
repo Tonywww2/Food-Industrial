@@ -1,11 +1,11 @@
 package com.tonywww.foodindustrial.platform.compat.jei;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.tonywww.foodindustrial.FoodIndustrial;
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.core.text.Lang;
-import com.tonywww.foodindustrial.gui.RecipeText;
-import com.tonywww.foodindustrial.gui.client.recipe.StructurePage;
-import com.tonywww.foodindustrial.machine.definition.MachineDefinition;
+import com.tonywww.foodindustrial.core.gui.RecipeText;
+import com.tonywww.foodindustrial.core.gui.client.recipe.StructurePage;
+import com.tonywww.foodindustrial.core.machine.definition.MachineDefinition;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -31,7 +31,7 @@ import net.minecraft.client.gui.GuiGraphics;
 
 /** Multiblock structure pages, one per multiblock machine, layer by layer (I22, 2026-11-11). */
 final class StructureCategory implements IRecipeCategory<MachineDefinition> {
-    static final RecipeType<MachineDefinition> TYPE = RecipeType.create(FoodIndustrial.MOD_ID, RecipeText.STRUCTURE_CATEGORY, MachineDefinition.class);
+    static final RecipeType<MachineDefinition> TYPE = RecipeType.create(ModInfo.MOD_ID, RecipeText.STRUCTURE_CATEGORY, MachineDefinition.class);
     private final IDrawable icon;
 
     StructureCategory(IGuiHelper guiHelper, ItemStack icon) {

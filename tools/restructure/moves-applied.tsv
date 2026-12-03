@@ -1,0 +1,135 @@
+# P1 搬家对照表（docs/restructure-plan.md 第 3.2、4.3 节）
+#
+# 两列，用 Tab 分隔，都相对于 com.tonywww.foodindustrial：
+#   包规则  旧包<TAB>新包          移动该包里直接的全部类（不含子包），主代码、测试、create05 一起
+#   类规则  旧包.类<TAB>新包.类    只移动这一个顶层类，优先于包规则；类名两边必须相同
+# 没有规则匹配的类原地不动：入口类 FoodIndustrial、api、core（根、data、storage、text、purity）、
+# platform 的入口与既有子包（mixin、client、datagen、network、machine、recipe、purity、food、world、
+# compat 的 jei、jade、patchouli、create、apothic_attributes）。
+# 由 move.py 读取；改完运行 python tools/restructure/move.py --check。
+
+# ── 框架 core ─────────────────────────────────────────────
+
+registry	core.registry
+
+recipe	core.recipe
+# 只在数据生成或检查时运行
+recipe.RecipeGen	core.recipe.gen.RecipeGen
+recipe.RecipeChecks	core.recipe.gen.RecipeChecks
+recipe.PurityReport	core.recipe.gen.PurityReport
+recipe.RecipeChecksTest	core.recipe.gen.RecipeChecksTest
+recipe.UniquenessKeyTest	core.recipe.gen.UniquenessKeyTest
+# content 根目录里配方的写法与通用检查
+content.Batch	core.recipe.gen.Batch
+content.Chem	core.recipe.gen.Chem
+content.ContentRecipe	core.recipe.gen.ContentRecipe
+content.Workbench	core.recipe.gen.Workbench
+content.SlotFit	core.recipe.gen.SlotFit
+
+machine	core.machine
+machine.definition	core.machine.definition
+machine.component	core.machine.component
+machine.processing	core.machine.processing
+machine.entity	core.machine.entity
+machine.block	core.machine.block
+machine.display	core.machine.display
+machine.display.client	core.machine.display.client
+machine.tool	core.machine.tool
+
+gui	core.gui
+gui.client	core.gui.client
+gui.client.recipe	core.gui.client.recipe
+
+food.quality	core.quality
+food.quality.client	core.quality.client
+food.flavor.DosageForm	core.quality.DosageForm
+food.flavor.FlavorType	core.quality.FlavorType
+
+material.MaterialDef	core.material.MaterialDef
+material.MaterialTable	core.material.MaterialTable
+material.MaterialTableTest	core.material.MaterialTableTest
+
+# ── 内容 content ──────────────────────────────────────────
+
+material	content.material
+material.tags	content.material.tags
+
+machine.workshop	content.machine.workshop
+machine.mechanical	content.machine.mechanical
+machine.chemical	content.machine.chemical
+machine.bio	content.machine.bio
+machine.kitchen	content.machine.kitchen
+
+manual	content.handcraft
+manual.client	content.handcraft.client
+
+logistics	content.logistics
+logistics.client	content.logistics.client
+
+food	content.food
+food.flavor	content.food.flavor
+food.flavor.client	content.food.flavor.client
+food.nutrition	content.food.nutrition
+food.metabolism	content.food.metabolism
+food.metabolism.client	content.food.metabolism.client
+food.tool	content.food.tool
+
+world	content.world
+world.source	content.world.source
+world.interaction	content.world.interaction
+
+# 配方内容：先原样换到 content.recipes，P4 再按领域归类
+content	content.recipes
+content.batch1	content.recipes.batch1
+content.batch2	content.recipes.batch2
+content.batch3	content.recipes.batch3
+content.batch4	content.recipes.batch4
+content.batch5	content.recipes.batch5
+content.food1	content.recipes.food1
+content.food2	content.recipes.food2
+content.food3	content.recipes.food3
+content.flavors	content.recipes.flavors
+
+# ── 联动 compat 与开发 dev ────────────────────────────────
+
+integration	compat.external
+book	compat.guide
+devtest	dev
+
+# ── 适配 platform ─────────────────────────────────────────
+
+platform.compat.integration	platform.compat.external
+
+# 根目录只留 ModEntrypoint、Platform、PlatformIdentifier、PlatformRegistry、PlatformEvents、
+# PlatformConfig、PlatformCommands、package-info；其余按职责分开
+# 物品与方块
+platform.PlatformItem	platform.item.PlatformItem
+platform.PlatformBlockItem	platform.item.PlatformBlockItem
+platform.PlatformItems	platform.item.PlatformItems
+platform.PlatformItemData	platform.item.PlatformItemData
+platform.PlatformBlocks	platform.item.PlatformBlocks
+platform.PlatformFuel	platform.item.PlatformFuel
+platform.PlatformCompost	platform.item.PlatformCompost
+# 流体与流体容器
+platform.PlatformFluids	platform.fluid.PlatformFluids
+platform.FluidContainers	platform.fluid.FluidContainers
+platform.PlatformFluidContainers	platform.fluid.PlatformFluidContainers
+platform.PlatformPackagedFluids	platform.fluid.PlatformPackagedFluids
+platform.PlatformTankItem	platform.fluid.PlatformTankItem
+platform.PlatformWorldFluids	platform.fluid.PlatformWorldFluids
+# 玩家
+platform.PlatformPlayerData	platform.player.PlatformPlayerData
+platform.PlatformPlayerEvents	platform.player.PlatformPlayerEvents
+platform.PlatformPlayers	platform.player.PlatformPlayers
+platform.PlatformAttributes	platform.player.PlatformAttributes
+# 存取、存档、标签、战利品、交易、附魔
+platform.PlatformData	platform.data.PlatformData
+platform.PlatformSavedData	platform.data.PlatformSavedData
+platform.PlatformTags	platform.data.PlatformTags
+platform.PlatformLoot	platform.data.PlatformLoot
+platform.PlatformTrades	platform.data.PlatformTrades
+platform.PlatformEnchantments	platform.data.PlatformEnchantments
+# 与 core.gui、content.world、core.machine 同名的另一半（PlatformKinetics 是机器的转动动力接口，机械动力只是它的来源）
+platform.PlatformMenus	platform.gui.PlatformMenus
+platform.PlatformWorldgen	platform.world.PlatformWorldgen
+platform.PlatformKinetics	platform.machine.PlatformKinetics

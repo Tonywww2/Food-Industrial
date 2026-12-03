@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The node script that builds a shape in the running Blockbench (tools/models/bb_template.mjs with the spec inserted).
 
-  python3 tools/models/blockbench.py <machine id> [--keep]   writes build/models/<id>.mjs
+  python tools/fi.py models blockbench <machine id> [--keep]   writes build/models/<id>.mjs
 
 The script is run on the user's computer (desktop-commander node:local); it saves <id>.json (the exported model),
 <id>.bbmodel and <id>_preview<n>.png to the device's FoodIndustrial/build/blockbench/.
@@ -12,10 +12,12 @@ import json
 import pathlib
 import sys
 
+from lib import paths
+
+from . import machines
+
 HERE = pathlib.Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-sys.path.insert(0, str(HERE))
-import machines  # noqa: E402
+ROOT = paths.ROOT
 
 DEVICE_ROOT = r'C:\Users\Tony\Documents\EX\ForgeDev\FoodIndustrial'
 DEVICE_OUT = DEVICE_ROOT + r'\build\blockbench'

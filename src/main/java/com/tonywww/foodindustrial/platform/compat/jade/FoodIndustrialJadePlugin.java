@@ -1,13 +1,13 @@
 package com.tonywww.foodindustrial.platform.compat.jade;
 
-import com.tonywww.foodindustrial.FoodIndustrial;
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.core.data.DataReader;
-import com.tonywww.foodindustrial.gui.MachineReadout;
-import com.tonywww.foodindustrial.machine.block.MachineBlock;
-import com.tonywww.foodindustrial.machine.entity.MachineBlockEntity;
-import com.tonywww.foodindustrial.manual.T0DeviceBlock;
-import com.tonywww.foodindustrial.manual.T0DeviceBlockEntity;
-import com.tonywww.foodindustrial.platform.PlatformData;
+import com.tonywww.foodindustrial.core.gui.MachineReadout;
+import com.tonywww.foodindustrial.core.machine.block.MachineBlock;
+import com.tonywww.foodindustrial.core.machine.entity.MachineBlockEntity;
+import com.tonywww.foodindustrial.content.handcraft.T0DeviceBlock;
+import com.tonywww.foodindustrial.content.handcraft.T0DeviceBlockEntity;
+import com.tonywww.foodindustrial.platform.data.PlatformData;
 import com.tonywww.foodindustrial.platform.PlatformIdentifier;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -50,9 +50,9 @@ import net.minecraft.resources.ResourceLocation;
  * Jade finds this class by its annotation and loads it only when Jade is installed; nothing else names it.
  * Jade 11 (1.20.1), 15 (1.21.1) and 26.1 differ in the progress data type and in identifiers.
  */
-@WailaPlugin(FoodIndustrial.MOD_ID)
+@WailaPlugin(ModInfo.MOD_ID)
 public class FoodIndustrialJadePlugin implements IWailaPlugin {
-    private static final String DATA = FoodIndustrial.MOD_ID;
+    private static final String DATA = ModInfo.MOD_ID;
 
     @Override
     public void register(IWailaCommonRegistration registration) {

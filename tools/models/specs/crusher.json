@@ -3,11 +3,11 @@
  "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\crusher_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\crusher_inner.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\crusher_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\crusher_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\crusher_top.png"
+  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\crusher_front.png",
+  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\crusher_inner.png",
+  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\crusher_parts.png",
+  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\crusher_side.png",
+  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\crusher_top.png"
  },
  "elements": [
   {
@@ -464,12 +464,12 @@
       1.0
      ]
     },
-    "east": {
+    "south": {
      "texture": "parts",
      "uv": [
-      1.0,
       0.0,
-      2.5,
+      0.0,
+      1.0,
       1.0
      ]
     },
@@ -524,6 +524,15 @@
       1.5
      ]
     },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      3.5,
+      1.5
+     ]
+    },
     "west": {
      "texture": "parts",
      "uv": [
@@ -566,21 +575,12 @@
       1.0
      ]
     },
-    "east": {
+    "south": {
      "texture": "parts",
      "uv": [
-      1.0,
       0.0,
-      2.5,
-      1.0
-     ]
-    },
-    "west": {
-     "texture": "parts",
-     "uv": [
-      1.0,
       0.0,
-      2.5,
+      1.0,
       1.0
      ]
     },
@@ -623,6 +623,15 @@
       3.5,
       0.0,
       5.0,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      3.5,
       1.5
      ]
     },
@@ -677,12 +686,12 @@
       1.0
      ]
     },
-    "west": {
+    "south": {
      "texture": "parts",
      "uv": [
-      1.0,
       0.0,
-      2.5,
+      0.0,
+      1.0,
       1.0
      ]
     },

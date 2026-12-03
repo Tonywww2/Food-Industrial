@@ -7,7 +7,7 @@
 | 依赖 | I47、I48、I49、I50、I51、I52、I53 |
 | 原文档 | [additives/10 §6、§7](../additives/10-purity-jei-ae2.md)、[machines/05](../machines/05-final-design.md)、[foods/01 §10](../foods/01-overview.md)、[final-acceptance](../final-acceptance.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `platform.compat.jei`、`platform.compat.patchouli`、`platform.compat.jade`、`platform.compat.ae2`、`tools/foods` |
+| 代码位置 | `platform.compat.jei`、`platform.compat.patchouli`、`platform.compat.jade`、`platform.compat.ae2`、`tools/export`；2026-12-02 重做后的包名 |
 
 ## 目标
 

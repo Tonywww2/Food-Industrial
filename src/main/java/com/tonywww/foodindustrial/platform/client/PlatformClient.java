@@ -1,7 +1,8 @@
 package com.tonywww.foodindustrial.platform.client;
 
-import com.tonywww.foodindustrial.FoodIndustrial;
-import com.tonywww.foodindustrial.platform.PlatformFluids;
+import com.tonywww.foodindustrial.core.ModInfo;
+import com.tonywww.foodindustrial.platform.Platform;
+import com.tonywww.foodindustrial.platform.fluid.PlatformFluids;
 import com.tonywww.foodindustrial.platform.PlatformIdentifier;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.MenuScreens;
@@ -192,7 +193,7 @@ public final class PlatformClient {
         }
         int at = elements.size();
         if (at > 1) {
-            String modName = com.tonywww.foodindustrial.platform.Platform.modName(
+            String modName = Platform.modName(
                 net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace());
             boolean last = modName != null && elements.get(at - 1).left()
                 .map(text -> modName.equals(net.minecraft.ChatFormatting.stripFormatting(text.getString()))).orElse(false);
@@ -264,7 +265,6 @@ public final class PlatformClient {
         //?}
         modBus.addListener(PlatformClient::registerItemDecorations);
         PlatformBlockRenderers.bind(modBus);
-        PlatformAnimalRenderers.bind(modBus);
         PlatformHud.bind();
         //? if >=26.1 {
         /*modBus.addListener(PlatformClient::registerFluidModels);
@@ -297,8 +297,8 @@ public final class PlatformClient {
     /*private static void registerFluidExtensions(RegisterClientExtensionsEvent event) {
         for (PlatformFluids.Registered fluid : PlatformFluids.registered()) {
             PlatformFluids.Spec spec = fluid.spec();
-            ResourceLocation still = PlatformIdentifier.id(FoodIndustrial.MOD_ID, spec.stillTexture());
-            ResourceLocation flowing = PlatformIdentifier.id(FoodIndustrial.MOD_ID, spec.flowingTexture());
+            ResourceLocation still = PlatformIdentifier.id(ModInfo.MOD_ID, spec.stillTexture());
+            ResourceLocation flowing = PlatformIdentifier.id(ModInfo.MOD_ID, spec.flowingTexture());
             event.registerFluidType(new IClientFluidTypeExtensions() {
                 @Override public int getTintColor() { return spec.color(); }
                 @Override public ResourceLocation getStillTexture() { return still; }
@@ -313,8 +313,8 @@ public final class PlatformClient {
         for (PlatformFluids.Registered fluid : PlatformFluids.registered()) {
             PlatformFluids.Spec spec = fluid.spec();
             event.register(new FluidModel.Unbaked(
-                new Material(PlatformIdentifier.id(FoodIndustrial.MOD_ID, spec.stillTexture())),
-                new Material(PlatformIdentifier.id(FoodIndustrial.MOD_ID, spec.flowingTexture())),
+                new Material(PlatformIdentifier.id(ModInfo.MOD_ID, spec.stillTexture())),
+                new Material(PlatformIdentifier.id(ModInfo.MOD_ID, spec.flowingTexture())),
                 null,
                 FluidTintSources.constant(spec.color())), fluid.source().get(), fluid.flowing().get());
         }

@@ -1,9 +1,9 @@
 package com.tonywww.foodindustrial.platform.compat.jei;
 
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
-import com.tonywww.foodindustrial.food.FoodCrafting;
-import com.tonywww.foodindustrial.gui.client.recipe.WorkbenchPage;
-import com.tonywww.foodindustrial.platform.PlatformFluids;
+import com.tonywww.foodindustrial.content.food.FoodCrafting;
+import com.tonywww.foodindustrial.content.food.client.WorkbenchPage;
+import com.tonywww.foodindustrial.platform.fluid.PlatformFluids;
 import com.tonywww.foodindustrial.platform.recipe.PlatformCrafting;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
@@ -22,6 +22,7 @@ import net.minecraftforge.fluids.FluidStack;
 *///?}
 //? if >=1.21 {
 /*import net.minecraft.world.item.crafting.RecipeHolder;
+import java.util.Optional;
 *///?}
 
 /**
@@ -75,8 +76,8 @@ final class WorkbenchExtension implements ICraftingCategoryExtension<PlatformCra
     }
 
     @Override
-    public java.util.Optional<net.minecraft.resources.ResourceLocation> getRegistryName(RecipeHolder<PlatformCrafting.GridRecipe<?>> holder) {
-        return java.util.Optional.of(holder.id());
+    public Optional<net.minecraft.resources.ResourceLocation> getRegistryName(RecipeHolder<PlatformCrafting.GridRecipe<?>> holder) {
+        return Optional.of(holder.id());
     }
 *///?}
 //? if >=26.1 {

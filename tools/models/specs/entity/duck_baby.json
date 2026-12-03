@@ -1,0 +1,278 @@
+{
+  "id": "duck_baby",
+  "tex_w": 32,
+  "tex_h": 32,
+  "groups": [
+    {
+      "name": "body",
+      "origin": [
+        0,
+        3.5,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "torso",
+          "from": [
+            -2,
+            2,
+            -2.5
+          ],
+          "to": [
+            2,
+            5,
+            2.5
+          ],
+          "uv_offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tail",
+          "from": [
+            -1,
+            4,
+            2.5
+          ],
+          "to": [
+            1,
+            5,
+            4.5
+          ],
+          "uv_offset": [
+            18,
+            0
+          ],
+          "rotation": [
+            -22,
+            0,
+            0
+          ],
+          "origin": [
+            0,
+            4.5,
+            2.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "head",
+      "origin": [
+        0,
+        5,
+        -2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "skull",
+          "from": [
+            -2,
+            5,
+            -4.5
+          ],
+          "to": [
+            2,
+            9,
+            -0.5
+          ],
+          "uv_offset": [
+            0,
+            9
+          ]
+        },
+        {
+          "name": "bill",
+          "from": [
+            -1,
+            5.5,
+            -6.5
+          ],
+          "to": [
+            1,
+            6.5,
+            -4.5
+          ],
+          "uv_offset": [
+            16,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wing_left",
+      "origin": [
+        2,
+        4.5,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "wing_l_c",
+          "from": [
+            2,
+            2.5,
+            -1.5
+          ],
+          "to": [
+            3,
+            4.5,
+            1.5
+          ],
+          "uv_offset": [
+            16,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wing_right",
+      "origin": [
+        -2,
+        4.5,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "wing_r_c",
+          "from": [
+            -3,
+            2.5,
+            -1.5
+          ],
+          "to": [
+            -2,
+            4.5,
+            1.5
+          ],
+          "uv_offset": [
+            24,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leg_left",
+      "origin": [
+        1,
+        2,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "shank_l",
+          "from": [
+            0.5,
+            1,
+            0
+          ],
+          "to": [
+            1.5,
+            2,
+            1
+          ],
+          "uv_offset": [
+            0,
+            19
+          ]
+        },
+        {
+          "name": "foot_l",
+          "from": [
+            0,
+            0,
+            -1
+          ],
+          "to": [
+            2,
+            1,
+            1
+          ],
+          "uv_offset": [
+            4,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leg_right",
+      "origin": [
+        -1,
+        2,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "shank_r",
+          "from": [
+            -1.5,
+            1,
+            0
+          ],
+          "to": [
+            -0.5,
+            2,
+            1
+          ],
+          "uv_offset": [
+            12,
+            19
+          ]
+        },
+        {
+          "name": "foot_r",
+          "from": [
+            -2,
+            0,
+            -1
+          ],
+          "to": [
+            0,
+            1,
+            1
+          ],
+          "uv_offset": [
+            16,
+            19
+          ]
+        }
+      ]
+    }
+  ],
+  "texture": "src/main/resources-tools/assets/foodindustrial/textures/entity/duck_baby.png"
+}

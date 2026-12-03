@@ -8,7 +8,7 @@
 | 依赖 | I38、I04、I34 |
 | 原文档 | [foods/04](../foods/04-quality.md)、[foods/01 §5](../foods/01-overview.md)、[text-standard §3.3、§3.4](../text-standard.md)、[foods/05 §3](../foods/05-equipment.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `food.quality`（新包）、`gui`、`gui.client`、`platform.client`、`tools/foods` |
+| 代码位置 | `core.quality`、`core.gui`、`content.machine.bio.client`、`core.gui.client`、`platform.client`、`platform.world.client`、`tools/export`；2026-12-02 重做后的包名 |
 
 ## 目标
 

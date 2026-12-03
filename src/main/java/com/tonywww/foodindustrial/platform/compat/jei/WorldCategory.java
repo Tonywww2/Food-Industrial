@@ -1,11 +1,11 @@
 package com.tonywww.foodindustrial.platform.compat.jei;
 
-import com.tonywww.foodindustrial.FoodIndustrial;
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.core.purity.Purity;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
 import com.tonywww.foodindustrial.core.text.Lang;
-import com.tonywww.foodindustrial.core.text.Tooltips;
-import com.tonywww.foodindustrial.gui.client.recipe.WorldPage;
+import com.tonywww.foodindustrial.core.purity.PurityText;
+import com.tonywww.foodindustrial.content.world.client.WorldPage;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -34,7 +34,7 @@ final class WorldCategory implements IRecipeCategory<WorldPage> {
 
     WorldCategory(String id, ItemStack icon, IGuiHelper guiHelper) {
         this.id = id;
-        this.recipeType = RecipeType.create(FoodIndustrial.MOD_ID, id, WorldPage.class);
+        this.recipeType = RecipeType.create(ModInfo.MOD_ID, id, WorldPage.class);
         this.icon = guiHelper.createDrawableItemStack(icon);
     }
 
@@ -92,7 +92,7 @@ final class WorldCategory implements IRecipeCategory<WorldPage> {
         JeiSupport.fluids(builder, RecipeIngredientRole.OUTPUT, WorldPage.RESULT_X + 1, 1, List.of(fluid))
             .addRichTooltipCallback((view, tooltip) -> JeiSupport.displayedFluid(view).ifPresent(shown -> {
                 List<Component> lines = new ArrayList<>();
-                Tooltips.purityLine(Purity.materialOf(shown.fluid()), Purity.get(shown), lines);
+                PurityText.purityLine(Purity.materialOf(shown.fluid()), Purity.get(shown), lines);
                 tooltip.addAll(lines);
             }));
     }

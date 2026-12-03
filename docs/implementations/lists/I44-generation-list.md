@@ -1,6 +1,6 @@
 # I44 生成清单
 
-由 `tools/world/sources.py` 生成（`python3 tools/world/sources.py --markdown`），数值为实装草案，待审。群系组见文末。
+由 `tools/export/world_sources.py` 生成（`python tools/fi.py export world-sources`），数值为实装草案，待审。群系组见文末。
 
 ## 作物（产物即种子，2026-11-19 用户定）
 

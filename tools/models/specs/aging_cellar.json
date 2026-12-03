@@ -3,10 +3,10 @@
  "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\aging_cellar_front.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\aging_cellar_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\aging_cellar_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\aging_cellar_top.png"
+  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\aging_cellar_front.png",
+  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\aging_cellar_parts.png",
+  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\aging_cellar_side.png",
+  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\aging_cellar_top.png"
  },
  "elements": [
   {
@@ -331,6 +331,15 @@
       2.0
      ]
     },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      1.0,
+      0.0,
+      1.5,
+      2.0
+     ]
+    },
     "west": {
      "texture": "parts",
      "uv": [
@@ -363,6 +372,57 @@
   {
    "name": "gauge_a",
    "from": [
+    1.0,
+    14.0,
+    -1
+   ],
+   "to": [
+    4.0,
+    15.0,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      2.0,
+      0.0,
+      3.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      0.5,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      0.5,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      4.0,
+      0.0,
+      5.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "gauge_b",
+   "from": [
     0.0,
     11.0,
     -1
@@ -385,43 +445,43 @@
     "east": {
      "texture": "parts",
      "uv": [
-      4.0,
+      5.5,
       0.0,
-      4.5,
+      6.0,
       1.5
      ]
     },
     "west": {
      "texture": "parts",
      "uv": [
-      4.0,
+      5.5,
       0.0,
-      4.5,
+      6.0,
       1.5
      ]
     },
     "up": {
      "texture": "parts",
      "uv": [
-      4.5,
+      6.0,
       0.0,
-      7.0,
+      8.5,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      4.5,
+      6.0,
       0.0,
-      7.0,
+      8.5,
       0.5
      ]
     }
    }
   },
   {
-   "name": "gauge_b",
+   "name": "gauge_c",
    "from": [
     1.0,
     10.0,
@@ -429,7 +489,7 @@
    ],
    "to": [
     4.0,
-    15.0,
+    11.0,
     0
    ],
    "faces": {
@@ -437,7 +497,7 @@
      "texture": "parts",
      "uv": [
       2.0,
-      0.0,
+      2.0,
       3.5,
       2.5
      ]
@@ -445,36 +505,27 @@
     "east": {
      "texture": "parts",
      "uv": [
-      7.0,
+      0.5,
       0.0,
-      7.5,
-      2.5
+      1.0,
+      0.5
      ]
     },
     "west": {
      "texture": "parts",
      "uv": [
-      7.0,
+      0.5,
       0.0,
-      7.5,
-      2.5
-     ]
-    },
-    "up": {
-     "texture": "parts",
-     "uv": [
-      7.5,
-      0.0,
-      9.0,
+      1.0,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      7.5,
+      4.0,
       0.0,
-      9.0,
+      5.5,
       0.5
      ]
     }
@@ -496,45 +547,45 @@
     "north": {
      "texture": "parts",
      "uv": [
-      9.0,
+      8.5,
       0.0,
-      9.5,
+      9.0,
       1.0
      ]
     },
     "east": {
      "texture": "parts",
      "uv": [
-      9.0,
+      8.5,
       0.0,
-      9.5,
+      9.0,
       1.0
      ]
     },
     "west": {
      "texture": "parts",
      "uv": [
-      9.0,
+      8.5,
       0.0,
-      9.5,
+      9.0,
       1.0
      ]
     },
     "up": {
      "texture": "parts",
      "uv": [
-      9.5,
+      9.0,
       0.0,
-      10.0,
+      9.5,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      9.5,
+      9.0,
       0.0,
-      10.0,
+      9.5,
       0.5
      ]
     }

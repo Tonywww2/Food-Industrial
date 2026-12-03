@@ -1,0 +1,553 @@
+# 重做 P1–P6 的全部移动与改名（2026-12-02，P7 从 git 历史整理：逐个提交的改名，前后相接）。
+# 实装计划与设计文档的正文保留当时的包名，读的时候用它找现在的位置；
+# tools/restructure/code_locations.py 用它改写实装计划表头的“代码位置”。
+#
+# 四列，Tab 分隔：种类、旧名、新名、步骤。Java 名相对于 com.tonywww.foodindustrial。
+#   package  P1 之前的包 → 它的类现在所在的包（几处用空格分开）；只列有变化的包
+#   class    旧类 → 现在的类（main 与 test）；P4 拆开的配方类写成去处的包（按 recipe-ids.tsv 的领域）；- 表示已删除
+#   path     tools 下的文件，以及 src/main/resources 下工具写的两个目录 → 现在的路径
+#   planned  实装计划表头写过、从未建立的包 → 那部分代码实际的位置；新名为 - 表示还没有做，名字照旧
+# P6 只把五个大类按段拆出组件，类都留在原来的包里，没有移动或改名。
+package	book	compat.guide	P1
+package	content	content.recipes content.recipes.culture content.recipes.food core.recipe.gen	P1,P3,P4
+package	content.batch1	content.recipes.additive content.recipes.chemical	P1,P4
+package	content.batch2	content.recipes.additive content.recipes.chemical	P1,P4
+package	content.batch3	content.recipes.additive content.recipes.chemical	P1,P4
+package	content.batch4	content.recipes.additive content.recipes.chemical	P1,P4
+package	content.batch5	content.recipes.additive content.recipes.chemical	P1,P4
+package	content.flavors	content.recipes.flavor	P1,P4
+package	content.food1	content.recipes.food	P1,P4
+package	content.food2	content.recipes.food	P1,P4
+package	content.food3	content.recipes.food	P1,P4
+package	devtest	dev	P1
+package	food	content.food content.food.data	P1,P3
+package	food.flavor	content.food.flavor core.quality	P1
+package	food.flavor.client	content.food.flavor.client	P1
+package	food.metabolism	content.food.data content.food.metabolism	P1,P3
+package	food.metabolism.client	content.food.metabolism.client	P1
+package	food.nutrition	content.food.data content.food.nutrition	P1,P3
+package	food.quality	core.quality	P1
+package	food.quality.client	core.quality.client	P1
+package	food.tool	content.food.data content.food.tool	P1,P3
+package	gui	core.gui	P1
+package	gui.client	content.machine.bio.client core.gui.client	P1,P2
+package	gui.client.recipe	content.food.client content.world.client core.gui core.gui.client.recipe	P1,P2
+package	integration	compat.external	P1
+package	logistics	content.logistics content.logistics.data	P1,P3
+package	logistics.client	content.logistics.client	P1
+package	machine	core.machine core.machine.data	P1,P3
+package	machine.bio	content.machine.bio content.machine.bio.data	P1,P3
+package	machine.block	core.machine.block	P1
+package	machine.chemical	content.machine.chemical content.machine.chemical.data	P1,P3
+package	machine.component	core.machine.component	P1
+package	machine.definition	core.machine.definition	P1
+package	machine.display	core.machine.display	P1
+package	machine.display.client	core.machine.display.client	P1
+package	machine.entity	core.machine.entity	P1
+package	machine.kitchen	content.machine.kitchen content.machine.kitchen.data	P1,P3
+package	machine.mechanical	content.machine.mechanical content.machine.mechanical.data	P1,P3
+package	machine.processing	core.machine.processing	P1
+package	machine.tool	core.machine.tool	P1
+package	machine.workshop	content.machine.workshop content.machine.workshop.data	P1,P3
+package	manual	content.handcraft content.handcraft.data	P1,P3
+package	manual.client	content.handcraft.client	P1
+package	material	content.material content.material.client core.material	P1,P2
+package	material.tags	content.material.tags	P1
+package	platform	platform platform.data platform.fluid platform.gui platform.item platform.machine platform.player platform.world	P1
+package	platform.client	platform.client platform.world.client	P2
+package	platform.compat.integration	platform.compat.external	P1
+package	platform.food	platform.item	P2
+package	platform.purity	platform.item	P2
+package	platform.recipe	platform.purity platform.recipe	P2
+package	platform.world	platform platform.fluid platform.recipe platform.world	P2
+package	recipe	core.recipe core.recipe.gen	P1
+package	registry	core.registry	P1
+package	world	content.world content.world.data	P1,P3
+package	world.interaction	content.world.data content.world.interaction	P1,P3
+package	world.source	content.world.data content.world.source	P1,P3
+class	book.ManualBook	compat.guide.ManualBook	P1
+class	content.Batch	core.recipe.gen.Batch	P1
+class	content.Chem	core.recipe.gen.Chem	P1
+class	content.ContentRecipe	core.recipe.gen.ContentRecipe	P1
+class	content.Cultures	content.recipes.culture.Cultures	P1,P4
+class	content.FoodTiers	content.recipes.food.FoodTiers	P1,P4
+class	content.ModContent	content.recipes.Recipes	P1,P3
+class	content.SlotFit	core.recipe.gen.SlotFit	P1
+class	content.Workbench	core.recipe.gen.Workbench	P1
+class	content.batch1.Batch1Recipes	content.recipes.additive content.recipes.chemical	P1,P4
+class	content.batch2.Batch2Recipes	content.recipes.additive content.recipes.chemical	P1,P4
+class	content.batch3.Batch3Recipes	content.recipes.additive content.recipes.chemical	P1,P4
+class	content.batch4.Batch4Colours	content.recipes.additive content.recipes.chemical	P1,P4
+class	content.batch4.Batch4Emulsifiers	content.recipes.additive content.recipes.chemical	P1,P4
+class	content.batch4.Batch4Enzymes	content.recipes.additive content.recipes.chemical	P1,P4
+class	content.batch4.Batch4Others	content.recipes.additive content.recipes.chemical	P1,P4
+class	content.batch4.Batch4Salts	content.recipes.additive content.recipes.chemical	P1,P4
+class	content.batch4.Batch4Thickeners	content.recipes.additive content.recipes.chemical	P1,P4
+class	content.batch5.Batch5Aids	content.recipes.additive content.recipes.chemical	P1,P4
+class	content.batch5.Batch5GumBase	content.recipes.additive content.recipes.chemical	P1,P4
+class	content.batch5.Batch5Minerals	content.recipes.additive content.recipes.chemical	P1,P4
+class	content.batch5.Batch5Nutrients	content.recipes.additive content.recipes.chemical	P1,P4
+class	content.batch5.Batch5Refining	content.recipes.additive.Refining	P1,P4
+class	content.batch5.Batch5Vitamins	content.recipes.additive content.recipes.chemical	P1,P4
+class	content.flavors.FlavorManual	content.recipes.flavor.FlavorManual	P1,P4
+class	content.flavors.FlavorRecipes	content.recipes.flavor.FlavorRecipes	P1,P4
+class	content.food1.Food1Recipes	content.recipes.food	P1,P4
+class	content.food2.Food2Recipes	content.recipes.food.FlavoringBlends	P1,P4
+class	content.food3.Food3Recipes	content.recipes.food	P1,P4
+class	devtest.ClientPurityDump	dev.ClientPurityDump	P1
+class	devtest.DevCommands	dev.DevCommands	P1
+class	devtest.DevFoodCommands	dev.DevFoodCommands	P1
+class	devtest.DevMachineCommands	dev.DevMachineCommands	P1
+class	devtest.DevMachines	dev.DevMachines	P1
+class	devtest.DevManualCommands	dev.DevManualCommands	P1
+class	devtest.DevMetabolismCommands	dev.DevMetabolismCommands	P1
+class	devtest.DevRecipeCommands	dev.DevRecipeCommands	P1
+class	devtest.DevTestContent	dev.DevTestContent	P1
+class	devtest.PlatformTestBlock	dev.PlatformTestBlock	P1
+class	devtest.PlatformTestBlockEntity	dev.PlatformTestBlockEntity	P1
+class	devtest.PurityTestItem	dev.PurityTestItem	P1
+class	devtest.RegistryOrder	dev.RegistryOrder	P1
+class	food.FinishedFoods	content.food.FinishedFoods	P1
+class	food.FoodCrafting	content.food.FoodCrafting	P1
+class	food.FoodData	content.food.data.FoodData	P1,P3
+class	food.FoodFormsTest	content.food.FoodFormsTest	P1
+class	food.FoodLine	content.food.FoodLine	P1
+class	food.FoodNutrition	content.food.FoodNutrition	P1
+class	food.FoodValues	content.food.FoodValues	P1
+class	food.FoodValuesTest	content.food.FoodValuesTest	P1
+class	food.ProductGrade	content.food.ProductGrade	P1
+class	food.SemiFinished	content.food.SemiFinished	P1
+class	food.flavor.DosageForm	core.quality.DosageForm	P1
+class	food.flavor.FlavorType	core.quality.FlavorType	P1
+class	food.flavor.Flavorings	content.food.flavor.Flavorings	P1
+class	food.flavor.FlavoringsTest	core.quality.FlavorsTest	P1,P2
+class	food.flavor.client.FlavoringClient	content.food.flavor.client.FlavoringClient	P1
+class	food.metabolism.Metabolism	content.food.metabolism.Metabolism	P1
+class	food.metabolism.MetabolismCommands	content.food.metabolism.MetabolismCommands	P1
+class	food.metabolism.MetabolismData	content.food.data.MetabolismData	P1,P3
+class	food.metabolism.MetabolismEffects	content.food.metabolism.MetabolismEffects	P1
+class	food.metabolism.MetabolismRules	content.food.metabolism.MetabolismRules	P1
+class	food.metabolism.MetabolismState	content.food.metabolism.MetabolismState	P1
+class	food.metabolism.MetabolismStateTest	content.food.metabolism.MetabolismStateTest	P1
+class	food.metabolism.MetabolismText	content.food.metabolism.MetabolismText	P1
+class	food.metabolism.MetabolismView	content.food.metabolism.MetabolismView	P1
+class	food.metabolism.Substance	content.food.metabolism.Substance	P1
+class	food.metabolism.client.MetabolismClient	content.food.metabolism.client.MetabolismClient	P1
+class	food.nutrition.Component	content.food.nutrition.Component	P1
+class	food.nutrition.Nutrition	content.food.nutrition.Nutrition	P1
+class	food.nutrition.NutritionCommands	content.food.nutrition.NutritionCommands	P1
+class	food.nutrition.NutritionData	content.food.nutrition.NutritionData	P1
+class	food.nutrition.NutritionFile	content.food.nutrition.NutritionFile	P1
+class	food.nutrition.NutritionFileTest	content.food.nutrition.NutritionFileTest	P1
+class	food.nutrition.NutritionGen	content.food.data.NutritionGen	P1,P3
+class	food.quality.AdditiveFunctions	core.quality.AdditiveFunctions	P1
+class	food.quality.FoodQuality	core.quality.FoodQuality	P1
+class	food.quality.FoodQualityTest	core.quality.FoodQualityTest	P1
+class	food.quality.QualityCommands	core.quality.QualityCommands	P1
+class	food.quality.QualityItem	core.quality.QualityItem	P1
+class	food.quality.QualityRules	core.quality.QualityRules	P1
+class	food.quality.QualitySpec	core.quality.QualitySpec	P1
+class	food.quality.QualityText	core.quality.QualityText	P1
+class	food.quality.Synergies	core.quality.Synergies	P1
+class	food.quality.client.QualityClient	core.quality.client.QualityClient	P1
+class	food.tool.FoodToolData	content.food.data.FoodToolData	P1,P3
+class	food.tool.FoodTools	content.food.tool.FoodTools	P1
+class	gui.FIMenu	core.gui.FIMenu	P1
+class	gui.GuiLayout	core.gui.GuiLayout	P1
+class	gui.GuiLayoutTest	core.gui.GuiLayoutTest	P1
+class	gui.GuiText	core.gui.GuiText	P1
+class	gui.MachineContainer	core.gui.MachineContainer	P1
+class	gui.MachineMenu	core.gui.MachineMenu	P1
+class	gui.MachineReadout	core.gui.MachineReadout	P1
+class	gui.MachineTexts	core.gui.MachineTexts	P1
+class	gui.MachineView	core.gui.MachineView	P1
+class	gui.MenuActions	core.gui.MenuActions	P1
+class	gui.MenuNetwork	core.gui.MenuNetwork	P1
+class	gui.ModMenus	core.gui.ModMenus	P1
+class	gui.PortMenu	core.gui.PortMenu	P1
+class	gui.RecipeInfo	core.gui.RecipeInfo	P1
+class	gui.RecipeText	core.gui.RecipeText	P1
+class	gui.client.ClientGui	core.gui.client.ClientGui	P1
+class	gui.client.MachineScreen	core.gui.client.MachineScreen	P1
+class	gui.client.PlateWidget	content.machine.bio.client.PlateWidget	P1,P2
+class	gui.client.PortScreen	core.gui.client.PortScreen	P1
+class	gui.client.StructureHighlight	core.gui.client.StructureHighlight	P1
+class	gui.client.Widgets	core.gui.client.Widgets	P1
+class	gui.client.recipe.RecipeDevices	core.gui.RecipeDevices	P1,P2
+class	gui.client.recipe.RecipePage	core.gui.client.recipe.RecipePage	P1
+class	gui.client.recipe.RecipeTextures	core.gui.client.recipe.RecipeTextures	P1
+class	gui.client.recipe.StructurePage	core.gui.client.recipe.StructurePage	P1
+class	gui.client.recipe.WorkbenchPage	content.food.client.WorkbenchPage	P1,P2
+class	gui.client.recipe.WorldPage	content.world.client.WorldPage	P1,P2
+class	integration.ExternalMachine	compat.external.ExternalMachine	P1
+class	integration.ExternalRecipe	compat.external.ExternalRecipe	P1
+class	integration.ForeignRecipes	compat.external.ForeignRecipes	P1
+class	integration.IntegrationPurityRules	compat.external.IntegrationPurityRules	P1
+class	integration.IntegrationRecipes	compat.external.IntegrationRecipes	P1
+class	integration.Integrations	compat.external.Integrations	P1
+class	logistics.GasCylinderItem	content.logistics.GasCylinderItem	P1
+class	logistics.LogisticsData	content.logistics.data.LogisticsData	P1,P3
+class	logistics.ModLogistics	content.logistics.Logistics	P1,P3
+class	logistics.TankBlock	content.logistics.TankBlock	P1
+class	logistics.TankBlockEntity	content.logistics.TankBlockEntity	P1
+class	logistics.TankBlockItem	content.logistics.TankBlockItem	P1
+class	logistics.TankKind	content.logistics.TankKind	P1
+class	logistics.client.LogisticsClient	content.logistics.client.LogisticsClient	P1
+class	machine.MachineComponentsTest	core.machine.MachineComponentsTest	P1
+class	machine.MachineData	core.machine.data.MachineData	P1,P3
+class	machine.MachinePerf	core.machine.MachinePerf	P1
+class	machine.ModMachines	core.machine.ModMachines	P1
+class	machine.MultiblockRegistry	core.machine.MultiblockRegistry	P1
+class	machine.bio.BioData	content.machine.bio.data.BioData	P1,P3
+class	machine.bio.BioMachines	content.machine.bio.BioMachines	P1
+class	machine.bio.ColonyLook	content.machine.bio.ColonyLook	P1
+class	machine.bio.CultureBenchBlockEntity	content.machine.bio.CultureBenchBlockEntity	P1
+class	machine.bio.CultureBenchSlots	content.machine.bio.CultureBenchSlots	P1
+class	machine.bio.SterileFermenterBlockEntity	content.machine.bio.SterileFermenterBlockEntity	P1
+class	machine.block.AirIntakeBlock	core.machine.block.AirIntakeBlock	P1
+class	machine.block.CasingBlock	core.machine.block.CasingBlock	P1
+class	machine.block.MachineBlock	core.machine.block.MachineBlock	P1
+class	machine.block.MachineBlockItem	core.machine.block.MachineBlockItem	P1
+class	machine.block.PortBlock	core.machine.block.PortBlock	P1
+class	machine.chemical.AdsorptionColumnBlockEntity	content.machine.chemical.AdsorptionColumnBlockEntity	P1
+class	machine.chemical.ChemicalData	content.machine.chemical.data.ChemicalData	P1,P3
+class	machine.chemical.ChemicalMachines	content.machine.chemical.ChemicalMachines	P1
+class	machine.chemical.CrackingYield	content.machine.chemical.CrackingYield	P1
+class	machine.chemical.DistillationColumnBlockEntity	content.machine.chemical.DistillationColumnBlockEntity	P1
+class	machine.chemical.GasPhaseReactorBlockEntity	content.machine.chemical.GasPhaseReactorBlockEntity	P1
+class	machine.component.Backoff	core.machine.component.Backoff	P1
+class	machine.component.CatalystCounters	core.machine.component.CatalystCounters	P1
+class	machine.component.EnergyBuffer	core.machine.component.EnergyBuffer	P1
+class	machine.component.HeatSource	core.machine.component.HeatSource	P1
+class	machine.component.MachineInventory	core.machine.component.MachineInventory	P1
+class	machine.component.RedstoneControl	core.machine.component.RedstoneControl	P1
+class	machine.component.SideConfig	core.machine.component.SideConfig	P1
+class	machine.component.SlotKeys	core.machine.component.SlotKeys	P1
+class	machine.component.SlotRole	core.machine.component.SlotRole	P1
+class	machine.component.TankSet	core.machine.component.TankSet	P1
+class	machine.component.UpgradeSet	core.machine.component.UpgradeSet	P1
+class	machine.component.VentMode	core.machine.component.VentMode	P1
+class	machine.definition.Climate	core.machine.definition.Climate	P1
+class	machine.definition.GasSupply	core.machine.definition.GasSupply	P1
+class	machine.definition.IoLayout	core.machine.definition.IoLayout	P1
+class	machine.definition.MachineDefinition	core.machine.definition.MachineDefinition	P1
+class	machine.definition.MachineMode	core.machine.definition.MachineMode	P1
+class	machine.definition.MachineModule	core.machine.definition.MachineModule	P1
+class	machine.definition.MachineRequirement	core.machine.definition.MachineRequirement	P1
+class	machine.definition.PowerKind	core.machine.definition.PowerKind	P1
+class	machine.definition.StructurePattern	core.machine.definition.StructurePattern	P1
+class	machine.definition.TickPhase	core.machine.definition.TickPhase	P1
+class	machine.definition.Upgrade	core.machine.definition.Upgrade	P1
+class	machine.display.MachineDisplay	core.machine.display.MachineDisplay	P1
+class	machine.display.Motion	core.machine.display.Motion	P1
+class	machine.display.Motions	core.machine.display.Motions	P1
+class	machine.display.MotionsTest	core.machine.display.MotionsTest	P1
+class	machine.display.PanelLayout	core.machine.display.PanelLayout	P1
+class	machine.display.PanelLayoutTest	core.machine.display.PanelLayoutTest	P1
+class	machine.display.client.ImmersiveDisplay	core.machine.display.client.ImmersiveDisplay	P1
+class	machine.entity.FIBlockEntity	core.machine.entity.FIBlockEntity	P1
+class	machine.entity.MachineBlockEntity	core.machine.entity.MachineBlockEntity	P1
+class	machine.entity.MultiblockControllerBlockEntity	core.machine.entity.MultiblockControllerBlockEntity	P1
+class	machine.entity.PortBlockEntity	core.machine.entity.PortBlockEntity	P1
+class	machine.entity.ProcessingMachineBlockEntity	core.machine.entity.ProcessingMachineBlockEntity	P1
+class	machine.kitchen.AgingCellarBlockEntity	content.machine.kitchen.AgingCellarBlockEntity	P1
+class	machine.kitchen.CandyTableBlockEntity	content.machine.kitchen.CandyTableBlockEntity	P1
+class	machine.kitchen.IceSaltFreezerBlockEntity	content.machine.kitchen.IceSaltFreezerBlockEntity	P1
+class	machine.kitchen.KitchenData	content.machine.kitchen.data.KitchenData	P1,P3
+class	machine.kitchen.KitchenLines	content.machine.kitchen.KitchenLines	P1
+class	machine.kitchen.KitchenMachines	content.machine.kitchen.KitchenMachines	P1
+class	machine.mechanical.MechanicalData	content.machine.mechanical.data.MechanicalData	P1,P3
+class	machine.mechanical.MechanicalMachines	content.machine.mechanical.MechanicalMachines	P1
+class	machine.mechanical.MixerBlockEntity	content.machine.mechanical.MixerBlockEntity	P1
+class	machine.processing.MachineStatus	core.machine.processing.MachineStatus	P1
+class	machine.processing.RecipeProcessor	core.machine.processing.RecipeProcessor	P1
+class	machine.tool.DeviceWrenchItem	core.machine.tool.DeviceWrenchItem	P1
+class	machine.tool.MachineTool	core.machine.tool.MachineTool	P1
+class	machine.tool.RedprintItem	core.machine.tool.RedprintItem	P1
+class	machine.workshop.DescribedBlockItem	content.machine.workshop.DescribedBlockItem	P1
+class	machine.workshop.DescribedItem	content.machine.workshop.DescribedItem	P1
+class	machine.workshop.HandCrankBlock	content.machine.workshop.HandCrankBlock	P1
+class	machine.workshop.SeawaterPumpBlockEntity	content.machine.workshop.SeawaterPumpBlockEntity	P1
+class	machine.workshop.WorkshopData	content.machine.workshop.data.WorkshopData	P1,P3
+class	machine.workshop.WorkshopMachines	content.machine.workshop.WorkshopMachines	P1
+class	manual.DeviceContents	content.handcraft.DeviceContents	P1
+class	manual.Fumigation	content.handcraft.Fumigation	P1
+class	manual.HandPumpBlock	content.handcraft.HandPumpBlock	P1
+class	manual.HandPumpBlockEntity	content.handcraft.HandPumpBlockEntity	P1
+class	manual.HandTool	content.handcraft.HandTool	P1
+class	manual.HandToolItem	content.handcraft.HandToolItem	P1
+class	manual.InPlaceProcess	content.handcraft.InPlaceProcess	P1
+class	manual.ManualData	content.handcraft.data.ManualData	P1,P3
+class	manual.ManualRecipes	content.handcraft.ManualRecipes	P1
+class	manual.T0BlockItem	content.handcraft.T0BlockItem	P1
+class	manual.T0DeviceBlock	content.handcraft.T0DeviceBlock	P1
+class	manual.T0DeviceBlockEntity	content.handcraft.T0DeviceBlockEntity	P1
+class	manual.T0Devices	content.handcraft.Handcraft	P1,P3
+class	manual.T0Kind	content.handcraft.T0Kind	P1
+class	manual.Tartar	content.handcraft.Tartar	P1
+class	manual.client.ManualClient	content.handcraft.client.ManualClient	P1
+class	material.MaterialDef	core.material.MaterialDef	P1
+class	material.MaterialItem	content.material.MaterialItem	P1
+class	material.MaterialLabels	content.material.client.MaterialLabels	P1,P2
+class	material.MaterialTable	core.material.MaterialTable	P1
+class	material.MaterialTableTest	core.material.MaterialTableTest	P1
+class	material.ModMaterials	content.material.ModMaterials	P1
+class	material.tags.ModTags	content.material.tags.ModTags	P1
+class	material.tags.TagImports	content.material.tags.TagImports	P1
+class	material.tags.TagPlan	content.material.tags.TagPlan	P1
+class	material.tags.TagPlanTest	content.material.tags.TagPlanTest	P1
+class	platform.FluidContainers	platform.fluid.FluidContainers	P1
+class	platform.PlatformAttributes	platform.player.PlatformAttributes	P1
+class	platform.PlatformBlockItem	platform.item.PlatformBlockItem	P1
+class	platform.PlatformBlocks	platform.item.PlatformBlocks	P1
+class	platform.PlatformCompost	platform.item.PlatformCompost	P1
+class	platform.PlatformData	platform.data.PlatformData	P1
+class	platform.PlatformEnchantments	platform.data.PlatformEnchantments	P1
+class	platform.PlatformFluidContainers	platform.fluid.PlatformFluidContainers	P1
+class	platform.PlatformFluids	platform.fluid.PlatformFluids	P1
+class	platform.PlatformFuel	platform.item.PlatformFuel	P1
+class	platform.PlatformItem	platform.item.PlatformItem	P1
+class	platform.PlatformItemData	platform.item.PlatformItemData	P1
+class	platform.PlatformItems	platform.item.PlatformItems	P1
+class	platform.PlatformKinetics	platform.machine.PlatformKinetics	P1
+class	platform.PlatformLoot	platform.data.PlatformLoot	P1
+class	platform.PlatformMenus	platform.gui.PlatformMenus	P1
+class	platform.PlatformPackagedFluids	platform.fluid.PlatformPackagedFluids	P1
+class	platform.PlatformPlayerData	platform.player.PlatformPlayerData	P1
+class	platform.PlatformPlayerEvents	platform.player.PlatformPlayerEvents	P1
+class	platform.PlatformPlayers	platform.player.PlatformPlayers	P1
+class	platform.PlatformSavedData	platform.data.PlatformSavedData	P1
+class	platform.PlatformTags	platform.data.PlatformTags	P1
+class	platform.PlatformTankItem	platform.fluid.PlatformTankItem	P1
+class	platform.PlatformTrades	platform.data.PlatformTrades	P1
+class	platform.PlatformWorldFluids	platform.fluid.PlatformWorldFluids	P1
+class	platform.PlatformWorldgen	platform.world.PlatformWorldgen	P1
+class	platform.client.PlatformAnimalModels	platform.world.client.PlatformAnimalModels	P2
+class	platform.client.PlatformAnimalRenderers	platform.world.client.PlatformAnimalRenderers	P2
+class	platform.compat.integration.PlatformIntegrationFormats	platform.compat.external.PlatformIntegrationFormats	P1
+class	platform.food.PlatformFoodData	platform.item.PlatformFoodData	P2
+class	platform.purity.PlatformPurity	platform.item.PlatformPurity	P2
+class	platform.recipe.ForgeMatchingIngredient	platform.purity.ForgeMatchingIngredient	P2
+class	platform.recipe.ForgePurityIngredient	platform.purity.ForgePurityIngredient	P2
+class	platform.recipe.NeoMatchingIngredient	platform.purity.NeoMatchingIngredient	P2
+class	platform.recipe.NeoPurityIngredient	platform.purity.NeoPurityIngredient	P2
+class	platform.recipe.PlatformIngredients	platform.purity.PlatformIngredients	P2
+class	platform.world.PlatformEnvironment	platform.recipe.PlatformEnvironment	P2
+class	platform.world.PlatformFluidPickup	-	P2,P7
+class	platform.world.PlatformRandomTicks	platform.PlatformRandomTicks	P2
+class	recipe.Capabilities	core.recipe.Capabilities	P1
+class	recipe.Catalyst	core.recipe.Catalyst	P1
+class	recipe.Conditions	core.recipe.Conditions	P1
+class	recipe.ConditionsTest	core.recipe.ConditionsTest	P1
+class	recipe.DeviceProfile	core.recipe.DeviceProfile	P1
+class	recipe.DeviceSpec	core.recipe.DeviceSpec	P1
+class	recipe.Environment	core.recipe.Environment	P1
+class	recipe.EnvironmentFactor	core.recipe.EnvironmentFactor	P1
+class	recipe.EnvironmentTest	core.recipe.EnvironmentTest	P1
+class	recipe.HomogenizeRule	core.recipe.HomogenizeRule	P1
+class	recipe.OutcomeResolver	core.recipe.OutcomeResolver	P1
+class	recipe.OutcomeResolverTest	core.recipe.OutcomeResolverTest	P1
+class	recipe.Plate	core.recipe.Plate	P1
+class	recipe.ProcessInput	core.recipe.ProcessInput	P1
+class	recipe.ProcessOutput	core.recipe.ProcessOutput	P1
+class	recipe.ProcessRecipe	core.recipe.ProcessRecipe	P1
+class	recipe.ProcessType	core.recipe.ProcessType	P1
+class	recipe.ProcessTypes	core.recipe.ProcessTypes	P1
+class	recipe.PurityReport	core.recipe.gen.PurityReport	P1
+class	recipe.PurityRule	core.recipe.PurityRule	P1
+class	recipe.RecipeChecks	core.recipe.gen.RecipeChecks	P1
+class	recipe.RecipeChecksTest	core.recipe.gen.RecipeChecksTest	P1
+class	recipe.RecipeGen	core.recipe.gen.RecipeGen	P1
+class	recipe.RecipeIndex	core.recipe.RecipeIndex	P1
+class	recipe.UniquenessKeyTest	core.recipe.gen.UniquenessKeyTest	P1
+class	recipe.VanillaCookingBridge	core.recipe.VanillaCookingBridge	P1
+class	recipe.VanillaDevice	core.recipe.VanillaDevice	P1
+class	recipe.VanillaDeviceTest	core.recipe.VanillaDeviceTest	P1
+class	registry.ModCreativeTabs	core.registry.ModCreativeTabs	P1
+class	registry.SharedTags	core.registry.SharedTags	P1
+class	world.Fallbacks	content.world.Fallbacks	P1
+class	world.ModWorldBlocks	content.world.ModWorldBlocks	P1
+class	world.ModWorldData	content.world.data.ModWorldData	P1,P3
+class	world.ModWorldgen	content.world.data.ModWorldgen	P1,P3
+class	world.interaction.BlockTransformRecipe	content.world.interaction.BlockTransformRecipe	P1
+class	world.interaction.FluidBottleItem	content.world.interaction.FluidBottleItem	P1
+class	world.interaction.HarvestRecipe	content.world.interaction.HarvestRecipe	P1
+class	world.interaction.PumpingRecipe	content.world.interaction.PumpingRecipe	P1
+class	world.interaction.WorldInteractionData	content.world.data.WorldInteractionData	P1,P3
+class	world.interaction.WorldInteractions	content.world.interaction.WorldInteractions	P1
+class	world.source.SourceAnimals	content.world.source.SourceAnimals	P1
+class	world.source.SourceBlocks	content.world.source.SourceBlocks	P1
+class	world.source.SourceData	content.world.data.SourceData	P1,P3
+class	world.source.SourceHarvest	content.world.source.SourceHarvest	P1
+class	world.source.SourceOrgans	content.world.source.SourceOrgans	P1
+class	world.source.SourceTable	content.world.source.SourceTable	P1
+class	world.source.SourceTexts	content.world.source.SourceTexts	P1
+class	world.source.SourceVillages	content.world.source.SourceVillages	P1
+class	world.source.SourceWorldgen	content.world.data.SourceWorldgen	P1,P3
+path	tools/flavors/export_flavors.py	tools/export/flavors.py	P5
+path	tools/foods/additive_functions.py	tools/export/additive_functions.py	P5
+path	tools/foods/export_flavor_notes.py	tools/export/flavor_notes.py	P5
+path	tools/foods/export_foods.py	tools/export/foods.py	P5
+path	tools/foods/forms.json	tools/export/inputs/forms.json	P5
+path	tools/foods/intermediates.json	tools/export/inputs/intermediates.json	P5
+path	tools/foods/nutrition.py	tools/export/food_nutrition.py	P5
+path	tools/foods/nutrition/README.md	tools/export/nutrition/README.md	P5
+path	tools/foods/nutrition/batch3.json	tools/export/nutrition/batch3.json	P5
+path	tools/foods/nutrition/batch4.json	tools/export/nutrition/batch4.json	P5
+path	tools/foods/nutrition/batch5.json	tools/export/nutrition/batch5.json	P5
+path	tools/foods/nutrition/batch6.json	tools/export/nutrition/batch6.json	P5
+path	tools/foods/nutrition/batch7.json	tools/export/nutrition/batch7.json	P5
+path	tools/foods/nutrition/fetch_sources.py	tools/export/nutrition/fetch_sources.py	P5
+path	tools/foods/nutrition/sources.json	tools/export/nutrition/sources.json	P5
+path	tools/gui/gui_textures.py	tools/art/gui/gui_textures.py	P5
+path	tools/gui/recipe_textures.py	tools/art/gui/recipe_textures.py	P5
+path	tools/gui/texture_figures.py	tools/art/gui/texture_figures.py	P5
+path	tools/logistics/logistics_textures.py	tools/art/placeholders/logistics.py	P5
+path	tools/machines/placeholder_textures.py	tools/art/placeholders/machines.py	P5
+path	tools/manual/manual_textures.py	tools/art/placeholders/manual.py	P5
+path	tools/materials/export_materials.py	tools/export/materials.py	P5
+path	tools/materials/purity_report_stages.py	tools/reports/purity_stages.py	P5
+path	tools/nutrition/README.md	tools/export/nutrition/mods/README.md	P5
+path	tools/nutrition/farmersdelight.json	tools/export/nutrition/mods/farmersdelight.json	P5
+path	tools/nutrition/micronutrients/micronutrients.py	tools/export/nutrition/micronutrients/micronutrients.py	P5
+path	tools/nutrition/micronutrients/recipes.json	tools/export/nutrition/micronutrients/recipes.json	P5
+path	tools/nutrition/minecraft.json	tools/export/nutrition/mods/minecraft.json	P5
+path	tools/restructure/moves.tsv	tools/restructure/moves-applied.tsv	P1
+path	tools/text/export_tag_names.py	tools/export/tag_names.py	P5
+path	tools/textures/appearance.py	tools/art/appearance.py	P5
+path	tools/textures/art.py	tools/art/template_art.py	P5
+path	tools/textures/draw/chassis.py	tools/art/draw/chassis.py	P5
+path	tools/textures/draw/crafts.py	tools/art/draw/crafts.py	P5
+path	tools/textures/draw/kilns.py	tools/art/draw/kilns.py	P5
+path	tools/textures/draw/labworks.py	tools/art/draw/labworks.py	P5
+path	tools/textures/draw/machine_faces.py	tools/art/draw/machine_faces.py	P5
+path	tools/textures/draw/masonry.py	tools/art/draw/masonry.py	P5
+path	tools/textures/draw/part_faces.py	tools/art/draw/part_faces.py	P5
+path	tools/textures/draw/pixels.py	tools/art/draw/pixels.py	P5
+path	tools/textures/draw/run.py	tools/art/draw/run.py	P5
+path	tools/textures/draw/steelworks.py	tools/art/draw/steelworks.py	P5
+path	tools/textures/draw/woodwork.py	tools/art/draw/woodwork.py	P5
+path	tools/textures/draw_templates.py	tools/art/draw_templates.py	P5
+path	tools/textures/flavoring_art.py	tools/art/flavoring_art.py	P5
+path	tools/textures/food_tool_art.py	tools/art/food_tool_art.py	P5
+path	tools/textures/generate.py	tools/art/generate.py	P5
+path	tools/textures/generated.json	tools/art/generated.json	P5
+path	tools/textures/groups.py	tools/art/groups.py	P5
+path	tools/textures/ingredient_art.py	tools/art/ingredient_art.py	P5
+path	tools/textures/item_art.py	tools/art/item_art.py	P5
+path	tools/textures/legacy_placeholders.py	tools/art/legacy_placeholders.py	P5
+path	tools/textures/metabolism_icons.py	tools/art/metabolism_icons.py	P5
+path	tools/textures/overrides.json	tools/art/overrides.json	P5
+path	tools/textures/palette.py	tools/art/palette.py	P5
+path	tools/textures/redraw_items.py	tools/art/audit.py	P5
+path	tools/textures/reference/blocks.py	tools/art/reference/blocks.py	P5
+path	tools/textures/reference/cubes.py	tools/art/reference/cubes.py	P5
+path	tools/textures/reference/extras.py	tools/art/reference/extras.py	P5
+path	tools/textures/reference/items.py	tools/art/reference/items.py	P5
+path	tools/textures/reference/machines.py	tools/art/reference/machines.py	P5
+path	tools/textures/reference/plants.py	tools/art/reference/plants.py	P5
+path	tools/textures/reference/run.py	tools/art/reference/run.py	P5
+path	tools/textures/reference/sheet.py	tools/art/reference/sheet.py	P5
+path	tools/textures/templates/badge_engineered.png	tools/art/templates/badge_engineered.png	P5
+path	tools/textures/templates/fluid_gas_flowing.png	tools/art/templates/fluid_gas_flowing.png	P5
+path	tools/textures/templates/fluid_gas_flowing.png.mcmeta	tools/art/templates/fluid_gas_flowing.png.mcmeta	P5
+path	tools/textures/templates/fluid_gas_still.png	tools/art/templates/fluid_gas_still.png	P5
+path	tools/textures/templates/fluid_gas_still.png.mcmeta	tools/art/templates/fluid_gas_still.png.mcmeta	P5
+path	tools/textures/templates/fluid_liquid_flowing.png	tools/art/templates/fluid_liquid_flowing.png	P5
+path	tools/textures/templates/fluid_liquid_flowing.png.mcmeta	tools/art/templates/fluid_liquid_flowing.png.mcmeta	P5
+path	tools/textures/templates/fluid_liquid_still.png	tools/art/templates/fluid_liquid_still.png	P5
+path	tools/textures/templates/fluid_liquid_still.png.mcmeta	tools/art/templates/fluid_liquid_still.png.mcmeta	P5
+path	tools/textures/templates/fluid_viscous_flowing.png	tools/art/templates/fluid_viscous_flowing.png	P5
+path	tools/textures/templates/fluid_viscous_flowing.png.mcmeta	tools/art/templates/fluid_viscous_flowing.png.mcmeta	P5
+path	tools/textures/templates/fluid_viscous_still.png	tools/art/templates/fluid_viscous_still.png	P5
+path	tools/textures/templates/fluid_viscous_still.png.mcmeta	tools/art/templates/fluid_viscous_still.png.mcmeta	P5
+path	tools/textures/templates/item_bag.png	tools/art/templates/item_bag.png	P5
+path	tools/textures/templates/item_bag_fixed.png	tools/art/templates/item_bag_fixed.png	P5
+path	tools/textures/templates/item_bar.png	tools/art/templates/item_bar.png	P5
+path	tools/textures/templates/item_bark.png	tools/art/templates/item_bark.png	P5
+path	tools/textures/templates/item_beads.png	tools/art/templates/item_beads.png	P5
+path	tools/textures/templates/item_biscuit.png	tools/art/templates/item_biscuit.png	P5
+path	tools/textures/templates/item_block.png	tools/art/templates/item_block.png	P5
+path	tools/textures/templates/item_bottle.png	tools/art/templates/item_bottle.png	P5
+path	tools/textures/templates/item_bottle_fixed.png	tools/art/templates/item_bottle_fixed.png	P5
+path	tools/textures/templates/item_bread.png	tools/art/templates/item_bread.png	P5
+path	tools/textures/templates/item_bun.png	tools/art/templates/item_bun.png	P5
+path	tools/textures/templates/item_cake.png	tools/art/templates/item_cake.png	P5
+path	tools/textures/templates/item_candy.png	tools/art/templates/item_candy.png	P5
+path	tools/textures/templates/item_candy_fixed.png	tools/art/templates/item_candy_fixed.png	P5
+path	tools/textures/templates/item_crystal.png	tools/art/templates/item_crystal.png	P5
+path	tools/textures/templates/item_culture_bacteria.png	tools/art/templates/item_culture_bacteria.png	P5
+path	tools/textures/templates/item_culture_bacteria_fixed.png	tools/art/templates/item_culture_bacteria_fixed.png	P5
+path	tools/textures/templates/item_culture_mold.png	tools/art/templates/item_culture_mold.png	P5
+path	tools/textures/templates/item_culture_mold_fixed.png	tools/art/templates/item_culture_mold_fixed.png	P5
+path	tools/textures/templates/item_culture_yeast.png	tools/art/templates/item_culture_yeast.png	P5
+path	tools/textures/templates/item_culture_yeast_fixed.png	tools/art/templates/item_culture_yeast_fixed.png	P5
+path	tools/textures/templates/item_cup.png	tools/art/templates/item_cup.png	P5
+path	tools/textures/templates/item_cup_fixed.png	tools/art/templates/item_cup_fixed.png	P5
+path	tools/textures/templates/item_egg.png	tools/art/templates/item_egg.png	P5
+path	tools/textures/templates/item_egg_fixed.png	tools/art/templates/item_egg_fixed.png	P5
+path	tools/textures/templates/item_enzyme_liquid.png	tools/art/templates/item_enzyme_liquid.png	P5
+path	tools/textures/templates/item_enzyme_liquid_fixed.png	tools/art/templates/item_enzyme_liquid_fixed.png	P5
+path	tools/textures/templates/item_enzyme_powder.png	tools/art/templates/item_enzyme_powder.png	P5
+path	tools/textures/templates/item_enzyme_powder_fixed.png	tools/art/templates/item_enzyme_powder_fixed.png	P5
+path	tools/textures/templates/item_fish.png	tools/art/templates/item_fish.png	P5
+path	tools/textures/templates/item_fish_fixed.png	tools/art/templates/item_fish_fixed.png	P5
+path	tools/textures/templates/item_flakes.png	tools/art/templates/item_flakes.png	P5
+path	tools/textures/templates/item_flower.png	tools/art/templates/item_flower.png	P5
+path	tools/textures/templates/item_flower_fixed.png	tools/art/templates/item_flower_fixed.png	P5
+path	tools/textures/templates/item_fried_stick.png	tools/art/templates/item_fried_stick.png	P5
+path	tools/textures/templates/item_fruit.png	tools/art/templates/item_fruit.png	P5
+path	tools/textures/templates/item_fruit_fixed.png	tools/art/templates/item_fruit_fixed.png	P5
+path	tools/textures/templates/item_gel.png	tools/art/templates/item_gel.png	P5
+path	tools/textures/templates/item_grain.png	tools/art/templates/item_grain.png	P5
+path	tools/textures/templates/item_grain_fixed.png	tools/art/templates/item_grain_fixed.png	P5
+path	tools/textures/templates/item_jar.png	tools/art/templates/item_jar.png	P5
+path	tools/textures/templates/item_jar_chunks.png	tools/art/templates/item_jar_chunks.png	P5
+path	tools/textures/templates/item_jar_chunks_fixed.png	tools/art/templates/item_jar_chunks_fixed.png	P5
+path	tools/textures/templates/item_jar_fixed.png	tools/art/templates/item_jar_fixed.png	P5
+path	tools/textures/templates/item_leaf.png	tools/art/templates/item_leaf.png	P5
+path	tools/textures/templates/item_lump.png	tools/art/templates/item_lump.png	P5
+path	tools/textures/templates/item_meat.png	tools/art/templates/item_meat.png	P5
+path	tools/textures/templates/item_meat_fixed.png	tools/art/templates/item_meat_fixed.png	P5
+path	tools/textures/templates/item_mesh.png	tools/art/templates/item_mesh.png	P5
+path	tools/textures/templates/item_metal.png	tools/art/templates/item_metal.png	P5
+path	tools/textures/templates/item_mushroom.png	tools/art/templates/item_mushroom.png	P5
+path	tools/textures/templates/item_mushroom_fixed.png	tools/art/templates/item_mushroom_fixed.png	P5
+path	tools/textures/templates/item_noodles.png	tools/art/templates/item_noodles.png	P5
+path	tools/textures/templates/item_noodles_fixed.png	tools/art/templates/item_noodles_fixed.png	P5
+path	tools/textures/templates/item_paste.png	tools/art/templates/item_paste.png	P5
+path	tools/textures/templates/item_paste_fixed.png	tools/art/templates/item_paste_fixed.png	P5
+path	tools/textures/templates/item_pellets.png	tools/art/templates/item_pellets.png	P5
+path	tools/textures/templates/item_pieces.png	tools/art/templates/item_pieces.png	P5
+path	tools/textures/templates/item_poultry.png	tools/art/templates/item_poultry.png	P5
+path	tools/textures/templates/item_poultry_fixed.png	tools/art/templates/item_poultry_fixed.png	P5
+path	tools/textures/templates/item_powder.png	tools/art/templates/item_powder.png	P5
+path	tools/textures/templates/item_resin.png	tools/art/templates/item_resin.png	P5
+path	tools/textures/templates/item_root.png	tools/art/templates/item_root.png	P5
+path	tools/textures/templates/item_sausage.png	tools/art/templates/item_sausage.png	P5
+path	tools/textures/templates/item_sausage_fixed.png	tools/art/templates/item_sausage_fixed.png	P5
+path	tools/textures/templates/item_seed.png	tools/art/templates/item_seed.png	P5
+path	tools/textures/templates/item_soda_can.png	tools/art/templates/item_soda_can.png	P5
+path	tools/textures/templates/item_soda_can_fixed.png	tools/art/templates/item_soda_can_fixed.png	P5
+path	tools/textures/templates/item_stick_treat.png	tools/art/templates/item_stick_treat.png	P5
+path	tools/textures/templates/item_stick_treat_fixed.png	tools/art/templates/item_stick_treat_fixed.png	P5
+path	tools/textures/templates/item_tin_can.png	tools/art/templates/item_tin_can.png	P5
+path	tools/textures/templates/item_tin_can_fixed.png	tools/art/templates/item_tin_can_fixed.png	P5
+path	tools/textures/templates/item_tissue.png	tools/art/templates/item_tissue.png	P5
+path	tools/world/no_source_report.py	tools/reports/no_source.py	P5
+path	tools/world/source_assets.py	tools/models/source_assets.py	P5
+path	tools/world/sources.py	tools/export/world_sources.py	P5
+path	tools/world/world_assets.py	tools/models/world_assets.py	P5
+path	src/main/resources/assets/foodindustrial	src/main/resources-tools/assets/foodindustrial	P5
+path	src/main/resources/foodindustrial	src/main/resources-tools/foodindustrial	P5
+planned	content.food4	content.recipes.food	P4
+planned	content.food5	content.recipes.food	P4
+planned	content.food6	content.recipes.food	P4
+planned	content.food7	content.recipes.food	P4
+planned	debug	core.machine.MachinePerf dev	I27
+planned	machine.multiblock	core.machine	I42
+planned	platform.compat.ae2	-	I54
+planned	platform.compat.gtceu	content.material.tags	I26
+planned	recipe.food	content.food	I38
+planned	world.enchantment	content.world.source platform.data	I44
+planned	world.loot	content.world.source platform.data	I44

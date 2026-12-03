@@ -7,7 +7,7 @@
 | 依赖 | I28、I08 |
 | 原文档 | [additives/10 §1.1、§1.4、§1.5、§2.1、§2.2、§4.3](../additives/10-purity-jei-ae2.md)、[machines/01 §1、§1.1、§1.2](../machines/01-recipe-types.md)、[additives/07](../additives/07-manual-crafting.md)、[additives/09](../additives/09-chemical-formulas.md)、[additives/08 §C](../additives/08-raw-materials.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `core.purity`、`recipe`、`material`、`tools/materials` |
+| 代码位置 | `core.purity`、`core.recipe`、`core.recipe.gen`、`content.material`、`core.material`、`tools/export`、`tools/reports`；2026-12-02 重做后的包名 |
 
 ## 目标
 

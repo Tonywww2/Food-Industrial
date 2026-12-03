@@ -1,11 +1,11 @@
 package com.tonywww.foodindustrial.platform.compat.create;
 //? if <26.1 {
 
-import com.tonywww.foodindustrial.machine.workshop.DescribedBlockItem;
+import com.tonywww.foodindustrial.content.machine.workshop.DescribedBlockItem;
 import com.tonywww.foodindustrial.platform.Platform;
-import com.tonywww.foodindustrial.platform.PlatformKinetics;
+import com.tonywww.foodindustrial.platform.machine.PlatformKinetics;
 import com.tonywww.foodindustrial.platform.PlatformRegistry;
-import com.tonywww.foodindustrial.registry.ModCreativeTabs;
+import com.tonywww.foodindustrial.core.registry.ModCreativeTabs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;

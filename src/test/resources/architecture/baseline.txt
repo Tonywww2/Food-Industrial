@@ -1,0 +1,11 @@
+# Known violations of the dependency rules (ArchitectureTest, ARCHITECTURE.md section 2).
+#
+# One line per violation: <rule><TAB><from class> -> <to class>, in the TARGET package names of
+# docs/restructure-plan.md section 3.2, relative to com.tonywww.foodindustrial, so the file is the same
+# before and after the package move. R1: a dependency that goes up a layer or across the closed content
+# layer; R3: client code used by common code outside an isPhysicalClient() guard.
+#
+# The list may only shrink: the test fails on a violation that is not listed, and on a listed line that
+# no longer occurs. Remove lines as the code is fixed (plan step P2 empties the file); never add any.
+# Regenerate it from the repository root, after fixing code only:
+#   java src/test/java/com/tonywww/foodindustrial/ArchitectureCheck.java --write-baseline

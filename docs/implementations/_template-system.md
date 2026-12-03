@@ -30,7 +30,7 @@
 
 ## 验收
 
-- [ ] 三个节点 `compileJava` 通过，platform 以外的自检无结果（[CONVENTIONS §7](../../CONVENTIONS.md)）
+- [ ] 三个节点 `compileJava` 通过，架构测试通过（[CONVENTIONS §7](../../CONVENTIONS.md)）
 - [ ] 
 
 ## 待定

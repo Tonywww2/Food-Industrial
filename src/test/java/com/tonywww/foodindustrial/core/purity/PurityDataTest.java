@@ -4,8 +4,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.mojang.datafixers.util.Either;
 import com.tonywww.foodindustrial.api.purity.PurityGrade;
-import com.tonywww.foodindustrial.material.MaterialDef;
-import com.tonywww.foodindustrial.material.MaterialTable;
+import com.tonywww.foodindustrial.core.material.MaterialDef;
+import com.tonywww.foodindustrial.core.material.MaterialTable;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 

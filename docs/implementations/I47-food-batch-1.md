@@ -8,7 +8,7 @@
 | 依赖 | I38、I39、I40、I41、I42、I44、I45 |
 | 原文档 | [foods/09](../foods/09-batch1-fats-sweeteners.md)、[foods/10](../foods/10-batch1-condiments.md)、[foods/05](../foods/05-equipment.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `content.food1`（数据生成）、`content.Workbench`（工作台步骤）、`content.FoodTiers`（最早档次报表）、`food.FinishedFoods`（散装流体与倒出）、`platform.PlatformPackagedFluids`、`tools/foods/forms.json`、`tools/foods/intermediates.json` |
+| 代码位置 | `content.recipes.food`（数据生成）、`core.recipe.gen.Workbench`（工作台步骤）、`content.recipes.food.FoodTiers`（最早档次报表）、`content.food.FinishedFoods`（散装流体与倒出）、`platform.fluid.PlatformPackagedFluids`、`tools/export/inputs/forms.json`、`tools/export/inputs/intermediates.json`；2026-12-02 重做后的包名 |
 
 ## 目标
 
@@ -65,8 +65,8 @@
 - 中间体：`tools/foods/intermediates.json`（36 种）由 `export_foods.py` 导出为 `food_intermediates.json`，物料表读完 `materials.json` 后接着读，分类 `food`、不带纯度：物品进 `materials/<id>` 标签，流体进 `<id>` 流体标签并有桶；共用中间体 13 种（甘蔗汁、转化糖浆、熟芝麻、泡发大豆、蒸豆、面粉、麸皮、酱曲、蒸高粱、大曲、苹果原汁、肉汤、姜汁），只属一种成品的液体 23 种，名称照半成品写成“成品（阶段）”（如“生抽（酱醅）”，ID `light_soy_sauce_moromi`）。固体的贴图由 `tools/textures/generate.py` 按表里的种类与颜色生成，流体用液体或黏稠液体的通用贴图着色。在“成品”标签页里排在成品与成品的桶之后
 - 液体成品（foods/08 §1 第 5 条）：`tools/foods/forms.json` 写本批的容器与散装流体，`export_foods.py` 并进 `foods.json`。散装流体 29 种与成品同 ID，有桶、液体方块与流体标签；其中芝麻酱、苹果酒、黄酒是后续批次的成品，本批先登记流体（芝麻油、苹果醋、料酒要用）。食用植物油、花生油不另设流体，倒出为现有的精炼大豆油、花生原油（08 §5）；精炼大豆油加进植物油标签 `vegetable_oil`
 - 倒出（`PlatformPackagedFluids`）：瓶装、罐装的液体成品是只出不进的流体容器，储罐、机器与其他模组的装置一次抽走 250 mB，流体带成品的品质，物品变回灌装玻璃瓶或玻璃罐；1.20.1 挂在物品堆的能力上，1.21.1 与 26.1 注册物品能力。本模组的桶装流体从此也带品质（原来只带纯度）
-- 配方（`content.food1.Food1Recipes`，`foodindustrial:food1/…`）：卡片逐步写成 135 条加工配方；T0 器具能做的步骤（陶锅、铁锅加搅拌次数，陶坛、晾晒架、研钵、淋灰桶）从 T0 起，其余从设备所在的档次起。时间按配方类型的基础时间，陶锅一步搅拌 8 次、研钵 8 下（照 I12）；小麦研磨副产麸皮的概率 25%、活性炭计次 16、自然发酵的苹果酒 2 天为游戏设定
-- 工作台（`content.Workbench`，`foodindustrial:food1/workbench/…`，配方类型 `food_crafting`）：R19 配料段只写全是物品的步骤（加碘盐、低钠盐、糖粉、代糖粉、高汤块料、咖喱块料、五香粉、十三香两步）；R20 的压片与制粒（模具留在格里）；R29 灌装：一桶散装流体 + 4 个容器 → 4 份成品（桶返还），固体半成品 + 1 个容器 → 1 份；共 44 条
+- 配方（`content.food1.Food1Recipes`，`foodindustrial:food1/…`；2026-12-02 重构 P4 起为 `foodindustrial:food/<类别>/…`，类别为 `fats_oils`、`sweeteners`、`condiments`，共用中间体为 `food/intermediate/…`，对照表 `tools/restructure/recipe-ids.tsv`）：卡片逐步写成 135 条加工配方；T0 器具能做的步骤（陶锅、铁锅加搅拌次数，陶坛、晾晒架、研钵、淋灰桶）从 T0 起，其余从设备所在的档次起。时间按配方类型的基础时间，陶锅一步搅拌 8 次、研钵 8 下（照 I12）；小麦研磨副产麸皮的概率 25%、活性炭计次 16、自然发酵的苹果酒 2 天为游戏设定
+- 工作台（`content.Workbench`，`foodindustrial:food1/workbench/…`，2026-12-02 起为 `foodindustrial:food/<类别>/workbench/…`，配方类型 `food_crafting`）：R19 配料段只写全是物品的步骤（加碘盐、低钠盐、糖粉、代糖粉、高汤块料、咖喱块料、五香粉、十三香两步）；R20 的压片与制粒（模具留在格里）；R29 灌装：一桶散装流体 + 4 个容器 → 4 份成品（桶返还），固体半成品 + 1 个容器 → 1 份；共 44 条
 - 盐位：本批的盐都写成 `salt_position` 标签。亚硝酸盐放进盐位，配料段之外的步骤（如生抽的盐水发酵、海盐的干燥）也在产物上记“误用亚硝酸盐”，只有这一个标记时没有品质行（机器与工作台都照此，`QualityRules.isNitrite`）
 - 纯度：只在配料段用 `min_grade` 判标签（不达要求打“土法”“劣质”，foods/01 §5），配方输入不设硬门槛
 - 现有配方的改动（foods/09 §5）：生猪肉、生牛肉熬出猪油、牛油（陶锅可做，生羊肉仍出动物脂）；皂化、水解、甲酯化等 7 条用动物脂的配方改收 `animal_fats`（猪油、牛油、动物脂）；液化淀粉液 + 葡萄糖淀粉酶改出“葡萄糖浆（糖化液）”，葡萄糖改由葡萄糖浆 500 mB 冷却结晶 ×4（原配方 1,000 mB 液化淀粉液出 4 个，糖浆是它的一半）；葡萄原汁、柑橘原汁的装瓶改为 R29、用本模组的灌装玻璃瓶，花生油的装瓶移到本批

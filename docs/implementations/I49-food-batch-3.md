@@ -8,7 +8,7 @@
 | 依赖 | I47、I48 |
 | 原文档 | [foods/13](../foods/13-batch3-grain-products.md)、[foods/14](../foods/14-batch3-bakery.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `content.food3`（数据生成）、`content.ContentRecipe`、`content.Workbench`（加载条件）、`recipe.RecipeGen`、`recipe.VanillaDevice`、`manual.ManualRecipes`（H13 酵母）、`platform.PlatformFluids`（牛奶流体）、`tools/foods/forms.json`、`tools/foods/intermediates.json` |
+| 代码位置 | `content.recipes.food`（数据生成）、`core.recipe.gen.ContentRecipe`、`core.recipe.gen.Workbench`（加载条件）、`core.recipe.gen.RecipeGen`、`core.recipe.VanillaDevice`、`content.handcraft.ManualRecipes`（H13 酵母）、`platform.fluid.PlatformFluids`（牛奶流体）、`tools/export/inputs/forms.json`、`tools/export/inputs/intermediates.json`；2026-12-02 重做后的包名 |
 
 ## 目标
 
@@ -64,7 +64,7 @@
 ## 实现记录
 
 - 用户定（2026-11-19）：酿酒酵母补 H13 自然接种——陶坛封口的苹果或浆果加水发酵出果酒时，同时得酿酒酵母 ×1（来源 20%），照 additives/08 写的自然来源“果皮表面”；工作台上做要酵母的步骤时，酵母作原料消耗 1 个（机器里仍是计次 8 次的催化剂）。已写回 additives/07 的自然接种表与手工链表、foods/13 第 2 节“酵母”一条
-- 配方（`content.food3.Food3Recipes`，`foodindustrial:food3/…`）：卡片逐步写成 213 条加工配方、107 条工作台配方；其中 14 条一进一出的烘烤另写营火、熔炉、烟熏炉的桥接配方。各步的 T0 做法：
+- 配方（`content.food3.Food3Recipes`，`foodindustrial:food3/…`；2026-12-02 重构 P4 起为 `foodindustrial:food/<类别>/…`，类别为 `cereals`、`bakery`，共用中间体为 `food/intermediate/…`，烘烤的桥接配方为 `vanilla/<设备>/food/<类别>/…`，对照表 `tools/restructure/recipe-ids.tsv`）：卡片逐步写成 213 条加工配方、107 条工作台配方；其中 14 条一进一出的烘烤另写营火、熔炉、烟熏炉的桥接配方。各步的 T0 做法：
   - 锅（搅拌 8 次）：R22 煮与蒸、R24 油炸、R21 巴氏杀菌、R05 熬煮（凉粉粉浆、红豆沙、泡芙烫面）
   - 陶坛：R25 醒发与腌制（碱水结浸碱）、R04 浸提（凉皮洗面、碱水粽浸碱，淋灰桶也能做）、R03 静置分出稀奶油、R28 冷却（芝士蛋糕、凉粉要寒冷群系或邻冰；慕斯蛋糕靠明胶凝固，不要求温度）
   - 晾晒架：R07 干燥；寒冷群系露天时 R28 速冻（速冻饺子、速冻汤圆）

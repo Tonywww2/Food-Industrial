@@ -2,7 +2,7 @@ package com.tonywww.foodindustrial.platform.compat.create05;
 
 import com.simibubi.create.content.kinetics.BlockStressValues;
 import com.simibubi.create.foundation.utility.Couple;
-import com.tonywww.foodindustrial.FoodIndustrial;
+import com.tonywww.foodindustrial.core.ModInfo;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.eventbus.api.IEventBus;
 
@@ -17,7 +17,7 @@ public final class LegacyCreate {
 
     /** Gives {@code block} a stress impact per RPM: Create 0.5.1 asks a provider per mod namespace. */
     public static void registerStress(Block block, double impact) {
-        BlockStressValues.registerProvider(FoodIndustrial.MOD_ID, new BlockStressValues.IStressValueProvider() {
+        BlockStressValues.registerProvider(ModInfo.MOD_ID, new BlockStressValues.IStressValueProvider() {
             @Override
             public double getImpact(Block other) {
                 return other == block ? impact : 0;

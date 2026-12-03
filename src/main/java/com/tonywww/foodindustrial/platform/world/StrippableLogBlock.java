@@ -1,5 +1,6 @@
 package com.tonywww.foodindustrial.platform.world;
 
+import com.tonywww.foodindustrial.platform.PlatformEvents;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -17,7 +18,7 @@ import net.neoforged.neoforge.common.ItemAbility;
 *///?}
 
 /** A log or wood block that an axe strips into {@code stripped}, keeping the axis. */
-final class StrippableLogBlock extends RotatedPillarBlock {
+final class StrippableLogBlock extends RotatedPillarBlock implements PlatformEvents.AxeStrippable {
     private final Supplier<? extends Block> stripped;
 
     StrippableLogBlock(BlockBehaviour.Properties properties, Supplier<? extends Block> stripped) {

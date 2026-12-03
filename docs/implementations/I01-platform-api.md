@@ -7,7 +7,7 @@
 | 依赖 | — |
 | 原文档 | [machines/02 §1、§7](../machines/02-architecture.md)、[CONVENTIONS §2–4](../../CONVENTIONS.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `platform`、`platform.machine`、`platform.recipe`、`platform.purity`、`platform.network`、`platform.datagen` |
+| 代码位置 | `platform`、`platform.machine`、`platform.purity`、`platform.recipe`、`platform.item`、`platform.network`、`platform.datagen`；2026-12-02 重做后的包名 |
 
 ## 目标
 

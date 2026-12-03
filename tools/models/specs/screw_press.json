@@ -1,0 +1,677 @@
+{
+ "id": "screw_press",
+ "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "close": true,
+ "textures": {
+  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\screw_press_front.png",
+  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\screw_press_inner.png",
+  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\screw_press_parts.png",
+  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\screw_press_side.png",
+  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\screw_press_top.png"
+ },
+ "elements": [
+  {
+   "name": "frame_east",
+   "from": [
+    13,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "front",
+     "uv": [
+      0,
+      0,
+      3,
+      16
+     ]
+    },
+    "east": {
+     "texture": "side",
+     "uv": [
+      10,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "inner",
+     "uv": [
+      0,
+      0,
+      6,
+      16
+     ]
+    },
+    "up": {
+     "texture": "top",
+     "uv": [
+      13,
+      0,
+      16,
+      6
+     ]
+    },
+    "down": {
+     "texture": "side",
+     "uv": [
+      13,
+      10,
+      16,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "name": "frame_west",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    3,
+    16,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "front",
+     "uv": [
+      13,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "inner",
+     "uv": [
+      10,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "side",
+     "uv": [
+      0,
+      0,
+      6,
+      16
+     ]
+    },
+    "up": {
+     "texture": "top",
+     "uv": [
+      0,
+      0,
+      3,
+      6
+     ]
+    },
+    "down": {
+     "texture": "side",
+     "uv": [
+      0,
+      10,
+      3,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "name": "frame_top",
+   "from": [
+    3,
+    13,
+    0
+   ],
+   "to": [
+    13,
+    16,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "front",
+     "uv": [
+      3,
+      0,
+      13,
+      3
+     ]
+    },
+    "up": {
+     "texture": "top",
+     "uv": [
+      3,
+      0,
+      13,
+      6
+     ]
+    },
+    "down": {
+     "texture": "inner",
+     "uv": [
+      3,
+      10,
+      13,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "name": "frame_bottom",
+   "from": [
+    3,
+    0,
+    0
+   ],
+   "to": [
+    13,
+    3,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "front",
+     "uv": [
+      3,
+      13,
+      13,
+      16
+     ]
+    },
+    "up": {
+     "texture": "inner",
+     "uv": [
+      3,
+      0,
+      13,
+      6
+     ]
+    },
+    "down": {
+     "texture": "side",
+     "uv": [
+      3,
+      10,
+      13,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "name": "body",
+   "from": [
+    0,
+    0,
+    6
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "inner",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "side",
+     "uv": [
+      0,
+      0,
+      10,
+      16
+     ]
+    },
+    "south": {
+     "texture": "side",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "side",
+     "uv": [
+      6,
+      0,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "top",
+     "uv": [
+      0,
+      6,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "side",
+     "uv": [
+      0,
+      0,
+      16,
+      10
+     ]
+    }
+   }
+  },
+  {
+   "name": "bed",
+   "from": [
+    3,
+    3,
+    1
+   ],
+   "to": [
+    13,
+    5,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      0.0,
+      10.0,
+      2.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "screw_top",
+   "from": [
+    7,
+    9,
+    2
+   ],
+   "to": [
+    9,
+    13,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      10.0,
+      0.0,
+      11.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      11.0,
+      0.0,
+      12.0,
+      2.0
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      10.0,
+      0.0,
+      11.0,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      11.0,
+      0.0,
+      12.0,
+      2.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "screw_bot",
+   "from": [
+    7,
+    5,
+    2
+   ],
+   "to": [
+    9,
+    7,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      12.0,
+      0.0,
+      13.0,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      13.0,
+      0.0,
+      14.0,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      12.0,
+      0.0,
+      13.0,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      13.0,
+      0.0,
+      14.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "plate",
+   "from": [
+    4,
+    7,
+    1
+   ],
+   "to": [
+    12,
+    9,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      2.5,
+      4.0,
+      3.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      4.0,
+      2.5,
+      6.0,
+      3.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      2.5,
+      4.0,
+      3.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      4.0,
+      2.5,
+      6.0,
+      3.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      2.5,
+      10.0,
+      4.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      10.0,
+      2.5,
+      14.0,
+      4.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "trough",
+   "from": [
+    6,
+    1,
+    -2
+   ],
+   "to": [
+    10,
+    2,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      14.0,
+      2.5,
+      16.0,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      4.5,
+      1.0,
+      5.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      4.5,
+      1.0,
+      5.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      1.0,
+      4.5,
+      3.0,
+      5.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      3.0,
+      4.5,
+      5.0,
+      5.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "trough_east",
+   "from": [
+    9,
+    2,
+    -2
+   ],
+   "to": [
+    10,
+    3,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      4.5,
+      5.5,
+      5.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      4.5,
+      1.0,
+      5.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      4.5,
+      1.0,
+      5.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      5.5,
+      4.5,
+      6.0,
+      5.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "trough_west",
+   "from": [
+    6,
+    2,
+    -2
+   ],
+   "to": [
+    7,
+    3,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      4.5,
+      5.5,
+      5.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      4.5,
+      1.0,
+      5.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      4.5,
+      1.0,
+      5.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      5.5,
+      4.5,
+      6.0,
+      5.5
+     ]
+    }
+   }
+  }
+ ],
+ "cameras": [
+  {
+   "position": [
+    -30,
+    28,
+    -30
+   ]
+  },
+  {
+   "position": [
+    30,
+    28,
+    -30
+   ]
+  },
+  {
+   "position": [
+    30,
+    28,
+    30
+   ]
+  }
+ ],
+ "check": {}
+}

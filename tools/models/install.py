@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Puts the models Blockbench built into the mod.
 
-  python3 tools/models/install.py <folder with the exports> <machine id>...
+  python tools/fi.py models install <folder with the exports> <machine id>...
 
 For each machine: checks <id>.json (Blockbench's Java block export) against the shape in machines.py, writes it as
 assets/foodindustrial/models/block/<id>_shape.json (shape.parent_model) and keeps <id>.bbmodel, the Blockbench
@@ -14,12 +14,13 @@ import re
 import shutil
 import sys
 
-HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import machines  # noqa: E402
-import shape  # noqa: E402
+from lib import paths
 
-MODELS = machines.ROOT / 'src' / 'main' / 'resources' / 'assets' / 'foodindustrial' / 'models' / 'block'
+from . import machines
+from . import shape
+
+HERE = pathlib.Path(__file__).resolve().parent
+MODELS = paths.ASSETS / 'models' / 'block'
 
 
 def check(mid, exported):
@@ -33,8 +34,9 @@ def check(mid, exported):
         if w['name'] != g['name'] or w['from'] != g['from'] or w['to'] != g['to']:
             raise ValueError(f"{mid}: {w['name']} exported as {g['name']} {g['from']} {g['to']}")
         angle = (w.get('rotation') or [0, 0, 0])[2]
-        if angle != g['rotation']['angle'] or (angle and g['rotation']['axis'] != 'z'):
-            raise ValueError(f"{mid}: {w['name']} rotation {g['rotation']}")
+        rot = g.get('rotation') or {'angle': 0, 'axis': 'z'}
+        if angle != rot['angle'] or (angle and rot['axis'] != 'z'):
+            raise ValueError(f"{mid}: {w['name']} rotation {rot}")
         if set(w['faces']) != set(g['faces']):
             raise ValueError(f"{mid}: {w['name']} faces {sorted(g['faces'])}")
         for f, face in w['faces'].items():

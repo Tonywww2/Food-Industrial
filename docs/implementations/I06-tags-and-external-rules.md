@@ -7,7 +7,7 @@
 | 依赖 | I05 |
 | 原文档 | [additives/08 §标签体系](../additives/08-raw-materials.md)、[additives/08 §A](../additives/08-raw-materials.md)、[additives/08 §B](../additives/08-raw-materials.md)、[additives/10 §3](../additives/10-purity-jei-ae2.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `material.tags`、`core.purity`（自带规则）、`platform.datagen`、`tools/materials` |
+| 代码位置 | `content.material.tags`、`core.purity`（自带规则）、`platform.datagen`、`tools/export`、`tools/reports`；2026-12-02 重做后的包名 |
 
 > 纯度模型已改为 v2（2026-11-04）：本计划中与 [I28](I28-purity-model-v2.md) 冲突的条目以 I28 为准。
 

@@ -7,7 +7,7 @@
 | 依赖 | I34、I35 |
 | 原文档 | [foods/02 §5.2、§5.6](../foods/02-metabolism.md)、[foods/03 §2](../foods/03-nutrition-data.md)、[text-standard §3.3](../text-standard.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `food.metabolism`、`food.nutrition`、`platform.PlatformPlayerEvents`（受到的伤害）、`platform.PlatformConfig`（字符串列表）、`tools/foods/nutrition/`、`tools/nutrition/`（原版与农夫乐事的补齐） |
+| 代码位置 | `content.food.metabolism`、`content.food.nutrition`、`platform.player.PlatformPlayerEvents`（受到的伤害）、`platform.PlatformConfig`（字符串列表）、`tools/export/nutrition/`、`tools/export/nutrition/micronutrients/`、`tools/export/nutrition/mods/`（原版与农夫乐事的补齐）；2026-12-02 重做后的包名 |
 
 ## 目标
 

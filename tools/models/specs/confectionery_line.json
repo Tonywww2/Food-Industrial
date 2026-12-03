@@ -3,11 +3,11 @@
  "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\confectionery_line_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\confectionery_line_inner.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\confectionery_line_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\confectionery_line_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\confectionery_line_top.png"
+  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\confectionery_line_front.png",
+  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\confectionery_line_inner.png",
+  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\confectionery_line_parts.png",
+  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\confectionery_line_side.png",
+  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\confectionery_line_top.png"
  },
  "elements": [
   {
@@ -592,6 +592,57 @@
   {
    "name": "knob_a",
    "from": [
+    3.0,
+    12.0,
+    -1
+   ],
+   "to": [
+    5.0,
+    13.0,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      8.0,
+      0.0,
+      9.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      9.5,
+      0.0,
+      10.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      9.5,
+      0.0,
+      10.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      10.0,
+      0.0,
+      11.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "knob_b",
+   "from": [
     2.0,
     10.0,
     -1
@@ -614,43 +665,43 @@
     "east": {
      "texture": "parts",
      "uv": [
-      9.5,
+      11.0,
       0.0,
-      10.0,
+      11.5,
       1.0
      ]
     },
     "west": {
      "texture": "parts",
      "uv": [
-      9.5,
+      11.0,
       0.0,
-      10.0,
+      11.5,
       1.0
      ]
     },
     "up": {
      "texture": "parts",
      "uv": [
-      10.0,
+      11.5,
       0.0,
-      12.0,
+      13.5,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      10.0,
+      11.5,
       0.0,
-      12.0,
+      13.5,
       0.5
      ]
     }
    }
   },
   {
-   "name": "knob_b",
+   "name": "knob_c",
    "from": [
     3.0,
     9.0,
@@ -658,7 +709,7 @@
    ],
    "to": [
     5.0,
-    13.0,
+    10.0,
     0
    ],
    "faces": {
@@ -666,7 +717,7 @@
      "texture": "parts",
      "uv": [
       8.0,
-      0.0,
+      1.5,
       9.0,
       2.0
      ]
@@ -674,36 +725,27 @@
     "east": {
      "texture": "parts",
      "uv": [
-      12.0,
+      9.5,
       0.0,
-      12.5,
-      2.0
+      10.0,
+      0.5
      ]
     },
     "west": {
      "texture": "parts",
      "uv": [
-      12.0,
+      9.5,
       0.0,
-      12.5,
-      2.0
-     ]
-    },
-    "up": {
-     "texture": "parts",
-     "uv": [
-      12.5,
-      0.0,
-      13.5,
+      10.0,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      12.5,
+      10.0,
       0.0,
-      13.5,
+      11.0,
       0.5
      ]
     }

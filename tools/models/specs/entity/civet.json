@@ -1,0 +1,344 @@
+{
+  "id": "civet",
+  "tex_w": 64,
+  "tex_h": 32,
+  "groups": [
+    {
+      "name": "body",
+      "origin": [
+        0,
+        7,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "torso",
+          "from": [
+            -2.5,
+            5,
+            -5.5
+          ],
+          "to": [
+            2.5,
+            9,
+            6.5
+          ],
+          "uv_offset": [
+            0,
+            14
+          ]
+        },
+        {
+          "name": "neck",
+          "from": [
+            -1.5,
+            7.25,
+            -7.5
+          ],
+          "to": [
+            1.5,
+            9.25,
+            -5.5
+          ],
+          "uv_offset": [
+            34,
+            24
+          ],
+          "rotation": [
+            -15,
+            0,
+            0
+          ],
+          "origin": [
+            0,
+            8.25,
+            -5.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "head",
+      "origin": [
+        0,
+        9,
+        -6.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "skull",
+          "from": [
+            -2.5,
+            7,
+            -11.5
+          ],
+          "to": [
+            2.5,
+            11,
+            -6.5
+          ],
+          "uv_offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "snout",
+          "from": [
+            -1.5,
+            7,
+            -13.5
+          ],
+          "to": [
+            1.5,
+            9,
+            -11.5
+          ],
+          "uv_offset": [
+            20,
+            0
+          ]
+        },
+        {
+          "name": "ear_left",
+          "from": [
+            1,
+            11,
+            -8.5
+          ],
+          "to": [
+            3,
+            13,
+            -7.5
+          ],
+          "uv_offset": [
+            32,
+            0
+          ]
+        },
+        {
+          "name": "ear_right",
+          "from": [
+            -3,
+            11,
+            -8.5
+          ],
+          "to": [
+            -1,
+            13,
+            -7.5
+          ],
+          "uv_offset": [
+            38,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tail1",
+      "origin": [
+        0,
+        8,
+        6.5
+      ],
+      "rotation": [
+        22,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "tail_base",
+          "from": [
+            -1,
+            7,
+            6.5
+          ],
+          "to": [
+            1,
+            9,
+            12.5
+          ],
+          "uv_offset": [
+            34,
+            14
+          ]
+        }
+      ],
+      "children": [
+        {
+          "name": "tail2",
+          "origin": [
+            0,
+            8,
+            12.5
+          ],
+          "rotation": [
+            -32,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "tail_tip",
+              "from": [
+                -1,
+                7,
+                12.5
+              ],
+              "to": [
+                1,
+                9,
+                18.5
+              ],
+              "uv_offset": [
+                44,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leg_fl",
+      "origin": [
+        1.5,
+        5,
+        -4
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "leg_fl_c",
+          "from": [
+            0.5,
+            0,
+            -5
+          ],
+          "to": [
+            2.5,
+            5,
+            -3
+          ],
+          "uv_offset": [
+            20,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leg_fr",
+      "origin": [
+        -1.5,
+        5,
+        -4
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "leg_fr_c",
+          "from": [
+            -2.5,
+            0,
+            -5
+          ],
+          "to": [
+            -0.5,
+            5,
+            -3
+          ],
+          "uv_offset": [
+            28,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leg_bl",
+      "origin": [
+        1.5,
+        5,
+        4.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "leg_bl_c",
+          "from": [
+            0.5,
+            0,
+            3.5
+          ],
+          "to": [
+            2.5,
+            5,
+            5.5
+          ],
+          "uv_offset": [
+            50,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leg_br",
+      "origin": [
+        -1.5,
+        5,
+        4.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "leg_br_c",
+          "from": [
+            -2.5,
+            0,
+            3.5
+          ],
+          "to": [
+            -0.5,
+            5,
+            5.5
+          ],
+          "uv_offset": [
+            50,
+            22
+          ]
+        }
+      ]
+    }
+  ],
+  "texture": "src/main/resources-tools/assets/foodindustrial/textures/entity/civet.png"
+}

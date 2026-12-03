@@ -3,11 +3,11 @@
  "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\filling_sealer_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\filling_sealer_inner.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\filling_sealer_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\filling_sealer_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\filling_sealer_top.png"
+  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\filling_sealer_front.png",
+  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\filling_sealer_inner.png",
+  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\filling_sealer_parts.png",
+  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\filling_sealer_side.png",
+  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\filling_sealer_top.png"
  },
  "elements": [
   {
@@ -203,47 +203,38 @@
    "name": "body3",
    "from": [
     3,
-    13,
-    0
+    2,
+    5
    ],
    "to": [
     13,
-    16,
-    6
+    14,
+    16
    ],
    "faces": {
     "north": {
      "texture": "front",
      "uv": [
       3,
-      0,
+      2,
       13,
-      3
+      14
      ]
     },
     "south": {
-     "texture": "inner",
+     "texture": "side",
      "uv": [
       3,
-      0,
+      2,
       13,
-      3
+      14
      ]
     },
     "up": {
      "texture": "top",
      "uv": [
       3,
-      0,
-      13,
-      6
-     ]
-    },
-    "down": {
-     "texture": "inner",
-     "uv": [
-      3,
-      10,
+      5,
       13,
       16
      ]
@@ -254,53 +245,20 @@
    "name": "body4",
    "from": [
     3,
-    2,
-    5
+    13,
+    0
    ],
    "to": [
     13,
-    13,
-    16
+    16,
+    5
    ],
    "faces": {
     "north": {
      "texture": "front",
      "uv": [
       3,
-      3,
-      13,
-      14
-     ]
-    },
-    "south": {
-     "texture": "side",
-     "uv": [
-      3,
-      3,
-      13,
-      14
-     ]
-    }
-   }
-  },
-  {
-   "name": "body5",
-   "from": [
-    3,
-    13,
-    6
-   ],
-   "to": [
-    13,
-    14,
-    16
-   ],
-   "faces": {
-    "south": {
-     "texture": "side",
-     "uv": [
-      3,
-      2,
+      0,
       13,
       3
      ]
@@ -309,9 +267,51 @@
      "texture": "top",
      "uv": [
       3,
-      6,
+      0,
+      13,
+      5
+     ]
+    },
+    "down": {
+     "texture": "inner",
+     "uv": [
+      3,
+      11,
       13,
       16
+     ]
+    }
+   }
+  },
+  {
+   "name": "body5",
+   "from": [
+    3,
+    14,
+    5
+   ],
+   "to": [
+    13,
+    16,
+    6
+   ],
+   "faces": {
+    "south": {
+     "texture": "inner",
+     "uv": [
+      3,
+      0,
+      13,
+      2
+     ]
+    },
+    "up": {
+     "texture": "top",
+     "uv": [
+      3,
+      5,
+      13,
+      6
      ]
     }
    }
@@ -702,15 +702,6 @@
      ]
     },
     "east": {
-     "texture": "parts",
-     "uv": [
-      1.0,
-      0.0,
-      3.0,
-      0.5
-     ]
-    },
-    "south": {
      "texture": "parts",
      "uv": [
       1.0,

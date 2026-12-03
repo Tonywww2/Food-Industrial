@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -93,7 +94,7 @@ class TextChecksTest {
 
     @Test
     void checkAllRejectsMismatchedKeys() {
-        assertThrows(IllegalStateException.class, () -> TextChecks.checkAll(Map.of("a", "甲"), Map.of("b", "B"), Map.of(), java.util.Set.of()));
+        assertThrows(IllegalStateException.class, () -> TextChecks.checkAll(Map.of("a", "甲"), Map.of("b", "B"), Map.of(), Set.of()));
     }
 
     @Test

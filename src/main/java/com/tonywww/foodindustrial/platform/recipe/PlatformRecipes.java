@@ -20,7 +20,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 //? if >=26.1 {
-/*import net.minecraft.resources.ResourceKey;
+/*import com.tonywww.foodindustrial.platform.Platform;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -135,7 +136,7 @@ public final class PlatformRecipes {
                 event.sendRecipes(kind.type.get());
             }
         });
-        if (com.tonywww.foodindustrial.platform.Platform.isPhysicalClient()) {
+        if (Platform.isPhysicalClient()) {
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RecipesReceivedEvent event) ->
                 clientRecipes = event.getRecipeMap());
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) ->

@@ -8,8 +8,8 @@
 
 | 层 | 包 | 内容 | 能否引用加载器或版本相关类型 |
 | --- | --- | --- | --- |
-| 数据与规则 | `api`、`core`、`recipe`、`machine`、`gui`（逻辑部分） | 配方模型、设备档案、机器组件、处理流程、调度、侧面配置 | 否 |
-| 适配 | `platform`、`platform.machine`、`platform.recipe`、`platform.compat.*` | BlockEntity 存取与同步、能力（物品 / 流体 / 能量）暴露、配方序列化、纯度存储、菜单与网络、JEI 等联动 | 是 |
+| 数据与规则 | `api`、`core`（`purity`、`quality`、`recipe`、`machine`，`gui` 的逻辑部分）、`content.machine` | 配方模型、设备档案、机器组件、处理流程、调度、侧面配置；46 台机器的定义 | 否 |
+| 适配 | `platform`、`platform.machine`、`platform.recipe`、`platform.purity`、`platform.compat.*` | BlockEntity 存取与同步、能力（物品 / 流体 / 能量）暴露、配方序列化、纯度存储、菜单与网络、JEI 等联动 | 是 |
 | 资源 | `versions/<节点>/src/generated` | 数据生成输出的配方、标签、语言文件 | — |
 
 业务层自己的数据类型不依赖加载器：
@@ -26,26 +26,43 @@
 
 ## 2 包结构
 
+2026-12-02 架构重做后的包（全项目的分层与包见 [ARCHITECTURE.md](../../ARCHITECTURE.md) 第 2、3 节）：
+
 ```
 com.tonywww.foodindustrial
-├─ api                  对外 API（纯度、纯度原料、配方条件），单独打包
-├─ core                 纯度刻度与档位、档次、条件枚举、调度相位
-├─ recipe               配方类型描述、配方模型、匹配索引、纯度与产率结算
-├─ machine
-│  ├─ definition        MachineDefinition、IoLayout、模式、模块
-│  ├─ component         库存、储罐、能量、热源、侧面配置、红石、升级、催化剂
-│  ├─ processing        RecipeProcessor（状态机）、ManualProcess
-│  ├─ block             机器方块、多方块控制器、仓口方块
-│  └─ entity            机器 BlockEntity 类
-├─ gui                  菜单逻辑、侧面板数据模型（界面绘制在 client 子包）
-├─ world                世界交互（H10–H15）
-└─ platform             版本适配（唯一允许出现 //? 和加载器 import 的包）
-   ├─ machine           PlatformBlockEntity、能力注册、邻居缓存
-   ├─ recipe            配方类型与序列化器注册、纯度原料注册
-   ├─ purity            纯度存储
-   ├─ network           同步与配置数据包
-   └─ compat            jei、patchouli、farmersdelight、thermal、create、mekanism 等
+├─ api.purity             对外 API（纯度、纯度原料）
+├─ core
+│  ├─ Tier                档次
+│  ├─ data、storage       存取接口 DataWriter / DataReader；FluidAmount 与物品、流体、能量的传输接口
+│  ├─ purity              纯度刻度与档位、纯度规则
+│  ├─ quality             品质、香型与剂型；一次加工的品质结算 QualitySettlement
+│  ├─ recipe              配方类型描述、配方模型、条件与设备档案、匹配索引、纯度与产率结算
+│  │  └─ gen              配方的写法、检查与数据生成
+│  ├─ machine             机器登记 ModMachines、多方块登记、性能基准 MachinePerf
+│  │  ├─ definition       MachineDefinition、IoLayout、模式、模块、调度相位、结构图样
+│  │  ├─ component        库存、储罐、能量、热源、侧面配置、红石、升级、催化剂计数
+│  │  ├─ processing       RecipeProcessor（状态机）与它的 RecipeMatcher、RecipeSettlement
+│  │  ├─ entity           机器 BlockEntity 与它的组件（第 4、4.1 节）
+│  │  ├─ block            机器方块、外壳、仓口方块、进气口
+│  │  ├─ display          沉浸式展示（面板画在 client 子包）
+│  │  ├─ tool             扳手、红图
+│  │  └─ data             机器框架的数据生成
+│  └─ gui                 菜单逻辑、读数、侧面板数据模型（界面绘制在 client 子包，配方页在 client.recipe）
+├─ content
+│  ├─ machine             workshop、mechanical、chemical、bio、kitchen 五组共 46 台：定义（入口 <组>Machines）与专用的 BlockEntity，数据生成在各组的 data
+│  ├─ handcraft           T0 手工工具与设备
+│  └─ world.interaction   世界交互（H10–H15）
+└─ platform               版本适配（唯一允许出现 //? 和加载器 import 的包）
+   ├─ machine             PlatformBlockEntity、能力注册、邻居缓存、转动动力
+   ├─ recipe              配方类型与序列化器注册、加载条件、原版烹饪桥接、工作台合成
+   ├─ purity              纯度原料
+   ├─ item                物品堆叠上的纯度 PlatformPurity
+   ├─ network             同步与配置数据包
+   ├─ gui                 菜单
+   └─ compat              jei、jade、patchouli、create、external（他模组机器）等
 ```
+
+`ManualProcess`、`Device`（第 4、5 节）是设计时的名字，代码里没有这两个类：手工工具与被动设备的加工在 `content.handcraft`。
 
 ## 3 配方侧
 
@@ -185,6 +202,15 @@ classDiagram
     inputs()
     outputs()
   }
+  class MachineSettings
+  class MachineConditions
+  class MachineScheduler
+  class MachineAutomation
+  class MachineViews
+  class MachinePersistence
+  class RecipeProcessor
+  class RecipeMatcher
+  class RecipeSettlement
   PlatformBlockEntity <|-- FIBlockEntity
   FIBlockEntity <|-- MachineBlockEntity
   FIBlockEntity <|-- PortBlockEntity
@@ -193,13 +219,22 @@ classDiagram
   ProcessingMachineBlockEntity <|-- MixerBlockEntity
   MachineBlockEntity <|-- CultureBenchBlockEntity
   Device <|.. MachineBlockEntity
+  MachineBlockEntity *-- MachineSettings
+  MachineBlockEntity *-- MachineConditions
+  MachineBlockEntity *-- MachineScheduler
+  MachineBlockEntity *-- MachineAutomation
+  MachineBlockEntity *-- MachineViews
+  MachineBlockEntity *-- MachinePersistence
+  ProcessingMachineBlockEntity *-- RecipeProcessor
+  RecipeProcessor *-- RecipeMatcher
+  RecipeProcessor *-- RecipeSettlement
 ```
 
 | 类 | 职责 | 子类化规则 |
 | --- | --- | --- |
 | `PlatformBlockEntity`（platform） | 各节点的存取签名、客户端同步、ticker 接线 | 业务层只覆写它暴露的稳定方法 |
 | `FIBlockEntity` | 脏标记、同步节流 | — |
-| `MachineBlockEntity` | 持有组件；4 tick 调度入口；侧面配置；红石控制 | 抽象类，不直接实例化 |
+| `MachineBlockEntity` | 持有组件；4 tick 调度入口；侧面配置；红石控制。对外方法与子类钩子留在这里，方法体委托给同包的部分（第 4.1 节，2026-12-02 拆分） | 抽象类，不直接实例化 |
 | `ProcessingMachineBlockEntity` | 配方驱动的通用机器 | 除 M21、M25、M30 外的单方块机器直接用它，差异全部来自 `MachineDefinition` |
 | `MultiblockControllerBlockEntity` | 结构校验、仓口登记 | 10 台多方块（M06、M07、M10、M19、M20、M22、M26、M27、M28、M29）共用；结构由定义中的图样描述；M22（塔板数限制馏分数）、M27（炉管段数定裂解产率）、M29（罐高定并行、在位灭菌、染菌）各有子类（I16、I17） |
 | `AdsorptionColumnBlockEntity` | M25：吸附剂饱和与自动再生 | 覆写催化剂磨损、可做的配方与完成后的处理（I16） |
@@ -221,7 +256,20 @@ classDiagram
 | `RedstoneControl` | 忽略 / 低电平运行 / 高电平运行 / 禁用 |
 | `UpgradeSet` / `ModuleSet` | 计算后的速率、能耗、并行数、能力集合；只在槽位变化时重算 |
 | `CatalystSlot` | 催化剂或菌种的内部使用计数，满额后整件消耗（不改物品 NBT） |
-| `RecipeProcessor` | 处理状态机（第 5 节） |
+| `RecipeProcessor` | 处理状态机（第 5 节）：持有状态、跑一批 |
+
+机器 BlockEntity 与处理状态机按段拆出的部分（2026-12-02，架构重做 P6）。它们持有所属的类，放在同一个包、只在包内可见；所属的类保留对外方法，委托给它们：
+
+| 部分 | 属于 | 内容 |
+| --- | --- | --- |
+| `MachineSettings` | `MachineBlockEntity` | 玩家做的设置：红石、模式、香型、侧面与自动化、排气开关、槽位与储罐锁定、扳手旋转，套用拆下的设置与红图 |
+| `MachineConditions` | `MachineBlockEntity` | 内容物以外的运行条件：进气口、气体供应、露天环境、发酵室温湿、手摇储能与机械动力驱动、燃料，以及它们与模式、模块合成的能力 |
+| `MachineScheduler` | `MachineBlockEntity` | 何时干活（第 6.1、6.2 节）：相位、睡眠与唤醒、排气、方块的 active 状态 |
+| `MachineAutomation` | `MachineBlockEntity` | 自动输入输出与退避（第 6.3 节第 7 条） |
+| `MachineViews` | `MachineBlockEntity` | 各面给自动化看的槽位与储罐 |
+| `MachinePersistence` | `MachineBlockEntity` | 存档：组件的内容、手摇储能与设置（拆下的机器与红图也带设置） |
+| `RecipeMatcher` | `RecipeProcessor` | 匹配（第 5 节第 3 步）：输入变化后选配方，以及配方不能运行的原因 |
+| `RecipeSettlement` | `RecipeProcessor` | 结算（第 5 节第 4、6 步）：计划下一次完成的产物、并行份数，完成一次时扣输入、结算纯度与产率、写产物、催化剂计次；品质由 `core.quality.QualitySettlement` 结算 |
 
 ### 4.2 机器定义
 

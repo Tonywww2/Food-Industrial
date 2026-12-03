@@ -27,11 +27,13 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 //? if forge {
 import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -53,6 +55,8 @@ public final class PlatformDatagen {
     /** Generators that run after all others (the language files, which name the tags the others wrote). */
     private static final List<Generator> LAST = new ArrayList<>();
     private static final List<Map.Entry<Kind, Check>> CHECKS = new ArrayList<>();
+    /** Text files written beside the generated resources (see {@link #registerSnapshot}). */
+    private static final List<Map.Entry<String, Supplier<String>>> SNAPSHOTS = new ArrayList<>();
 
     private PlatformDatagen() {
     }
@@ -167,7 +171,7 @@ public final class PlatformDatagen {
     /**
      * Ingredients of a vanilla-format recipe file: the values of a shaped recipe's {@code key}, a
      * shapeless recipe's {@code ingredients}, and a cooking or stonecutting recipe's {@code ingredient},
-     * as JSON to decode with {@link com.tonywww.foodindustrial.platform.recipe.PlatformIngredients#codec()}.
+     * as JSON to decode with {@link com.tonywww.foodindustrial.platform.purity.PlatformIngredients#codec()}.
      */
     public static List<JsonElement> recipeIngredients(JsonElement recipe) {
         List<JsonElement> found = new ArrayList<>();
@@ -198,6 +202,16 @@ public final class PlatformDatagen {
      */
     public static void registerLast(String name, Consumer<Sink> generator) {
         LAST.add(new Generator(name, generator));
+    }
+
+    /**
+     * Registers a text snapshot that the data run writes to {@code src/generated/<name>} of the node project, beside
+     * the generated resources: tracked by git, so a change shows in {@code git status}, but neither a resource nor in
+     * the jar. It is written when the data run starts, after all registration, and only when its content changed;
+     * it is no data provider, so it adds nothing to the resources' {@code .cache}.
+     */
+    public static void registerSnapshot(String name, Supplier<String> text) {
+        SNAPSHOTS.add(Map.entry(name, text));
     }
 
     /** Namespace of the common tags: {@code forge} on 1.20.1, {@code c} from 1.21 on. */
@@ -504,6 +518,19 @@ public final class PlatformDatagen {
     }
 
     private static void addProviders(GatherDataEvent event) {
+        // the output folder is <node project>/src/generated/resources
+        Path generated = event.getGenerator().getPackOutput().getOutputFolder().getParent();
+        for (Map.Entry<String, Supplier<String>> snapshot : SNAPSHOTS) {
+            Path file = generated.resolve(snapshot.getKey());
+            byte[] bytes = snapshot.getValue().get().getBytes(StandardCharsets.UTF_8);
+            try {
+                if (!Files.isRegularFile(file) || !Arrays.equals(Files.readAllBytes(file), bytes)) {
+                    Files.write(file, bytes);
+                }
+            } catch (IOException exception) {
+                throw new UncheckedIOException(exception);
+            }
+        }
         CompletableFuture<HolderLookup.Provider> lookup = event.getLookupProvider();
         for (Generator generator : GENERATORS) {
             event.getGenerator().addProvider(true, provider(event.getGenerator().getPackOutput(), lookup, generator));

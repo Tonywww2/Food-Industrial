@@ -7,7 +7,7 @@
 | 依赖 | I02、I04 |
 | 原文档 | [additives/09](../additives/09-chemical-formulas.md)、[additives/08 §C](../additives/08-raw-materials.md)、[machines/03 §4](../machines/03-io-layout.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `material`、`registry`、`platform`（流体、桶、标签页）、`tools/materials` |
+| 代码位置 | `content.material`、`core.material`、`core.registry`、`platform`（流体、桶、标签页）、`tools/export`、`tools/reports`；2026-12-02 重做后的包名 |
 
 > 纯度模型已改为 v2（2026-11-04）：本计划中与 [I28](I28-purity-model-v2.md) 冲突的条目以 I28 为准。
 

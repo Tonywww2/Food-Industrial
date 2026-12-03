@@ -7,7 +7,7 @@
 | 依赖 | I05、I06、I12、I13、I14 |
 | 原文档 | [additives/03](../additives/03-first-batch.md)、[additives/04](../additives/04-production-routes.md)、[additives/05 §A–E](../additives/05-processes.md)、[additives/07](../additives/07-manual-crafting.md)、[additives/09](../additives/09-chemical-formulas.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `content.batch1`（数据生成） |
+| 代码位置 | `content.recipes.additive`、`content.recipes.chemical`（数据生成）；2026-12-02 重做后的包名 |
 
 > 2026-11-10：[additives/07](../additives/07-manual-crafting.md) 两张产品表的 T0 手工链（本批 1、2、5、7、11、12、14、18、24、25 号与海盐）已在 [I12](I12-t0-manual-devices.md) 实装（用户确认 I12 做完全部手工链），本计划只做 T1 起的路线。
 >

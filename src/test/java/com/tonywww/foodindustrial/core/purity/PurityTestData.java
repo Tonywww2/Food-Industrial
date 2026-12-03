@@ -1,8 +1,8 @@
 package com.tonywww.foodindustrial.core.purity;
 
 import com.google.gson.JsonParser;
-import com.tonywww.foodindustrial.material.MaterialDef;
-import com.tonywww.foodindustrial.material.MaterialTable;
+import com.tonywww.foodindustrial.core.material.MaterialDef;
+import com.tonywww.foodindustrial.core.material.MaterialTable;
 
 import java.util.ArrayList;
 import java.util.List;

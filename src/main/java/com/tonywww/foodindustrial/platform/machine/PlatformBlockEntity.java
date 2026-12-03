@@ -2,7 +2,8 @@ package com.tonywww.foodindustrial.platform.machine;
 
 import com.tonywww.foodindustrial.core.data.DataReader;
 import com.tonywww.foodindustrial.core.data.DataWriter;
-import com.tonywww.foodindustrial.platform.PlatformData;
+import com.tonywww.foodindustrial.platform.data.PlatformData;
+import com.tonywww.foodindustrial.platform.item.RenderBounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -38,7 +39,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  * </ul>
  * Subclasses never override the loader / version specific save, load and sync methods.
  */
-public abstract class PlatformBlockEntity extends BlockEntity {
+public abstract class PlatformBlockEntity extends BlockEntity implements RenderBounds {
     /** Loader-specific capability state, managed by {@link PlatformMachineCapabilities}. */
     @Nullable
     Object capabilityState;

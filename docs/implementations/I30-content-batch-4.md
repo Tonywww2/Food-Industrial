@@ -7,7 +7,7 @@
 | 依赖 | I20、I29 |
 | 原文档 | [additives/15](../additives/15-batch-4.md)、[additives/05 §G](../additives/05-processes.md)、[additives/04 §实现约定（I18–I20）](../additives/04-production-routes.md)、[additives/08 §C](../additives/08-raw-materials.md)、[additives/09](../additives/09-chemical-formulas.md)、[additives/10 §1.1、§1.5](../additives/10-purity-jei-ae2.md)、[additives/11 §待定问题](../additives/11-roadmap.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `content.batch4`（数据生成）、`content.Cultures`、`manual.ManualRecipes`（T0 路线） |
+| 代码位置 | `content.recipes.additive`、`content.recipes.chemical`（数据生成）、`content.recipes.culture.Cultures`、`content.handcraft.ManualRecipes`（T0 路线）；2026-12-02 重做后的包名 |
 
 > 物料已在 [I29](I29-purity-caps-compound.md) 按 2026-11-05 的 09、08 注册（第四批的中间体与产物、新增原料、菌种、酶、表达载体）；机器的第四批模式与模块已在 [I15](I15-machines-t2.md)–[I17](I17-machines-t4.md) 做好（M14 真空、M20 氯化、M21 高剪切乳化头、M23 加压蒸煮与水热合成、M24 熔盐、M25 分级、M27 气相催化与流化床、M30 基因重组）。本计划只写配方，缺的物料补登并写回 09 / 08。
 

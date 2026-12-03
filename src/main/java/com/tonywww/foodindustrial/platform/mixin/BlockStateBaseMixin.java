@@ -1,6 +1,6 @@
 package com.tonywww.foodindustrial.platform.mixin;
 
-import com.tonywww.foodindustrial.platform.world.PlatformRandomTicks;
+import com.tonywww.foodindustrial.platform.PlatformRandomTicks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;

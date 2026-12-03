@@ -8,7 +8,7 @@
 | 依赖 | I08、I09、I29 |
 | 原文档 | [machines/05 §1](../machines/05-final-design.md)、[machines/01 §2、§3](../machines/01-recipe-types.md)、[foods/05 §2–§4](../foods/05-equipment.md)、[foods/07 §2、§3](../foods/07-machine-basic-design.md)、[foods/08 §1、§2](../foods/08-recipe-format-and-intermediates.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `recipe`、`recipe.food`（新包）、`platform.recipe`、`tools/foods` |
+| 代码位置 | `core.recipe`、`core.recipe.gen`、`content.food`、`platform.purity`、`platform.recipe`、`tools/export`；2026-12-02 重做后的包名 |
 
 ## 目标
 

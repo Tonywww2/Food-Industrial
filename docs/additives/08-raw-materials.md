@@ -42,7 +42,7 @@
 }
 ```
 
-> 下表“配方引用标签”一栏省略了 `foodindustrial:` 前缀；流体标签注明“（流体）”。每行一个标签。“默认内容”中反引号内的条目由 I06 数据生成写入（`tools/materials/export_materials.py` 导出），全部 `required: false`；“本模组……”表示本模组同名物料按主表自动加入（规则 3）。“1.21 起”一栏同时用于 1.21.1 与 26.1.2；两栏的标签条目在三个节点都写（规则 5）；直接写的物品、流体 ID 只在该节点存在时写入（如农夫乐事的物品不进 26.1.2，热力的流体只进 1.20.1）。
+> 下表“配方引用标签”一栏省略了 `foodindustrial:` 前缀；流体标签注明“（流体）”。每行一个标签。“默认内容”中反引号内的条目由 I06 数据生成写入（`tools/export/materials.py` 导出），全部 `required: false`；“本模组……”表示本模组同名物料按主表自动加入（规则 3）。“1.21 起”一栏同时用于 1.21.1 与 26.1.2；两栏的标签条目在三个节点都写（规则 5）；直接写的物品、流体 ID 只在该节点存在时写入（如农夫乐事的物品不进 26.1.2，热力的流体只进 1.20.1）。
 >
 > 他模组标签已于 2026-11-04 在各节点的模组 jar 中核对：Forge / NeoForge 本体、农夫乐事、热力（含 thermal_core）、气动工艺、潘马斯（Pam's HarvestCraft 2 作物、果树、食物核心）、机械动力、通用机械、沉浸工程；GTCEu 的材料标签在运行时按 `dusts/<材料>`、`gems/<材料>`、流体 `<材料>` 生成，按其命名规则写入。`dusts/<名>`、`gems/<名>`、`ingots/<名>`、流体 `<名>` 等通用写法在 1.21 起直接换成 `c:` 前缀；改了名字的按 NeoForge 的实际标签写（`leather` → `c:leathers`、`sand` → `c:sands`、`raw_fishes` → `c:foods/raw_fish`、`raw_pork` → `c:foods/raw_pork`、`berries` → `c:foods/berry`）。原版物品直接写入，不只依赖加载器标签。
 
@@ -163,7 +163,7 @@
 | 葛缕子 | `materials/caraway` | 本模组葛缕籽（作物葛缕子，同上） | 同左 | 125, 126, 133 |
 | 蓖麻 | `materials/castor_bean` | — | — | 130（蓖麻油） |
 | 橙 | `materials/orange` | `#forge:fruits/orange` | `#c:fruits/orange` | 133（橙皮油中的 d-柠檬烯） |
-| 萝卜 | `materials/radish` | #forge:crops/radish、#forge:vegetables/radish（照 I44 接入，见 tools/world/sources.py 的 LINKED） | #c: 同名 | 成品（四川泡菜，2026-11-18 补） |
+| 萝卜 | `materials/radish` | #forge:crops/radish、#forge:vegetables/radish（照 I44 接入，见 tools/export/world_sources.py 的 LINKED） | #c: 同名 | 成品（四川泡菜，2026-11-18 补） |
 | 黄瓜 | `materials/cucumber` | #forge:crops/cucumber、#forge:vegetables/cucumber（照 I44 接入，同上） | #c: 同名 | 成品（腌黄瓜，2026-11-18 补） |
 | 核桃 | `materials/walnut` | #forge:crops/walnut、#forge:nuts/walnut（照 I44 接入，同上） | #c: 同名 | 成品（琥珀核桃、五仁月饼），青核桃皮（N123，2026-11-18 补） |
 | 坚果 | `materials/nuts` | #forge:nuts（潘马斯的核桃、杏仁、开心果等都在其中；照 I44 接入，同上） | #c:nuts | 成品（椒盐坚果、牛轧糖、龙须酥，2026-11-18 补） |

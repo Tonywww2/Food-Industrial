@@ -7,7 +7,7 @@
 | 依赖 | I01、I08 |
 | 原文档 | [machines/02 §2、§4–6](../machines/02-architecture.md)、[machines/03 §1–3](../machines/03-io-layout.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `machine.*`、`platform.machine` |
+| 代码位置 | `core.machine.*`、`platform.machine`；2026-12-02 重做后的包名 |
 
 ## 目标
 

@@ -7,7 +7,7 @@
 | 依赖 | I09、I10、I12 |
 | 原文档 | [machines/04 §8](../machines/04-gui.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `gui.MachineReadout`、`gui.MachineTexts`、`platform.compat.jade` |
+| 代码位置 | `core.gui.MachineReadout`、`core.gui.MachineTexts`、`platform.compat.jade`；2026-12-02 重做后的包名 |
 
 ## 目标
 

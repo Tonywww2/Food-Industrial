@@ -2,7 +2,7 @@ package com.tonywww.foodindustrial.platform.compat.create;
 //? if <26.1 {
 
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
-import com.tonywww.foodindustrial.platform.PlatformKinetics;
+import com.tonywww.foodindustrial.platform.machine.PlatformKinetics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;

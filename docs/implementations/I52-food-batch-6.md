@@ -7,7 +7,7 @@
 | 依赖 | I51 |
 | 原文档 | [foods/19](../foods/19-batch6-produce.md)、[foods/20](../foods/20-batch6-confectionery.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `content.food6`（数据生成）、`food` |
+| 代码位置 | `content.recipes.food`（数据生成）、`content.food`；2026-12-02 重做后的包名 |
 
 ## 目标
 

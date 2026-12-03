@@ -7,6 +7,7 @@ import com.tonywww.foodindustrial.platform.PlatformIdentifier;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.BiPredicate;
 //? if forge {
 import com.google.gson.JsonElement;
@@ -45,7 +46,7 @@ public final class PlatformRecipeConditions {
      * {@code integrationId} is enabled at one of {@code tiers} (empty: any tier).
      */
     public static JsonObject conditional(JsonObject recipe, String modid, String integrationId, List<String> tiers) {
-        return conditional(recipe, modid, integrationId, tiers, java.util.Set.of(), true);
+        return conditional(recipe, modid, integrationId, tiers, Set.of(), true);
     }
 
     /**
@@ -54,7 +55,7 @@ public final class PlatformRecipeConditions {
      * only while another mod's recipe exists).
      */
     public static JsonObject conditional(JsonObject recipe, String modid, String integrationId, List<String> tiers,
-                                         java.util.Set<String> others, boolean loaded) {
+                                         Set<String> others, boolean loaded) {
         JsonArray conditions = new JsonArray();
         conditions.add(modLoaded(modid));
         if (!others.isEmpty()) {

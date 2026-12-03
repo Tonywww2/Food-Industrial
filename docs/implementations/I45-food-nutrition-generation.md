@@ -7,7 +7,7 @@
 | 依赖 | I34、I38、I39 |
 | 原文档 | [foods/03](../foods/03-nutrition-data.md)、[foods/04 §5](../foods/04-quality.md)、[foods/02 §4.4、§5](../foods/02-metabolism.md)、[foods/10 §11](../foods/10-batch1-condiments.md)、各批“能食用成品的数值”一节 |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `food.FoodNutrition`、`food.nutrition`、`food.metabolism`（亚硝酸盐）、`tools/foods/nutrition.py` 与 `tools/foods/nutrition/`（输入、来源、说明）、`platform.PlatformItems` |
+| 代码位置 | `content.food.FoodNutrition`、`content.food.nutrition`、`content.food.metabolism`（亚硝酸盐）、`tools/export/food_nutrition.py` 与 `tools/export/nutrition/`（输入、来源、说明）、`platform.item.PlatformItems`；2026-12-02 重做后的包名 |
 
 ## 目标
 

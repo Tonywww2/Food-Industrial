@@ -3,10 +3,10 @@
  "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\homogenizing_sterilizer_front.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\homogenizing_sterilizer_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\homogenizing_sterilizer_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\homogenizing_sterilizer_top.png"
+  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\homogenizing_sterilizer_front.png",
+  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\homogenizing_sterilizer_parts.png",
+  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\homogenizing_sterilizer_side.png",
+  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\homogenizing_sterilizer_top.png"
  },
  "elements": [
   {
@@ -81,6 +81,57 @@
   {
    "name": "gauge_a_a",
    "from": [
+    9.0,
+    13.0,
+    -1
+   ],
+   "to": [
+    12.0,
+    14.0,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.5,
+      0.0,
+      2.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      3.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      3.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      3.0,
+      0.0,
+      4.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "gauge_a_b",
+   "from": [
     8.0,
     10.0,
     -1
@@ -103,43 +154,43 @@
     "east": {
      "texture": "parts",
      "uv": [
-      2.5,
+      4.5,
       0.0,
-      3.0,
+      5.0,
       1.5
      ]
     },
     "west": {
      "texture": "parts",
      "uv": [
-      2.5,
+      4.5,
       0.0,
-      3.0,
+      5.0,
       1.5
      ]
     },
     "up": {
      "texture": "parts",
      "uv": [
-      3.0,
+      5.0,
       0.0,
-      5.5,
+      7.5,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      3.0,
+      5.0,
       0.0,
-      5.5,
+      7.5,
       0.5
      ]
     }
    }
   },
   {
-   "name": "gauge_a_b",
+   "name": "gauge_a_c",
    "from": [
     9.0,
     9.0,
@@ -147,7 +198,7 @@
    ],
    "to": [
     12.0,
-    14.0,
+    10.0,
     0
    ],
    "faces": {
@@ -155,7 +206,7 @@
      "texture": "parts",
      "uv": [
       0.5,
-      0.0,
+      2.0,
       2.0,
       2.5
      ]
@@ -163,36 +214,27 @@
     "east": {
      "texture": "parts",
      "uv": [
-      5.5,
+      2.5,
       0.0,
-      6.0,
-      2.5
+      3.0,
+      0.5
      ]
     },
     "west": {
      "texture": "parts",
      "uv": [
-      5.5,
+      2.5,
       0.0,
-      6.0,
-      2.5
-     ]
-    },
-    "up": {
-     "texture": "parts",
-     "uv": [
-      6.0,
-      0.0,
-      7.5,
+      3.0,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      6.0,
+      3.0,
       0.0,
-      7.5,
+      4.5,
       0.5
      ]
     }
@@ -271,6 +313,57 @@
   {
    "name": "gauge_b_a",
    "from": [
+    3.0,
+    13.0,
+    -1
+   ],
+   "to": [
+    6.0,
+    14.0,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.5,
+      0.0,
+      2.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      3.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      3.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      3.0,
+      0.0,
+      4.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "gauge_b_b",
+   "from": [
     2.0,
     10.0,
     -1
@@ -293,43 +386,43 @@
     "east": {
      "texture": "parts",
      "uv": [
-      2.5,
+      4.5,
       0.0,
-      3.0,
+      5.0,
       1.5
      ]
     },
     "west": {
      "texture": "parts",
      "uv": [
-      2.5,
+      4.5,
       0.0,
-      3.0,
+      5.0,
       1.5
      ]
     },
     "up": {
      "texture": "parts",
      "uv": [
-      3.0,
+      5.0,
       0.0,
-      5.5,
+      7.5,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      3.0,
+      5.0,
       0.0,
-      5.5,
+      7.5,
       0.5
      ]
     }
    }
   },
   {
-   "name": "gauge_b_b",
+   "name": "gauge_b_c",
    "from": [
     3.0,
     9.0,
@@ -337,7 +430,7 @@
    ],
    "to": [
     6.0,
-    14.0,
+    10.0,
     0
    ],
    "faces": {
@@ -345,7 +438,7 @@
      "texture": "parts",
      "uv": [
       0.5,
-      0.0,
+      2.0,
       2.0,
       2.5
      ]
@@ -353,36 +446,27 @@
     "east": {
      "texture": "parts",
      "uv": [
-      5.5,
+      2.5,
       0.0,
-      6.0,
-      2.5
+      3.0,
+      0.5
      ]
     },
     "west": {
      "texture": "parts",
      "uv": [
-      5.5,
+      2.5,
       0.0,
-      6.0,
-      2.5
-     ]
-    },
-    "up": {
-     "texture": "parts",
-     "uv": [
-      6.0,
-      0.0,
-      7.5,
+      3.0,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      6.0,
+      3.0,
       0.0,
-      7.5,
+      4.5,
       0.5
      ]
     }

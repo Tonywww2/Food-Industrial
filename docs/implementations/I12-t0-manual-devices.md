@@ -8,7 +8,7 @@
 | 依赖 | I08、I09、I07、I29 |
 | 原文档 | [additives/07](../additives/07-manual-crafting.md)、[machines/01 §2](../machines/01-recipe-types.md)、[additives/10 §2.1](../additives/10-purity-jei-ae2.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `manual`、`world.interaction`、`recipe`、`platform.world` |
+| 代码位置 | `content.handcraft`、`content.world.interaction`、`core.recipe`、`core.recipe.gen`、`platform`、`platform.fluid`、`platform.recipe`、`platform.world`；2026-12-02 重做后的包名 |
 
 ## 目标
 

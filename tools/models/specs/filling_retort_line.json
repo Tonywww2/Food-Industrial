@@ -3,11 +3,11 @@
  "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\filling_retort_line_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\filling_retort_line_inner.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\filling_retort_line_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\filling_retort_line_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\filling_retort_line_top.png"
+  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\filling_retort_line_front.png",
+  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\filling_retort_line_inner.png",
+  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\filling_retort_line_parts.png",
+  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\filling_retort_line_side.png",
+  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\filling_retort_line_top.png"
  },
  "elements": [
   {
@@ -18,25 +18,25 @@
     0
    ],
    "to": [
-    16,
     2,
+    16,
     16
    ],
    "faces": {
     "north": {
      "texture": "front",
      "uv": [
-      0,
       14,
+      0,
       16,
       16
      ]
     },
     "east": {
-     "texture": "side",
+     "texture": "inner",
      "uv": [
       0,
-      14,
+      0,
       16,
       16
      ]
@@ -45,8 +45,8 @@
      "texture": "side",
      "uv": [
       0,
-      14,
-      16,
+      0,
+      2,
       16
      ]
     },
@@ -54,17 +54,17 @@
      "texture": "side",
      "uv": [
       0,
-      14,
+      0,
       16,
       16
      ]
     },
     "up": {
-     "texture": "inner",
+     "texture": "top",
      "uv": [
       0,
       0,
-      16,
+      2,
       16
      ]
     },
@@ -73,7 +73,7 @@
      "uv": [
       0,
       0,
-      16,
+      2,
       16
      ]
     }
@@ -82,58 +82,58 @@
   {
    "name": "body1",
    "from": [
-    0,
     2,
+    0,
     0
    ],
    "to": [
-    2,
     16,
+    2,
     16
    ],
    "faces": {
     "north": {
      "texture": "front",
      "uv": [
-      14,
       0,
-      16,
-      14
+      14,
+      14,
+      16
      ]
     },
     "east": {
-     "texture": "inner",
+     "texture": "side",
      "uv": [
       0,
-      0,
+      14,
       16,
-      14
+      16
      ]
     },
     "south": {
      "texture": "side",
      "uv": [
-      0,
-      0,
       2,
-      14
-     ]
-    },
-    "west": {
-     "texture": "side",
-     "uv": [
-      0,
-      0,
+      14,
       16,
-      14
+      16
      ]
     },
     "up": {
-     "texture": "top",
+     "texture": "inner",
      "uv": [
-      0,
-      0,
       2,
+      0,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "side",
+     "uv": [
+      2,
+      0,
+      16,
       16
      ]
     }
@@ -142,9 +142,9 @@
   {
    "name": "body2",
    "from": [
-    14,
     2,
-    0
+    2,
+    2
    ],
    "to": [
     16,
@@ -157,7 +157,7 @@
      "uv": [
       0,
       0,
-      2,
+      14,
       14
      ]
     },
@@ -166,23 +166,14 @@
      "uv": [
       0,
       0,
-      16,
+      14,
       14
      ]
     },
     "south": {
      "texture": "side",
      "uv": [
-      14,
-      0,
-      16,
-      14
-     ]
-    },
-    "west": {
-     "texture": "inner",
-     "uv": [
-      0,
+      2,
       0,
       16,
       14
@@ -191,8 +182,8 @@
     "up": {
      "texture": "top",
      "uv": [
-      14,
-      0,
+      2,
+      2,
       16,
       16
      ]
@@ -207,26 +198,26 @@
     0
    ],
    "to": [
-    14,
     16,
-    16
+    16,
+    2
    ],
    "faces": {
     "north": {
      "texture": "front",
      "uv": [
-      2,
+      0,
       0,
       14,
       2
      ]
     },
-    "south": {
+    "east": {
      "texture": "side",
      "uv": [
-      2,
-      0,
       14,
+      0,
+      16,
       2
      ]
     },
@@ -235,16 +226,16 @@
      "uv": [
       2,
       0,
-      14,
-      16
+      16,
+      2
      ]
     },
     "down": {
      "texture": "inner",
      "uv": [
       2,
-      0,
       14,
+      16,
       16
      ]
     }
@@ -253,31 +244,40 @@
   {
    "name": "body4",
    "from": [
+    14,
     2,
-    2,
-    2
+    0
    ],
    "to": [
+    16,
     14,
-    14,
-    16
+    2
    ],
    "faces": {
     "north": {
      "texture": "front",
      "uv": [
+      0,
       2,
       2,
-      14,
       14
      ]
     },
-    "south": {
+    "east": {
      "texture": "side",
      "uv": [
-      2,
-      2,
       14,
+      2,
+      16,
+      14
+     ]
+    },
+    "west": {
+     "texture": "inner",
+     "uv": [
+      0,
+      2,
+      2,
       14
      ]
     }
@@ -433,11 +433,62 @@
       7.5,
       0.5
      ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      7.5,
+      0.5
+     ]
     }
    }
   },
   {
    "name": "gauge_a",
+   "from": [
+    3.0,
+    13.0,
+    1
+   ],
+   "to": [
+    6.0,
+    14.0,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      8.0,
+      0.0,
+      9.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      10.0,
+      0.0,
+      10.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      10.0,
+      0.0,
+      10.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "gauge_b",
    "from": [
     2.0,
     10.0,
@@ -461,43 +512,34 @@
     "east": {
      "texture": "parts",
      "uv": [
-      10.0,
+      12.0,
       0.0,
-      10.5,
-      1.5
-     ]
-    },
-    "west": {
-     "texture": "parts",
-     "uv": [
-      10.0,
-      0.0,
-      10.5,
+      12.5,
       1.5
      ]
     },
     "up": {
      "texture": "parts",
      "uv": [
-      10.5,
+      12.5,
       0.0,
-      13.0,
+      15.0,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      10.5,
+      12.5,
       0.0,
-      13.0,
+      15.0,
       0.5
      ]
     }
    }
   },
   {
-   "name": "gauge_b",
+   "name": "gauge_c",
    "from": [
     3.0,
     9.0,
@@ -505,7 +547,7 @@
    ],
    "to": [
     6.0,
-    14.0,
+    10.0,
     2
    ],
    "faces": {
@@ -513,7 +555,7 @@
      "texture": "parts",
      "uv": [
       8.0,
-      0.0,
+      2.0,
       9.5,
       2.5
      ]
@@ -521,36 +563,27 @@
     "east": {
      "texture": "parts",
      "uv": [
-      13.0,
+      10.0,
       0.0,
-      13.5,
-      2.5
+      10.5,
+      0.5
      ]
     },
     "west": {
      "texture": "parts",
      "uv": [
-      13.0,
+      10.0,
       0.0,
-      13.5,
-      2.5
-     ]
-    },
-    "up": {
-     "texture": "parts",
-     "uv": [
-      13.5,
-      0.0,
-      15.0,
+      10.5,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      13.5,
+      10.5,
       0.0,
-      15.0,
+      12.0,
       0.5
      ]
     }

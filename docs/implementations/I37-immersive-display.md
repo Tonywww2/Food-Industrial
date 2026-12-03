@@ -7,7 +7,7 @@
 | 依赖 | I09、I10 |
 | 原文档 | [machines/04 §9](../machines/04-gui.md)、[machines/02 §6](../machines/02-architecture.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `machine.display`、`machine.display.client`、`platform.client.PlatformPanels`、`gui.client.MachineScreen` |
+| 代码位置 | `core.machine.display`、`core.machine.display.client`、`platform.client.PlatformPanels`、`core.gui.client.MachineScreen`；2026-12-02 重做后的包名 |
 
 ## 目标
 

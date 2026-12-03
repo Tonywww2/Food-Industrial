@@ -1,9 +1,8 @@
 package com.tonywww.foodindustrial.platform.network;
 
-import com.tonywww.foodindustrial.FoodIndustrial;
 import com.tonywww.foodindustrial.core.data.DataReader;
 import com.tonywww.foodindustrial.core.data.DataWriter;
-import com.tonywww.foodindustrial.platform.PlatformData;
+import com.tonywww.foodindustrial.platform.data.PlatformData;
 import com.tonywww.foodindustrial.platform.PlatformIdentifier;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,7 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 //? if forge {
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
@@ -21,7 +19,9 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 import java.util.function.Supplier;
 //?} else {
-/*import net.minecraft.network.RegistryFriendlyByteBuf;
+/*import com.tonywww.foodindustrial.platform.Platform;
+import com.tonywww.foodindustrial.platform.client.ClientHooks;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.bus.api.IEventBus;
@@ -217,7 +217,11 @@ public final class PlatformNetwork {
     }
 
     public static <T extends Payload> void sendToServer(Channel<T> channel, T payload) {
-        com.tonywww.foodindustrial.platform.client.ClientHooks.sendToServer(new Envelope(channel.type, channel, payload));
+        if (Platform.isPhysicalClient()) {
+            ClientHooks.sendToServer(new Envelope(channel.type, channel, payload));
+        } else {
+            throw new IllegalStateException("Only the client sends to the server (" + channel.name + ")");
+        }
     }
 
     public static <T extends Payload> void sendToPlayer(ServerPlayer player, Channel<T> channel, T payload) {

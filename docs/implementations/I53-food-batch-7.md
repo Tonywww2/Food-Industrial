@@ -7,7 +7,7 @@
 | 依赖 | I52、I46 |
 | 原文档 | [foods/21](../foods/21-batch7-beverages.md)、[foods/22](../foods/22-batch7-alcohol-snacks.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `content.food7`（数据生成）、`food` |
+| 代码位置 | `content.recipes.food`（数据生成）、`content.food`；2026-12-02 重做后的包名 |
 
 ## 目标
 

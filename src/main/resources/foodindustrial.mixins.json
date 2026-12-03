@@ -9,7 +9,6 @@
     "CakeBlockMixin",
     "FarmersDelightPieMixin",
     "FireBlockAccessor",
-    "LiquidBlockMixin",
     "PlayerExhaustionMixin"
   ],
   "client": [],

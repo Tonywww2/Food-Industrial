@@ -87,7 +87,8 @@ def parent_model(exported, mid, own):
             face = dict(face, texture=names[face['texture']])
             axis, edge = bounds[f]
             coord = e['from'][axis] if edge == 0 else e['to'][axis]
-            if coord == edge and not rotation:
+            other = [a for a in (0, 1, 2) if a != axis]
+            if coord == edge and not rotation and all(0 <= e['from'][a] and e['to'][a] <= 16 for a in other):
                 face['cullface'] = f
             faces[f] = face
         out['faces'] = faces

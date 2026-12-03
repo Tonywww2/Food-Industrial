@@ -8,7 +8,7 @@
 | 依赖 | I41 |
 | 原文档 | [machines/05 §2.1、§2.2](../machines/05-final-design.md)、[foods/05 §4.3](../foods/05-equipment.md)、[foods/07 §5](../foods/07-machine-basic-design.md)、[machines/03](../machines/03-io-layout.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `machine.kitchen`、`machine.multiblock`、`machine.definition`、`machine.entity`、`platform.machine` |
+| 代码位置 | `content.machine.kitchen`、`core.machine`、`core.machine.definition`、`core.machine.entity`、`platform.machine`；2026-12-02 重做后的包名 |
 
 ## 目标
 

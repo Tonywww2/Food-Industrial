@@ -7,7 +7,7 @@
 | 依赖 | I02、I03、I28 |
 | 原文档 | [machines/01 §1–3](../machines/01-recipe-types.md)、[machines/02 §3](../machines/02-architecture.md)、[additives/10 §2](../additives/10-purity-jei-ae2.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `recipe`、`platform.recipe` |
+| 代码位置 | `core.recipe`、`core.recipe.gen`、`platform.purity`、`platform.recipe`；2026-12-02 重做后的包名 |
 
 ## 目标
 

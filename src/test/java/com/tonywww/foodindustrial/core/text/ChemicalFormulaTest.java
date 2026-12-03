@@ -2,7 +2,11 @@ package com.tonywww.foodindustrial.core.text;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -58,7 +62,7 @@ class ChemicalFormulaTest {
         assertEquals(3, ElementColors.group("La"));
         assertEquals(0, ElementColors.group("Xx"));
         assertEquals(ElementColors.OTHER, ElementColors.of("Xx"));
-        java.util.Set<Integer> colours = new java.util.HashSet<>();
+        Set<Integer> colours = new HashSet<>();
         colours.add(ElementColors.HYDROGEN);
         colours.add(ElementColors.OTHER);
         for (int group = 1; group <= 18; group++) {
@@ -75,7 +79,7 @@ class ChemicalFormulaTest {
             assertNotNull(in, "materials.json on the test class path");
             json = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
         }
-        java.util.regex.Matcher formula = java.util.regex.Pattern.compile("\"formula\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+        Matcher formula = Pattern.compile("\"formula\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
         int count = 0;
         while (formula.find()) {
             count++;

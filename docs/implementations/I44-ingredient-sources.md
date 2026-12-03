@@ -8,7 +8,7 @@
 | 依赖 | I05、I06、I07 |
 | 原文档 | [additives/08 §C 来源规则](../additives/08-raw-materials.md)、[foods/08 §6](../foods/08-recipe-format-and-intermediates.md)、[foods/17 §1](../foods/17-batch5-meat.md)、[additives/11 问题 21、69](../additives/11-roadmap.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `world`、`world.loot`、`world.enchantment`（新）、`material.tags`、`platform.world`、`platform.datagen`、`tools/world` |
+| 代码位置 | `content.world`、`content.world.source`、`platform.data`、`content.material.tags`、`platform`、`platform.fluid`、`platform.recipe`、`platform.world`、`platform.datagen`、`tools/export`、`tools/models`、`tools/reports`；2026-12-02 重做后的包名 |
 
 ## 目标
 

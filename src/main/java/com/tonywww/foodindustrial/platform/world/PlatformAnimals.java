@@ -1,6 +1,6 @@
 package com.tonywww.foodindustrial.platform.world;
 
-import com.tonywww.foodindustrial.FoodIndustrial;
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.platform.PlatformRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -19,7 +19,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 //? if >=26.1 {
-/*import net.minecraft.resources.ResourceKey;
+/*import com.tonywww.foodindustrial.platform.PlatformIdentifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
@@ -118,9 +119,9 @@ public final class PlatformAnimals {
 
     private static <T extends net.minecraft.world.entity.Entity> EntityType<T> build(EntityType.Builder<T> builder, String id) {
         //? if >=26.1 {
-        /*return builder.build(ResourceKey.create(Registries.ENTITY_TYPE, com.tonywww.foodindustrial.platform.PlatformIdentifier.id(id)));
+        /*return builder.build(ResourceKey.create(Registries.ENTITY_TYPE, PlatformIdentifier.id(id)));
         *///?} else {
-        return builder.build(FoodIndustrial.MOD_ID + ":" + id);
+        return builder.build(ModInfo.MOD_ID + ":" + id);
         //?}
     }
 

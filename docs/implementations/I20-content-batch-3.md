@@ -7,7 +7,7 @@
 | 依赖 | I19、I17 |
 | 原文档 | [additives/14](../additives/14-batch-3.md)、[additives/05 §F](../additives/05-processes.md)、[additives/09](../additives/09-chemical-formulas.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `content.batch3`（数据生成） |
+| 代码位置 | `content.recipes.additive`、`content.recipes.chemical`（数据生成）；2026-12-02 重做后的包名 |
 
 > 2026-11-10：[additives/07](../additives/07-manual-crafting.md) 的 T0 手工链（本批 96、107、136、137 号）已在 [I12](I12-t0-manual-devices.md) 实装，本计划只做 T1 起的路线；101 木瓜乳汁暂不做。
 >

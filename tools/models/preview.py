@@ -2,7 +2,7 @@
 """Quick previews of the machine shapes without Blockbench: an orthographic z-buffer render of the elements with
 their textures and Minecraft's face shading (up 1.0, north/south 0.8, east/west 0.6, down 0.5).
 
-  python3 tools/models/preview.py out.png <machine id>...   three views per machine: front-left, front-right, back-right
+  python tools/fi.py models preview out.png <machine id>...   three views per machine: front-left, front-right, back-right
 """
 import pathlib
 import sys
@@ -10,9 +10,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import machines  # noqa: E402
+from . import machines
 
 SHADE = {'up': 1.0, 'down': 0.5, 'north': 0.8, 'south': 0.8, 'east': 0.6, 'west': 0.6}
 VIEWS = [(-1, 0.82, -1), (1, 0.82, -1), (1, 0.82, 1)]

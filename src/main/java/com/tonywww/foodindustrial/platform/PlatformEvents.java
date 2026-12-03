@@ -3,8 +3,9 @@ package com.tonywww.foodindustrial.platform;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.mojang.brigadier.CommandDispatcher;
-import com.tonywww.foodindustrial.FoodIndustrial;
-import com.tonywww.foodindustrial.platform.world.PlatformPlants;
+import com.tonywww.foodindustrial.core.ModInfo;
+import com.tonywww.foodindustrial.platform.data.PlatformLoot;
+import com.tonywww.foodindustrial.platform.data.PlatformTrades;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
@@ -136,6 +137,13 @@ public final class PlatformEvents {
     }
 
     /**
+     * A block that an axe strips although vanilla's stripping table does not list it (the mod's logs and wood,
+     * {@code platform.world}): {@link #onAxeStrip} listeners hear its stripping too.
+     */
+    public interface AxeStrippable {
+    }
+
+    /**
      * Server side: called when an axe strips a block that has a stripped form (vanilla logs and wood,
      * and the mod's logs), before the block changes.
      */
@@ -253,7 +261,7 @@ public final class PlatformEvents {
                 try (Reader reader = resource.openAsReader()) {
                     result.put(key, JsonParser.parseReader(reader));
                 } catch (Exception exception) {
-                    FoodIndustrial.LOGGER.error("Failed to read {} file {}", name, entry.getKey(), exception);
+                    ModInfo.LOGGER.error("Failed to read {} file {}", name, entry.getKey(), exception);
                 }
             }
             return result;
@@ -350,7 +358,7 @@ public final class PlatformEvents {
             return;
         }
         BlockState state = event.getState();
-        if (AxeItem.getAxeStrippingState(state) != null || PlatformPlants.isStrippableLog(state.getBlock())) {
+        if (AxeItem.getAxeStrippingState(state) != null || state.getBlock() instanceof AxeStrippable) {
             AXE_STRIP.forEach(listener -> listener.stripped(level, event.getPos(), state));
         }
     }

@@ -7,7 +7,7 @@
 | 依赖 | I05、I21 |
 | 原文档 | [additives/09](../additives/09-chemical-formulas.md)、[additives/08](../additives/08-raw-materials.md)、[additives/12](../additives/12-finished-products.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `tools/textures`、`material.ModMaterials`、`platform.PlatformFluids` |
+| 代码位置 | `tools/art`、`content.material.ModMaterials`、`platform.fluid.PlatformFluids`；2026-12-02 重做后的包名 |
 
 ## 目标
 

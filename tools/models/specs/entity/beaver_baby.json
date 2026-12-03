@@ -1,0 +1,300 @@
+{
+  "id": "beaver_baby",
+  "tex_w": 48,
+  "tex_h": 32,
+  "groups": [
+    {
+      "name": "body",
+      "origin": [
+        0,
+        4,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "torso",
+          "from": [
+            -2.5,
+            2,
+            -3
+          ],
+          "to": [
+            2.5,
+            6,
+            3
+          ],
+          "uv_offset": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "head",
+      "origin": [
+        0,
+        5,
+        -3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "skull",
+          "from": [
+            -2.5,
+            3,
+            -7
+          ],
+          "to": [
+            2.5,
+            7,
+            -3
+          ],
+          "uv_offset": [
+            0,
+            11
+          ]
+        },
+        {
+          "name": "snout",
+          "from": [
+            -1.5,
+            3,
+            -8
+          ],
+          "to": [
+            1.5,
+            5,
+            -7
+          ],
+          "uv_offset": [
+            18,
+            11
+          ]
+        },
+        {
+          "name": "teeth",
+          "from": [
+            -1,
+            2,
+            -8
+          ],
+          "to": [
+            1,
+            3,
+            -7
+          ],
+          "uv_offset": [
+            18,
+            15
+          ]
+        },
+        {
+          "name": "ear_left",
+          "from": [
+            1.5,
+            7,
+            -5
+          ],
+          "to": [
+            2.5,
+            8,
+            -4
+          ],
+          "uv_offset": [
+            26,
+            11
+          ]
+        },
+        {
+          "name": "ear_right",
+          "from": [
+            -2.5,
+            7,
+            -5
+          ],
+          "to": [
+            -1.5,
+            8,
+            -4
+          ],
+          "uv_offset": [
+            30,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tail",
+      "origin": [
+        0,
+        3,
+        3
+      ],
+      "rotation": [
+        8,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "tail_paddle",
+          "from": [
+            -1.5,
+            2.5,
+            3
+          ],
+          "to": [
+            1.5,
+            3.5,
+            8
+          ],
+          "uv_offset": [
+            22,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leg_fl",
+      "origin": [
+        1.5,
+        2,
+        -1.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "leg_fl_c",
+          "from": [
+            0.5,
+            0,
+            -2.5
+          ],
+          "to": [
+            2.5,
+            2,
+            -0.5
+          ],
+          "uv_offset": [
+            0,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leg_fr",
+      "origin": [
+        -1.5,
+        2,
+        -1.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "leg_fr_c",
+          "from": [
+            -2.5,
+            0,
+            -2.5
+          ],
+          "to": [
+            -0.5,
+            2,
+            -0.5
+          ],
+          "uv_offset": [
+            8,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leg_bl",
+      "origin": [
+        1.5,
+        2,
+        2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "leg_bl_c",
+          "from": [
+            0.5,
+            0,
+            1
+          ],
+          "to": [
+            2.5,
+            2,
+            3
+          ],
+          "uv_offset": [
+            16,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leg_br",
+      "origin": [
+        -1.5,
+        2,
+        2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "cubes": [
+        {
+          "name": "leg_br_c",
+          "from": [
+            -2.5,
+            0,
+            1
+          ],
+          "to": [
+            -0.5,
+            2,
+            3
+          ],
+          "uv_offset": [
+            24,
+            21
+          ]
+        }
+      ]
+    }
+  ],
+  "texture": "src/main/resources-tools/assets/foodindustrial/textures/entity/beaver_baby.png"
+}

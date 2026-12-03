@@ -3,10 +3,10 @@
  "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\crystallizing_tank_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\crystallizing_tank_inner.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\crystallizing_tank_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\crystallizing_tank_top.png"
+  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\crystallizing_tank_front.png",
+  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\crystallizing_tank_inner.png",
+  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\crystallizing_tank_side.png",
+  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\crystallizing_tank_top.png"
  },
  "elements": [
   {
@@ -14,6 +14,135 @@
    "from": [
     0,
     0,
+    0
+   ],
+   "to": [
+    3,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "front",
+     "uv": [
+      13,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "inner",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "side",
+     "uv": [
+      0,
+      0,
+      3,
+      16
+     ]
+    },
+    "west": {
+     "texture": "side",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "top",
+     "uv": [
+      0,
+      0,
+      3,
+      16
+     ]
+    },
+    "down": {
+     "texture": "side",
+     "uv": [
+      0,
+      0,
+      3,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "name": "body1",
+   "from": [
+    3,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    12,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "front",
+     "uv": [
+      0,
+      4,
+      13,
+      16
+     ]
+    },
+    "east": {
+     "texture": "side",
+     "uv": [
+      0,
+      4,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "side",
+     "uv": [
+      3,
+      4,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "top",
+     "uv": [
+      3,
+      0,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "side",
+     "uv": [
+      3,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "name": "body2",
+   "from": [
+    3,
+    12,
     0
    ],
    "to": [
@@ -27,8 +156,8 @@
      "uv": [
       0,
       0,
-      16,
-      16
+      13,
+      4
      ]
     },
     "east": {
@@ -37,154 +166,25 @@
       13,
       0,
       16,
-      16
+      4
      ]
     },
     "south": {
      "texture": "inner",
      "uv": [
-      0,
+      3,
       0,
       16,
-      16
-     ]
-    },
-    "west": {
-     "texture": "side",
-     "uv": [
-      0,
-      0,
-      3,
-      16
+      4
      ]
     },
     "up": {
      "texture": "top",
      "uv": [
-      0,
+      3,
       0,
       16,
       3
-     ]
-    },
-    "down": {
-     "texture": "side",
-     "uv": [
-      0,
-      13,
-      16,
-      16
-     ]
-    }
-   }
-  },
-  {
-   "name": "body1",
-   "from": [
-    0,
-    0,
-    3
-   ],
-   "to": [
-    16,
-    12,
-    16
-   ],
-   "faces": {
-    "east": {
-     "texture": "side",
-     "uv": [
-      0,
-      4,
-      13,
-      16
-     ]
-    },
-    "south": {
-     "texture": "side",
-     "uv": [
-      0,
-      4,
-      16,
-      16
-     ]
-    },
-    "west": {
-     "texture": "side",
-     "uv": [
-      3,
-      4,
-      16,
-      16
-     ]
-    },
-    "up": {
-     "texture": "top",
-     "uv": [
-      0,
-      3,
-      16,
-      16
-     ]
-    },
-    "down": {
-     "texture": "side",
-     "uv": [
-      0,
-      0,
-      16,
-      13
-     ]
-    }
-   }
-  },
-  {
-   "name": "body2",
-   "from": [
-    0,
-    12,
-    3
-   ],
-   "to": [
-    3,
-    16,
-    16
-   ],
-   "faces": {
-    "east": {
-     "texture": "inner",
-     "uv": [
-      0,
-      0,
-      13,
-      4
-     ]
-    },
-    "south": {
-     "texture": "side",
-     "uv": [
-      0,
-      0,
-      3,
-      4
-     ]
-    },
-    "west": {
-     "texture": "side",
-     "uv": [
-      3,
-      0,
-      16,
-      4
-     ]
-    },
-    "up": {
-     "texture": "top",
-     "uv": [
-      0,
-      3,
-      3,
-      16
      ]
     }
    }
@@ -192,9 +192,9 @@
   {
    "name": "body3",
    "from": [
-    13,
+    3,
     12,
-    3
+    13
    ],
    "to": [
     16,
@@ -202,26 +202,26 @@
     16
    ],
    "faces": {
+    "north": {
+     "texture": "inner",
+     "uv": [
+      0,
+      0,
+      13,
+      4
+     ]
+    },
     "east": {
      "texture": "side",
      "uv": [
       0,
       0,
-      13,
+      3,
       4
      ]
     },
     "south": {
      "texture": "side",
-     "uv": [
-      13,
-      0,
-      16,
-      4
-     ]
-    },
-    "west": {
-     "texture": "inner",
      "uv": [
       3,
       0,
@@ -232,8 +232,8 @@
     "up": {
      "texture": "top",
      "uv": [
-      13,
       3,
+      13,
       16,
       16
      ]
@@ -243,18 +243,18 @@
   {
    "name": "body4",
    "from": [
-    3,
+    13,
     12,
-    13
+    3
    ],
    "to": [
-    13,
     16,
-    16
+    16,
+    13
    ],
    "faces": {
-    "north": {
-     "texture": "inner",
+    "east": {
+     "texture": "side",
      "uv": [
       3,
       0,
@@ -262,8 +262,8 @@
       4
      ]
     },
-    "south": {
-     "texture": "side",
+    "west": {
+     "texture": "inner",
      "uv": [
       3,
       0,
@@ -274,10 +274,10 @@
     "up": {
      "texture": "top",
      "uv": [
+      13,
       3,
-      13,
-      13,
-      16
+      16,
+      13
      ]
     }
    }

@@ -3,10 +3,10 @@
  "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\mixer_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\mixer_inner.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\mixer_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources\\assets\\foodindustrial\\textures\\block\\mixer_top.png"
+  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\mixer_front.png",
+  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\mixer_inner.png",
+  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\mixer_side.png",
+  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\mixer_top.png"
  },
  "elements": [
   {
@@ -202,47 +202,38 @@
    "name": "body3",
    "from": [
     3,
-    13,
-    0
+    3,
+    1
    ],
    "to": [
     13,
-    16,
-    4
+    14,
+    16
    ],
    "faces": {
     "north": {
      "texture": "front",
      "uv": [
       3,
-      0,
+      2,
       13,
-      3
+      13
      ]
     },
     "south": {
-     "texture": "inner",
+     "texture": "side",
      "uv": [
       3,
-      0,
+      2,
       13,
-      3
+      13
      ]
     },
     "up": {
      "texture": "top",
      "uv": [
       3,
-      0,
-      13,
-      4
-     ]
-    },
-    "down": {
-     "texture": "inner",
-     "uv": [
-      3,
-      12,
+      1,
       13,
       16
      ]
@@ -253,53 +244,20 @@
    "name": "body4",
    "from": [
     3,
-    3,
-    1
+    13,
+    0
    ],
    "to": [
     13,
-    13,
-    16
+    16,
+    1
    ],
    "faces": {
     "north": {
      "texture": "front",
      "uv": [
       3,
-      3,
-      13,
-      13
-     ]
-    },
-    "south": {
-     "texture": "side",
-     "uv": [
-      3,
-      3,
-      13,
-      13
-     ]
-    }
-   }
-  },
-  {
-   "name": "body5",
-   "from": [
-    3,
-    13,
-    4
-   ],
-   "to": [
-    13,
-    14,
-    16
-   ],
-   "faces": {
-    "south": {
-     "texture": "side",
-     "uv": [
-      3,
-      2,
+      0,
       13,
       3
      ]
@@ -308,9 +266,51 @@
      "texture": "top",
      "uv": [
       3,
-      4,
+      0,
+      13,
+      1
+     ]
+    },
+    "down": {
+     "texture": "inner",
+     "uv": [
+      3,
+      15,
       13,
       16
+     ]
+    }
+   }
+  },
+  {
+   "name": "body5",
+   "from": [
+    3,
+    14,
+    1
+   ],
+   "to": [
+    13,
+    16,
+    4
+   ],
+   "faces": {
+    "south": {
+     "texture": "inner",
+     "uv": [
+      3,
+      0,
+      13,
+      2
+     ]
+    },
+    "up": {
+     "texture": "top",
+     "uv": [
+      3,
+      1,
+      13,
+      4
      ]
     }
    }

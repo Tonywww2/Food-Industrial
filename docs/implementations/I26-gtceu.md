@@ -7,7 +7,7 @@
 | 依赖 | I05、I06 |
 | 原文档 | [additives/09 §与 GTCEu 的联动](../additives/09-chemical-formulas.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `platform.compat.gtceu` |
+| 代码位置 | `content.material.tags`；2026-12-02 重做后的包名 |
 
 ## 目标
 

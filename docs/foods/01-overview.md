@@ -69,7 +69,7 @@
 
 数据生成时输出报表，列每种成品的每份能量、饱食度、饱和度、各品质项、代谢成分含量，便于抽查和与原版对照。
 
-实现（I45，2026-11-19 用户确认）：输入为 `tools/foods/nutrition/batch*.json`，成分条目经 `fetch_sources.py` 存入 `sources.json`，`tools/foods/nutrition.py` 计算并导出 `food_nutrition.json` 与报表 `food_nutrition.md`。游离糖按卡片配比中糖、蜂蜜、糖浆、果汁的糖占全部原料的份额乘每份重量（损耗不计；果酱按出品；糖果取条目总糖）；维生素与矿物质来源没有的项留空，不拿同类食物估。曲线、系数与一份的重量见 [04](04-quality.md) 第 5 节。
+实现（I45，2026-11-19 用户确认）：输入为 `tools/export/nutrition/batch*.json`，成分条目经 `fetch_sources.py` 存入 `sources.json`，`tools/export/food_nutrition.py` 计算并导出 `food_nutrition.json` 与报表 `food_nutrition.md`。游离糖按卡片配比中糖、蜂蜜、糖浆、果汁的糖占全部原料的份额乘每份重量（损耗不计；果酱按出品；糖果取条目总糖）；维生素与矿物质来源没有的项留空，不拿同类食物估。曲线、系数与一份的重量见 [04](04-quality.md) 第 5 节。
 
 ## 5 纯度要求与标签
 

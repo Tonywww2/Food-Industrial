@@ -1,6 +1,6 @@
 package com.tonywww.foodindustrial.platform.compat.apothic_attributes;
 
-import com.tonywww.foodindustrial.platform.PlatformAttributes;
+import com.tonywww.foodindustrial.platform.player.PlatformAttributes;
 import com.tonywww.foodindustrial.platform.PlatformIdentifier;
 import net.minecraft.client.gui.Font;
 import net.minecraft.world.entity.LivingEntity;

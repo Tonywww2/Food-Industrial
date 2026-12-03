@@ -7,7 +7,7 @@
 | 依赖 | I50、I44 |
 | 原文档 | [foods/17](../foods/17-batch5-meat.md)、[foods/18](../foods/18-batch5-aquatic.md)、[additives/11 问题 69](../additives/11-roadmap.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `content.food5`（数据生成）、`food` |
+| 代码位置 | `content.recipes.food`（数据生成）、`content.food`；2026-12-02 重做后的包名 |
 
 ## 目标
 

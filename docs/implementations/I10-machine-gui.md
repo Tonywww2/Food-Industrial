@@ -7,7 +7,7 @@
 | 依赖 | I09、I04 |
 | 原文档 | [machines/04](../machines/04-gui.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `gui`、`gui.client`、`machine.tool`、`platform.client.gui` |
+| 代码位置 | `core.gui`、`content.machine.bio.client`、`core.gui.client`、`core.machine.tool`、`platform.client.gui`；2026-12-02 重做后的包名 |
 
 ## 目标
 

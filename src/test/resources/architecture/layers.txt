@@ -1,0 +1,113 @@
+# Layers and modules of the mod: the one place that answers "may X depend on Y?".
+# Read by ArchitectureTest (src/test/java/com/tonywww/foodindustrial/ArchitectureCheck.java); explained in
+# ARCHITECTURE.md section 2.
+#
+# Package names are relative to com.tonywww.foodindustrial and are the TARGET names of
+# docs/restructure-plan.md section 3.2. While tools/restructure/moves.tsv exists, the test translates every
+# class to its target name with it before looking it up here.
+#
+# Format:
+#   layer <id> <open|closed> <description>   starts a layer; layers are listed from the bottom up
+#   <module> <pattern> [<pattern>...]         a module of that layer and the packages it is made of
+# A pattern is a package (its own classes only), a package followed by ".." (the package and all its
+# subpackages), <root> (the classes of com.tonywww.foodindustrial itself), or a class (last segment in upper
+# case), which then belongs to this module whatever its package. The longest matching pattern decides a
+# package's module; a package that matches no pattern fails the test, so a new package has to be placed
+# here first.
+#
+# Rules (R1): a class may use classes of its own module and of every module in a lower layer. In an
+# "open" layer the modules may also use each other; in a "closed" layer they may not. Nothing may use a
+# higher layer.
+# A platform subpackage that has the name of a business package belongs to that package's module and
+# layer ("two halves"): platform.machine goes with core.machine. The rest of platform is the foundation.
+# Rule R2: the module "entry" is the wiring that starts the mod (FoodIndustrial, and the loader entrypoint
+# platform.ModEntrypoint, which binds the platform halves of every layer). It may use every module, and only
+# the modules of its own layer, the outer one (the top layer), may use it. The mod's id and logger are in
+# core.ModInfo at the bottom layer. R2 has no baseline.
+# Rule R3: classes in a package with a "client" segment are used only by packages with a "client"
+# segment or declared client-only below, or from common code inside an "if (Platform.isPhysicalClient())"
+# guard (as the first condition, or after "isPhysicalClient() &&" in the same statement).
+# Rule R5: classes in a package with a "data" segment are data generation, which runs only in the data run.
+# Only data generation and the classes declared data-wiring below (the catalogue whose table registers the
+# generators through core.datagen.Generators) may use them; packages declared not-data are no data generation.
+# R5 has no baseline.
+
+layer 0 open foundation
+  platform              platform
+  platform.item         platform.item
+  platform.fluid        platform.fluid
+  platform.player       platform.player
+  platform.data         platform.data
+  platform.network      platform.network
+  platform.datagen      platform.datagen
+  platform.client       platform.client..
+  platform.mixin        platform.mixin
+  core                  core
+  core.data             core.data
+  core.storage          core.storage
+  core.text             core.text
+
+layer 1 open mechanics
+  purity                core.purity platform.purity api..
+  quality               core.quality..
+  material              core.material
+  registry              core.registry
+  datagen               core.datagen
+
+layer 2 open recipe framework
+  recipe                core.recipe.. platform.recipe
+
+layer 3 open machine framework
+  machine               core.machine.. platform.machine
+
+layer 4 open gui framework
+  gui                   core.gui.. platform.gui
+# The framework's catalogue (core.Core) starts framework modules of every level, so it sits at the top of them.
+  core.catalogue        core.Core
+
+# Content, in three levels. Materials are the base every other content module may use.
+layer 5a open content base
+  content.material      content.material..
+
+# The content modules proper: each stands on its own and may not use another one.
+layer 5b closed content modules
+  content.machine       content.machine..
+  content.handcraft     content.handcraft..
+  content.logistics     content.logistics..
+  content.food          content.food..
+  content.world         content.world.. platform.world..
+
+# The recipes, which name the materials, machines and products of all content modules, and the content
+# catalogue (content.Content), which starts every content module in registration order.
+layer 5c open content recipes and catalogue
+  content.recipes       content.recipes..
+  content.catalogue     content
+
+layer 6 open outer
+  compat                compat.. platform.compat..
+  dev                   dev..
+  entry                 <root> platform.ModEntrypoint
+
+# Intended references across the closed content layer (layer 5b), one per line with its reason. Format:
+#   allow <from class> -> <to class> <reason>
+# An allowance lifts rule R1's "across" for that one reference only (never an upward one); an allowance that
+# matches no reference across the content layer fails the test, like a stale baseline line.
+allow content.food.FoodCrafting -> content.world.interaction.FluidBottleItem          the food line's crafting steps show a fluid input in the mod's fluid bottle (its 250 mB) besides the bucket
+allow content.food.FoodCrafting -> content.world.interaction.WorldInteractions        the same: the fluid bottle item is registered with the world interactions
+allow content.handcraft.HandPumpBlockEntity -> content.world.interaction.PumpingRecipe     the hand seawater pump (H16) runs the world interaction W03, pumping
+allow content.machine.workshop.SeawaterPumpBlockEntity -> content.world.interaction.PumpingRecipe     the electric seawater pump (M54) runs the world interaction W03, pumping
+allow content.handcraft.Handcraft -> content.food.FoodNutrition                       the finished products the T0 devices register (dried fruit, foods/19) take the products' food values (I45)
+allow content.logistics.TankBlock -> content.handcraft.Tartar                        the wooden tank hosts H14 tartar settling: a knife scrapes the tartar off the tank
+allow content.logistics.TankBlockEntity -> content.handcraft.Tartar                  the wooden tank hosts H14 tartar settling: wine in it deposits tartar over time
+
+# Data generation (rule R5). Format: data-wiring <class>... and not-data <pattern>...
+# The content catalogue lists the content's generators (and the framework's among them) in its table; a data-wiring
+# class that uses no data generation fails the test. The foundation's core.data (data formats) and platform.data
+# (stored and loaded data) are no data generation.
+data-wiring content.Content
+not-data core.data platform.data
+
+# Client code without a "client" segment in its package name. Format: client-only <pattern>...
+# JEI creates its plugins only in its client entry point (JustEnoughItemsClient, all three nodes), and
+# nothing else in the mod uses the JEI integration.
+client-only platform.compat.jei..

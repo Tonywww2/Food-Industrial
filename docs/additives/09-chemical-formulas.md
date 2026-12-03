@@ -13,7 +13,7 @@
 | 混合物 | 写主成分 | 苦卤：MgCl2、MgSO4、KCl、NaCl |
 | 数字 | 不用下标，便于检索、写进 JSON、与 GTCEu 对照 | — |
 
-本表与 08 §C 是物料主表（2026-11-04 定）：`tools/materials/export_materials.py` 把两处的表导出为 `src/main/resources/foodindustrial/materials.json`，注册物品与流体时读取；新增物料只改表。成品线的食品中间体（[foods/08](../foods/08-recipe-format-and-intermediates.md) 第 1 节规则 3、4，分类“食品”）由同一脚本接在后面写进同一张表（2026-11-25 用户定，I47）。“英文名”“颜色”由实现方拟定，待审；“分类”取 化学品 / 催化剂 / 原料 / 菌种 / 酶 / 原版（开放集合，可扩展），决定创造模式标签页和是否带纯度（化学品、菌种带纯度；酶、耗材不带，2026-11-05，见 10 §1.1）；“纯度类别”是带纯度物料的分档类别（K0–K12，界限见 [10](10-purity-jei-ae2.md) 第 1.4 节），“—”表示不带纯度（催化剂、原料、原版）；08 §C 中分类为菌种的物料一律为 K11，不另列；“颜色”是流体的着色。化学式一栏中反引号里的内容是 Tooltip 显示的化学式，没有反引号的只是组成描述，不显示。
+本表与 08 §C 是物料主表（2026-11-04 定）：`tools/export/materials.py` 把两处的表导出为 `src/main/resources-tools/foodindustrial/materials.json`，注册物品与流体时读取；新增物料只改表。成品线的食品中间体（[foods/08](../foods/08-recipe-format-and-intermediates.md) 第 1 节规则 3、4，分类“食品”）由同一脚本接在后面写进同一张表（2026-11-25 用户定，I47）。“英文名”“颜色”由实现方拟定，待审；“分类”取 化学品 / 催化剂 / 原料 / 菌种 / 酶 / 原版（开放集合，可扩展），决定创造模式标签页和是否带纯度（化学品、菌种带纯度；酶、耗材不带，2026-11-05，见 10 §1.1）；“纯度类别”是带纯度物料的分档类别（K0–K12，界限见 [10](10-purity-jei-ae2.md) 第 1.4 节），“—”表示不带纯度（催化剂、原料、原版）；08 §C 中分类为菌种的物料一律为 K11，不另列；“颜色”是流体的着色。化学式一栏中反引号里的内容是 Tooltip 显示的化学式，没有反引号的只是组成描述，不显示。
 
 **颜色的取值顺序**（2026-11-12，11 问题 42）：① 本表与 08 写明的颜色；② 现实外观：天然香料按产品形态取下表的默认色，外观鲜明的单列条目已写进各行的“颜色”栏；③ 实现方按类别、纯度给的默认色（流体按名称取色，香料按类别给色，纯度越低越深）。现实中多数单体香料是无色至淡黄的液体或白色结晶，按类别上色只为便于辨认。
 
@@ -1312,7 +1312,7 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 
 ## D 纯度数据（来源纯度与单个物料的覆盖）
 
-本节与上表的“纯度类别”一栏一起由 `export_materials.py` 导出（2026-11-04 定，I28）：每种带纯度类别的物料写成 `materials.json` 中的纯度数据，数据生成再输出为数据包文件 `data/foodindustrial/purity_materials/<ID>.json`；类别界限取自 [10](10-purity-jei-ae2.md) 第 1.4 节，导出为 `purity_categories.json`，数据生成输出为 `data/foodindustrial/purity_categories/<类别 ID>.json`。两组文件都随服务器启动与 `/reload` 加载并同步到客户端，整合包可改（文件格式见 10 第 4.7 节）。
+本节与上表的“纯度类别”一栏一起由 `tools/export/materials.py` 导出（2026-11-04 定，I28）：每种带纯度类别的物料写成 `materials.json` 中的纯度数据，数据生成再输出为数据包文件 `data/foodindustrial/purity_materials/<ID>.json`；类别界限取自 [10](10-purity-jei-ae2.md) 第 1.4 节，导出为 `purity_categories.json`，数据生成输出为 `data/foodindustrial/purity_categories/<类别 ID>.json`。两组文件都随服务器启动与 `/reload` 加载并同步到客户端，整合包可改（文件格式见 10 第 4.7 节）。
 
 - **来源纯度**：配方的来源方式不写数值时取这个值；K0 物料写了才带纯度（显示“含量”），外部物品与缺标签时也取这个值（10 第 1.3、1.6、2.1 节）。数值取自 [07](07-manual-crafting.md) 与 machines/01 中出现的写定值；机器配方需要别的数值时在配方里写 `value`。
 - **四档覆盖**：“—”沿用所属类别的界限，“不适用”表示该物料没有这一档。数值与 10 第 1.5 节一致，导出时逐项核对；10 第 1.5 节中的栀子黄由 I12 补入（2026-11-10）。
@@ -1384,7 +1384,7 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 
 ## E 食品用香料（第五批）
 
-GB 2760-2024 表 B.2、B.3 中第五批设计的香料，每条一个物料（路线见 [18](18-batch-5-flavors.md)、[19](19-batch-5-synthetic-flavors.md)），共 1801 种：天然 374 种、合成 1427 种；另有 44 条沿用已有物料，只在备注补编码。“分类”为**香料**（单独的创造模式标签页）；单一化合物“核对”打 ✓（SMILES 经 RDKit 反算一致），天然混合物写主成分、不带纯度。与第 A–C 节同一表头，`tools/materials/export_materials.py` 需把本节一并导出（I31）。
+GB 2760-2024 表 B.2、B.3 中第五批设计的香料，每条一个物料（路线见 [18](18-batch-5-flavors.md)、[19](19-batch-5-synthetic-flavors.md)），共 1801 种：天然 374 种、合成 1427 种；另有 44 条沿用已有物料，只在备注补编码。“分类”为**香料**（单独的创造模式标签页）；单一化合物“核对”打 ✓（SMILES 经 RDKit 反算一致），天然混合物写主成分、不带纯度。与第 A–C 节同一表头，`tools/export/materials.py` 需把本节一并导出（I31）。
 
 ### E.1 天然香料（表 B.2）
 

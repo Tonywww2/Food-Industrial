@@ -3,7 +3,7 @@ package com.tonywww.foodindustrial.core.text;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.tonywww.foodindustrial.FoodIndustrial;
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.platform.datagen.PlatformDatagen;
 
 import java.io.IOException;
@@ -23,12 +23,12 @@ import java.util.TreeMap;
 /**
  * Names of the item and fluid tags the mod generates, shown by EMI and other viewers (docs/tag-names.md, 2026-11-25,
  * user: tag names for EMI). Language key {@code tag.<item|fluid>.<namespace>.<path with dots>}. A tag is named by the
- * table of tag-names §2 ({@code tag_names.json}, {@code tools/text/export_tag_names.py}), else by the one name its own
+ * table of tag-names §2 ({@code tag_names.json}, {@code tools/export/tag_names.py}), else by the one name its own
  * entries have (items, fluids without the flowing ones, or this mod's tags it includes). Every tag of this mod's namespace
  * needs a name; the data run fails otherwise. Common tags ({@code c}, {@code forge}) get a name only from their entries.
  */
 public final class TagNames {
-    private static final String NS = FoodIndustrial.MOD_ID;
+    private static final String NS = ModInfo.MOD_ID;
     private static final String RESOURCE = "/foodindustrial/tag_names.json";
     private static final List<String> KINDS = List.of("item", "fluid");
     /** Tag files written in this data run: kind → tag id → entries ({@code #tag} or id). */
@@ -85,10 +85,10 @@ public final class TagNames {
             }
         }
         if (!missing.isEmpty()) {
-            throw new IllegalStateException("Tags without a name (add them to docs/tag-names.md §2 and run tools/text/export_tag_names.py):\n  "
+            throw new IllegalStateException("Tags without a name (add them to docs/tag-names.md §2 and run tools/fi.py export tag-names):\n  "
                 + String.join("\n  ", missing));
         }
-        FoodIndustrial.LOGGER.info("Tag names: {}", named);
+        ModInfo.LOGGER.info("Tag names: {}", named);
     }
 
     /** A tag name; {@code chemical} when copied from a material's standard name (checked by the chemical name rules). */

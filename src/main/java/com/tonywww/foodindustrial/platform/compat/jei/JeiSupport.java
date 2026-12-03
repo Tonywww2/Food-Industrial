@@ -1,7 +1,7 @@
 package com.tonywww.foodindustrial.platform.compat.jei;
 
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
-import com.tonywww.foodindustrial.platform.PlatformFluids;
+import com.tonywww.foodindustrial.platform.fluid.PlatformFluids;
 import com.tonywww.foodindustrial.platform.client.gui.Canvas;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Function;
 //? if forge {
 import mezz.jei.api.forge.ForgeTypes;
 import net.minecraftforge.fluids.FluidStack;
@@ -74,7 +75,7 @@ final class JeiSupport {
      * lookups alike (2026-11-20).
      */
     static void subtypes(mezz.jei.api.registration.ISubtypeRegistration registration, net.minecraft.world.item.Item item,
-                         java.util.function.Function<ItemStack, String> key) {
+                         Function<ItemStack, String> key) {
         //? if >=26.1 {
         /*registration.registerSubtypeInterpreter(item, (stack, context) -> {
             String value = key.apply(stack);

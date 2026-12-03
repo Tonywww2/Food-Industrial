@@ -1,29 +1,35 @@
 package com.tonywww.foodindustrial.platform.compat.jei;
 
-import com.tonywww.foodindustrial.FoodIndustrial;
-import com.tonywww.foodindustrial.gui.RecipeInfo;
-import com.tonywww.foodindustrial.gui.client.MachineScreen;
-import com.tonywww.foodindustrial.gui.client.recipe.RecipeDevices;
-import com.tonywww.foodindustrial.gui.client.recipe.RecipePage;
-import com.tonywww.foodindustrial.gui.client.recipe.WorldPage;
-import com.tonywww.foodindustrial.food.FoodCrafting;
-import com.tonywww.foodindustrial.food.SemiFinished;
-import com.tonywww.foodindustrial.food.flavor.DosageForm;
-import com.tonywww.foodindustrial.food.flavor.FlavorType;
-import com.tonywww.foodindustrial.food.flavor.Flavorings;
-import com.tonywww.foodindustrial.machine.definition.MachineDefinition;
+import com.tonywww.foodindustrial.core.ModInfo;
+import com.tonywww.foodindustrial.core.gui.RecipeInfo;
+import com.tonywww.foodindustrial.core.gui.client.MachineScreen;
+import com.tonywww.foodindustrial.core.gui.RecipeDevices;
+import com.tonywww.foodindustrial.core.gui.client.recipe.RecipePage;
+import com.tonywww.foodindustrial.content.world.client.WorldPage;
+import com.tonywww.foodindustrial.content.food.FoodCrafting;
+import com.tonywww.foodindustrial.core.quality.FoodStacks;
+import com.tonywww.foodindustrial.content.handcraft.Handcraft;
+import com.tonywww.foodindustrial.content.machine.workshop.WorkshopMachines;
+import com.tonywww.foodindustrial.core.quality.DosageForm;
+import com.tonywww.foodindustrial.core.quality.FlavorType;
+import com.tonywww.foodindustrial.core.quality.Flavors;
+import com.tonywww.foodindustrial.core.machine.definition.MachineDefinition;
+import com.tonywww.foodindustrial.platform.PlatformEvents;
 import com.tonywww.foodindustrial.platform.PlatformIdentifier;
+import com.tonywww.foodindustrial.platform.data.PlatformTags;
 import com.tonywww.foodindustrial.platform.recipe.PlatformCrafting;
 import com.tonywww.foodindustrial.platform.recipe.PlatformRecipes;
 import com.tonywww.foodindustrial.platform.recipe.PlatformVanillaCooking;
-import com.tonywww.foodindustrial.recipe.DeviceSpec;
-import com.tonywww.foodindustrial.recipe.ProcessRecipe;
-import com.tonywww.foodindustrial.recipe.ProcessType;
-import com.tonywww.foodindustrial.recipe.ProcessTypes;
-import com.tonywww.foodindustrial.world.interaction.BlockTransformRecipe;
-import com.tonywww.foodindustrial.world.interaction.HarvestRecipe;
-import com.tonywww.foodindustrial.world.interaction.PumpingRecipe;
-import com.tonywww.foodindustrial.world.interaction.WorldInteractions;
+import com.tonywww.foodindustrial.core.recipe.DeviceSpec;
+import com.tonywww.foodindustrial.core.recipe.ProcessInput;
+import com.tonywww.foodindustrial.core.recipe.ProcessOutput;
+import com.tonywww.foodindustrial.core.recipe.ProcessRecipe;
+import com.tonywww.foodindustrial.core.recipe.ProcessType;
+import com.tonywww.foodindustrial.core.recipe.ProcessTypes;
+import com.tonywww.foodindustrial.content.world.interaction.BlockTransformRecipe;
+import com.tonywww.foodindustrial.content.world.interaction.HarvestRecipe;
+import com.tonywww.foodindustrial.content.world.interaction.PumpingRecipe;
+import com.tonywww.foodindustrial.content.world.interaction.WorldInteractions;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
@@ -75,7 +81,7 @@ public final class FoodIndustrialJeiPlugin implements IModPlugin {
     private static volatile FoodIndustrialJeiPlugin pending;
 
     static {
-        com.tonywww.foodindustrial.platform.PlatformEvents.onClientTagsReceived(() -> {
+        PlatformEvents.onClientTagsReceived(() -> {
             FoodIndustrialJeiPlugin plugin = pending;
             IJeiRuntime current = runtime;
             if (plugin != null && current != null) {
@@ -117,8 +123,8 @@ public final class FoodIndustrialJeiPlugin implements IModPlugin {
 
     /** Whether the client has bound tags: the mod's chemicals tag is never empty once tags are in. */
     private static boolean tagsBound() {
-        return !com.tonywww.foodindustrial.platform.PlatformTags.itemsIn(
-            com.tonywww.foodindustrial.platform.PlatformTags.itemTag(FoodIndustrial.MOD_ID + ":chemicals")).isEmpty();
+        return !PlatformTags.itemsIn(
+            PlatformTags.itemTag(ModInfo.MOD_ID + ":chemicals")).isEmpty();
     }
 
     @Override
@@ -132,7 +138,7 @@ public final class FoodIndustrialJeiPlugin implements IModPlugin {
         }
         transforms = new WorldCategory("block_transform", new ItemStack(Items.DIRT), gui);
         harvests = new WorldCategory("harvesting", new ItemStack(WorldInteractions.FLINT_KNIFE.get()), gui);
-        pumps = new WorldCategory("pumping", new ItemStack(com.tonywww.foodindustrial.manual.T0Devices.HAND_PUMP.get()), gui);
+        pumps = new WorldCategory("pumping", new ItemStack(Handcraft.HAND_PUMP.get()), gui);
         registration.addRecipeCategories(transforms, harvests, pumps);
         MachineDefinition icon = null;
         for (MachineDefinition machine : MachineDefinition.all()) {
@@ -179,14 +185,14 @@ public final class FoodIndustrialJeiPlugin implements IModPlugin {
             pumpingPages.add(WorldPage.of(recipe));
         }
         result.put(pumps.getRecipeType(), pumpingPages);
-        FoodIndustrial.LOGGER.debug("JEI: left out {} recipes with an input no item or fluid fills: {}", incomplete.size(), incomplete);
+        ModInfo.LOGGER.debug("JEI: left out {} recipes with an input no item or fluid fills: {}", incomplete.size(), incomplete);
         return result;
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
     private void addRecipes(IRecipeManager manager) {
         recipes().forEach((type, list) -> manager.addRecipes((RecipeType) type, (List) list));
-        FoodIndustrial.LOGGER.info("JEI: added the mod's recipes after the tags arrived");
+        ModInfo.LOGGER.info("JEI: added the mod's recipes after the tags arrived");
     }
 
     /**
@@ -218,7 +224,7 @@ public final class FoodIndustrialJeiPlugin implements IModPlugin {
         }
         if (!steps.isEmpty()) {
             manager.addRecipes(RecipeTypes.CRAFTING, steps);
-            FoodIndustrial.LOGGER.info("JEI: put {} crafting-table steps on the crafting page", steps.size());
+            ModInfo.LOGGER.info("JEI: put {} crafting-table steps on the crafting page", steps.size());
         }
     }
 
@@ -270,8 +276,8 @@ public final class FoodIndustrialJeiPlugin implements IModPlugin {
             }
         }
         registration.addRecipeCatalyst(new ItemStack(WorldInteractions.FLINT_KNIFE.get()), harvests.getRecipeType());
-        registration.addRecipeCatalyst(new ItemStack(com.tonywww.foodindustrial.manual.T0Devices.HAND_PUMP.get()), pumps.getRecipeType());
-        registration.addRecipeCatalyst(new ItemStack(com.tonywww.foodindustrial.machine.workshop.WorkshopMachines.SEAWATER_PUMP.item()),
+        registration.addRecipeCatalyst(new ItemStack(Handcraft.HAND_PUMP.get()), pumps.getRecipeType());
+        registration.addRecipeCatalyst(new ItemStack(WorkshopMachines.SEAWATER_PUMP.item()),
             pumps.getRecipeType());
         for (MachineDefinition machine : MachineDefinition.all()) {
             if (machine.isMultiblock() && !machine.development()) {
@@ -290,10 +296,10 @@ public final class FoodIndustrialJeiPlugin implements IModPlugin {
     /** Semi-finished products by stage, flavourings by dosage form. */
     @Override
     public void registerItemSubtypes(ISubtypeRegistration registration) {
-        JeiSupport.subtypes(registration, SemiFinished.ITEM.get(), SemiFinished::keyOf);
+        JeiSupport.subtypes(registration, FoodStacks.semiFinishedItem(), FoodStacks::semiFinishedKey);
         for (FlavorType type : FlavorType.values()) {
-            JeiSupport.subtypes(registration, Flavorings.item(type), stack -> {
-                DosageForm form = Flavorings.form(stack);
+            JeiSupport.subtypes(registration, Flavors.item(type), stack -> {
+                DosageForm form = Flavors.form(stack);
                 return form == null ? "" : form.id();
             });
         }
@@ -314,26 +320,26 @@ public final class FoodIndustrialJeiPlugin implements IModPlugin {
         }
         for (PlatformRecipes.Loaded<FoodCrafting> loaded : PlatformCrafting.loaded(level, FoodCrafting.class)) {
             FoodCrafting recipe = loaded.data();
-            List<com.tonywww.foodindustrial.recipe.ProcessOutput> outputs = new ArrayList<>();
+            List<ProcessOutput> outputs = new ArrayList<>();
             outputs.add(recipe.result());
             recipe.byproduct().ifPresent(outputs::add);
             semiKeys(recipe.ingredients(), outputs, keys);
         }
         List<ItemStack> stacks = new ArrayList<>();
         for (String key : keys) {
-            stacks.add(SemiFinished.stack(key, 1));
+            stacks.add(FoodStacks.semiFinished(key, 1));
         }
         registration.addExtraItemStacks(stacks);
     }
 
-    private static void semiKeys(List<com.tonywww.foodindustrial.recipe.ProcessInput> inputs, List<com.tonywww.foodindustrial.recipe.ProcessOutput> outputs,
+    private static void semiKeys(List<ProcessInput> inputs, List<ProcessOutput> outputs,
                                  TreeSet<String> keys) {
-        for (com.tonywww.foodindustrial.recipe.ProcessInput input : inputs) {
-            if (input instanceof com.tonywww.foodindustrial.recipe.ProcessInput.ItemInput item && item.isSemi()) {
+        for (ProcessInput input : inputs) {
+            if (input instanceof ProcessInput.ItemInput item && item.isSemi()) {
                 keys.add(item.semi());
             }
         }
-        for (com.tonywww.foodindustrial.recipe.ProcessOutput output : outputs) {
+        for (ProcessOutput output : outputs) {
             if (output.isSemi()) {
                 keys.add(output.semi());
             }
@@ -378,6 +384,6 @@ public final class FoodIndustrialJeiPlugin implements IModPlugin {
         if (!bridges.isEmpty()) {
             manager.hideRecipes(type, bridges);
         }
-        FoodIndustrial.LOGGER.debug("JEI: hid {} bridge recipes of {}", bridges.size(), type);
+        ModInfo.LOGGER.debug("JEI: hid {} bridge recipes of {}", bridges.size(), type);
     }
 }

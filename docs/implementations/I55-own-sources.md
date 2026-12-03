@@ -8,7 +8,7 @@
 | 依赖 | I44、I47、I49 |
 | 原文档 | [foods/23](../foods/23-own-sources.md)、[foods/22 §2.2](../foods/22-batch7-alcohol-snacks.md)、[foods/08 §6](../foods/08-recipe-format-and-intermediates.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `tools/world/sources.py`（作物、树木、动物、战利品）、`world.source`、`world.ModWorldBlocks`、`world.ModWorldgen`、`world.ModWorldData`、`platform.world.PlatformAnimals`、`platform.client.PlatformAnimalRenderers`、`content.food1`（黄酒链）、`content.food3`（花卷、燕麦片）、`tools/foods/intermediates.json`、`tools/foods/forms.json` |
+| 代码位置 | `tools/export/world_sources.py`（作物、树木、动物、战利品）、`content.world.source`、`content.world.ModWorldBlocks`、`content.world.data.ModWorldgen`、`content.world.data.ModWorldData`、`platform.world.PlatformAnimals`、`platform.world.client.PlatformAnimalRenderers`、`content.recipes.food`（黄酒链；花卷、燕麦片）、`tools/export/inputs/intermediates.json`、`tools/export/inputs/forms.json`；2026-12-02 重做后的包名 |
 
 ## 目标
 

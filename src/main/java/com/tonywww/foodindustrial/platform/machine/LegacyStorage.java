@@ -20,8 +20,8 @@ import com.tonywww.foodindustrial.core.storage.FluidTanks;
 import com.tonywww.foodindustrial.core.storage.FluidTransfer;
 import com.tonywww.foodindustrial.core.storage.ItemSlots;
 import com.tonywww.foodindustrial.core.storage.ItemTransfer;
-import com.tonywww.foodindustrial.platform.PlatformFluids;
-import com.tonywww.foodindustrial.platform.PlatformItems;
+import com.tonywww.foodindustrial.platform.fluid.PlatformFluids;
+import com.tonywww.foodindustrial.platform.item.PlatformItems;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Predicate;

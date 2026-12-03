@@ -1,15 +1,16 @@
 package com.tonywww.foodindustrial.platform.compat.jei;
 
-import com.tonywww.foodindustrial.FoodIndustrial;
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.core.purity.Purity;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
 import com.tonywww.foodindustrial.core.text.Lang;
-import com.tonywww.foodindustrial.core.text.Tooltips;
-import com.tonywww.foodindustrial.gui.client.recipe.RecipeDevices;
-import com.tonywww.foodindustrial.gui.client.recipe.RecipePage;
-import com.tonywww.foodindustrial.recipe.DeviceSpec;
-import com.tonywww.foodindustrial.recipe.ProcessRecipe;
-import com.tonywww.foodindustrial.recipe.ProcessType;
+import com.tonywww.foodindustrial.core.purity.PurityText;
+import com.tonywww.foodindustrial.core.gui.RecipeDevices;
+import com.tonywww.foodindustrial.core.gui.client.recipe.RecipePage;
+import com.tonywww.foodindustrial.core.recipe.DeviceSpec;
+import com.tonywww.foodindustrial.core.recipe.ProcessRecipe;
+import com.tonywww.foodindustrial.core.recipe.ProcessType;
+import com.tonywww.foodindustrial.platform.PlatformIdentifier;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
@@ -54,7 +55,7 @@ final class ProcessCategory implements IRecipeCategory<ProcessCategory.Entry> {
 
     ProcessCategory(ProcessType type, IGuiHelper guiHelper) {
         this.type = type;
-        this.recipeType = RecipeType.create(FoodIndustrial.MOD_ID, type.id(), Entry.class);
+        this.recipeType = RecipeType.create(ModInfo.MOD_ID, type.id(), Entry.class);
         List<DeviceSpec> devices = RecipeDevices.of(type);
         ItemStack iconStack = devices.isEmpty() ? ItemStack.EMPTY : RecipeDevices.icon(devices.get(devices.size() - 1));
         this.icon = guiHelper.createDrawableItemStack(iconStack);
@@ -108,7 +109,7 @@ final class ProcessCategory implements IRecipeCategory<ProcessCategory.Entry> {
                 if (slot.fluid()) {
                     JeiSupport.displayedFluid(view).ifPresent(fluid -> {
                         List<Component> lines = new ArrayList<>();
-                        Tooltips.purityLine(Purity.materialOf(fluid.fluid()), Purity.get(fluid), lines);
+                        PurityText.purityLine(Purity.materialOf(fluid.fluid()), Purity.get(fluid), lines);
                         tooltip.addAll(lines);
                     });
                 }
@@ -206,9 +207,11 @@ final class ProcessCategory implements IRecipeCategory<ProcessCategory.Entry> {
         entry.page().draw(JeiSupport.canvas(graphics), mouseX, mouseY);
     }
 
+    // JEI 29 writes the output tooltip's recipe id line from getSourceRecipeIds, which asks getIdentifier;
+    // getRegistryName is deprecated there and only forwards to getIdentifier.
     @Override
-    public Identifier getRegistryName(Entry entry) {
-        return com.tonywww.foodindustrial.platform.PlatformIdentifier.parse(entry.id());
+    public Identifier getIdentifier(Entry entry) {
+        return PlatformIdentifier.parse(entry.id());
     }
     *///?} else {
     @Override
@@ -218,7 +221,7 @@ final class ProcessCategory implements IRecipeCategory<ProcessCategory.Entry> {
 
     @Override
     public ResourceLocation getRegistryName(Entry entry) {
-        return com.tonywww.foodindustrial.platform.PlatformIdentifier.parse(entry.id());
+        return PlatformIdentifier.parse(entry.id());
     }
     //?}
 

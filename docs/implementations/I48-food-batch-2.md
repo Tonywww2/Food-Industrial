@@ -8,7 +8,7 @@
 | 依赖 | I47、I31 |
 | 原文档 | [foods/11](../foods/11-batch2-flavorings.md)、[foods/12](../foods/12-flavor-groups.md)、[additives/08 §C](../additives/08-raw-materials.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `content.food2`（数据生成）、`food.flavor`（香精物品、剂型、风味组）、`food.FoodCrafting`（工作台的流体格）、`food.quality`（对路判定）、`recipe.ProcessOutput`、`recipe.ProcessInput`（剂型）、`machine.entity`、`gui`（目标风味）、`tools/foods/export_flavor_notes.py`、`tools/textures/flavoring_art.py` |
+| 代码位置 | `content.recipes.food`（数据生成）、`content.food.flavor`、`core.quality`（香精物品、剂型、风味组；对路判定）、`content.food.FoodCrafting`（工作台的流体格）、`core.recipe.ProcessOutput`、`core.recipe.ProcessInput`（剂型）、`core.machine.entity`、`core.gui`（目标风味）、`tools/export/flavor_notes.py`、`tools/art/flavoring_art.py`；2026-12-02 重做后的包名 |
 
 ## 目标
 
@@ -62,7 +62,7 @@
 - 用户定（2026-11-19）：主香同属几个风味组时，配料段的调配机（M21）与手摇搅拌桶（M41）按界面上的“目标风味”做，默认“自动”；工作台与“自动”取输入里排在最前的香料的首项风味（12 表里列的第一个组）。主香、辅香是流体时每格 250 mB（一瓶）；工作台放一瓶或一桶都算一份，桶整桶用掉、还回空桶
 - 风味组（`food.flavor.Flavorings`）：`tools/foods/export_flavor_notes.py` 读 12 表写 `flavor_notes.json`（1,887 行、1,885 种物料：天然与合成薄荷脑、玳玳花油两对同物料合并，组取并集），物料 ID 为“NN 号”的按各实装计划清单的编号对物料；S0001 丙二醇、S0002 甘油（表里同写“78 号”）、S0929 多聚磷酸钠（52 号，清单里没有）、S1358 松香酸甘油酯（“≈137，设计者待定”，取松香甘油酯）四条直接写定。标签 `flavor_notes/<类型 ID>`（主香）与 `flavor_notes/all`（辅香，全部 1,885 种），物品与流体各一个；各组成员数与 11 第 3.5 节一致（合并两对后花香 503、清凉 178）
 - 香精（11 种，`<类型 ID>_flavoring`）：剂型记在物品数据里，Tooltip 写“风味类型”“剂型”两行；贴图液体剂型为小瓶，浆膏为罐，粉末为小袋，按剂型用原版自定义模型数据切换（`PlatformItems.setModelVariant`，26.1 用区间分派）；标签 `flavorings`、`flavorings/<类型 ID>`；创造模式“香料”标签页按类型列出六种剂型
-- 配方（`content.food2.Food2Recipes`，`foodindustrial:food2/…`，共 333 条）：
+- 配方（`content.food2.Food2Recipes`，`foodindustrial:food2/…`，共 333 条；2026-12-02 重构 P4 起为 `foodindustrial:food/flavorings/…`，对照表 `tools/restructure/recipe-ids.tsv`）：
   - 水溶性（丙二醇或乙醇 1,000 mB）、油溶性（植物油、辛，癸酸甘油酯或三乙酸甘油酯 1,000 mB）、拌和型粉末（麦芽糊精、淀粉、盐、葡萄糖或蔗糖 ×4）：主香、辅香各按物品或流体分四条，每类每剂型 4 条，在手摇搅拌桶、调配机与工作台上各一套（机器 132 条，工作台 132 条）；载体标签 `flavor_carriers/water_soluble`、`oil_soluble`、`powders`
   - 乳化：预乳化 44 条（调配机装高剪切乳化头，阿拉伯胶或辛烯基琥珀酸淀粉钠 + 水 → 各类“香精（粗乳液）”1,000 mB，11 种专属流体），高压均质 11 条（均质杀菌机组；调配机也有这个模式）
   - 胶囊型粉末 11 条：乳化剂型的香精 ×4 + 喷干载体液 1,000 mB → ×8，喷雾干燥塔（T3），输入只收乳化剂型（配方输入新增 `form`）

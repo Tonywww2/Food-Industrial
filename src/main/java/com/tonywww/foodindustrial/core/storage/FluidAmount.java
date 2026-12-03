@@ -6,6 +6,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 
+import java.util.Optional;
+
 /**
  * A quantity of one fluid with an optional purity and food quality, independent of the loaders' {@code FluidStack}
  * types. Conversion to and from loader stacks happens only in {@code platform}.
@@ -13,7 +15,7 @@ import net.minecraft.world.level.material.Fluids;
  * @param fluid   the fluid (never a flowing variant for stored fluids)
  * @param amount  amount in mB, {@code >= 0}
  * @param purity  stored purity byte ({@code b = k - 128}), or {@link #NO_PURITY}
- * @param quality food quality code ({@code food.quality.FoodQuality}), {@code 0} for none (I38: liquid intermediates
+ * @param quality food quality code ({@code core.quality.FoodQuality}), {@code 0} for none (I38: liquid intermediates
  *                and products of the food line carry their quality through tanks and pipes, foods/08 §1 rule 4)
  */
 public record FluidAmount(Fluid fluid, int amount, int purity, int quality) {
@@ -25,7 +27,7 @@ public record FluidAmount(Fluid fluid, int amount, int purity, int quality) {
         BuiltInRegistries.FLUID.byNameCodec().fieldOf("fluid").forGetter(FluidAmount::fluid),
         Codec.INT.fieldOf("amount").forGetter(FluidAmount::amount),
         Codec.BYTE.optionalFieldOf("purity").forGetter(f -> f.hasPurity()
-            ? java.util.Optional.of((byte) f.purity) : java.util.Optional.empty()),
+            ? Optional.of((byte) f.purity) : Optional.empty()),
         Codec.INT.optionalFieldOf("quality", 0).forGetter(FluidAmount::quality)
     ).apply(instance, (fluid, amount, purity, quality) -> of(fluid, amount, purity.map(b -> (int) b).orElse(NO_PURITY)).withQuality(quality)));
 

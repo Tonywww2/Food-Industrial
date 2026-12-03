@@ -1,13 +1,13 @@
 package com.tonywww.foodindustrial.platform.compat.jei;
 
-import com.tonywww.foodindustrial.gui.MachineMenu;
-import com.tonywww.foodindustrial.gui.MenuActions;
-import com.tonywww.foodindustrial.gui.ModMenus;
-import com.tonywww.foodindustrial.gui.RecipeText;
-import com.tonywww.foodindustrial.machine.component.SlotRole;
-import com.tonywww.foodindustrial.platform.PlatformItems;
-import com.tonywww.foodindustrial.recipe.ProcessInput;
-import com.tonywww.foodindustrial.recipe.ProcessRecipe;
+import com.tonywww.foodindustrial.core.gui.MachineMenu;
+import com.tonywww.foodindustrial.core.gui.MenuActions;
+import com.tonywww.foodindustrial.core.gui.ModMenus;
+import com.tonywww.foodindustrial.core.gui.RecipeText;
+import com.tonywww.foodindustrial.core.machine.component.SlotRole;
+import com.tonywww.foodindustrial.platform.item.PlatformItems;
+import com.tonywww.foodindustrial.core.recipe.ProcessInput;
+import com.tonywww.foodindustrial.core.recipe.ProcessRecipe;
 import mezz.jei.api.gui.ingredient.IRecipeSlotView;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.RecipeIngredientRole;

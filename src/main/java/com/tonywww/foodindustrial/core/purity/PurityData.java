@@ -6,7 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
 import com.mojang.serialization.Codec;
-import com.tonywww.foodindustrial.FoodIndustrial;
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.api.purity.PurityGrade;
 import com.tonywww.foodindustrial.core.data.DataReader;
 import com.tonywww.foodindustrial.core.data.DataWriter;
@@ -23,7 +23,6 @@ import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -378,7 +377,7 @@ public final class PurityData {
     public static Map<String, JsonElement> builtinCategories() {
         try (InputStream in = PurityData.class.getResourceAsStream(CATEGORIES_RESOURCE)) {
             if (in == null) {
-                throw new IllegalStateException("Missing " + CATEGORIES_RESOURCE + "; run tools/materials/export_materials.py");
+                throw new IllegalStateException("Missing " + CATEGORIES_RESOURCE + "; run tools/fi.py export materials");
             }
             try (Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
                 Map<String, JsonElement> result = new LinkedHashMap<>();
@@ -401,7 +400,6 @@ public final class PurityData {
             SyncPayload payload = SyncPayload.of(current());
             players.forEach(player -> PlatformNetwork.sendToPlayer(player, sync, payload));
         });
-        PlatformDatagen.register("purity data", PurityData::generate);
     }
 
     private static void apply(PurityData data) {
@@ -412,17 +410,18 @@ public final class PurityData {
 
     private static void load(Map<String, Map<String, JsonElement>> files) {
         PurityData data = build(files.getOrDefault(CATEGORY_DIRECTORY, Map.of()), files.getOrDefault(MATERIAL_DIRECTORY, Map.of()),
-            error -> FoodIndustrial.LOGGER.error("Skipping {}", error));
+            error -> ModInfo.LOGGER.error("Skipping {}", error));
         for (String id : BUILTIN_MATERIALS.keySet()) {
             if (!data.materials.containsKey(id)) {
-                FoodIndustrial.LOGGER.warn("No purity data for material {}; its items show no purity", id);
+                ModInfo.LOGGER.warn("No purity data for material {}; its items show no purity", id);
             }
         }
         apply(data);
-        FoodIndustrial.LOGGER.info("Loaded {} purity categories and {} purity materials", data.categories.size(), data.materials.size());
+        ModInfo.LOGGER.info("Loaded {} purity categories and {} purity materials", data.categories.size(), data.materials.size());
     }
 
-    private static void generate(PlatformDatagen.Sink sink) {
+    /** The generator {@code purity data}: the built-in categories and materials, as the data files the game loads. */
+    public static void generate(PlatformDatagen.Sink sink) {
         PurityData data = builtin();
         // null bounds mean "no such grade", so these files keep their nulls
         builtinCategories().forEach((id, json) ->
@@ -495,7 +494,7 @@ public final class PurityData {
             for (int i = 0; i < Math.min(materialIds.size(), materials.size()); i++) {
                 materialFiles.put(materialIds.get(i), JsonParser.parseString(materials.get(i)));
             }
-            PurityData.apply(build(categoryFiles, materialFiles, error -> FoodIndustrial.LOGGER.error("Synced {}", error)));
+            PurityData.apply(build(categoryFiles, materialFiles, error -> ModInfo.LOGGER.error("Synced {}", error)));
         }
     }
 }

@@ -1,11 +1,13 @@
 package com.tonywww.foodindustrial.core.text;
 
 import com.google.gson.JsonObject;
-import com.tonywww.foodindustrial.FoodIndustrial;
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.platform.datagen.PlatformDatagen;
 
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 
 /**
@@ -19,7 +21,7 @@ public final class Lang {
     /** Professional name → common name (text standard §2.1), from the material table. */
     private static final Map<String, String> COMMON_NAMES = new TreeMap<>();
     /** Keys whose text is a material's standard name (checked as chemical names, I31). */
-    private static final java.util.Set<String> CHEMICAL_NAMES = new java.util.HashSet<>();
+    private static final Set<String> CHEMICAL_NAMES = new HashSet<>();
 
     private Lang() {
     }
@@ -61,51 +63,53 @@ public final class Lang {
     }
 
     public static String item(String id) {
-        return "item." + FoodIndustrial.MOD_ID + "." + id;
+        return "item." + ModInfo.MOD_ID + "." + id;
     }
 
     public static String block(String id) {
-        return "block." + FoodIndustrial.MOD_ID + "." + id;
+        return "block." + ModInfo.MOD_ID + "." + id;
     }
 
     public static String fluid(String id) {
-        return "fluid_type." + FoodIndustrial.MOD_ID + "." + id;
+        return "fluid_type." + ModInfo.MOD_ID + "." + id;
     }
 
     /** Shift description of an item, block or fluid. */
     public static String description(String id) {
-        return "tooltip." + FoodIndustrial.MOD_ID + "." + id + ".desc";
+        return "tooltip." + ModInfo.MOD_ID + "." + id + ".desc";
     }
 
     public static String jeiCategory(String recipeType) {
-        return "jei." + FoodIndustrial.MOD_ID + ".category." + recipeType;
+        return "jei." + ModInfo.MOD_ID + ".category." + recipeType;
     }
 
     public static String condition(String key) {
-        return "condition." + FoodIndustrial.MOD_ID + "." + key;
+        return "condition." + ModInfo.MOD_ID + "." + key;
     }
 
     /** GUI keys of machines/04 §7, e.g. {@code gui("status", "output_full")}. */
     public static String gui(String group, String key) {
-        return "gui." + FoodIndustrial.MOD_ID + "." + group + "." + key;
+        return "gui." + ModInfo.MOD_ID + "." + group + "." + key;
     }
 
     public static String creativeTab(String id) {
-        return "itemGroup." + FoodIndustrial.MOD_ID + "." + id;
+        return "itemGroup." + ModInfo.MOD_ID + "." + id;
+    }
+
+    /** Records the tag files the generators write ({@link TagNames}). Called once by the framework's catalogue. */
+    public static void bootstrap() {
+        TagNames.bootstrap();
     }
 
     /**
-     * Registers the language generator. Called once from {@link FoodIndustrial#init()}. It runs last, after the tag names
-     * ({@link TagNames}) are known from the tag files the other generators wrote.
+     * The generator {@code lang}: the language files, after the texts are checked. It runs after all other generators
+     * (the framework's catalogue adds it last), when the tag names are known from the tag files they wrote.
      */
-    public static void bootstrap() {
-        TagNames.bootstrap();
-        PlatformDatagen.registerLast("lang", sink -> {
-            TagNames.addNames();
-            TextChecks.checkAll(ZH, EN, COMMON_NAMES, CHEMICAL_NAMES);
-            sink.json(PlatformDatagen.Kind.LANG, FoodIndustrial.MOD_ID, "zh_cn", toJson(ZH));
-            sink.json(PlatformDatagen.Kind.LANG, FoodIndustrial.MOD_ID, "en_us", toJson(EN));
-        });
+    public static void generate(PlatformDatagen.Sink sink) {
+        TagNames.addNames();
+        TextChecks.checkAll(ZH, EN, COMMON_NAMES, CHEMICAL_NAMES);
+        sink.json(PlatformDatagen.Kind.LANG, ModInfo.MOD_ID, "zh_cn", toJson(ZH));
+        sink.json(PlatformDatagen.Kind.LANG, ModInfo.MOD_ID, "en_us", toJson(EN));
     }
 
     private static JsonObject toJson(Map<String, String> entries) {

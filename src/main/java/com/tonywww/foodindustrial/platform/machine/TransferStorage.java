@@ -8,7 +8,7 @@ import com.tonywww.foodindustrial.core.storage.FluidTanks;
 import com.tonywww.foodindustrial.core.storage.FluidTransfer;
 import com.tonywww.foodindustrial.core.storage.ItemSlots;
 import com.tonywww.foodindustrial.core.storage.ItemTransfer;
-import com.tonywww.foodindustrial.platform.PlatformFluids;
+import com.tonywww.foodindustrial.platform.fluid.PlatformFluids;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.TransferPreconditions;

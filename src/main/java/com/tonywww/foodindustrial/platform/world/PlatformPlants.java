@@ -1,6 +1,6 @@
 package com.tonywww.foodindustrial.platform.world;
 
-import com.tonywww.foodindustrial.FoodIndustrial;
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.platform.PlatformIdentifier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -81,7 +81,7 @@ public final class PlatformPlants {
             }
         };
         //?} else {
-        /*TreeGrower grower = new TreeGrower(FoodIndustrial.MOD_ID + ":" + treeFeature, Optional.empty(), Optional.of(key), Optional.empty());
+        /*TreeGrower grower = new TreeGrower(ModInfo.MOD_ID + ":" + treeFeature, Optional.empty(), Optional.of(key), Optional.empty());
         *///?}
         if (sand) {
             return properties -> new SaplingBlock(grower, properties) {
@@ -122,10 +122,5 @@ public final class PlatformPlants {
     /** A log or wood block that an axe strips into {@code stripped}. */
     public static Function<BlockBehaviour.Properties, Block> strippableLog(Supplier<? extends Block> stripped) {
         return properties -> new StrippableLogBlock(properties, stripped);
-    }
-
-    /** Whether {@code block} is one of the mod's strippable logs. */
-    public static boolean isStrippableLog(Block block) {
-        return block instanceof StrippableLogBlock;
     }
 }

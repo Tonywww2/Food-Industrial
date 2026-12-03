@@ -1,9 +1,10 @@
 package com.tonywww.foodindustrial.core.purity;
 
 import com.google.gson.JsonObject;
-import com.tonywww.foodindustrial.FoodIndustrial;
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.platform.datagen.PlatformDatagen;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -41,7 +42,7 @@ public final class BundledPurityRules {
      * run's tags do not list the entry ({@code fluid}: a fluid entry; I25, 2026-11-11).
      */
     public static void knownEntry(String entry, boolean fluid, String material) {
-        KNOWN.computeIfAbsent((fluid ? "fluid " : "item ") + entry, key -> new java.util.ArrayList<>()).add(material);
+        KNOWN.computeIfAbsent((fluid ? "fluid " : "item ") + entry, key -> new ArrayList<>()).add(material);
     }
 
     /**
@@ -52,14 +53,15 @@ public final class BundledPurityRules {
         entryMaterials = resolver;
     }
 
-    static void bootstrap() {
-        PlatformDatagen.register("purity rules", sink -> RULES.forEach((name, rule) -> {
+    /** The generator {@code purity rules}: checks and writes every rule file. */
+    public static void generate(PlatformDatagen.Sink sink) {
+        RULES.forEach((name, rule) -> {
             JsonObject json = rule.get();
-            PurityRules.checkBundled(PurityRules.parse(FoodIndustrial.MOD_ID + ":" + name, json), (entry, fluid) -> {
+            PurityRules.checkBundled(PurityRules.parse(ModInfo.MOD_ID + ":" + name, json), (entry, fluid) -> {
                 List<String> found = entryMaterials.apply(entry, fluid);
                 return found.isEmpty() ? KNOWN.getOrDefault((fluid ? "fluid " : "item ") + entry, List.of()) : found;
             });
-            sink.json(PlatformDatagen.Kind.DATA, FoodIndustrial.MOD_ID, "foodindustrial/purity_rules/" + name, json);
-        }));
+            sink.json(PlatformDatagen.Kind.DATA, ModInfo.MOD_ID, "foodindustrial/purity_rules/" + name, json);
+        });
     }
 }

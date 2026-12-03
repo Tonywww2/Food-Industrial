@@ -8,7 +8,7 @@
 | 依赖 | I09、I10、I08 |
 | 原文档 | [additives/06 §T1 作坊](../additives/06-machines.md)、[machines/03 §3](../machines/03-io-layout.md)、[machines/01 §4.3](../machines/01-recipe-types.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `machine.workshop`、`machine.definition`、`machine.entity`、`machine.processing`、`platform.machine` |
+| 代码位置 | `content.machine.workshop`、`core.machine.definition`、`core.machine.entity`、`core.machine.processing`、`platform.machine`；2026-12-02 重做后的包名 |
 
 ## 目标
 

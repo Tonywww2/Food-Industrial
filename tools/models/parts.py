@@ -1,9 +1,11 @@
 """Small parts of the machine shapes (screws, taps, handwheels, gauges), built from cubes: each part face gets its
 own rectangle in the machine's parts texture (<id>_parts.png, 32 × 32, one pixel per unit), drawn by
-tools/textures/draw/part_faces.py.
+tools/art/draw/part_faces.py.
 """
 import numpy as np
 from PIL import Image
+
+from lib import png
 
 PX = 1  # texture pixels per model unit, on every face: Minecraft's 16x standard (style guide: one density)
 SIZE = 32  # the parts texture; a rectangle of n pixels spans n * 16 / SIZE UV units
@@ -37,4 +39,4 @@ class Atlas:
         return rect
 
     def save(self, path):
-        Image.fromarray(self.img, 'RGBA').save(path)
+        png.save(Image.fromarray(self.img, 'RGBA'), path)

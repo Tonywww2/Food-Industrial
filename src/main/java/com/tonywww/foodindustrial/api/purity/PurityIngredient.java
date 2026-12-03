@@ -3,7 +3,7 @@ package com.tonywww.foodindustrial.api.purity;
 import com.mojang.datafixers.util.Either;
 import com.tonywww.foodindustrial.core.purity.Purity;
 import com.tonywww.foodindustrial.core.purity.PurityThreshold;
-import com.tonywww.foodindustrial.platform.recipe.PlatformIngredients;
+import com.tonywww.foodindustrial.platform.purity.PlatformIngredients;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.Nullable;
 

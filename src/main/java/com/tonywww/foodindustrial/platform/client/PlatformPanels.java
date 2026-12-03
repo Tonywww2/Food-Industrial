@@ -26,7 +26,7 @@ import java.util.function.Supplier;
 //? if forge {
 import net.minecraftforge.client.event.EntityRenderersEvent;
 //?} else {
-/*import com.tonywww.foodindustrial.platform.machine.PlatformBlockEntity;
+/*import com.tonywww.foodindustrial.platform.item.RenderBounds;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 *///?}
 //? if <26.1 {
@@ -343,7 +343,7 @@ public final class PlatformPanels {
         //? if neoforge {
         /*@Override
         public net.minecraft.world.phys.AABB getRenderBoundingBox(T blockEntity) {
-            return blockEntity instanceof PlatformBlockEntity own ? own.renderBounds() : BlockEntityRenderer.super.getRenderBoundingBox(blockEntity);
+            return blockEntity instanceof RenderBounds own ? own.renderBounds() : BlockEntityRenderer.super.getRenderBoundingBox(blockEntity);
         }
         *///?}
 
@@ -422,7 +422,7 @@ public final class PlatformPanels {
 
         @Override
         public net.minecraft.world.phys.AABB getRenderBoundingBox(T blockEntity) {
-            return blockEntity instanceof PlatformBlockEntity own ? own.renderBounds() : BlockEntityRenderer.super.getRenderBoundingBox(blockEntity);
+            return blockEntity instanceof RenderBounds own ? own.renderBounds() : BlockEntityRenderer.super.getRenderBoundingBox(blockEntity);
         }
 
         @Override

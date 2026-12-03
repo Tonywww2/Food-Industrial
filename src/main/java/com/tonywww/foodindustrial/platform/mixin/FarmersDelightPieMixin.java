@@ -1,6 +1,6 @@
 package com.tonywww.foodindustrial.platform.mixin;
 
-import com.tonywww.foodindustrial.platform.PlatformPlayerEvents;
+import com.tonywww.foodindustrial.platform.player.PlatformPlayerEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;

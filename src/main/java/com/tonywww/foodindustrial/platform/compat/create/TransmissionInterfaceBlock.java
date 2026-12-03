@@ -3,8 +3,8 @@ package com.tonywww.foodindustrial.platform.compat.create;
 
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
-import com.tonywww.foodindustrial.machine.block.MachineBlock;
-import com.tonywww.foodindustrial.machine.definition.PowerKind;
+import com.tonywww.foodindustrial.core.machine.block.MachineBlock;
+import com.tonywww.foodindustrial.core.machine.definition.PowerKind;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;

@@ -14,6 +14,7 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.items.IItemHandler;
+import java.util.Arrays;
 //?} else {
 /*import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.capabilities.BlockCapability;
@@ -71,7 +72,7 @@ public final class PlatformNeighborCache {
 
     //? if forge {
     void onNeighborChanged() {
-        java.util.Arrays.fill(wrappers, null);
+        Arrays.fill(wrappers, null);
     }
 
     @Nullable

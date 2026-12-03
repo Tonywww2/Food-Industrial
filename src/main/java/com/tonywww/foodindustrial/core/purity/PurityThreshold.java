@@ -7,7 +7,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.Encoder;
-import com.tonywww.foodindustrial.FoodIndustrial;
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.api.purity.PurityGrade;
 import org.jetbrains.annotations.Nullable;
 
@@ -106,6 +106,6 @@ public record PurityThreshold(@Nullable PurityGrade grade, double percent, @Null
     /** Material ids may omit the mod namespace. */
     private static String normalize(String material) {
         String trimmed = material.trim();
-        return trimmed.indexOf(':') >= 0 ? trimmed : FoodIndustrial.MOD_ID + ":" + trimmed;
+        return trimmed.indexOf(':') >= 0 ? trimmed : ModInfo.MOD_ID + ":" + trimmed;
     }
 }

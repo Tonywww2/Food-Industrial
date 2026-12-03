@@ -7,10 +7,11 @@
 1. **一份计划对应一个子系统或一批内容。** 编号从 I01 起递增，不复用；文件名为 `I<NN>-<英文短名>.md`。
 2. **表头是唯一的状态来源。** 状态（未开始 / 进行中 / 已完成 / 搁置 / 阻塞）、阶段、依赖、原文档都写在每份计划开头的表里；本页的索引、对照表、依赖图由 `plan.py index` 从表头生成，不手改。
 3. **引用原文档写成 `[文件 §节](相对路径)`**，节号或节标题与原文档一致，例如 [additives/10 §2.1](../additives/10-purity-jei-ae2.md)。
-4. **验收至少包含三节点编译与 platform 自检**（[CONVENTIONS §7](../../CONVENTIONS.md)）。
+4. **验收至少包含三节点编译与架构测试**（[CONVENTIONS §7](../../CONVENTIONS.md)，2026-12-02 起架构测试包含原来的 platform 自检）。
 5. **任务完成就勾选**；整份计划验收通过后把状态改为“已完成”，再运行 `plan.py index`。
 6. **不确定的内容不臆测**：执行计划时遇到不确定的问题，按 [CONVENTIONS §8](../../CONVENTIONS.md) 先求证或向用户提问，结论写回原文档，再更新计划；等待期间把受影响的任务标为“待确认”。
 7. **开发中无法完整验证的项**经用户同意后移入[最终验收测试](../final-acceptance.md)，项目完成后先由 Claude 测、再由玩家测；计划里写明已移入。
+8. **表头的“代码位置”写现在的包名与路径。** 2026-12-02 架构重做后，各计划的这一行由 `tools/restructure/code_locations.py` 按 `tools/restructure/renames.tsv` 改写，改过的行以“2026-12-02 重做后的包名”结尾；正文保留当时的包名，旧名 → 新名查同一张表。改动表头后运行 `code_locations.py --check`，表头里的名字都要存在。
 
 ## 阶段与里程碑
 
@@ -157,7 +158,7 @@
 | [docs/tag-names.md](../tag-names.md) | [I54](I54-food-integrations.md) |
 | [docs/text-standard.md](../text-standard.md) | [I01](I01-platform-api.md)、[I02](I02-purity-core.md)、[I04](I04-text-and-lang.md)、[I05](I05-materials-registry.md)、[I08](I08-recipe-framework.md)、[I14](I14-machines-t1.md)、[I15](I15-machines-t2.md)、[I16](I16-machines-t3.md)、[I22](I22-jei.md)、[I23](I23-patchouli.md)、[I28](I28-purity-model-v2.md)、[I31](I31-content-batch-5.md)、[I34](I34-nutrition-data.md)、[I35](I35-metabolism.md)、[I38](I38-food-recipe-types.md)、[I39](I39-food-quality.md)、[I40](I40-molds-and-containers.md)、[I43](I43-seawater-pumps.md)、[I44](I44-ingredient-sources.md)、[I46](I46-vitamins-and-minerals.md)、[I54](I54-food-integrations.md) |
 | [docs/texture-requirements.md](../texture-requirements.md) | [I37](I37-immersive-display.md)、[I40](I40-molds-and-containers.md)、[I41](I41-food-machines-t1.md)、[I42](I42-food-machines-t2.md)、[I43](I43-seawater-pumps.md)、[I44](I44-ingredient-sources.md)、[I55](I55-own-sources.md) |
-| [tools/foods/nutrition/README.md](../../tools/foods/nutrition/README.md) | [I45](I45-food-nutrition-generation.md) |
+| [tools/export/nutrition/README.md](../../tools/export/nutrition/README.md) | [I45](I45-food-nutrition-generation.md) |
 <!-- doc-map:end -->
 
 ## 依赖图

@@ -7,7 +7,7 @@
 | 依赖 | I05 |
 | 原文档 | [additives/08 §C](../additives/08-raw-materials.md)、[additives/07 §世界交互](../additives/07-manual-crafting.md)、[additives/11 §待定问题 14](../additives/11-roadmap.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `world`、`platform.world`、`platform`（配置、世界生成开关、事件）、`platform.datagen`、`tools/world` |
+| 代码位置 | `content.world`、`platform`（配置、世界生成开关、事件）、`platform.fluid`、`platform.recipe`、`platform.world`、`platform.datagen`、`tools/export`、`tools/models`、`tools/reports`；2026-12-02 重做后的包名 |
 
 ## 目标
 

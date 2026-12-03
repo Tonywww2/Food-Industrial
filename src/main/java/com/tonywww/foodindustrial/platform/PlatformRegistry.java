@@ -1,7 +1,10 @@
 package com.tonywww.foodindustrial.platform;
 
-import com.tonywww.foodindustrial.FoodIndustrial;
+import com.tonywww.foodindustrial.core.ModInfo;
+import com.tonywww.foodindustrial.platform.item.PlatformBlockItem;
 import net.minecraft.core.Registry;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.network.chat.Component;
@@ -9,11 +12,14 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 //? if forge {
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistry;
+import net.minecraftforge.registries.RegistryManager;
 //?} else {
 /*import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -24,8 +30,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.TreeMap;
+import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -35,7 +46,7 @@ import java.util.function.Supplier;
  * ({@code RegistryObject} on Forge, {@code DeferredHolder} on NeoForge).
  * <p>
  * Call these from static initializers of business holder classes (for example {@code ModItems}) and
- * trigger those classes from {@link FoodIndustrial#init()} with an explicit {@code bootstrap()} call,
+ * trigger those classes from {@code FoodIndustrial.init()} with an explicit {@code bootstrap()} call,
  * so all entries are queued during mod construction.
  */
 public final class PlatformRegistry {
@@ -75,7 +86,7 @@ public final class PlatformRegistry {
 
     /** Block item of a custom class, for example a {@link PlatformBlockItem} with tooltips. */
     public static <I extends BlockItem> Supplier<I> blockItem(String name, Supplier<? extends Block> block,
-                                                            java.util.function.BiFunction<Block, Item.Properties, I> factory, Item.Properties properties) {
+                                                            BiFunction<Block, Item.Properties, I> factory, Item.Properties properties) {
         return item(name, props -> factory.apply(block.get(), blockItemProperties(props)), properties);
     }
 
@@ -164,7 +175,7 @@ public final class PlatformRegistry {
     @SuppressWarnings("unchecked")
     private static <T> DeferredRegister<T> registerFor(ResourceKey<? extends Registry<T>> registry) {
         return (DeferredRegister<T>) REGISTERS.computeIfAbsent(registry, key -> {
-            DeferredRegister<T> created = DeferredRegister.create(registry, FoodIndustrial.MOD_ID);
+            DeferredRegister<T> created = DeferredRegister.create(registry, ModInfo.MOD_ID);
             if (modBus != null) {
                 created.register(modBus);
             }
@@ -172,7 +183,95 @@ public final class PlatformRegistry {
         });
     }
 
-    /** Called by {@link ModEntrypoint} after {@link FoodIndustrial#init()}. */
+    /**
+     * The IDs of this mod's entries, for each registry that has any: registry ID to entry IDs in the registry's own
+     * iteration order (the order the game, creative search and JEI walk it), registries sorted by ID. Covers every
+     * built-in registry, and on Forge also the Forge registries that have no vanilla counterpart (fluid types).
+     * Meant for data generation, after registration has finished.
+     */
+    public static Map<String, List<String>> registeredIds() {
+        Map<String, List<String>> result = new TreeMap<>();
+        for (Registry<?> registry : BuiltInRegistries.REGISTRY) {
+            collectVanilla(registry, result);
+        }
+        //? if forge {
+        for (ResourceKey<?> key : REGISTERS.keySet()) {
+            ForgeRegistry<Object> forge = RegistryManager.ACTIVE.getRegistry(key.location());
+            if (forge != null && !result.containsKey(registryId(key))) {
+                collect(registryId(key), forge, result, forge::getKey);
+            }
+        }
+        //?}
+        return result;
+    }
+
+    private static <T> void collectVanilla(Registry<T> registry, Map<String, List<String>> result) {
+        collect(registryId(registry.key()), registry, result, registry::getKey);
+    }
+
+    private static <T> void collect(String registryId, Iterable<T> entries, Map<String, List<String>> result, Function<T, Object> key) {
+        List<String> ids = new ArrayList<>();
+        for (T entry : entries) {
+            String id = String.valueOf(key.apply(entry));
+            if (id.startsWith(ModInfo.MOD_ID + ":")) {
+                ids.add(id);
+            }
+        }
+        if (!ids.isEmpty()) {
+            result.put(registryId, ids);
+        }
+    }
+
+    private static String registryId(ResourceKey<?> registry) {
+        //? if >=26.1 {
+        /*return registry.identifier().toString();
+        *///?} else {
+        return registry.location().toString();
+        //?}
+    }
+
+    /**
+     * The contents of this mod's creative tabs in display order, built the way the game builds them (vanilla
+     * features, no operator items, the built-in registries): tab ID to one line per stack, the item ID followed
+     * by the stack's data when it has any. Meant for data generation, after registration has finished.
+     * <p>
+     * Empty on 26.1: there an item's components are bound only when a world's registries load
+     * ({@code DataComponentInitializers}, applied by the server resources and the client's registry sync), so a data
+     * run cannot create item stacks.
+     */
+    public static Optional<Map<String, List<String>>> creativeTabContents() {
+        //? if >=26.1 {
+        /*return Optional.empty();
+        *///?} else {
+        CreativeModeTab.ItemDisplayParameters parameters = new CreativeModeTab.ItemDisplayParameters(FeatureFlags.DEFAULT_FLAGS, false,
+            RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY));
+        Map<String, List<String>> result = new LinkedHashMap<>();
+        for (CreativeModeTab tab : BuiltInRegistries.CREATIVE_MODE_TAB) {
+            String id = String.valueOf(BuiltInRegistries.CREATIVE_MODE_TAB.getKey(tab));
+            if (!id.startsWith(ModInfo.MOD_ID + ":")) {
+                continue;
+            }
+            tab.buildContents(parameters);
+            List<String> stacks = new ArrayList<>();
+            for (ItemStack stack : tab.getDisplayItems()) {
+                stacks.add(describe(stack));
+            }
+            result.put(id, stacks);
+        }
+        return Optional.of(result);
+        //?}
+    }
+
+    private static String describe(ItemStack stack) {
+        String id = String.valueOf(BuiltInRegistries.ITEM.getKey(stack.getItem())) + (stack.getCount() == 1 ? "" : " x" + stack.getCount());
+        //? if >=1.21 {
+        /*return stack.getComponentsPatch().isEmpty() ? id : id + " " + stack.getComponentsPatch();
+        *///?} else {
+        return stack.getTag() == null ? id : id + " " + stack.getTag();
+        //?}
+    }
+
+    /** Called by {@link ModEntrypoint} after {@code FoodIndustrial.init()}. */
     static void bind(IEventBus bus) {
         modBus = bus;
         REGISTERS.values().forEach(register -> register.register(bus));

@@ -8,7 +8,7 @@
 | 依赖 | I14、I29 |
 | 原文档 | [additives/06 §T2 机械化](../additives/06-machines.md)、[machines/03 §3](../machines/03-io-layout.md)、[machines/01 §1.2、§4](../machines/01-recipe-types.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `machine.mechanical`、`machine.definition`、`machine.entity`、`machine.processing`、`platform.machine` |
+| 代码位置 | `content.machine.mechanical`、`core.machine.definition`、`core.machine.entity`、`core.machine.processing`、`platform.machine`；2026-12-02 重做后的包名 |
 
 ## 目标
 

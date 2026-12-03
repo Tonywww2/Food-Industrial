@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """One node script that builds several shapes in a row (one MCP session).
 
-  python3 tools/models/combine.py <id>... [--synced]   the specs inside the script
-  python3 tools/models/combine.py <id>... --files      the specs written to tools/models/specs/<id>.json, which the
+  python tools/fi.py models combine <id>... [--synced]   the specs inside the script
+  python tools/fi.py models combine <id>... --files      the specs written to tools/models/specs/<id>.json, which the
                                                        script reads from the device's synced copy (a short script
                                                        to paste however many machines it builds)
 
@@ -12,9 +12,9 @@ import json
 import pathlib
 import sys
 
+from . import blockbench
+
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import blockbench  # noqa: E402
 
 files = '--files' in sys.argv
 synced = files or '--synced' in sys.argv

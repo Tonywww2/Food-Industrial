@@ -5,7 +5,7 @@
 - 制作方式在配方设计阶段再定：多数家常成品允许在农夫乐事的厨锅、砧板、煎锅中制作；工业化成品（罐头、方便面、饮料、膨化食品等）用本模组机器。成品配方的总体设计（加工方式、品质、数值算法、代谢系统、分批计划）见 [../foods/01](../foods/01-overview.md)（2026-11-12，11 问题 45）。
 - 原料按 08 的标签约定引用，他模组作物（潘马斯等）只走标签。
 - 建议 ID 统一 `foodindustrial:<id>`，小写下划线；每种成品同时加入标签 `foodindustrial:foods/<id>`，被其他成品或农夫乐事配方引用时一律用标签。
-- 实现（I21，2026-11-11，待审）：本表是成品主表，`tools/foods/export_foods.py` 导出为 `src/main/resources/foodindustrial/foods.json`，注册时读取；新增成品只改表。除标签 `foods/<id>` 外，每种成品还进所属大类的标签 `foodindustrial:food_categories/<大类>`（`dairy`、`fats_oils`、`frozen_desserts`、`fruits_vegetables`、`cocoa_confectionery`、`cereals`、`bakery`、`meat`、`aquatic`、`eggs`、`sweeteners`、`condiments`、`special_dietary`、`beverages`、`alcoholic`、`other`，依次对应 01–16）。成品暂不能食用（不设饱食度），食物属性随成品效果一起设计；I12 已有的苹果干、浆果干保留原值。“英文名”由实现方拟定，待审。
+- 实现（I21，2026-11-11，待审）：本表是成品主表，`tools/export/foods.py` 导出为 `src/main/resources-tools/foodindustrial/foods.json`，注册时读取；新增成品只改表。除标签 `foods/<id>` 外，每种成品还进所属大类的标签 `foodindustrial:food_categories/<大类>`（`dairy`、`fats_oils`、`frozen_desserts`、`fruits_vegetables`、`cocoa_confectionery`、`cereals`、`bakery`、`meat`、`aquatic`、`eggs`、`sweeteners`、`condiments`、`special_dietary`、`beverages`、`alcoholic`、`other`，依次对应 01–16）。成品暂不能食用（不设饱食度），食物属性随成品效果一起设计；I12 已有的苹果干、浆果干保留原值。“英文名”由实现方拟定，待审。
 - 食物属性（2026-11-19 起，I45）：占位值已由每份营养算出的饱食度与饱和度取代，能否食用以 foods/13–22 卡片的“食用”一栏为准（婴儿米粉、蛋白粉、代餐粉能吃，调味茶包不直接食用）；下面的占位规定只作历史记录。
 - 占位食物属性（2026-11-12 定，11 问题 43、44）：成品效果设计之前先给占位值，便于试玩，效果设计时整批替换。
   - **不能食用**：第 02（脂肪、油和乳化脂肪制品）、11（甜味料）、12（调味品）三个大类；配料类成品自发粉、蛋清粉、鱼露、虾酱、肠衣、干酵母；要烧过才能吃的生面与生坯挂面、米粉、河粉、粉丝、粉条、珍珠粉圆、速冻饺子、速冻汤圆，以及碱水面、鸡蛋面（2026-11-17 补，11 问题 63，见 foods/13）；要冲调的婴儿米粉、蛋白粉、代餐粉。

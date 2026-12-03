@@ -7,7 +7,7 @@
 | 依赖 | I34、I01、I04 |
 | 原文档 | [foods/02](../foods/02-metabolism.md)、[foods/03 §3.1](../foods/03-nutrition-data.md)、[foods/01 §9](../foods/01-overview.md)、[text-standard §3.3](../text-standard.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `food.metabolism`（新包）、`platform`（玩家数据、属性、事件、客户端钩子）、`platform/mixin`、`platform/compat/apothic_attributes`、`devtest` |
+| 代码位置 | `content.food.metabolism`、`platform`（玩家数据、属性、事件、客户端钩子）、`platform/mixin`、`platform/compat/apothic_attributes`、`dev`；2026-12-02 重做后的包名 |
 
 ## 目标
 

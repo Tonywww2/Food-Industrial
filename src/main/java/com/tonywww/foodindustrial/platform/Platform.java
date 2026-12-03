@@ -1,5 +1,6 @@
 package com.tonywww.foodindustrial.platform;
 
+import com.tonywww.foodindustrial.platform.client.ClientHooks;
 //? if forge {
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -63,17 +64,17 @@ public final class Platform {
 
     /** Whether Shift is held on the client; always {@code false} on a dedicated server. */
     public static boolean isShiftDown() {
-        return isPhysicalClient() && com.tonywww.foodindustrial.platform.client.ClientHooks.isShiftDown();
+        return isPhysicalClient() && ClientHooks.isShiftDown();
     }
 
     /** Whether Alt is held on the client; always {@code false} on a dedicated server. */
     public static boolean isAltDown() {
-        return isPhysicalClient() && com.tonywww.foodindustrial.platform.client.ClientHooks.isAltDown();
+        return isPhysicalClient() && ClientHooks.isAltDown();
     }
 
     /** Whether Ctrl (Cmd on macOS) is held on the client; always {@code false} on a dedicated server. */
     public static boolean isControlDown() {
-        return isPhysicalClient() && com.tonywww.foodindustrial.platform.client.ClientHooks.isControlDown();
+        return isPhysicalClient() && ClientHooks.isControlDown();
     }
 
     /** {@code true} when running from a development environment (runClient / runServer). */

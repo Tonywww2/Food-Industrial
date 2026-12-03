@@ -1,6 +1,6 @@
 package com.tonywww.foodindustrial.core.purity;
 
-import com.tonywww.foodindustrial.platform.PlatformTags;
+import com.tonywww.foodindustrial.platform.data.PlatformTags;
 import net.minecraft.world.item.ItemStack;
 
 /**

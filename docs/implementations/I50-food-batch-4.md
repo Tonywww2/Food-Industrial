@@ -7,7 +7,7 @@
 | 依赖 | I49 |
 | 原文档 | [foods/15](../foods/15-batch4-dairy.md)、[foods/16](../foods/16-batch4-frozen-eggs.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `content.food4`（数据生成）、`food` |
+| 代码位置 | `content.recipes.food`（数据生成）、`content.food`；2026-12-02 重做后的包名 |
 
 ## 目标
 

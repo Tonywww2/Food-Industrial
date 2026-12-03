@@ -7,7 +7,7 @@
 | 依赖 | I09、I16 |
 | 原文档 | [machines/02 §6](../machines/02-architecture.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `debug`、测试世界 |
+| 代码位置 | `core.machine.MachinePerf`、`dev`、测试世界；2026-12-02 重做后的包名 |
 
 ## 目标
 

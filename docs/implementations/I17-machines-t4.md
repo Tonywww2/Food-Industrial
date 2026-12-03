@@ -8,7 +8,7 @@
 | 依赖 | I16 |
 | 原文档 | [additives/06 §T4 生物 / 精细](../additives/06-machines.md)、[machines/03 §3](../machines/03-io-layout.md)、[additives/15 §机器](../additives/15-batch-4.md)、[additives/08 §C 菌种与酶](../additives/08-raw-materials.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `machine.bio`、`gui`、`recipe` |
+| 代码位置 | `content.machine.bio`、`core.gui`、`core.recipe`、`core.recipe.gen`；2026-12-02 重做后的包名 |
 
 ## 目标
 

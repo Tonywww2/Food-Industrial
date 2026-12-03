@@ -24,6 +24,7 @@
 4. **业务代码（`platform` 以外的一切）只调用 `platform` 暴露的稳定 API 或辅助函数。** 需要的封装还不存在时，先在 `platform` 里新增一个**语义化**方法（按“做什么”命名，而不是按某个版本的 API 命名），三个节点都实现后，再在业务代码里调用它。
 5. 业务代码不要写出版本相关的类型名。ID 用 `var` 接住 `PlatformIdentifier.id(...)` 的结果，或者用 `PlatformIdentifier.key(...)` 得到与版本无关的 `ResourceKey`；注册得到的对象一律用 `Supplier<T>` 持有。
 6. 需要覆写签名随版本变化的方法（物品 tooltip、`use`、BlockEntity 存取、GeoEntity 等）时，在 `platform` 中提供基类（如 `PlatformItem`），由它覆写版本相关签名并转发给一个稳定的 protected 业务方法；业务类继承这个基类。
+7. **`platform` 的子包与它服务的包同名**（2026-12-02）：一个业务模块的版本适配放在 `platform` 下同名的子包（`core.machine` ↔ `platform.machine`，`core.recipe` ↔ `platform.recipe`，`content.world` ↔ `platform.world`，联动 `compat` ↔ `platform.compat`），两半算一个模块，层跟业务那一半走（第 12 节）。没有同名业务包的部分是各层都能用的地基：根目录（入口、注册、事件、配置、标识、命令）与 `item`、`fluid`、`player`、`data`、`network`、`datagen`、`client`、`mixin`。新的适配放进同名子包或地基的子包，不在根目录平铺。
 
 ### 2.1 例外与归属
 
@@ -31,10 +32,13 @@
 |---|---|---|
 | `@Mod` 入口 | `platform/ModEntrypoint` | 只做接线：绑定事件、调用 `FoodIndustrial.init()`、挂注册表 |
 | Mixin 类 | `platform/mixin`（`foodindustrial.mixins.json` 的 `package`） | Mixin 直接面对原版内部实现，允许使用 `//?`；保持很薄，逻辑委托给业务代码 |
-| 可选模组联动（JEI、Patchouli、农夫乐事、Thermal、PneumaticCraft 等） | `platform/compat/<模组>` | 各版本 API 往往完全不同；某节点没有该依赖时，用整文件 `//? if` 守卫排除，调用前先 `Platform.isModLoaded(...)` |
+| 可选模组联动（JEI、Jade、Patchouli、机械动力、Apothic Attributes，他模组机器 `external`） | `platform/compat/<模组>`；与版本无关的另一半在业务包 `compat/`（他模组机器的配方 `compat/external`，手册内容 `compat/guide`） | 各版本 API 往往完全不同；某节点没有该依赖时，用整文件 `//? if` 守卫排除，调用前先 `Platform.isModLoaded(...)` |
 | 加载器 / 版本专属的数据生成适配 | `platform/datagen` | 数据生成的业务内容（配方、战利品的“是什么”）放业务包，通过 platform 适配器输出 |
+| 数据生成的业务内容 | 所在模块的 `data` 子包（如 `content/machine/workshop/data`） | 公用写法用 `core/datagen` 的 `Models`、`Loot`、`Crafting`、`Tags`、`Features`、`Json`。生成器经 `core/datagen/Generators` 登记在所在层目录的 `generators()` 表里（`core.Core`、`content.Content`、`compat.Compat`），表里的次序就是数据生成的次序，改动后数据生成必须零差异。运行代码不引用 `data` 包（架构测试 R5） |
 
 ## 3. 现有 platform API
+
+类名前没有子包的在 `platform` 根目录，其余写出子包（第 2 节第 7 条）。
 
 | 类 | 用途 |
 |---|---|
@@ -43,35 +47,37 @@
 | `PlatformIdentifier` | `id(path)`、`id(ns, path)`、`vanilla(path)`、`parse(str)`、`key(registry, path)` |
 | `PlatformRegistry` | `register(registryKey, name, supplier)`、`item(...)`、`block(...)`、`blockItem(...)`、`placingItem(...)`（自有名称、放置方块的物品，如作物）、`doubleHighBlockItem(...)`（门）；1.21.2+ 自动设置物品/方块 ID 和方块物品描述前缀 |
 | `PlatformEvents` | `onCommonSetup(Runnable)`、`onClientSetup(Runnable)`（主线程执行）、`onAxeStrip(...)` 等游戏事件 |
-| `PlatformConfig` | `commonBoolean(section, name, comment, default)`：在 `FoodIndustrial.init()` 中声明 `config/foodindustrial-common.toml` 的选项；`commonChoice(...)` 取一个允许值，`commonStringList(section, name, comment, default, allowed)` 取允许值组成的列表、可为空（I46）；`clientBoolean(...)`、`clientInt(section, name, comment, default, min, max)` 声明只在客户端读取的 `config/foodindustrial-client.toml` 的选项（I37） |
-| `PlatformWorldgen` | 放置过滤器 `foodindustrial:enabled` 的开关（`setSwitches`）；开发用的放置与统计 |
+| `PlatformConfig` | `commonBoolean(section, name, comment, default)`：在模组构造期间（各模块的 `bootstrap()`）声明 `config/foodindustrial-common.toml` 的选项；`commonChoice(...)` 取一个允许值，`commonStringList(section, name, comment, default, allowed)` 取允许值组成的列表、可为空（I46）；`clientBoolean(...)`、`clientInt(section, name, comment, default, min, max)` 声明只在客户端读取的 `config/foodindustrial-client.toml` 的选项（I37） |
+| `platform.world.PlatformWorldgen` | 放置过滤器 `foodindustrial:enabled` 的开关（`setSwitches`）；开发用的放置与统计 |
 | `platform.world` | `PlatformPlants`（作物、野生植株、果丛、海草类、树苗、树叶、可去皮原木）、`PlatformWood`（木制方块与可燃性） |
 
 | `platform.machine` | `PlatformBlockEntity`（存取、同步、ticker、`onLoaded` / `onRemoved` / 邻居更新钩子；`renderReach()` 让渲染器能画到方块外多少格，I37）、`PlatformEntityBlock`、`PlatformMemberBlock`（无方块实体的成员方块的放置 / 移除钩子）、`PlatformMachineCapabilities`、`PlatformNeighborCache` |
-| `platform.recipe` | `PlatformRecipes`（业务 `MapCodec` 注册配方类型，`loaded`、`jsonOps`）、`PlatformIngredients`（纯度原料、原料编解码） |
-| `PlatformFuel` | 原版熔炉燃烧时间、燃烧后剩下的容器 |
+| `platform.recipe` | `PlatformRecipes`（业务 `MapCodec` 注册配方类型，`loaded`、`jsonOps`） |
+| `platform.purity` | `PlatformIngredients`（纯度原料、原料编解码） |
+| `platform.item.PlatformFuel` | 原版熔炉燃烧时间、燃烧后剩下的容器 |
 | `PlatformCommands` | 命令的物品参数（`itemArgument`、`item`）与 2 级权限（`gameMasters`）；带 `CommandBuildContext` 的注册用 `PlatformEvents.onRegisterCommands(CommandRegistrar)`（I34） |
-| `PlatformPlayerData`、`PlatformPlayerEvents`、`PlatformAttributes` | 随玩家存档的数据；玩家生命周期、吃喝、睡眠、交互拦截等事件，受到的伤害按比例调整（`setDamageTakenScale`，I46）；按语义属性加减带 ID 的临时修正（I35） |
+| `platform.player` 的 `PlatformPlayerData`、`PlatformPlayerEvents`、`PlatformAttributes` | 随玩家存档的数据；玩家生命周期、吃喝、睡眠、交互拦截等事件，受到的伤害按比例调整（`setDamageTakenScale`，I46）；按语义属性加减带 ID 的临时修正（I35） |
 | `platform.client.PlatformHud` | 相机角度、全屏遮罩、生存背包右侧的面板与按钮、Apothic Attributes 面板中的修正图标（I35） |
 | `platform.client.PlatformPanels` | 浮在方块旁、朝向相机的平面面板：业务代码每帧往 `Panel` 里填矩形、物品图标、流体方块和文字，三个节点的绘制在这里；`register(type, texture, textureSize, viewDistance, provider)`，可见距离为 0 时不产生任何逐方块开销（I37） |
-| `platform.food.PlatformFoodData` | 成品的品质码与半成品键（1.20.1 NBT，1.21 起数据组件）；`scaleSaturation` 按品质系数改写 1.21 起物品上的食物组件（I38、I39） |
+| `platform.item.PlatformFoodData` | 成品的品质码与半成品键（1.20.1 NBT，1.21 起数据组件）；`scaleSaturation` 按品质系数改写 1.21 起物品上的食物组件（I38、I39） |
 | `platform.recipe.PlatformCrafting` | 业务写的无序合成（`Grid`：匹配、产物、留在格里的工具与副产）包成三个节点的原版合成配方（I38 的 `food_crafting`） |
-| `PlatformItem#saturationFactor` | 1.20.1 按物品数据给出饱和度系数（成品的品质档，I39）；1.21 起不用 |
-| `PlatformItem#craftingRemainderItem`、`PlatformRecipeConditions.whenTagNotEmpty` | 物品自定的合成剩余物（装罐装瓶成品还回容器，I40）；配方只在某物品标签非空时加载（I40 的马口铁罐、铝罐；I49 起加工配方与工作台配方也可用，业务写 `ContentRecipe.whenTag`） |
-| `PlatformFluids.bind` 的牛奶流体 | 打开加载器的牛奶流体（Forge、NeoForge 的 `enableMilkFluid`），牛奶桶成为装 1,000 mB 牛奶的流体容器（I49） |
-| `PlatformItems#setModelVariant` | 物品模型的变体：原版自定义模型数据（1.20.1、1.21.1 由物品模型的 `custom_model_data` 覆写读，26.1 由 `minecraft:custom_model_data` 区间分派读第一个浮点数）；香精按剂型换贴图（I48） |
-| `PlatformPackagedFluids` | 瓶装、罐装的液体成品作只出不进的物品流体容器：`register(item, fluid, amount, container)`，被抽走后变回容器，流体带物品的品质（I47）；本模组的桶装流体也带品质 |
+| `platform.item.PlatformItem#saturationFactor` | 1.20.1 按物品数据给出饱和度系数（成品的品质档，I39）；1.21 起不用 |
+| `platform.item.PlatformItem#craftingRemainderItem`、`platform.recipe.PlatformRecipeConditions.whenTagNotEmpty` | 物品自定的合成剩余物（装罐装瓶成品还回容器，I40）；配方只在某物品标签非空时加载（I40 的马口铁罐、铝罐；I49 起加工配方与工作台配方也可用，业务写 `ContentRecipe.whenTag`） |
+| `platform.fluid.PlatformFluids.bind` 的牛奶流体 | 打开加载器的牛奶流体（Forge、NeoForge 的 `enableMilkFluid`），牛奶桶成为装 1,000 mB 牛奶的流体容器（I49） |
+| `platform.item.PlatformItems#setModelVariant` | 物品模型的变体：原版自定义模型数据（1.20.1、1.21.1 由物品模型的 `custom_model_data` 覆写读，26.1 由 `minecraft:custom_model_data` 区间分派读第一个浮点数）；香精按剂型换贴图（I48） |
+| `platform.fluid.PlatformPackagedFluids` | 瓶装、罐装的液体成品作只出不进的物品流体容器：`register(item, fluid, amount, container)`，被抽走后变回容器，流体带物品的品质（I47）；本模组的桶装流体也带品质 |
 | `platform.world` 的 `HarvestPlantBlock`、`FruitLeavesBlock`、`WallNestBlock`、`PlantHarvest` | 按年龄（0–3）右键或剪刀采摘的果丛与草本、会开花结果的树叶、贴墙的巢；采摘规则由业务的 `PlantHarvest` 给出（I44） |
-| `platform.world.PlatformAnimals`、`platform.client.PlatformAnimalRenderers` | 借原版体型（豹猫、狐狸）的新生物：实体类型、属性、刷新规则、渲染器换贴图（I44） |
-| `PlatformLoot`、`PlatformTrades`、`PlatformEnchantments` | 往原版战利品表加奖池（业务给原版 JSON；1.20.1 按 JSON 子集构建）；村民出售（1.21 起为 `villager_trade` 数据，`generate` 写出）；“肢解”附魔的注册（1.20.1 代码、1.21 起数据）与等级查询（I44） |
-| `PlatformEvents.onLivingDrops`、`PlatformPlants.sapling(feature, sand)`、`PlatformDatagen.Kind.ENTITY_LOOT` | 生物死亡时的额外掉落；可种在沙上的树苗；生物战利品表的数据路径（I44） |
+| `platform.world.PlatformAnimals`、`platform.world.client.PlatformAnimalModels`、`platform.world.client.PlatformAnimalRenderers` | 模组新生物（灵猫、河狸、鸭）：行为与实体类型仍复用原版基类（`Ocelot`、`Fox`、`Chicken`），客户端采用独立定制的成体/幼体原版 `EntityModel` 与高版本 Jappa Box-UV 贴图（I44，2026-11-28 升级定制模型） |
+| `platform.data` 的 `PlatformLoot`、`PlatformTrades`、`PlatformEnchantments` | 往原版战利品表加奖池（业务给原版 JSON；1.20.1 按 JSON 子集构建）；村民出售（1.21 起为 `villager_trade` 数据，`generate` 写出）；“肢解”附魔的注册（1.20.1 代码、1.21 起数据）与等级查询（I44） |
+| `platform.item.PlatformCompost.generator()` | 堆肥概率的数据生成器：1.21 起节点从数据映射 `neoforge:compostables` 读概率，返回它的生成器；1.20.1 为空（通用初始化时填原版表）。由 `content.Content` 的生成器表登记 |
+| `PlatformEvents.onLivingDrops`、`platform.world.PlatformPlants.sapling(feature, sand)`、`platform.datagen.PlatformDatagen.Kind.ENTITY_LOOT` | 生物死亡时的额外掉落；可种在沙上的树苗；生物战利品表的数据路径（I44） |
 
-其余各类（`PlatformTags`、`PlatformFluids`、`PlatformDatagen` 等）见各实装计划的实现记录（I01–I09）。
+其余各类（`platform.data.PlatformTags`、`platform.fluid.PlatformFluids`、`platform.datagen.PlatformDatagen` 等）见各实装计划的实现记录（I01–I09）。
 
 业务注册的推荐写法：
 
 ```java
-// com.tonywww.foodindustrial.item.ModItems —— 业务包，不含 //? 与加载器 import
+// 业务包（如 content.food.tool）里的注册类，不含 //? 与加载器 import
 public final class ModItems {
     public static final Supplier<Item> CAN = PlatformRegistry.item("can", new Item.Properties());
 
@@ -80,7 +86,7 @@ public final class ModItems {
     }
 }
 
-// FoodIndustrial.init()
+// 所在模块的入口，例如 content.material.Materials.bootstrap()；层的目录 content.Content 再调各模块的入口
 ModItems.bootstrap();
 PlatformEvents.onCommonSetup(() -> LOGGER.info("common setup"));
 ```
@@ -120,9 +126,9 @@ public static ResourceLocation id(String path) { … }
 ## 5. 资源与元数据
 
 - `src/main/resources/META-INF/mods.toml` 只给 Forge 节点，`META-INF/neoforge.mods.toml` 只给 NeoForge 节点；构建脚本会排除另一个文件。两者和 `pack.mcmeta` 中的 `${...}` 由 `processResources` 按节点属性展开（`vers.loaderRange`、`vers.loaderDepRange`、`vers.minecraftRange`、`vers.packFormat`）。toml 中依赖表名必须写死 `[[dependencies.foodindustrial]]`。
-- 手写的、各版本通用的 assets 放 `src/main/resources`。
+- 手写的、各版本通用的资源放 `src/main/resources`（现在只有模组元数据与 mixin 配置）。Python 工具写的资源（数据表、贴图、方块状态与模型）在 `src/main/resources-tools`，不手改：改设计文档或脚本，再用 `python tools/fi.py` 重新生成（`tools/README.md`，2026-12-02）。两个目录都是主源码集的资源目录，同一路径不能同时出现在两个目录里（`processResources` 会报重复）。
 - 数据生成输出按节点分开：`versions/<节点>/src/generated/resources`（该目录会自动加入对应节点的资源）。原因：1.21 起数据包目录改为单数（`recipe`、`loot_table`、`advancement`、`tags/item` 等），1.20.1 仍为复数；26.1 物品还需要 `assets/<ns>/items/*.json`。1.20.1-forge 的开发运行直接读这个目录，不复制（2026-11-20）：它是一个没有源码的源码集 `generated` 的资源输出，与主源码集一起登记为本模组；打 jar 时由 `jar` 任务从这里装入（不含 `.cache`）。NeoForge 节点同样原地读取（2026-11-26）。
-- 资源文件里不写 Stonecutter 条件：Stonecutter 只预处理 Java 源码，所有节点直接读 `src/main/resources`，不再把它复制进 `build\generated\stonecutter`（2026-11-26）。确有版本差异的资源放数据生成，或在 `platform` 里按节点选择。
+- 资源文件里不写 Stonecutter 条件：Stonecutter 只预处理 Java 源码，所有节点直接读 `src/main/resources` 与 `src/main/resources-tools`，不再把它们复制进 `build\generated\stonecutter`（2026-11-26）。确有版本差异的资源放数据生成，或在 `platform` 里按节点选择。
 - `forge:` / `neoforge:` 前缀的数据（biome modifier、conditions 等）必须按加载器分开维护。
 
 ## 6. 依赖与 Mixin
@@ -165,13 +171,15 @@ public static ResourceLocation id(String path) { … }
   随后 `stonecutterGenerate` 不再复制资源（第 5 节），每个节点每次少写约 5,300 个文件；三个 jar 的条目与内容不变（云端逐项比对）。
 - 同一节点的客户端与服务端共用 `run\<节点>\`：先等服务端启动完成再开客户端，同时启动会争写 `config\` 下的模组配置文件，可能把文件写坏。
 
-提交前的自检（`platform` 以外必须没有任何结果）：
+提交前的自检：跑架构测试（2026-12-02 起取代原来的 `Select-String` 搜索）。
 
 ```powershell
-Get-ChildItem src\main\java -Recurse -Filter *.java |
-  Where-Object { $_.FullName -notmatch '\\platform\\' } |
-  Select-String -Pattern '//\?', '/\*\?', 'net\.minecraftforge', 'net\.neoforged', '\bResourceLocation\b', '\bIdentifier\b', 'DeferredRegister', 'RegistryObject', 'DeferredHolder', 'InteractionResultHolder', 'registryOrThrow', 'lookupOrThrow', 'getMinBuildHeight', 'getMaxBuildHeight'
+.\gradlew.bat :1.20.1-forge:test --tests com.tonywww.foodindustrial.ArchitectureTest
 ```
+
+- 它读仓库的 `src/main/java`，跑一个节点就够；失败时写明违反的规则、类与行。
+- 规则 R4 就是原来的搜索：`platform` 以外不许出现 `//?`、`/*?`、`net.minecraftforge`、`net.neoforged`、`ResourceLocation`、`Identifier`、`DeferredRegister`、`RegistryObject`、`DeferredHolder`、`InteractionResultHolder`、`registryOrThrow`、`lookupOrThrow`、`getMinBuildHeight`、`getMaxBuildHeight`（`ArchitectureCheck.VERSION_PATTERNS`，含注释、不分大小写）。其余规则见第 12.4 节。
+- 动了构建脚本、数据生成、资源，或大范围移动代码时，再跑关口脚本 `tools/restructure/gate.sh`（bash）：三节点编译、数据生成后 `versions/` 无变化、全部测试；`jars` 与 `compare` 比对三个 jar 的条目（`tools/restructure/README.md`）。
 
 ## 8. 不确定的内容先求证，不臆测
 
@@ -201,9 +209,52 @@ Get-ChildItem src\main\java -Recurse -Filter *.java |
 2026-11-26 用户确认 4 台试做机器（螺旋压榨机、浸提桶、萃取罐、培养台），定为以后所有机器的规范。
 
 1. **16x 规范**：方块贴图 16×16，每个模型单位 1 像素；模型方块的坐标都是整数，最小的部件 1 单位；部件图集（`<id>_parts.png`，32×32）也是每单位 1 像素。
-2. **贴图用脚本画**（`tools/textures/draw/`），不从参考图缩小取样。按光照层级画：每种材质九级色阶，左上受光，边缘用两个像素过渡，边框与条带投下一行短阴影，凹处在上沿和左沿下最暗。
+2. **贴图用脚本画**（`tools/art/draw/`，`python tools/fi.py art machine-faces`），不从参考图缩小取样。按光照层级画：每种材质九级色阶，左上受光，边缘用两个像素过渡，边框与条带投下一行短阴影，凹处在上沿和左沿下最暗。
 3. **贴近参考图**：外形、布局、配色尽量与参考图一致；边框和包边的粗细也照参考图，多数只有一个像素（钢板的边、木箱的包铁、铜板的包边），不要画成两个像素的斜面（2026-11-26 用户：边框过粗，与参考图不符）。有原版对应物的材质照原版的配色与画法，例如木制机器照原版木桶：木板平涂、每块板一条亮线一条深缝、铁条两像素宽（向光一半是铁色，另一半近黑）、铁条下面一行木板在阴影里。图案自己画，不照抄原版贴图。
-4. **凸出的部件用方块搭**：参考图画成凸出的部件（阀门、龙头、仪表、手轮、螺杆、出料槽等）用方块搭成立体的，形状要一眼认得出，例如龙头由伸出的管、向下的出水嘴和把手组成。部件各面由 `tools/textures/draw/part_faces.py` 按面的实际大小单独画，与方块贴图用同一套色阶。搭出来的部件不再画在面上；参考图画成开口的部分向里凹。
-5. **流程**：`tools/models/machines.py` 写形状 → `preview.py` 本地预览，与参考图对照 → 在用户电脑的 Blockbench（MCP 插件）里建模、截图、导出 → `install.py` 核对导出与形状一致，写成 `<id>_shape.json` → 核对 Blockbench 工程内嵌的贴图与仓库一致 → 进游戏看。
+4. **凸出的部件用方块搭**：参考图画成凸出的部件（阀门、龙头、仪表、手轮、螺杆、出料槽等）用方块搭成立体的，形状要一眼认得出，例如龙头由伸出的管、向下的出水嘴和把手组成。部件各面由 `tools/art/draw/part_faces.py` 按面的实际大小单独画，与方块贴图用同一套色阶。搭出来的部件不再画在面上；参考图画成开口的部分向里凹。
+5. **流程**：`tools/models/machines.py` 写形状 → `python tools/fi.py models preview` 本地预览，与参考图对照 → `fi.py models blockbench` 或 `combine` 生成脚本，在用户电脑的 Blockbench（MCP 插件）里建模、截图、导出 → `fi.py models install` 核对导出与形状一致，写成 `<id>_shape.json` → 核对 Blockbench 工程内嵌的贴图与仓库一致 → 进游戏看。
 
 详细做法和各机器的记录见 `docs/texture-requirements.md` 的“脚本画的方块贴图”“立体模型（Blockbench）”两节。
+
+## 12. 结构规范
+
+2026-12-02 架构重做（[docs/restructure-plan.md](docs/restructure-plan.md)）定下的结构。地图与“某样东西在哪”见 [ARCHITECTURE.md](ARCHITECTURE.md)，这里只写新代码要守的规则。规则由架构测试 `ArchitectureTest`（`src/test/java/com/tonywww/foodindustrial/`，随每个节点的 `test` 运行，第 7 节）检查，层次表是 `src/test/resources/architecture/layers.txt`。
+
+### 12.1 四层，依赖只向下
+
+| 层 | 包 | 管什么 | 不允许 |
+|---|---|---|---|
+| 外围 | `compat`、`platform.compat`、`dev`、入口 `FoodIndustrial` 与 `platform.ModEntrypoint` | 他模组联动、开发命令、把各层接起来 | 被下面三层引用 |
+| 内容 | `content` | 具体的物料、机器、手工设备、食品、世界、配方 | 引用外围；内容模块之间互相引用 |
+| 框架 | `core` 的模块（`purity`、`quality`、`material`、`registry`、`datagen`、`recipe`、`machine`、`gui`）与框架目录 `core.Core`；`api`（纯度的对外接口，与 `core.purity` 同一模块） | 机制与框架 | 出现具体的机器、物料或食物 |
+| 地基 | `platform` 的地基（第 2 节第 7 条）；`core` 根目录（`ModInfo`、`Tier`）与 `core.data`、`core.storage`、`core.text` | 三个节点的 API 差异、各层都用的基础类型 | 写业务规则 |
+
+1. 每个类只能引用自己的模块和更低层的模块。层里更细的次序与每个包属于哪个模块以 `layers.txt` 为准：框架里纯度、品质、物料表、注册、数据生成写法在下，配方、机器、界面框架依次在上；内容里物料在下，各内容模块（`machine`、`handcraft`、`logistics`、`food`、`world`）同一层、互不引用，配方 `content.recipes` 与内容目录 `content.Content` 在上。
+2. 内容模块之间确需的引用，在 `layers.txt` 写一行 `allow <类> -> <类> <理由>`，一条引用一行。
+3. `platform` 的子包跟它服务的包走（第 2 节第 7 条）：`platform.machine` 属于框架，`platform.world` 属于内容，`platform.compat` 属于外围。
+4. 新建包先在 `layers.txt` 给它指定模块，否则架构测试失败。
+
+### 12.2 包与模块
+
+- 顶层包：`api`、`platform`、`core`、`content`、`compat`（联动里与版本无关的部分：他模组机器 `external`、手册内容 `guide`）、`dev`（开发命令与测试内容），加入口类 `FoodIndustrial`。具体的东西放 `content`，机制放 `core`，版本差异放 `platform`，和别的模组怎么接放 `compat` 与 `platform.compat`。
+- 模块内部同一种布局：根目录放声明与运行逻辑；`client/` 只在客户端运行（屏幕、渲染、HUD）；`data/` 只在数据生成时运行（模型、战利品、合成、手册页）；`package-info.java` 用一段话说明模块是什么、入口是哪个类。
+- 每个内容模块一个入口类，名字就是模块名：`Materials`、`Handcraft`、`Logistics`、`Foods`、`World`、`Recipes`，机器每组一个 `<组>Machines`（如 `WorkshopMachines`）。入口只做注册与登记。
+- 层的目录 `core.Core`、`content.Content`、`compat.Compat` 依次调各模块的入口，目录里的次序就是注册顺序；数据生成器登记在目录的 `generators()` 表（第 2.1 节）。改动后注册顺序清单 `versions/<节点>/src/generated/registry-order.txt` 与生成数据都要不变，有意改动除外。
+- 模组 ID 与日志用 `core.ModInfo`，不写字面量 `"foodindustrial"`。
+
+### 12.3 大类
+
+一个类只管一件事。类超过约 600 行，或者要靠分段注释才读得下去时，按段拆成组件：组件持有原类，放在同一个包，只在包内可见；原类保留对外的方法与 Javadoc，方法体委托给组件（例如 `MachineBlockEntity` 与 `MachineSettings`、`MachineScheduler`）。600 行是参考线，不是硬性标准（2026-12-02 用户定）：方法多为一两行委托的门面（`MachineBlockEntity`，682 行）、只做布局与分发的屏幕（`MachineScreen`，701 行）可以超过。
+
+### 12.4 架构测试的规则
+
+| 规则 | 内容 | 基线 |
+|---|---|---|
+| R1 | 层的次序（第 12.1 节）：同一层里开放层的模块可以互相引用，封闭层（内容模块）不可以，`allow` 行除外 | `baseline.txt`，只许减少，现为空 |
+| R2 | 入口 `FoodIndustrial` 与 `platform.ModEntrypoint` 只被外围层引用 | 无 |
+| R3 | 包名里有 `client` 一段的类只被客户端代码引用，或在通用代码的 `if (Platform.isPhysicalClient())` 里调用（判断写在条件开头，或同一语句里 `isPhysicalClient() &&` 之后）；`layers.txt` 用 `client-only` 声明不带 `client` 一段的客户端包（`platform.compat.jei`） | `baseline.txt`，现为空 |
+| R4 | `platform` 以外没有版本条件、加载器包名与版本相关的名字（第 2 节，第 7 节的列表） | 无 |
+| R5 | 包名里有 `data` 一段的类（数据生成）只被数据生成与 `layers.txt` 的 `data-wiring` 类（`content.Content`）引用；`core.data`、`platform.data` 声明为 `not-data` | 无 |
+| 布局 | 包名与目录一致，同名类只有一个，每个包在 `layers.txt` 有模块，每条 `allow` 与 `data-wiring` 都用得上 | 无 |
+
+代码注释里的计划编号（如 `I37`）指向 `docs/implementations` 里对应的实装计划，保留不改（2026-12-02 用户定）。

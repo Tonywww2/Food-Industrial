@@ -7,7 +7,7 @@
 | 依赖 | I15 |
 | 原文档 | [additives/06 §T3 化工](../additives/06-machines.md)、[machines/03 §3](../machines/03-io-layout.md)、[machines/01 §4.3](../machines/01-recipe-types.md)、[additives/15 §机器](../additives/15-batch-4.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `machine.chemical`、`machine.entity`、`machine.processing`、`recipe` |
+| 代码位置 | `content.machine.chemical`、`core.machine.entity`、`core.machine.processing`、`core.recipe`、`core.recipe.gen`；2026-12-02 重做后的包名 |
 
 ## 目标
 
