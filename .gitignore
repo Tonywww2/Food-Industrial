@@ -31,3 +31,4 @@ forge*changelog.txt
 
 # Python bytecode (tools)
 __pycache__/
+.vscode/launch.json
