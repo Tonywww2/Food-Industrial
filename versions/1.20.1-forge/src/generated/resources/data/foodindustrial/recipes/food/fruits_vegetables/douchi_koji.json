@@ -1,0 +1,27 @@
+{
+  "type": "foodindustrial:solid_fermenting",
+  "catalyst": {
+    "ingredient": {
+      "tag": "foodindustrial:cultures/aspergillus_oryzae"
+    },
+    "runs": 8
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/steamed_black_soybean"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "douchi|black_bean_koji"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 24000
+}

@@ -1,0 +1,26 @@
+{
+  "type": "foodindustrial:cutting",
+  "catalyst": {
+    "ingredient": "#foodindustrial:molds/stuffing_nozzle"
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "frankfurter|meat_paste"
+    },
+    {
+      "ingredient": "#foodindustrial:casings/edible"
+    }
+  ],
+  "mode": "stuffing",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "frankfurter|stuffed"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

@@ -1,12 +1,12 @@
 {
  "id": "aging_cellar",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\aging_cellar_front.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\aging_cellar_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\aging_cellar_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\aging_cellar_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/aging_cellar_front.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/aging_cellar_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/aging_cellar_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/aging_cellar_top.png"
  },
  "elements": [
   {
@@ -126,15 +126,6 @@
       1.0,
       0.5
      ]
-    },
-    "down": {
-     "texture": "parts",
-     "uv": [
-      0.5,
-      0.0,
-      1.0,
-      0.5
-     ]
     }
    }
   },
@@ -176,15 +167,6 @@
       0.0,
       0.5,
       1.0
-     ]
-    },
-    "up": {
-     "texture": "parts",
-     "uv": [
-      0.5,
-      0.0,
-      1.0,
-      0.5
      ]
     },
     "down": {
@@ -556,36 +538,36 @@
     "east": {
      "texture": "parts",
      "uv": [
-      8.5,
-      0.0,
       9.0,
+      0.0,
+      9.5,
       1.0
      ]
     },
     "west": {
      "texture": "parts",
      "uv": [
-      8.5,
-      0.0,
       9.0,
+      0.0,
+      9.5,
       1.0
      ]
     },
     "up": {
      "texture": "parts",
      "uv": [
-      9.0,
-      0.0,
       9.5,
+      0.0,
+      10.0,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      9.0,
-      0.0,
       9.5,
+      0.0,
+      10.0,
       0.5
      ]
     }
@@ -600,6 +582,168 @@
     12.5,
     -1.5
    ]
+  },
+  {
+   "name": "kickplate",
+   "from": [
+    3,
+    2,
+    -1
+   ],
+   "to": [
+    13,
+    3,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      10.0,
+      0.0,
+      15.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      15.0,
+      0.0,
+      15.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      15.0,
+      0.0,
+      15.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      10.0,
+      0.0,
+      15.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      10.0,
+      0.0,
+      15.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "door_lock",
+   "from": [
+    4,
+    4,
+    -1
+   ],
+   "to": [
+    7,
+    5,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      2.5,
+      1.5,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      2.5,
+      2.0,
+      3.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      2.5,
+      2.0,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      2.5,
+      1.5,
+      3.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      2.5,
+      1.5,
+      3.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "hinge_pin",
+   "from": [
+    14,
+    5,
+    -1
+   ],
+   "to": [
+    15,
+    11,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      2.0,
+      2.5,
+      2.5,
+      5.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      2.0,
+      2.5,
+      2.5,
+      5.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      2.0,
+      2.5,
+      2.5,
+      5.5
+     ]
+    }
+   }
   }
  ],
  "cameras": [

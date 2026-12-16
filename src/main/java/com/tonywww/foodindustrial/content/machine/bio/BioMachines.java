@@ -46,10 +46,10 @@ public final class BioMachines {
         BlockBehaviour.Properties.of().strength(4.0F, 8.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
 
     public static final Supplier<Item> CLEAN_FRAME = described("clean_frame", 64, "洁净框架", "Clean Frame",
-        "T4 机器共用的框架", "Shared frame of the T4 machines");
+        "用于合成 T4 机器", "Shared frame of the T4 machines");
     /** Consumable of M31 in its catalyst slot (tag {@code foodindustrial:catalysts/membrane}). */
     public static final Supplier<Item> MEMBRANE_MODULE = described("membrane_module", 64, "膜组件", "Membrane Module",
-        "膜分离机的耗材，放催化剂槽", "Consumable of the membrane separator");
+        "膜分离机的耗材，需放入膜组件槽", "Consumable of the membrane separator");
 
     static {
         Supplier<BlockItem> wall = PlatformRegistry.blockItem("sterile_vessel_wall", STERILE_VESSEL_WALL, new Item.Properties());
@@ -66,7 +66,7 @@ public final class BioMachines {
      */
     public static final MachineDefinition STERILE_FERMENTER = MachineDefinition.builder("sterile_fermenter")
         .name("无菌发酵罐", "Aseptic Fermenter")
-        .description("无菌深层发酵，罐体越高一次做得越多", "Aseptic fermentation; a taller vessel makes more")
+        .description("加高罐体可提高每批无菌发酵的产量", "Aseptic fermentation; a taller vessel makes more")
         .tier(Tier.T4)
         .types(ProcessTypes.FERMENTING, ProcessTypes.REACTING)
         .layout(IoLayout.of(2, 1, 3, 2).withCatalyst(2).withUpgrades(4))
@@ -92,7 +92,7 @@ public final class BioMachines {
     /** M30 (I 4, O 2, U 4; phase 3): its own window with a culture plate (2026-11-11). */
     public static final MachineDefinition CULTURE_BENCH = MachineDefinition.builder(CultureBenchBlockEntity.ID)
         .name("菌种工作台", "Culture Bench")
-        .description("平板分离、纯化、诱变、基因重组与扩培", "Isolates, purifies, mutates, engineers and grows cultures")
+        .description("可分离、纯化和扩培菌种，也可用于诱变和基因重组", "Isolates, purifies, mutates, engineers and grows cultures")
         .tier(Tier.T4)
         .types(ProcessTypes.CULTURING)
         .layout(IoLayout.of(4, 2, 0, 0).withUpgrades(4))
@@ -111,7 +111,7 @@ public final class BioMachines {
     /** M31 (FI 2, FO 2, C 1 membrane, U 4; phase 2). */
     public static final MachineDefinition MEMBRANE_SEPARATOR = MachineDefinition.builder("membrane_separator")
         .name("膜分离机", "Membrane Separator")
-        .description("超滤、纳滤、反渗透与双极膜电渗析", "Ultrafiltration, nanofiltration, RO and electrodialysis")
+        .description("用膜组件进行超滤、纳滤、反渗透或双极膜电渗析", "Ultrafiltration, nanofiltration, RO and electrodialysis")
         .tier(Tier.T4)
         .types(ProcessTypes.PURIFYING)
         .layout(IoLayout.of(0, 0, 2, 2).withCatalyst(1).withUpgrades(4))

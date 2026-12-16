@@ -31,6 +31,7 @@ from lib.png import write_bytes as write_png  # noqa: E402
 
 from . import groups  # noqa: E402
 from . import legacy_placeholders as old  # noqa: E402
+from .palette import GRAY_LEVELS  # noqa: E402
 
 ROOT = paths.ROOT
 
@@ -45,37 +46,14 @@ SKIP_FOODS = {'dried_apple', 'dried_berries'}  # drawn by hand for I12
 # fluid kind -> texture names under textures/block (the liquid keeps the original names)
 FLUID_TEXTURES = {'liquid': ('fluid_still', 'fluid_flowing'), 'viscous': ('fluid_viscous_still', 'fluid_viscous_flowing'),
                   'gas': ('fluid_gas_still', 'fluid_gas_flowing')}
-BASE = 166 / 255  # template level 6: the item's own colour
+BASE = GRAY_LEVELS['6']
 SHADOW = 0.25     # darkest shade, as a share of the colour
 LIGHT = 0.6       # brightest highlight, as a share of the way to white
+_LAYERS = {}
 
 
 def rgb(hex_colour):
     return tuple(int(hex_colour[i:i + 2], 16) for i in (1, 3, 5))
-
-
-def tint(template, colour):
-    """The template with its grey levels mapped to shades of `colour`: level 6 is the colour, darker levels shade
-    it, lighter levels lighten it towards white."""
-    grey = template.convert('LA')
-    out = Image.new('RGBA', grey.size, (0, 0, 0, 0))
-    for y in range(grey.height):
-        for x in range(grey.width):
-            value, alpha = grey.getpixel((x, y))
-            if alpha == 0:
-                continue
-            t = value / 255
-            if t <= BASE:
-                k = SHADOW + (1 - SHADOW) * t / BASE
-                pixel = tuple(round(c * k) for c in colour)
-            else:
-                h = (t - BASE) / (1 - BASE) * LIGHT
-                pixel = tuple(round(c + (255 - c) * h) for c in colour)
-            out.putpixel((x, y), pixel + (alpha,))
-    return out
-
-
-_LAYERS = {}
 
 
 def layers(name):
@@ -87,9 +65,53 @@ def layers(name):
     return _LAYERS[name]
 
 
+def _item_shade(value, colour):
+    """Preserve 166 as the base colour. Cool grey shadows and warm the lit edges."""
+    high, low = max(colour), min(colour)
+    saturation = min(1, (high - low) / 70)
+    warmth = max(-1, min(1, (colour[0] - colour[2]) / 105))
+    brightness = high / 255
+    if value <= BASE:
+        depth = (BASE - value) / BASE
+        factor = SHADOW + (1 - SHADOW) * value / BASE
+        # Peak the hue shift between the endpoints so the base and darkest colour stay exact.
+        weight = depth * 4 * (1 - depth)
+        cool = (1 - saturation) * brightness
+        shift = (-4 * cool + 2 * warmth * saturation, -3 * cool - 8 * saturation, 8 * cool + 2 * saturation)
+        shades = [channel * factor + weight * delta for channel, delta in zip(colour, shift)]
+    else:
+        light = (value - BASE) / (255 - BASE)
+        factor = LIGHT * light * (1 + (.05 + .2 * (1 - brightness)) * (1 - light))
+        shades = [v + (255 - v) * factor * (1 + delta * saturation * (1 - light))
+                  + accent * saturation * light * (1 - light) * 4
+                  for v, delta, accent in zip(colour, (.35, .035, -.49), (8, 1, 0))]
+    return tuple(max(0, min(255, int(v + .5))) for v in shades)
+
+
+def _neutral_shade(value, colour):
+    """Use the original neutral ramp for powder, gel and fruit, including its rounding."""
+    t, base = value / 255, BASE / 255
+    if t <= base:
+        factor = SHADOW + (1 - SHADOW) * t / base
+        return tuple(round(c * factor) for c in colour)
+    highlight = (t - base) / (1 - base) * LIGHT
+    return tuple(round(c + (255 - c) * highlight) for c in colour)
+
+
+def tint(template, colour, shade=_item_shade):
+    """Apply only to item masks. The fluid renderer uses its own multiplication."""
+    grey, opacity = template.convert('LA').split()
+    levels = grey.tobytes()
+    colours = {value: shade(value, colour) for value in set(levels)}
+    out = Image.new('RGBA', template.size)
+    out.putdata([colours[v] + (a,) if a else (0, 0, 0, 0) for v, a in zip(levels, opacity.tobytes())])
+    return out
+
+
 def item_image(look):
     template, fixed = layers(look['kind'])
-    image = tint(template, rgb(look['color']))
+    shade = _neutral_shade if look['kind'] in ('powder', 'gel', 'fruit') else _item_shade
+    image = tint(template, rgb(look['color']), shade)
     if fixed is not None:
         image.alpha_composite(fixed)
     if look.get('badge'):
@@ -197,12 +219,21 @@ def template_image(kind):
     return image
 
 
+def fluid_preview(frame, colour):
+    """Fluid vertex colours multiply the sprite. The item ramp would lighten even a dark fluid."""
+    grey, opacity = frame.convert('LA').split()
+    liquid = Image.new('RGBA', frame.size)
+    liquid.putdata([tuple(round(channel * value / 255) for channel in colour) + (alpha,)
+                    for value, alpha in zip(grey.tobytes(), opacity.tobytes())])
+    return liquid
+
+
 def write_report(path, rows):
     fluid_frames = {kind: Image.open(TEMPLATES / f'fluid_{kind}_still.png').crop((0, 0, 16, 16)) for kind in FLUID_TEXTURES}
     tree = {}
     for entry, look, image in rows:
         if image is None:
-            image = tint(fluid_frames[look['kind']], rgb(look['color']))
+            image = fluid_preview(fluid_frames[look['kind']], rgb(look['color']))
         group = entry.get('category') if 'state' in entry else 'product'
         tree.setdefault(group, {}).setdefault(look['kind'], []).append((entry, look, image))
     parts, nav = [], []

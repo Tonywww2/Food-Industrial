@@ -3,7 +3,8 @@
   "textures": {
     "particle": "#side",
     "back": "foodindustrial:block/solid_liquid_separator_back",
-    "inner": "foodindustrial:block/solid_liquid_separator_inner"
+    "inner": "foodindustrial:block/solid_liquid_separator_inner",
+    "parts": "foodindustrial:block/solid_liquid_separator_parts"
   },
   "elements": [
     {
@@ -51,10 +52,6 @@
           "uv": [13, 0, 16, 13],
           "texture": "#front",
           "cullface": "north"
-        },
-        "east": {
-          "uv": [12, 0, 16, 13],
-          "texture": "#inner"
         },
         "south": {
           "uv": [0, 0, 3, 13],
@@ -394,10 +391,114 @@
           "uv": [15, 3, 16, 10],
           "texture": "#side",
           "cullface": "east"
+        }
+      }
+    },
+    {
+      "name": "retainer_2",
+      "from": [13, 6, -1],
+      "to": [14, 13, 1],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 0.5, 3.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [0.5, 0, 1.5, 3.5],
+          "texture": "#parts"
         },
         "west": {
-          "uv": [0, 3, 1, 10],
-          "texture": "#inner"
+          "uv": [0.5, 0, 1.5, 3.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [1.5, 0, 2, 1],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [1.5, 0, 2, 1],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "retainer_12",
+      "from": [3, 6, -1],
+      "to": [4, 13, 1],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 0.5, 3.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [0.5, 0, 1.5, 3.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [0.5, 0, 1.5, 3.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [1.5, 0, 2, 1],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [1.5, 0, 2, 1],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "drain",
+      "from": [8, 3, -1],
+      "to": [12, 5, 0],
+      "faces": {
+        "north": {
+          "uv": [2, 0, 4, 1],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [1.5, 0, 2, 1],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [1.5, 0, 2, 1],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [4, 0, 6, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [4, 0, 6, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "drain_valve",
+      "from": [9, 4, -2],
+      "to": [11, 5, -1],
+      "faces": {
+        "north": {
+          "uv": [6, 0, 7, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [7, 0, 7.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [7, 0, 7.5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [6, 0, 7, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [6, 0, 7, 0.5],
+          "texture": "#parts"
         }
       }
     }

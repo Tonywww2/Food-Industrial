@@ -25,6 +25,9 @@ import net.minecraft.client.gui.GuiGraphics;
  * methods are implemented here.
  */
 public abstract class PlatformScreen<M extends AbstractContainerMenu> extends AbstractContainerScreen<M> {
+    /** The screen draws both labels on its own plates, with room for the current buttons. */
+    protected final Component playerInventoryName;
+
     protected PlatformScreen(M menu, Inventory inventory, Component title, int width, int height) {
         //? if >=26.1 {
         /*super(menu, inventory, title, width, height);
@@ -33,7 +36,7 @@ public abstract class PlatformScreen<M extends AbstractContainerMenu> extends Ab
         this.imageWidth = width;
         this.imageHeight = height;
         //?}
-        this.inventoryLabelY = height - 94;
+        this.playerInventoryName = inventory.getDisplayName();
     }
 
     /** Draws the window and everything behind the slots; screen coordinates. */
@@ -107,7 +110,6 @@ public abstract class PlatformScreen<M extends AbstractContainerMenu> extends Ab
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        super.extractLabels(graphics, mouseX, mouseY);
         drawForeground(new Canvas(graphics, font), mouseX, mouseY);
     }
 
@@ -137,7 +139,6 @@ public abstract class PlatformScreen<M extends AbstractContainerMenu> extends Ab
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        super.renderLabels(graphics, mouseX, mouseY);
         drawForeground(new Canvas(graphics, font), mouseX, mouseY);
     }
 

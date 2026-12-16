@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:chilling",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:matcha_ice_cream_base"
+      }
+    }
+  ],
+  "mode": "churn_freezing",
+  "outputs": [
+    {
+      "semi_finished": "matcha_ice_cream|soft"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1",
+    "temperature": "freezing"
+  },
+  "time": 400
+}

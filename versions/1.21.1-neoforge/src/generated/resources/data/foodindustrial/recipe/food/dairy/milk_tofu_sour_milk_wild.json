@@ -1,0 +1,30 @@
+{
+  "type": "foodindustrial:fermenting",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:skim_milk"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:milk_tofu_sour_milk"
+    },
+    {
+      "item": "foodindustrial:lactococcus",
+      "purity": {
+        "mode": "source",
+        "value": 20
+      }
+    }
+  ],
+  "requirements": {
+    "atmosphere": "airtight",
+    "min_tier": "t0"
+  },
+  "time": 48000
+}

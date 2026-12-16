@@ -1,0 +1,59 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/surimi"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/starch"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:salt_position"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/sucrose"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:materials/ice"
+      }
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "colorant"
+        ],
+        "item": "color"
+      },
+      {
+        "accepts": [
+          "thickener",
+          "humectant"
+        ],
+        "item": "state"
+      },
+      {
+        "accepts": [
+          "savory_flavoring"
+        ],
+        "item": "taste"
+      }
+    ]
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "crab_sticks|mix"
+  }
+}

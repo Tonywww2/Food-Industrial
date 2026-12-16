@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "semi_finished": "natural_casing|scraped"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:salt_position"
+      }
+    }
+  ],
+  "process": "mixing",
+  "result": {
+    "count": 4,
+    "item": "foodindustrial:natural_casing"
+  }
+}

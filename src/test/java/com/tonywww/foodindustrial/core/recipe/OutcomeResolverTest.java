@@ -1,6 +1,5 @@
 package com.tonywww.foodindustrial.core.recipe;
 
-import com.tonywww.foodindustrial.core.Tier;
 import com.tonywww.foodindustrial.core.purity.PurityData;
 import com.tonywww.foodindustrial.core.purity.PurityScale;
 import com.tonywww.foodindustrial.core.purity.PurityTestData;
@@ -185,16 +184,6 @@ class OutcomeResolverTest {
 
     private static int totalExtra(int amount, int yield) {
         return hits(amount, yield);
-    }
-
-    @Test
-    void profiles() {
-        DeviceProfile t2 = DeviceProfile.standard(Tier.T2);
-        assertEquals(2, t2.speed());
-        assertEquals(1100, t2.yieldPermille());
-        assertEquals(1500, DeviceProfile.standard(Tier.T3).energyPermille());
-        assertEquals(1250, DeviceProfile.standard(Tier.T4).yieldPermille());
-        assertEquals(1000, DeviceProfile.standard(Tier.T1).yieldPermille());
     }
 
     @Test

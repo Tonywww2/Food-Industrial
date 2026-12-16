@@ -1,0 +1,22 @@
+{
+  "type": "foodindustrial:packaging",
+  "inputs": [
+    {
+      "semi_finished": "mung_bean_popsicle|frozen"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:containers/plastic_bag"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": "foodindustrial:mung_bean_popsicle"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 40
+}

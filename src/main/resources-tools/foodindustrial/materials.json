@@ -77401,11 +77401,11 @@
   {
    "id": "clary_sage_herb",
    "name": {
-    "zh": "香紫苏（复用 N 组标签）",
+    "zh": "香紫苏",
     "en": "Clary Sage Herb"
    },
    "professional": {
-    "zh": "香紫苏（复用 N 组标签）",
+    "zh": "香紫苏",
     "en": "Clary Sage Herb"
    },
    "common": null,
@@ -88681,6 +88681,788 @@
    "purity": null,
    "bearer": false,
    "texture": "lump"
+  },
+  {
+   "id": "whipping_cream_raw",
+   "name": {
+    "zh": "淡奶油（生料）",
+    "en": "Whipping Cream (Raw)"
+   },
+   "professional": {
+    "zh": "淡奶油（生料）",
+    "en": "Whipping Cream (Raw)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F8F2E0",
+   "gtceu": null,
+   "tag": "whipping_cream_raw",
+   "hazards": [],
+   "source": "foods/15 §3.6",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "cream_cheese_curd",
+   "name": {
+    "zh": "奶油奶酪（凝乳）",
+    "en": "Cream Cheese (Curd)"
+   },
+   "professional": {
+    "zh": "奶油奶酪（凝乳）",
+    "en": "Cream Cheese (Curd)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F2EEDA",
+   "gtceu": null,
+   "tag": "cream_cheese_curd",
+   "hazards": [],
+   "source": "foods/15 §4.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "processed_cheese_slice_melt",
+   "name": {
+    "zh": "再制奶酪片（熔融料）",
+    "en": "Processed Cheese Slice (Melt)"
+   },
+   "professional": {
+    "zh": "再制奶酪片（熔融料）",
+    "en": "Processed Cheese Slice (Melt)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F0C060",
+   "gtceu": null,
+   "tag": "processed_cheese_slice_melt",
+   "hazards": [],
+   "source": "foods/15 §4.4",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "milk_tofu_sour_milk",
+   "name": {
+    "zh": "奶豆腐（酸乳）",
+    "en": "Milk Tofu (Sour Milk)"
+   },
+   "professional": {
+    "zh": "奶豆腐（酸乳）",
+    "en": "Milk Tofu (Sour Milk)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F4F0E2",
+   "gtceu": null,
+   "tag": "milk_tofu_sour_milk",
+   "hazards": [],
+   "source": "foods/15 §4.5",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "ice_cream_mix",
+   "name": {
+    "zh": "冰淇淋浆料",
+    "en": "Ice Cream Mix"
+   },
+   "professional": {
+    "zh": "冰淇淋浆料",
+    "en": "Ice Cream Mix"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F6ECD4",
+   "gtceu": null,
+   "tag": "ice_cream_mix",
+   "hazards": [],
+   "source": "foods/16 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "ice_cream_mix_raw",
+   "name": {
+    "zh": "冰淇淋浆料（生料）",
+    "en": "Ice Cream Mix (Raw)"
+   },
+   "professional": {
+    "zh": "冰淇淋浆料（生料）",
+    "en": "Ice Cream Mix (Raw)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F6EED8",
+   "gtceu": null,
+   "tag": "ice_cream_mix_raw",
+   "hazards": [],
+   "source": "foods/16 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "matcha",
+   "name": {
+    "zh": "抹茶",
+    "en": "Matcha"
+   },
+   "professional": {
+    "zh": "抹茶",
+    "en": "Matcha"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#7CA84A",
+   "gtceu": null,
+   "tag": "materials/matcha",
+   "hazards": [],
+   "source": "foods/16 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "powder"
+  },
+  {
+   "id": "raw_berry_juice",
+   "name": {
+    "zh": "浆果原汁",
+    "en": "Raw Berry Juice"
+   },
+   "professional": {
+    "zh": "浆果原汁",
+    "en": "Raw Berry Juice"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#B8283A",
+   "gtceu": null,
+   "tag": "raw_berry_juice",
+   "hazards": [],
+   "source": "foods/16 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "ice_shavings",
+   "name": {
+    "zh": "冰屑",
+    "en": "Ice Shavings"
+   },
+   "professional": {
+    "zh": "冰屑",
+    "en": "Ice Shavings"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#E2F0F8",
+   "gtceu": null,
+   "tag": "materials/ice_shavings",
+   "hazards": [],
+   "source": "foods/16 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "crystal"
+  },
+  {
+   "id": "boiled_egg",
+   "name": {
+    "zh": "煮鸡蛋",
+    "en": "Boiled Egg"
+   },
+   "professional": {
+    "zh": "煮鸡蛋",
+    "en": "Boiled Egg"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#F4ECDC",
+   "gtceu": null,
+   "tag": "materials/boiled_egg",
+   "hazards": [],
+   "source": "foods/16 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "egg"
+  },
+  {
+   "id": "raw_salted_egg",
+   "name": {
+    "zh": "生咸蛋",
+    "en": "Raw Salted Egg"
+   },
+   "professional": {
+    "zh": "生咸蛋",
+    "en": "Raw Salted Egg"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#D6E2D8",
+   "gtceu": null,
+   "tag": "materials/raw_salted_egg",
+   "hazards": [],
+   "source": "foods/16 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "egg"
+  },
+  {
+   "id": "vanilla_ice_cream_base",
+   "name": {
+    "zh": "香草冰淇淋（料液）",
+    "en": "Vanilla Ice Cream (Base)"
+   },
+   "professional": {
+    "zh": "香草冰淇淋（料液）",
+    "en": "Vanilla Ice Cream (Base)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F4E6C0",
+   "gtceu": null,
+   "tag": "vanilla_ice_cream_base",
+   "hazards": [],
+   "source": "foods/16 §3.1",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "chocolate_ice_cream_base",
+   "name": {
+    "zh": "巧克力冰淇淋（料液）",
+    "en": "Chocolate Ice Cream (Base)"
+   },
+   "professional": {
+    "zh": "巧克力冰淇淋（料液）",
+    "en": "Chocolate Ice Cream (Base)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#6A4028",
+   "gtceu": null,
+   "tag": "chocolate_ice_cream_base",
+   "hazards": [],
+   "source": "foods/16 §3.2",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "mint_ice_cream_base",
+   "name": {
+    "zh": "薄荷冰淇淋（料液）",
+    "en": "Mint Ice Cream (Base)"
+   },
+   "professional": {
+    "zh": "薄荷冰淇淋（料液）",
+    "en": "Mint Ice Cream (Base)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#CDEBD2",
+   "gtceu": null,
+   "tag": "mint_ice_cream_base",
+   "hazards": [],
+   "source": "foods/16 §3.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "berry_ice_cream_base",
+   "name": {
+    "zh": "浆果冰淇淋（料液）",
+    "en": "Berry Ice Cream (Base)"
+   },
+   "professional": {
+    "zh": "浆果冰淇淋（料液）",
+    "en": "Berry Ice Cream (Base)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#EAB4C4",
+   "gtceu": null,
+   "tag": "berry_ice_cream_base",
+   "hazards": [],
+   "source": "foods/16 §3.4",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "matcha_ice_cream_base",
+   "name": {
+    "zh": "抹茶冰淇淋（料液）",
+    "en": "Matcha Ice Cream (Base)"
+   },
+   "professional": {
+    "zh": "抹茶冰淇淋（料液）",
+    "en": "Matcha Ice Cream (Base)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#A8C880",
+   "gtceu": null,
+   "tag": "matcha_ice_cream_base",
+   "hazards": [],
+   "source": "foods/16 §3.5",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "popsicle_raw",
+   "name": {
+    "zh": "冰棍（生料）",
+    "en": "Popsicle (Raw)"
+   },
+   "professional": {
+    "zh": "冰棍（生料）",
+    "en": "Popsicle (Raw)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#D8506A",
+   "gtceu": null,
+   "tag": "popsicle_raw",
+   "hazards": [],
+   "source": "foods/16 §4.2",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "popsicle_base",
+   "name": {
+    "zh": "冰棍（料液）",
+    "en": "Popsicle (Base)"
+   },
+   "professional": {
+    "zh": "冰棍（料液）",
+    "en": "Popsicle (Base)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#D24A64",
+   "gtceu": null,
+   "tag": "popsicle_base",
+   "hazards": [],
+   "source": "foods/16 §4.2",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "mung_bean_popsicle_slurry",
+   "name": {
+    "zh": "绿豆冰棍（料浆）",
+    "en": "Mung Bean Popsicle (Slurry)"
+   },
+   "professional": {
+    "zh": "绿豆冰棍（料浆）",
+    "en": "Mung Bean Popsicle (Slurry)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#C8D4A0",
+   "gtceu": null,
+   "tag": "mung_bean_popsicle_slurry",
+   "hazards": [],
+   "source": "foods/16 §4.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "sorbet_raw",
+   "name": {
+    "zh": "果味冰沙（生料）",
+    "en": "Sorbet (Raw)"
+   },
+   "professional": {
+    "zh": "果味冰沙（生料）",
+    "en": "Sorbet (Raw)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#C02848",
+   "gtceu": null,
+   "tag": "sorbet_raw",
+   "hazards": [],
+   "source": "foods/16 §4.4",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "sorbet_base",
+   "name": {
+    "zh": "果味冰沙（料液）",
+    "en": "Sorbet (Base)"
+   },
+   "professional": {
+    "zh": "果味冰沙（料液）",
+    "en": "Sorbet (Base)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#C42C4C",
+   "gtceu": null,
+   "tag": "sorbet_base",
+   "hazards": [],
+   "source": "foods/16 §4.4",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "egg_white_powder_desugared",
+   "name": {
+    "zh": "蛋清粉（脱糖蛋清）",
+    "en": "Egg White Powder (Desugared White)"
+   },
+   "professional": {
+    "zh": "蛋清粉（脱糖蛋清）",
+    "en": "Egg White Powder (Desugared White)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F2EED0",
+   "gtceu": null,
+   "tag": "egg_white_powder_desugared",
+   "hazards": [],
+   "source": "foods/16 §5.8",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "cocoa_mass",
+   "name": {
+    "zh": "可可液块",
+    "en": "Cocoa Mass"
+   },
+   "professional": {
+    "zh": "可可液块",
+    "en": "Cocoa Mass"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#4A2A1A",
+   "gtceu": null,
+   "tag": "materials/cocoa_mass",
+   "hazards": [],
+   "source": "foods/20 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "lump"
+  },
+  {
+   "id": "cocoa_butter",
+   "name": {
+    "zh": "可可脂",
+    "en": "Cocoa Butter"
+   },
+   "professional": {
+    "zh": "可可脂",
+    "en": "Cocoa Butter"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#F2EAD8",
+   "gtceu": null,
+   "tag": "materials/cocoa_butter",
+   "hazards": [],
+   "source": "foods/20 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "block"
+  },
+  {
+   "id": "cocoa_powder",
+   "name": {
+    "zh": "可可粉",
+    "en": "Cocoa Powder"
+   },
+   "professional": {
+    "zh": "可可粉",
+    "en": "Cocoa Powder"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#6A4020",
+   "gtceu": null,
+   "tag": "materials/cocoa_powder",
+   "hazards": [],
+   "source": "foods/20 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "powder"
+  },
+  {
+   "id": "minced_beef",
+   "name": {
+    "zh": "牛肉糜",
+    "en": "Minced Beef"
+   },
+   "professional": {
+    "zh": "牛肉糜",
+    "en": "Minced Beef"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#B5554D",
+   "gtceu": null,
+   "tag": "materials/minced_beef",
+   "hazards": [],
+   "source": "foods/17 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "meat"
+  },
+  {
+   "id": "raw_salted_pork",
+   "name": {
+    "zh": "生咸肉",
+    "en": "Raw Salted Pork"
+   },
+   "professional": {
+    "zh": "生咸肉",
+    "en": "Raw Salted Pork"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#C47870",
+   "gtceu": null,
+   "tag": "materials/raw_salted_pork",
+   "hazards": [],
+   "source": "foods/17 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "meat"
+  },
+  {
+   "id": "natural_casing",
+   "name": {
+    "zh": "天然肠衣",
+    "en": "Natural Casing"
+   },
+   "professional": {
+    "zh": "天然肠衣",
+    "en": "Natural Casing"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#E7C7A6",
+   "gtceu": null,
+   "tag": "materials/natural_casing",
+   "hazards": [],
+   "source": "foods/17 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "tissue"
+  },
+  {
+   "id": "fish_fillet",
+   "name": {
+    "zh": "鱼肉",
+    "en": "Fish Fillet"
+   },
+   "professional": {
+    "zh": "鱼肉",
+    "en": "Fish Fillet"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#F0BCA4",
+   "gtceu": null,
+   "tag": "materials/fish_fillet",
+   "hazards": [],
+   "source": "foods/18 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "meat"
+  },
+  {
+   "id": "fish_skin",
+   "name": {
+    "zh": "鱼皮",
+    "en": "Fish Skin"
+   },
+   "professional": {
+    "zh": "鱼皮",
+    "en": "Fish Skin"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#78959D",
+   "gtceu": null,
+   "tag": "materials/fish_skin",
+   "hazards": [],
+   "source": "foods/18 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "tissue"
+  },
+  {
+   "id": "surimi",
+   "name": {
+    "zh": "鱼糜",
+    "en": "Surimi"
+   },
+   "professional": {
+    "zh": "鱼糜",
+    "en": "Surimi"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#F2DECA",
+   "gtceu": null,
+   "tag": "materials/surimi",
+   "hazards": [],
+   "source": "foods/18 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "paste"
+  },
+  {
+   "id": "peeled_shrimp",
+   "name": {
+    "zh": "虾仁",
+    "en": "Peeled Shrimp"
+   },
+   "professional": {
+    "zh": "虾仁",
+    "en": "Peeled Shrimp"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#F4AF95",
+   "gtceu": null,
+   "tag": "materials/peeled_shrimp",
+   "hazards": [],
+   "source": "foods/18 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "meat"
+  },
+  {
+   "id": "fish_sauce_mash",
+   "name": {
+    "zh": "鱼露醅",
+    "en": "Fish Sauce Mash"
+   },
+   "professional": {
+    "zh": "鱼露醅",
+    "en": "Fish Sauce Mash"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#996544",
+   "gtceu": null,
+   "tag": "fish_sauce_mash",
+   "hazards": [],
+   "source": "foods/18 §4.4",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "steamed_black_soybean",
+   "name": {
+    "zh": "蒸黑豆",
+    "en": "Steamed Black Soybeans"
+   },
+   "professional": {
+    "zh": "蒸黑豆",
+    "en": "Steamed Black Soybeans"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#514452",
+   "gtceu": null,
+   "tag": "materials/steamed_black_soybean",
+   "hazards": [],
+   "source": "foods/19 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "seed"
   }
  ],
  "pending_sources": []

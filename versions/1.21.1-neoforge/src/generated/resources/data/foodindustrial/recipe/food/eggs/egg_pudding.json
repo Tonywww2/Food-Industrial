@@ -1,0 +1,22 @@
+{
+  "type": "foodindustrial:cooking",
+  "inputs": [
+    {
+      "semi_finished": "egg_pudding|raw"
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "steaming",
+  "outputs": [
+    {
+      "item": "foodindustrial:egg_pudding"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

@@ -20,7 +20,7 @@
           "texture": "#side"
         },
         "up": {
-          "texture": "#inner"
+          "texture": "#bottom"
         },
         "west": {
           "cullface": "west",
@@ -52,7 +52,8 @@
           "texture": "#inner"
         },
         "up": {
-          "texture": "#inner"
+          "cullface": "up",
+          "texture": "#bottom"
         },
         "west": {
           "cullface": "west",
@@ -84,7 +85,8 @@
           "texture": "#side"
         },
         "up": {
-          "texture": "#inner"
+          "cullface": "up",
+          "texture": "#bottom"
         },
         "west": {
           "cullface": "west",
@@ -108,7 +110,8 @@
           "texture": "#inner"
         },
         "up": {
-          "texture": "#inner"
+          "cullface": "up",
+          "texture": "#bottom"
         },
         "west": {
           "cullface": "west",
@@ -133,7 +136,8 @@
           "texture": "#side"
         },
         "up": {
-          "texture": "#inner"
+          "cullface": "up",
+          "texture": "#bottom"
         },
         "west": {
           "texture": "#inner"

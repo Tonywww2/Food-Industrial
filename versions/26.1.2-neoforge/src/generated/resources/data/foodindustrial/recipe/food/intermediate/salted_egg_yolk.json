@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:separating",
+  "inputs": [
+    {
+      "ingredient": "#foodindustrial:materials/raw_salted_egg"
+    }
+  ],
+  "manual": {
+    "actions": 4
+  },
+  "outputs": [
+    {
+      "item": "foodindustrial:salted_egg_yolk"
+    }
+  ],
+  "requirements": {
+    "methods": [
+      "filtration"
+    ],
+    "min_tier": "t0"
+  },
+  "time": 100
+}

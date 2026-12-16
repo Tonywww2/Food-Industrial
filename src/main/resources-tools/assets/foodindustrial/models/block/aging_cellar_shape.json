@@ -62,10 +62,6 @@
         "up": {
           "uv": [0.5, 0, 1, 0.5],
           "texture": "#parts"
-        },
-        "down": {
-          "uv": [0.5, 0, 1, 0.5],
-          "texture": "#parts"
         }
       }
     },
@@ -84,10 +80,6 @@
         },
         "west": {
           "uv": [0, 0, 0.5, 1],
-          "texture": "#parts"
-        },
-        "up": {
-          "uv": [0.5, 0, 1, 0.5],
           "texture": "#parts"
         },
         "down": {
@@ -261,19 +253,92 @@
           "texture": "#parts"
         },
         "east": {
-          "uv": [8.5, 0, 9, 1],
+          "uv": [9, 0, 9.5, 1],
           "texture": "#parts"
         },
         "west": {
-          "uv": [8.5, 0, 9, 1],
+          "uv": [9, 0, 9.5, 1],
           "texture": "#parts"
         },
         "up": {
-          "uv": [9, 0, 9.5, 0.5],
+          "uv": [9.5, 0, 10, 0.5],
           "texture": "#parts"
         },
         "down": {
-          "uv": [9, 0, 9.5, 0.5],
+          "uv": [9.5, 0, 10, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "kickplate",
+      "from": [3, 2, -1],
+      "to": [13, 3, 0],
+      "faces": {
+        "north": {
+          "uv": [10, 0, 15, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [15, 0, 15.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [15, 0, 15.5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [10, 0, 15, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [10, 0, 15, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "door_lock",
+      "from": [4, 4, -1],
+      "to": [7, 5, 0],
+      "faces": {
+        "north": {
+          "uv": [0, 2.5, 1.5, 3],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [1.5, 2.5, 2, 3],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [1.5, 2.5, 2, 3],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [0, 2.5, 1.5, 3],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [0, 2.5, 1.5, 3],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "hinge_pin",
+      "from": [14, 5, -1],
+      "to": [15, 11, 0],
+      "faces": {
+        "north": {
+          "uv": [2, 2.5, 2.5, 5.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [2, 2.5, 2.5, 5.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [2, 2.5, 2.5, 5.5],
           "texture": "#parts"
         }
       }

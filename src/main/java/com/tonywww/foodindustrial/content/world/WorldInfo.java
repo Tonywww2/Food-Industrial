@@ -13,44 +13,46 @@ final class WorldInfo {
     }
 
     static void bootstrap() {
-        page(ModWorldBlocks.GYPSUM_ORE.id(), "生成在沙漠地下 0–80 层，用镐采集", "Found under deserts at Y 0–80; mine it with a pickaxe");
-        page(ModWorldBlocks.ALUNITE_ORE.id(), "生成在山地 32–160 层", "Found in mountains at Y 32–160");
-        page(ModWorldBlocks.ROCK_SALT.id(), "在主世界 0–48 层成大块生成", "Large veins all over the Overworld at Y 0–48");
-        page(ModWorldBlocks.MAGNESITE_ORE.id(), "生成在主世界 0–64 层", "Found all over the Overworld at Y 0–64");
-        page(ModWorldBlocks.SELENIUM_ORE.id(), "生成在主世界 0–48 层", "Found all over the Overworld at Y 0–48");
-        page(ModWorldBlocks.CHROMITE_ORE.id(), "生成在山地与风袭丘陵 0–64 层", "Found in mountains and windswept hills at Y 0–64");
-        page(ModWorldBlocks.APATITE_ORE.id(), "未装热力时生成在主世界 0–64 层", "Found at Y 0–64 when Thermal is not installed");
-        page(ModWorldBlocks.SULFUR_ORE.id(), "未装热力时生成在主世界 0–32 层，挖掘掉落硫", "Found at Y 0–32 when Thermal is not installed; drops sulfur");
+        page(ModWorldBlocks.GYPSUM_ORE.id(), "在沙漠和恶地的 0–80 层用镐开采", "Mine with a pickaxe in deserts and badlands at Y 0–80");
+        page(ModWorldBlocks.ALUNITE_ORE.id(), "分布在山地和风袭丘陵的 32–160 层", "Found in mountains and windswept hills at Y 32–160");
+        page(ModWorldBlocks.ROCK_SALT.id(), "主世界的 0–48 层有大型岩盐矿脉", "Large veins all over the Overworld at Y 0–48");
+        page(ModWorldBlocks.MAGNESITE_ORE.id(), "分布在主世界的 0–64 层", "Found all over the Overworld at Y 0–64");
+        page(ModWorldBlocks.SELENIUM_ORE.id(), "分布在主世界的 0–48 层", "Found all over the Overworld at Y 0–48");
+        page(ModWorldBlocks.CHROMITE_ORE.id(), "分布在山地和风袭丘陵的 0–64 层", "Found in mountains and windswept hills at Y 0–64");
+        page(ModWorldBlocks.APATITE_ORE.id(), "未安装 Thermal Foundation 时，主世界的 0–64 层会生成磷灰石矿石", "Found at Y 0–64 in the Overworld when Thermal Foundation is absent");
+        page(ModWorldBlocks.SULFUR_ORE.id(), "未安装 Thermal Foundation 时，主世界的 0–32 层会生成硫矿石。用镐开采可获得硫（硫磺）", "Found at Y 0–32 in the Overworld when Thermal Foundation is absent; drops sulfur");
         // I44 (08 §C 矿类)
-        page(ModWorldBlocks.ILMENITE.id(), "生成在主世界 0–48 层", "Found all over the Overworld at Y 0–48");
-        page(ModWorldBlocks.PYROLUSITE.id(), "生成在主世界 0–64 层", "Found all over the Overworld at Y 0–64");
-        page("attapulgite", "挖掘沙漠与恶地 40–80 层的凹凸棒石黏土矿层得到", "Dug from attapulgite deposits under deserts and badlands at Y 40–80");
-        page("bentonite_ore", "挖掘沙漠与恶地 32–80 层的膨润土矿层得到", "Dug from bentonite deposits under deserts and badlands at Y 32–80");
-        page("perlite_ore", "挖掘山地 32–160 层的珍珠岩矿层得到", "Mined from perlite deposits in mountains at Y 32–160");
-        page("talc_ore", "挖掘山地 0–96 层的滑石矿层得到", "Mined from talc deposits in mountains at Y 0–96");
-        page(ModWorldBlocks.TRONA_ORE.id(), "生成在沙漠地表的沙层里", "Found in the sand of desert surfaces");
-        page(ModWorldBlocks.NITRATINE.id(), "生成在沙漠地表的沙层里", "Found in the sand of desert surfaces");
-        page(ModWorldBlocks.NITRE_SOIL.id(), "不露天的泥土在牲畜附近或随时间变成硝土", "Sheltered dirt turns into it near livestock or over time");
-        crop(ModWorldBlocks.STEVIA, "野生于平原与热带草原，种下可栽培", "Grows wild in plains and savannas; can be planted");
-        crop(ModWorldBlocks.MINT, "野生于平原与草甸，种下可栽培", "Grows wild in plains and meadows; can be planted");
-        crop(ModWorldBlocks.TURMERIC, "野生于丛林与热带草原，种下可栽培", "Grows wild in jungles and savannas; can be planted");
-        crop(ModWorldBlocks.CHILI, "野生于平原与热带草原，种下可栽培", "Grows wild in plains and savannas; can be planted");
-        crop(ModWorldBlocks.ROSEMARY, "野生于草甸与风袭丘陵，种下可栽培", "Grows wild in meadows and windswept hills; can be planted");
-        crop(ModWorldBlocks.INDIGO_PLANT, "野生于河流与沼泽，种下可栽培", "Grows wild by rivers and in swamps; can be planted");
-        crop(ModWorldBlocks.PADDY, "野生于沼泽与河流，种下可栽培；收获时另得稻草，碾米得大米与米糠",
+        page(ModWorldBlocks.ILMENITE.id(), "分布在主世界的 0–48 层", "Found all over the Overworld at Y 0–48");
+        page(ModWorldBlocks.PYROLUSITE.id(), "分布在主世界的 0–64 层", "Found all over the Overworld at Y 0–64");
+        page("attapulgite", "在沙漠和恶地的 40–80 层挖掘凹凸棒石黏土矿层", "Dug from attapulgite deposits under deserts and badlands at Y 40–80");
+        page("bentonite_ore", "在沙漠和恶地的 32–80 层挖掘膨润土矿层", "Dug from bentonite deposits under deserts and badlands at Y 32–80");
+        page("diatomite", "在沼泽、红树林沼泽和河流的 32–64 层用铲挖掘硅藻土矿层",
+            "Dig diatomite deposits with a shovel in swamps, mangrove swamps and rivers at Y 32–64");
+        page("perlite_ore", "在山地和风袭丘陵的 32–160 层开采珍珠岩矿层", "Mined from perlite deposits in mountains and windswept hills at Y 32–160");
+        page("talc_ore", "在山地和风袭丘陵的 0–96 层开采滑石矿层", "Mined from talc deposits in mountains and windswept hills at Y 0–96");
+        page(ModWorldBlocks.TRONA_ORE.id(), "埋在沙漠和恶地地表的沙子或陶瓦中", "Found in surface sand or terracotta in deserts and badlands");
+        page(ModWorldBlocks.NITRATINE.id(), "埋在沙漠和恶地地表的沙子或陶瓦中", "Found in surface sand or terracotta in deserts and badlands");
+        page(ModWorldBlocks.NITRE_SOIL.id(), "上方有遮挡的泥土和砂土会逐渐变成硝土，附近有牲畜时转化更快", "Sheltered dirt and coarse dirt turn into nitre soil faster near livestock");
+        crop(ModWorldBlocks.STEVIA, "在平原和热带草原采集后，可直接种在耕地上", "Grows wild in plains and savannas; can be planted");
+        crop(ModWorldBlocks.MINT, "在平原和草甸采集后，可直接种在耕地上", "Grows wild in plains and meadows; can be planted");
+        crop(ModWorldBlocks.TURMERIC, "在丛林和热带草原采集后，可直接种在耕地上", "Grows wild in jungles and savannas; can be planted");
+        crop(ModWorldBlocks.CHILI, "在平原和热带草原采集后，可直接种在耕地上", "Grows wild in plains and savannas; can be planted");
+        crop(ModWorldBlocks.ROSEMARY, "在草甸和风袭丘陵采集后，可直接种在耕地上", "Grows wild in meadows and windswept hills; can be planted");
+        crop(ModWorldBlocks.INDIGO_PLANT, "在河边和沼泽采集后，可直接种在耕地上", "Grows wild by rivers and in swamps; can be planted");
+        crop(ModWorldBlocks.PADDY, "在沼泽和河边采集稻谷后，可直接种在耕地上。收获时会同时获得稻草，稻谷碾磨后可得大米和米糠",
             "Grows wild in swamps and by rivers; can be planted; the harvest gives straw too; milled into rice and rice bran");
-        produce(ModWorldBlocks.GARDENIA_BUSH, "丛林中的栀子丛结果，右键采摘", "Gardenia bushes in jungles bear fruit; right-click to pick");
-        produce(ModWorldBlocks.VANILLA, "长在丛林树干上，成熟后采摘", "Grows on jungle tree trunks; pick when ripe");
-        block(ModWorldBlocks.GELIDIUM, "生成在暖水与温水海洋的海底", "Grows on the floor of warm and lukewarm oceans");
-        block(ModWorldBlocks.EUCHEUMA, "生成在暖水海洋的海底", "Grows on the floor of warm oceans");
-        block(ModWorldBlocks.LAVER, "生成在冷水与温水海洋的海底", "Grows on the floor of cold and lukewarm oceans");
-        block(ModWorldBlocks.OYSTER_REEF, "生成在暖水与温水海洋的海底；破坏得蚝，精准采集或剪刀取下整块", "On the floor of warm and lukewarm oceans; "
+        produce(ModWorldBlocks.GARDENIA_BUSH, "栀子丛生长在丛林中，结果后空手右键即可采摘", "Gardenia bushes in jungles bear fruit; right-click to pick");
+        produce(ModWorldBlocks.VANILLA, "香荚兰长在丛林原木上，成熟后采收豆荚", "Grows on jungle tree trunks; pick when ripe");
+        block(ModWorldBlocks.GELIDIUM, "生长在暖水海洋和温水海洋的海底", "Grows on the floor of warm and lukewarm oceans");
+        block(ModWorldBlocks.EUCHEUMA, "生长在暖水海洋的海底", "Grows on the floor of warm oceans");
+        block(ModWorldBlocks.LAVER, "生长在冷水海洋和温水海洋的海底", "Grows on the floor of cold and lukewarm oceans");
+        block(ModWorldBlocks.OYSTER_REEF, "破坏暖水海洋或温水海洋海底的蚝礁会掉落蚝。若要取下整块蚝礁，需用剪刀或精准采集工具", "On the floor of warm and lukewarm oceans; "
             + "break it for oysters, Silk Touch or shears keep it");
-        page("oyster", "破坏暖水与温水海洋海底的蚝礁得到；钓鱼时偶尔钓到", "From oyster reefs on warm and lukewarm ocean floors; now and then fished up");
-        block(ModWorldBlocks.RUBBER_LOG, "丛林中的橡胶树；用刀割取可得乳胶", "Rubber trees grow in jungles; cut with a knife for latex");
-        block(ModWorldBlocks.RUBBER_SAPLING, "丛林中的橡胶树树叶掉落", "Dropped by rubber tree leaves in jungles");
-        page("potassium_bitartrate", "木桶罐装葡萄酒放在寒冷处或冰旁，罐壁结出酒石，用刀刮下", "Wine in a wooden tank kept cold or by ice deposits it; scrape it off with a knife");
-        page("seawater_bucket", "在海洋或沙滩群系的水边用海水泵抽取", "Pumped by a seawater pump beside water in an ocean or beach biome");
+        page("oyster", "破坏暖水海洋或温水海洋海底的蚝礁可获得蚝，钓鱼时也有机会钓到", "From oyster reefs on warm and lukewarm ocean floors; now and then fished up");
+        block(ModWorldBlocks.RUBBER_LOG, "橡胶树生长在丛林中。副手拿玻璃瓶，用主手的刀右键原木采集乳胶", "Rubber trees grow in jungles. Use a knife on the log with a glass bottle in the off hand to collect latex");
+        block(ModWorldBlocks.RUBBER_SAPLING, "橡胶树生长在丛林中，树叶有时会掉落树苗", "Dropped by rubber tree leaves in jungles");
+        page("potassium_bitartrate", "在寒冷群系或紧贴冰块处放置木桶罐，再倒入葡萄酒。罐壁结出酒石后，用刀刮下即可", "Wine in a wooden tank kept cold or by ice deposits it; scrape it off with a knife");
+        page("seawater_bucket", "在海洋或沙滩群系抽取海水时，海水泵至少要有一面与水相邻", "Pumped by a seawater pump beside water in an ocean or beach biome");
     }
 
     private static void page(String name, String zh, String en) {

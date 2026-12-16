@@ -15,13 +15,13 @@ import java.util.Set;
  * H02 sieve and cloth bag.
  */
 public enum HandTool {
-    MORTAR("mortar", "研钵", "Mortar", "拿起后右键点原料研磨，或拿着原料右键点研钵",
+    MORTAR("mortar", "研钵", "Mortar", "在物品栏拿起研钵或原料，右键单击另一件即可研磨",
         "Held, right-click an ingredient (or the reverse) to grind",
         "grind", Set.of(ProcessTypes.GRINDING), Capabilities.NONE),
-    SIEVE("sieve", "筛子", "Sieve", "拿起后右键点原料或桶装液体过滤，或反过来",
+    SIEVE("sieve", "筛子", "Sieve", "在物品栏拿起筛子或原料（含桶装液体），右键点另一件过滤",
         "Held, right-click an ingredient or bucket (or the reverse)",
         "filter", Set.of(ProcessTypes.SEPARATING), Capabilities.of("method.filtration")),
-    CLOTH_BAG("cloth_bag", "布袋", "Cloth Bag", "拿起后右键点原料拧压或过滤，或反过来",
+    CLOTH_BAG("cloth_bag", "布袋", "Cloth Bag", "在物品栏拿起布袋或原料，右键单击另一件拧压或过滤",
         "Held, right-click an ingredient (or the reverse) to press",
         "press", Set.of(ProcessTypes.PRESSING, ProcessTypes.SEPARATING), Capabilities.of("method.filtration"));
 

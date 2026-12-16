@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "foodindustrial:egg_white_powder_desugared",
+  "loader": "neoforge:fluid_container"
+}

@@ -2,7 +2,8 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "#side",
-    "inner": "foodindustrial:block/candy_table_inner"
+    "inner": "foodindustrial:block/candy_table_inner",
+    "parts": "foodindustrial:block/candy_table_parts"
   },
   "elements": [
     {
@@ -60,10 +61,6 @@
           "uv": [0, 14, 3, 16],
           "texture": "#side",
           "cullface": "west"
-        },
-        "up": {
-          "uv": [0, 0, 16, 3],
-          "texture": "#inner"
         },
         "down": {
           "uv": [0, 13, 16, 16],
@@ -223,6 +220,126 @@
         "north": {
           "uv": [4, 12, 12, 14],
           "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "copper_pan",
+      "from": [4, 11, -1],
+      "to": [12, 12, 0],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 4, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [4, 0, 4.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [4, 0, 4.5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [0, 0, 4, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [0, 0, 4, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "pan_handle_lug_0",
+      "from": [10, 13, -1],
+      "to": [11, 14, 0],
+      "faces": {
+        "east": {
+          "uv": [4.5, 0, 5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [4.5, 0, 5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [4.5, 0, 5, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [4.5, 0, 5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "pan_handle_lug_5",
+      "from": [5, 13, -1],
+      "to": [6, 14, 0],
+      "faces": {
+        "east": {
+          "uv": [4.5, 0, 5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [4.5, 0, 5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [4.5, 0, 5, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [4.5, 0, 5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "pan_handle",
+      "from": [5, 13, -2],
+      "to": [11, 14, -1],
+      "faces": {
+        "north": {
+          "uv": [5, 0, 8, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [8, 0, 8.5, 0.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [5, 0, 8, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [8, 0, 8.5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [5, 0, 8, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [5, 0, 8, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "ash_bin",
+      "from": [4, 2, 0],
+      "to": [12, 3, 2],
+      "faces": {
+        "north": {
+          "uv": [8.5, 0, 12.5, 0.5],
+          "texture": "#parts",
+          "cullface": "north"
+        },
+        "up": {
+          "uv": [0, 0.5, 4, 1.5],
+          "texture": "#parts"
         }
       }
     }

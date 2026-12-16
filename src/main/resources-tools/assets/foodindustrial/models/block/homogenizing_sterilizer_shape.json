@@ -2,252 +2,472 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "#side",
+    "inner": "foodindustrial:block/homogenizing_sterilizer_inner",
     "parts": "foodindustrial:block/homogenizing_sterilizer_parts"
   },
   "elements": [
     {
-      "name": "body",
-      "from": [0, 0, 0],
-      "to": [16, 16, 16],
+      "name": "body0",
+      "from": [0, 0, 1],
+      "to": [16, 15, 16],
       "faces": {
         "north": {
-          "uv": [0, 0, 16, 16],
-          "texture": "#front",
-          "cullface": "north"
+          "uv": [0, 1, 16, 16],
+          "texture": "#front"
         },
         "east": {
-          "uv": [0, 0, 16, 16],
+          "uv": [0, 1, 15, 16],
           "texture": "#side",
           "cullface": "east"
         },
         "south": {
-          "uv": [0, 0, 16, 16],
+          "uv": [0, 1, 16, 16],
           "texture": "#side",
           "cullface": "south"
         },
         "west": {
-          "uv": [0, 0, 16, 16],
+          "uv": [1, 1, 16, 16],
           "texture": "#side",
           "cullface": "west"
         },
         "up": {
-          "uv": [0, 0, 16, 16],
-          "texture": "#top",
-          "cullface": "up"
+          "uv": [0, 1, 16, 16],
+          "texture": "#top"
         },
         "down": {
-          "uv": [0, 0, 16, 16],
+          "uv": [0, 0, 16, 15],
           "texture": "#side",
           "cullface": "down"
         }
       }
     },
     {
-      "name": "gauge_a_a",
-      "from": [9, 13, -1],
-      "to": [12, 14, 0],
+      "name": "body1",
+      "from": [0, 15, 0],
+      "to": [16, 16, 5],
       "faces": {
         "north": {
-          "uv": [0.5, 0, 2, 0.5],
+          "uv": [0, 0, 16, 1],
+          "texture": "#front",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [11, 0, 16, 1],
+          "texture": "#side",
+          "cullface": "east"
+        },
+        "south": {
+          "uv": [0, 0, 16, 1],
+          "texture": "#inner"
+        },
+        "west": {
+          "uv": [0, 0, 5, 1],
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [0, 0, 16, 5],
+          "texture": "#top",
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "body2",
+      "from": [0, 15, 5],
+      "to": [4, 16, 16],
+      "faces": {
+        "east": {
+          "uv": [0, 0, 11, 1],
+          "texture": "#inner"
+        },
+        "south": {
+          "uv": [0, 0, 4, 1],
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [5, 0, 16, 1],
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [0, 5, 4, 16],
+          "texture": "#top",
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "body3",
+      "from": [12, 15, 5],
+      "to": [16, 16, 16],
+      "faces": {
+        "east": {
+          "uv": [0, 0, 11, 1],
+          "texture": "#side",
+          "cullface": "east"
+        },
+        "south": {
+          "uv": [12, 0, 16, 1],
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [5, 0, 16, 1],
+          "texture": "#inner"
+        },
+        "up": {
+          "uv": [12, 5, 16, 16],
+          "texture": "#top",
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "body4",
+      "from": [4, 15, 6],
+      "to": [12, 16, 7],
+      "faces": {
+        "north": {
+          "uv": [4, 0, 12, 1],
+          "texture": "#inner"
+        },
+        "south": {
+          "uv": [4, 0, 12, 1],
+          "texture": "#inner"
+        },
+        "up": {
+          "uv": [4, 6, 12, 7],
+          "texture": "#top",
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "body5",
+      "from": [4, 15, 8],
+      "to": [12, 16, 9],
+      "faces": {
+        "north": {
+          "uv": [4, 0, 12, 1],
+          "texture": "#inner"
+        },
+        "south": {
+          "uv": [4, 0, 12, 1],
+          "texture": "#inner"
+        },
+        "up": {
+          "uv": [4, 8, 12, 9],
+          "texture": "#top",
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "body6",
+      "from": [4, 15, 10],
+      "to": [12, 16, 11],
+      "faces": {
+        "north": {
+          "uv": [4, 0, 12, 1],
+          "texture": "#inner"
+        },
+        "south": {
+          "uv": [4, 0, 12, 1],
+          "texture": "#inner"
+        },
+        "up": {
+          "uv": [4, 10, 12, 11],
+          "texture": "#top",
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "body7",
+      "from": [4, 15, 12],
+      "to": [12, 16, 16],
+      "faces": {
+        "north": {
+          "uv": [4, 0, 12, 1],
+          "texture": "#inner"
+        },
+        "south": {
+          "uv": [4, 0, 12, 1],
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "up": {
+          "uv": [4, 12, 12, 16],
+          "texture": "#top",
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "body8",
+      "from": [0, 0, 0],
+      "to": [16, 3, 1],
+      "faces": {
+        "north": {
+          "uv": [0, 13, 16, 16],
+          "texture": "#front",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [15, 13, 16, 16],
+          "texture": "#side",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [0, 13, 1, 16],
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [0, 0, 16, 1],
+          "texture": "#inner"
+        },
+        "down": {
+          "uv": [0, 15, 16, 16],
+          "texture": "#side",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "body9",
+      "from": [0, 3, 0],
+      "to": [5, 15, 1],
+      "faces": {
+        "north": {
+          "uv": [11, 1, 16, 13],
+          "texture": "#front",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [15, 1, 16, 13],
+          "texture": "#inner"
+        },
+        "west": {
+          "uv": [0, 1, 1, 13],
+          "texture": "#side",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "name": "body10",
+      "from": [11, 3, 0],
+      "to": [16, 15, 1],
+      "faces": {
+        "north": {
+          "uv": [0, 1, 5, 13],
+          "texture": "#front",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [15, 1, 16, 13],
+          "texture": "#side",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [0, 1, 1, 13],
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "body11",
+      "from": [5, 5, 0],
+      "to": [11, 15, 1],
+      "faces": {
+        "north": {
+          "uv": [5, 1, 11, 11],
+          "texture": "#front",
+          "cullface": "north"
+        },
+        "down": {
+          "uv": [5, 15, 11, 16],
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "gauge_a",
+      "from": [6, 13, -1],
+      "to": [10, 14, 0],
+      "faces": {
+        "north": {
+          "uv": [1, 0, 3, 0.5],
           "texture": "#parts"
         },
         "east": {
-          "uv": [2.5, 0, 3, 0.5],
+          "uv": [4, 0, 4.5, 0.5],
           "texture": "#parts"
         },
         "west": {
-          "uv": [2.5, 0, 3, 0.5],
+          "uv": [4, 0, 4.5, 0.5],
           "texture": "#parts"
         },
         "up": {
-          "uv": [3, 0, 4.5, 0.5],
+          "uv": [4.5, 0, 6.5, 0.5],
           "texture": "#parts"
         }
       }
     },
     {
-      "name": "gauge_a_b",
-      "from": [8, 10, -1],
-      "to": [13, 13, 0],
+      "name": "gauge_b",
+      "from": [5, 12, -1],
+      "to": [11, 13, 0],
       "faces": {
         "north": {
-          "uv": [0, 0.5, 2.5, 2],
+          "uv": [0.5, 0.5, 3.5, 1],
           "texture": "#parts"
         },
         "east": {
-          "uv": [4.5, 0, 5, 1.5],
+          "uv": [4, 0, 4.5, 0.5],
           "texture": "#parts"
         },
         "west": {
-          "uv": [4.5, 0, 5, 1.5],
+          "uv": [4, 0, 4.5, 0.5],
           "texture": "#parts"
         },
         "up": {
-          "uv": [5, 0, 7.5, 0.5],
-          "texture": "#parts"
-        },
-        "down": {
-          "uv": [5, 0, 7.5, 0.5],
+          "uv": [6.5, 0, 9.5, 0.5],
           "texture": "#parts"
         }
       }
     },
     {
-      "name": "gauge_a_c",
-      "from": [9, 9, -1],
-      "to": [12, 10, 0],
+      "name": "gauge_c",
+      "from": [4, 8, -1],
+      "to": [12, 12, 0],
       "faces": {
         "north": {
-          "uv": [0.5, 2, 2, 2.5],
+          "uv": [0, 1, 4, 3],
           "texture": "#parts"
         },
         "east": {
-          "uv": [2.5, 0, 3, 0.5],
+          "uv": [9.5, 0, 10, 2],
           "texture": "#parts"
         },
         "west": {
-          "uv": [2.5, 0, 3, 0.5],
+          "uv": [9.5, 0, 10, 2],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [10, 0, 14, 0.5],
           "texture": "#parts"
         },
         "down": {
-          "uv": [3, 0, 4.5, 0.5],
+          "uv": [10, 0, 14, 0.5],
           "texture": "#parts"
         }
       }
     },
     {
-      "name": "gauge_a_needle",
-      "from": [10, 11, -2],
-      "to": [11, 13, -1],
+      "name": "gauge_d",
+      "from": [5, 7, -1],
+      "to": [11, 8, 0],
+      "faces": {
+        "north": {
+          "uv": [0.5, 3, 3.5, 3.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [4, 0, 4.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [4, 0, 4.5, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [6.5, 0, 9.5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "gauge_e",
+      "from": [6, 6, -1],
+      "to": [10, 7, 0],
+      "faces": {
+        "north": {
+          "uv": [1, 3.5, 3, 4],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [4, 0, 4.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [4, 0, 4.5, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [4.5, 0, 6.5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "gauge_needle",
+      "from": [8, 10, -2],
+      "to": [9, 13, -1],
       "rotation": {
         "angle": 22.5,
         "axis": "z",
-        "origin": [10.5, 11.5, -1.5]
+        "origin": [8, 10, -1.5]
       },
       "faces": {
         "north": {
-          "uv": [7.5, 0, 8, 1],
+          "uv": [14, 0, 14.5, 1.5],
           "texture": "#parts"
         },
         "east": {
-          "uv": [7.5, 0, 8, 1],
+          "uv": [14.5, 0, 15, 1.5],
           "texture": "#parts"
         },
         "west": {
-          "uv": [7.5, 0, 8, 1],
+          "uv": [14.5, 0, 15, 1.5],
           "texture": "#parts"
         },
         "up": {
-          "uv": [8, 0, 8.5, 0.5],
+          "uv": [15, 0, 15.5, 0.5],
           "texture": "#parts"
         },
         "down": {
-          "uv": [8, 0, 8.5, 0.5],
+          "uv": [15, 0, 15.5, 0.5],
           "texture": "#parts"
         }
       }
     },
     {
-      "name": "gauge_b_a",
-      "from": [3, 13, -1],
-      "to": [6, 14, 0],
+      "name": "thermometer_sill",
+      "from": [4, 2, -1],
+      "to": [12, 3, 0],
       "faces": {
         "north": {
-          "uv": [0.5, 0, 2, 0.5],
+          "uv": [0, 4, 4, 4.5],
           "texture": "#parts"
         },
         "east": {
-          "uv": [2.5, 0, 3, 0.5],
+          "uv": [4, 4, 4.5, 4.5],
           "texture": "#parts"
         },
         "west": {
-          "uv": [2.5, 0, 3, 0.5],
+          "uv": [4, 4, 4.5, 4.5],
           "texture": "#parts"
         },
         "up": {
-          "uv": [3, 0, 4.5, 0.5],
-          "texture": "#parts"
-        }
-      }
-    },
-    {
-      "name": "gauge_b_b",
-      "from": [2, 10, -1],
-      "to": [7, 13, 0],
-      "faces": {
-        "north": {
-          "uv": [0, 0.5, 2.5, 2],
-          "texture": "#parts"
-        },
-        "east": {
-          "uv": [4.5, 0, 5, 1.5],
-          "texture": "#parts"
-        },
-        "west": {
-          "uv": [4.5, 0, 5, 1.5],
-          "texture": "#parts"
-        },
-        "up": {
-          "uv": [5, 0, 7.5, 0.5],
+          "uv": [0, 4, 4, 4.5],
           "texture": "#parts"
         },
         "down": {
-          "uv": [5, 0, 7.5, 0.5],
-          "texture": "#parts"
-        }
-      }
-    },
-    {
-      "name": "gauge_b_c",
-      "from": [3, 9, -1],
-      "to": [6, 10, 0],
-      "faces": {
-        "north": {
-          "uv": [0.5, 2, 2, 2.5],
-          "texture": "#parts"
-        },
-        "east": {
-          "uv": [2.5, 0, 3, 0.5],
-          "texture": "#parts"
-        },
-        "west": {
-          "uv": [2.5, 0, 3, 0.5],
-          "texture": "#parts"
-        },
-        "down": {
-          "uv": [3, 0, 4.5, 0.5],
-          "texture": "#parts"
-        }
-      }
-    },
-    {
-      "name": "gauge_b_needle",
-      "from": [4, 11, -2],
-      "to": [5, 13, -1],
-      "rotation": {
-        "angle": -22.5,
-        "axis": "z",
-        "origin": [4.5, 11.5, -1.5]
-      },
-      "faces": {
-        "north": {
-          "uv": [7.5, 0, 8, 1],
-          "texture": "#parts"
-        },
-        "east": {
-          "uv": [7.5, 0, 8, 1],
-          "texture": "#parts"
-        },
-        "west": {
-          "uv": [7.5, 0, 8, 1],
-          "texture": "#parts"
-        },
-        "up": {
-          "uv": [8, 0, 8.5, 0.5],
-          "texture": "#parts"
-        },
-        "down": {
-          "uv": [8, 0, 8.5, 0.5],
+          "uv": [0, 4, 4, 4.5],
           "texture": "#parts"
         }
       }

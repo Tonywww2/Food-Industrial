@@ -38,6 +38,7 @@ public class FluidBottleItem extends PlatformTankItem {
             if (Purity.bears(contents.fluid())) {
                 PurityText.purityLine(Purity.materialOf(contents.fluid()), Purity.get(contents), lines);
             }
+            Tooltips.fluidDescription(contents, lines, shiftDown);
         }
         Tooltips.machine(Lang.description(ID), lines, shiftDown);
     }

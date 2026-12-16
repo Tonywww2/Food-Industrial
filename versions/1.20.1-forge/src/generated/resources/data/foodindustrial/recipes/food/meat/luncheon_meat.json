@@ -1,0 +1,20 @@
+{
+  "type": "foodindustrial:sterilizing",
+  "inputs": [
+    {
+      "semi_finished": "luncheon_meat|canned"
+    }
+  ],
+  "mode": "retorting",
+  "outputs": [
+    {
+      "item": "foodindustrial:luncheon_meat"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t2",
+    "pressure": "pressurized",
+    "temperature": "heated"
+  },
+  "time": 200
+}

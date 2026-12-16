@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:packaging",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "luncheon_meat|meat_paste"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:containers/tin_can"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "semi_finished": "luncheon_meat|canned"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 40
+}

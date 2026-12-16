@@ -1,0 +1,20 @@
+{
+  "type": "foodindustrial:sterilizing",
+  "inputs": [
+    {
+      "semi_finished": "fried_dace_black_bean|canned"
+    }
+  ],
+  "mode": "retorting",
+  "outputs": [
+    {
+      "item": "foodindustrial:fried_dace_black_bean"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t2",
+    "pressure": "pressurized",
+    "temperature": "heated"
+  },
+  "time": 200
+}

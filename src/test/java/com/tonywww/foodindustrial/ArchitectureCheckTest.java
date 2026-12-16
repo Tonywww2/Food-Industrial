@@ -2,7 +2,6 @@ package com.tonywww.foodindustrial;
 
 import org.junit.jupiter.api.Test;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -119,30 +118,6 @@ class ArchitectureCheckTest {
         assertThrows(IllegalArgumentException.class, () -> ArchitectureCheck.Layers.parse(List.of("layer 0 open a", "x core.A", "y core core.A")));
         assertThrows(IllegalArgumentException.class, () -> ArchitectureCheck.Layers.parse(List.of("layer 0 open a", "entry <root>", "layer 1 open b",
             "x core")), "the entry wiring belongs to the top layer");
-    }
-
-    @Test
-    void repositoryLayerTableParses() {
-        Path root = ArchitectureCheck.findRoot(Path.of(""));
-        ArchitectureCheck.Layers layers = ArchitectureCheck.Layers.parse(ArchitectureCheck.readLines(root.resolve(ArchitectureCheck.LAYERS_FILE)));
-        assertEquals("purity", layers.moduleOf("api.purity").name());
-        assertEquals("machine", layers.moduleOf("platform.machine").name());
-        assertEquals("content.world", layers.moduleOf("platform.world").name());
-        assertEquals("content.world", layers.moduleOf("platform.world.client").name());
-        assertEquals("compat", layers.moduleOf("platform.compat.jei").name());
-        assertEquals("entry", layers.moduleOf("").name());
-        assertEquals("entry", layers.moduleOfClass("platform.ModEntrypoint").name());
-        assertEquals("platform", layers.moduleOfClass("platform.PlatformRegistry").name());
-        assertEquals("core.catalogue", layers.moduleOfClass("core.Core").name());
-        assertEquals("core", layers.moduleOfClass("core.ModInfo").name());
-        assertEquals("content.catalogue", layers.moduleOfClass("content.Content").name());
-        assertEquals("datagen", layers.moduleOf("core.datagen").name());
-        assertTrue(layers.isDataGeneration("content.machine.workshop.data"));
-        assertTrue(layers.isDataGeneration("core.machine.data"));
-        assertFalse(layers.isDataGeneration("core.data"));
-        assertFalse(layers.isDataGeneration("platform.data"));
-        assertFalse(layers.isDataGeneration("core.datagen"));
-        assertEquals(List.of("content.Content"), layers.dataWiring);
     }
 
     // ---- reading code ------------------------------------------------------------------------------

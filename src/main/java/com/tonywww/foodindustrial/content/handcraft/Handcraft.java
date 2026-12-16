@@ -70,7 +70,7 @@ public final class Handcraft {
             (b, props) -> new T0BlockItem(b, props, "hand_seawater_pump"), new Item.Properties());
         PlatformMachineCapabilities.register(HAND_PUMP_TYPE[0]);
         Lang.add(Lang.block("hand_seawater_pump"), "手摇海水泵", "Hand Seawater Pump");
-        Lang.add(Lang.description("hand_seawater_pump"), "放在海边水旁，空手右键抽海水，桶或瓶取出",
+        Lang.add(Lang.description("hand_seawater_pump"), "将泵放在海边的水旁，空手右键抽水后用桶或瓶取水",
             "Set by the sea; right-click to pump, take with a bucket");
         ModCreativeTabs.add(ModCreativeTabs.Tab.MACHINES, output -> output.accept(new ItemStack(item.get())));
     }

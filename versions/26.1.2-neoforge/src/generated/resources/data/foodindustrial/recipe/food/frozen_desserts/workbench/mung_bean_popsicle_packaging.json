@@ -1,0 +1,15 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "semi_finished": "mung_bean_popsicle|frozen"
+    },
+    {
+      "ingredient": "#foodindustrial:containers/plastic_bag"
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "item": "foodindustrial:mung_bean_popsicle"
+  }
+}

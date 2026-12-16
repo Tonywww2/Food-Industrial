@@ -1,9 +1,7 @@
 package com.tonywww.foodindustrial.core.gui.client;
 
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
-import com.tonywww.foodindustrial.core.quality.DosageForm;
 import com.tonywww.foodindustrial.core.quality.FlavorType;
-import com.tonywww.foodindustrial.core.quality.Flavors;
 import com.tonywww.foodindustrial.core.gui.GuiLayout;
 import com.tonywww.foodindustrial.core.gui.GuiText;
 import com.tonywww.foodindustrial.core.gui.MachineMenu;
@@ -14,6 +12,7 @@ import com.tonywww.foodindustrial.core.machine.component.SlotRole;
 import com.tonywww.foodindustrial.core.machine.component.VentMode;
 import com.tonywww.foodindustrial.core.machine.definition.IoLayout;
 import com.tonywww.foodindustrial.core.machine.definition.MachineDefinition;
+import com.tonywww.foodindustrial.core.machine.definition.PowerKind;
 import com.tonywww.foodindustrial.core.machine.display.client.ImmersiveDisplay;
 import com.tonywww.foodindustrial.platform.Platform;
 import com.tonywww.foodindustrial.platform.data.PlatformTags;
@@ -47,6 +46,8 @@ import java.util.function.Supplier;
  */
 public class MachineScreen extends PlatformScreen<MachineMenu> {
     private static final int OVERLAP = 3;
+    private static final int CONTROL_MARGIN = 5;
+    private static final int CONTROL_TOP = GuiLayout.PANEL_HEADER + 2;
     private static final long DUMP_CONFIRM_MS = 2000;
     /** Open panel per side and machine type, for this game session (2026-11-05). */
     private static final Map<String, Panel> OPEN_LEFT = new HashMap<>();
@@ -91,6 +92,18 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
         /** Left edge of the visible part (the window hides {@link #OVERLAP} pixels). */
         int inner() {
             return panel.left ? x : x + OVERLAP;
+        }
+
+        int contentX() {
+            return inner() + CONTROL_MARGIN;
+        }
+
+        int controlsWidth() {
+            return w - OVERLAP - 2 * CONTROL_MARGIN;
+        }
+
+        int contentY() {
+            return y + (panel.left ? GuiLayout.PANEL_HEADER : CONTROL_TOP);
         }
 
         boolean onHeader(double px, double py) {
@@ -143,6 +156,15 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
         }
         panels.add(Panel.REDSTONE);
         syncMenuState();
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        // Leave room for four fixed slot columns even at the smallest GUI scale width (320).
+        if (panels.contains(Panel.UPGRADES) || panels.contains(Panel.ADDITIVES)) {
+            leftPos = Math.max(leftPos, GuiLayout.UPGRADES_WIDTH);
+        }
     }
 
     MachineView view() {
@@ -221,10 +243,10 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
 
     private int width(Panel panel) {
         return switch (panel) {
-            case INFO -> 118;
-            case UPGRADES, ADDITIVES -> GuiLayout.UPGRADES_WIDTH - OVERLAP;
-            case IO -> ioPanel.contentWidth() + 10;
-            case REDSTONE -> redstonePanel.contentWidth() + 10;
+            case INFO -> Math.min(118, leftPos);
+            case UPGRADES, ADDITIVES -> GuiLayout.UPGRADES_WIDTH;
+            case IO -> ioPanel.contentWidth() + 2 * CONTROL_MARGIN;
+            case REDSTONE -> redstonePanel.contentWidth() + 2 * CONTROL_MARGIN;
         };
     }
 
@@ -233,18 +255,18 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
             case INFO -> GuiLayout.PANEL_HEADER + info.infoLines().size() * 10 + 4;
             case UPGRADES -> GuiLayout.upgradesSlotsBottom(definition.layout()) + 4 + info.upgradeLines().size() * 10 + 4;
             case ADDITIVES -> GuiLayout.additivesSlotsBottom(definition.layout()) + 6;
-            case IO -> GuiLayout.PANEL_HEADER + ioPanel.contentHeight() + 5;
-            case REDSTONE -> GuiLayout.PANEL_HEADER + Widgets.SMALL + 4 + 10 + 3;
+            case IO -> CONTROL_TOP + ioPanel.contentHeight() + CONTROL_MARGIN;
+            case REDSTONE -> CONTROL_TOP + RedstonePanel.CONTENT_HEIGHT + CONTROL_MARGIN;
         };
     }
 
-    /**
-     * Content width the header title of a right panel needs: it starts 1 pixel left of the content and
-     * ends 4 pixels before the panel edge (no icon on an open right panel), and on the advanced page
-     * follows the back button.
-     */
+    /** Reserve a gap between the advanced header and the back button. */
     int titleRoom(Component title, boolean back) {
-        return font.width(title) - 2 + (back ? Widgets.SMALL + 2 : 0);
+        return font.width(title) + (back ? Widgets.SMALL + 4 : 0);
+    }
+
+    int rightPanelRoom() {
+        return width - leftPos - GuiLayout.WIDTH - 2 * CONTROL_MARGIN;
     }
 
     private Component panelTitle(Panel panel) {
@@ -277,10 +299,11 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
         for (PanelBox box : panelBoxes()) {
             drawPanel(canvas, box, mx, my);
         }
-        Widgets.window(canvas, 0, 0, imageWidth, imageHeight);
+        int buttonsFrom = definition.choosesFlavor() ? flavorButton().x() : displayButton().x();
+        Widgets.window(canvas, imageHeight, getTitle(), playerInventoryName, buttonsFrom);
         for (int i = menu.machineSlots(); i < menu.slots.size(); i++) {
             Slot slot = menu.slots.get(i);
-            Widgets.slot(canvas, Widgets.SlotKind.NORMAL, slot.x - 1, slot.y - 1);
+            Widgets.slot(canvas, slot.y == imageHeight - 25 ? Widgets.SlotKind.HOTBAR : Widgets.SlotKind.NORMAL, slot.x - 1, slot.y - 1);
         }
         if (structurePage()) {
             structure.draw(canvas, mx, my);
@@ -295,7 +318,7 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
         MachineView view = view();
         IoLayout io = definition.layout();
         for (GuiLayout.Zone zone : layout.zones()) {
-            Widgets.zoneFrame(canvas, zone.frame());
+            Widgets.zone(canvas, zone);
         }
         for (int i = 0; i < menu.machineSlots(); i++) {
             SlotRole role = io.roleOf(i);
@@ -309,10 +332,14 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
                 default -> Widgets.SlotKind.NORMAL;
             };
             Widgets.slot(canvas, kind, box.x(), box.y());
+            if ((role == SlotRole.INPUT && i == io.start(role) + io.itemIn() - 1)
+                || (role == SlotRole.OUTPUT && i == io.start(role) + io.itemOut() - 1)) {
+                Widgets.grille(canvas, box);
+            }
         }
         GuiLayout.Box energy = layout.energy();
         if (energy != null) {
-            Widgets.energy(canvas, energy.x(), energy.y(), energy.w(), energy.h(), view.energy, view.energyCapacity);
+            Widgets.energy(canvas, energy, view.energy, view.energyCapacity, definition.power() == PowerKind.MANUAL);
         }
         GuiLayout.Box flame = layout.flame();
         if (flame != null) {
@@ -323,20 +350,15 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
             GuiLayout.Box box = layout.tank(i);
             FluidAmount fluid = i < view.tanks.length ? view.tanks[i] : FluidAmount.EMPTY;
             Widgets.tank(canvas, box.x(), box.y(), box.w(), box.h(), fluid, view.tankCapacity);
-            if (i < view.tankLocks.length && !view.tankLocks[i].isEmpty()) {
-                Widgets.lock(canvas, box.x() + box.w() - 8, box.y() + 1);
-            }
-            if (i < view.tankPhases.length && view.tankPhases[i] == 1) {
-                Widgets.gas(canvas, box.x() + 1, box.y() + 1);
-            }
+            Widgets.tankMarkers(canvas, box, i < view.tankLocks.length && !view.tankLocks[i].isEmpty(),
+                i < view.tankPhases.length && view.tankPhases[i] == 1);
             if (i == dumpTank && System.currentTimeMillis() < dumpUntil) {
                 canvas.outline(box.x(), box.y(), box.w(), box.h(), 0xFFFF4040);
             }
             GuiLayout.Box vent = layout.vent(i);
             if (vent != null) {
                 int mode = i < view.tankVents.length ? view.tankVents[i] : 0;
-                Widgets.button(canvas, vent.x(), vent.y(), vent.w(), vent.h(), vent.contains(mx, my), mode != 0);
-                Widgets.vent(canvas, mode, vent.x() + (vent.w() - 8) / 2, vent.y() + (vent.h() - 8) / 2);
+                Widgets.ventButton(canvas, mode, vent, vent.contains(mx, my));
             }
         }
         if (processingWidget != null) {
@@ -346,7 +368,10 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
             int done = view.total > 0 ? (int) Math.min(GuiLayout.ARROW_W, (long) view.progress * GuiLayout.ARROW_W / view.total) : 0;
             Widgets.arrow(canvas, arrow.x(), arrow.y(), done);
             GuiLayout.Box purityBox = layout.purity();
-            Widgets.zoneFrame(canvas, purityBox);
+            Widgets.purityFrame(canvas, purityBox);
+            if (io.catalyst() == 0 || definition.isMultiblock()) {
+                info.drawProgress(canvas, purityBox);
+            }
             Component purity = info.productPurity(true);
             if (purity != null) {
                 int room = purityBox.w() - 4;
@@ -354,51 +379,39 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
                 Widgets.fitText(canvas, purity, purityBox.x() + (purityBox.w() - width) / 2, purityBox.y() + 2, room, 0xFFFFFFFF, true);
             }
         }
-        Widgets.fitText(canvas, info.statusText(), 8, layout.statusY(), GuiLayout.WIDTH - 16, info.statusColor(), false);
+        info.drawStatus(canvas, layout.statusY());
     }
 
     private void drawTopButtons(Canvas canvas, int mx, int my) {
         if (!definition.modes().isEmpty()) {
             GuiLayout.Box box = modeButton();
-            Widgets.button(canvas, box.x(), box.y(), box.w(), box.h(), box.contains(mx, my), false);
-            smallIcon(canvas, Widgets.Icon.MODE, box.x() + 1, box.y() + 1);
+            SwitchIcons.mode(canvas, box, currentModeId(), box.contains(mx, my));
         }
         if (definition.isMultiblock()) {
             GuiLayout.Box box = structureButton();
-            Widgets.button(canvas, box.x(), box.y(), box.w(), box.h(), box.contains(mx, my), structurePage());
-            smallIcon(canvas, Widgets.Icon.STRUCTURE, box.x() + 1, box.y() + 1);
+            boolean structure = structurePage();
+            SwitchIcons.toolbar(canvas, box, structure ? SwitchIcons.Toolbar.RETURN : SwitchIcons.Toolbar.STRUCTURE,
+                box.contains(mx, my), structure);
         }
         GuiLayout.Box box = displayButton();
-        Widgets.button(canvas, box.x(), box.y(), box.w(), box.h(), box.contains(mx, my), ImmersiveDisplay.enabled());
-        smallIcon(canvas, Widgets.Icon.DISPLAY, box.x() + 1, box.y() + 1);
+        boolean display = ImmersiveDisplay.enabled();
+        SwitchIcons.toolbar(canvas, box, display ? SwitchIcons.Toolbar.DISPLAY_ON : SwitchIcons.Toolbar.DISPLAY_OFF,
+            box.contains(mx, my), display);
         if (definition.choosesFlavor()) {
             GuiLayout.Box flavor = flavorButton();
-            int target = view().flavorTarget;
-            Widgets.button(canvas, flavor.x(), flavor.y(), flavor.w(), flavor.h(), flavor.contains(mx, my), target >= 0);
-            if (target >= 0 && target < FlavorType.values().length) {
-                canvas.push();
-                canvas.translate(flavor.x() + 1, flavor.y() + 1);
-                canvas.scale(0.75F);
-                canvas.item(Flavors.stack(FlavorType.values()[target], DosageForm.WATER_SOLUBLE, 1), 0, 0);
-                canvas.pop();
-            } else {
-                canvas.text("A", flavor.x() + 4, flavor.y() + 3, 0xFF404040, false);
-            }
+            SwitchIcons.flavor(canvas, flavor, view().flavorTarget, flavor.contains(mx, my));
         }
     }
 
     /** The flavour type of an ingredient-step mixer (I48): left of the immersive display switch. */
     GuiLayout.Box flavorButton() {
-        GuiLayout.Box display = displayButton();
-        return new GuiLayout.Box(display.x() - 16, display.y(), display.w(), display.h());
+        return GuiLayout.toolbarButton(displayIndex() + 1);
     }
 
-    private static void smallIcon(Canvas canvas, Widgets.Icon icon, int x, int y) {
-        canvas.push();
-        canvas.translate(x, y);
-        canvas.scale(0.75F);
-        Widgets.icon(canvas, icon, 0, 0);
-        canvas.pop();
+    /** Icon and tooltip follow the same server-synchronised mode on machines with a selector. */
+    String currentModeId() {
+        var modes = definition.modes();
+        return modes.get(Math.floorMod(view().mode, modes.size())).id();
     }
 
     /** Tanks the window shows: none on a multiblock controller, whose fluids are in the fluid ports (2026-11-10). */
@@ -407,17 +420,20 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
     }
 
     GuiLayout.Box modeButton() {
-        return new GuiLayout.Box(GuiLayout.WIDTH - 22, 2, 14, 14);
+        return GuiLayout.toolbarButton(0);
     }
 
     GuiLayout.Box structureButton() {
-        return new GuiLayout.Box(GuiLayout.WIDTH - 22 - (definition.modes().isEmpty() ? 0 : 16), 2, 14, 14);
+        return GuiLayout.toolbarButton(definition.modes().isEmpty() ? 0 : 1);
     }
 
     /** The immersive display switch (machines/04 §9.1): left of the mode and structure buttons, on every machine. */
     GuiLayout.Box displayButton() {
-        int others = (definition.modes().isEmpty() ? 0 : 1) + (definition.isMultiblock() ? 1 : 0);
-        return new GuiLayout.Box(GuiLayout.WIDTH - 22 - 16 * others, 2, 14, 14);
+        return GuiLayout.toolbarButton(displayIndex());
+    }
+
+    private int displayIndex() {
+        return (definition.modes().isEmpty() ? 0 : 1) + (definition.isMultiblock() ? 1 : 0);
     }
 
     @Override
@@ -436,7 +452,7 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
             Slot slot = menu.slots.get(index);
             if (!slot.hasItem()) {
                 canvas.item(lock, slot.x, slot.y);
-                canvas.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, 0x9A8B8B8B);
+                canvas.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, 0x9A64636C);
             }
             Widgets.lock(canvas, slot.x + 10, slot.y - 1);
         }
@@ -448,31 +464,31 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
         if (box.panel.left || !box.open) {
             int iconX = box.panel.left ? box.x + 4 : box.x + box.w - 20;
             if (box.panel.item != null) {
-                canvas.item(box.panel.item.get(), iconX, box.y + 4);
+                canvas.item(box.panel.item.get(), iconX, box.y + 3);
             } else if (box.panel.icon != null) {
-                Widgets.icon(canvas, box.panel.icon, iconX, box.y + 4);
+                Widgets.icon(canvas, box.panel.icon, iconX, box.y + 3);
             }
         }
         if (!box.open) {
             return;
         }
         Component title = panelTitle(box.panel);
-        int titleX = box.panel.left ? box.x + 22 : box.inner() + 4;
-        int titleWidth = box.panel.left ? box.w - OVERLAP - 26 : box.w - OVERLAP - 8;
+        int titleX = box.panel.left ? box.x + 22 : box.contentX();
+        int titleWidth = box.panel.left ? box.w - OVERLAP - 26 : box.controlsWidth();
         if (box.panel == Panel.IO && ioPanel.advanced()) {
-            GuiLayout.Box back = IoPanel.backButton(box.inner(), box.y);
+            GuiLayout.Box back = IoPanel.backButton(box.contentX(), box.y);
             Widgets.smallButton(canvas, back.x(), back.y(), Widgets.SmallIcon.BACK, back.contains(mx, my), false);
-            titleX += Widgets.SMALL + 2;
-            titleWidth -= Widgets.SMALL + 2;
+            titleX += Widgets.SMALL + 4;
+            titleWidth -= Widgets.SMALL + 4;
         }
-        Widgets.fitText(canvas, title, titleX, box.y + 8, titleWidth, 0xFFFFFFFF, true);
-        int cx = box.inner() + 5;
-        int cy = box.y + GuiLayout.PANEL_HEADER;
+        Widgets.fitText(canvas, title, titleX, box.y + 7, titleWidth, box.panel.color.accent, true);
+        int cx = box.contentX();
+        int cy = box.contentY();
         switch (box.panel) {
             case INFO -> {
                 int y = cy;
                 for (Component line : info.infoLines()) {
-                    Widgets.fitText(canvas, line, cx, y, box.w - OVERLAP - 10, 0xFFFFFFFF, true);
+                    Widgets.fitText(canvas, line, cx, y, box.w - OVERLAP - 10, Widgets.TEXT, true);
                     y += 10;
                 }
             }
@@ -484,8 +500,8 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
                     Widgets.slot(canvas, Widgets.SlotKind.NORMAL, slot.x(), slot.y());
                 }
             }
-            case IO -> ioPanel.draw(canvas, cx, cy, mx, my);
-            case REDSTONE -> redstonePanel.draw(canvas, cx, cy, mx, my);
+            case IO -> ioPanel.draw(canvas, cx, cy, box.controlsWidth(), mx, my);
+            case REDSTONE -> redstonePanel.draw(canvas, cx, cy, box.controlsWidth(), mx, my);
         }
     }
 
@@ -495,10 +511,25 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
             GuiLayout.Box slot = layout.slot(io.start(SlotRole.UPGRADE) + i);
             Widgets.slot(canvas, Widgets.SlotKind.UPGRADE, slot.x(), slot.y());
         }
+        labelSlots(canvas, io, SlotRole.UPGRADE, io.upgrades(), "upgrade");
+        labelSlots(canvas, io, SlotRole.MODULE, io.modules(), "module");
         int y = box.y + GuiLayout.upgradesSlotsBottom(io) + 4;
         for (Component line : info.upgradeLines()) {
-            Widgets.fitText(canvas, line, cx, y, box.w - OVERLAP - 10, 0xFFFFFFFF, true);
+            Widgets.fitText(canvas, line, cx, y, box.w - OVERLAP - 10, Widgets.TEXT, true);
             y += 10;
+        }
+    }
+
+    private void labelSlots(Canvas canvas, IoLayout io, SlotRole role, int count, String key) {
+        if (count < 1 || count > 3) {
+            return;
+        }
+        GuiLayout.Box last = layout.slot(io.start(role) + count - 1);
+        Component label = Component.translatable(GuiText.key("slot", key));
+        int x = last.x() + GuiLayout.SLOT + 3;
+        int room = -4 - x;
+        if (canvas.width(label) <= room * 2) {
+            Widgets.fitText(canvas, label, x, last.y() + 5, room, Widgets.TEXT, false);
         }
     }
 
@@ -575,7 +606,7 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
     }
 
     private void panelTooltip(PanelBox box, int mx, int my, List<Component> lines) {
-        if (box.panel == Panel.IO && box.open && ioPanel.advanced() && IoPanel.backButton(box.inner(), box.y).contains(mx, my)) {
+        if (box.panel == Panel.IO && box.open && ioPanel.advanced() && IoPanel.backButton(box.contentX(), box.y).contains(mx, my)) {
             lines.add(Component.translatable(GuiText.key("io", "back_to_faces")));
             return;
         }
@@ -583,13 +614,13 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
             lines.add(Component.translatable(GuiText.key("panel", box.panel.key)));
             return;
         }
-        int cx = box.inner() + 5;
-        int cy = box.y + GuiLayout.PANEL_HEADER;
+        int cx = box.contentX();
+        int cy = box.contentY();
         if (box.panel == Panel.IO && !ioPanel.advanced()) {
             ioPanel.tooltip(cx, cy, mx, my, lines);
         }
         if (box.panel == Panel.REDSTONE) {
-            redstonePanel.tooltip(cx, cy, mx, my, lines);
+            redstonePanel.tooltip(cx, cy, box.controlsWidth(), mx, my, lines);
         }
     }
 
@@ -677,7 +708,7 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
     }
 
     private boolean clickPanel(PanelBox box, double mx, double my, int button) {
-        if (box.panel == Panel.IO && box.open && ioPanel.advanced() && IoPanel.backButton(box.inner(), box.y).contains(mx, my)) {
+        if (box.panel == Panel.IO && box.open && ioPanel.advanced() && IoPanel.backButton(box.contentX(), box.y).contains(mx, my)) {
             ioPanel.closeAdvanced();
             return true;
         }
@@ -685,11 +716,11 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
             toggle(box.panel);
             return true;
         }
-        int cx = box.inner() + 5;
-        int cy = box.y + GuiLayout.PANEL_HEADER;
+        int cx = box.contentX();
+        int cy = box.contentY();
         switch (box.panel) {
-            case IO -> ioPanel.click(cx, cy, mx, my, button);
-            case REDSTONE -> redstonePanel.click(cx, cy, mx, my);
+            case IO -> ioPanel.click(cx, cy, box.controlsWidth(), mx, my, button);
+            case REDSTONE -> redstonePanel.click(cx, cy, box.controlsWidth(), mx, my);
             case UPGRADES, ADDITIVES -> {
                 return false;
             }

@@ -42,16 +42,16 @@ public final class NutritionCommands {
     }
 
     static void bootstrap() {
-        Lang.add(KEY + "none", "%s：无数据", "%s: no data");
-        Lang.add(KEY + "serving", "%s：一份 %s g（%s，优先级 %s）", "%s: %s g per serving (%s, priority %s)");
-        Lang.add(KEY + "missing_keys", "缺键：%s", "Missing keys: %s");
+        Lang.add(KEY + "none", "%s 缺少营养数据", "%s: no data");
+        Lang.add(KEY + "serving", "%s：每份 %s g（%s，优先级 %s）", "%s: %s g per serving (%s, priority %s)");
+        Lang.add(KEY + "missing_keys", "缺少字段：%s", "Missing keys: %s");
         Lang.add(KEY + "energy", "能量 %s kcal", "Energy %s kcal");
         Lang.add(KEY + "impurity", "杂质 %s", "Impurity %s");
-        Lang.add(KEY + "nitrite_extra", "放护色剂时亚硝酸盐 +%s mg；误用亚硝酸盐时 +%s mg", "Nitrite +%s mg with a colour-retention agent; +%s mg when misused for salt");
-        Lang.add(KEY + "missing", "缺营养数据的食物 %s 种，清单已写入 %s", "%s foods lack nutrition data; list written to %s");
+        Lang.add(KEY + "nitrite_extra", "每份亚硝酸盐增量（护色剂 +%s mg，误作食盐 +%s mg）", "Nitrite +%s mg with a colour-retention agent; +%s mg when misused for salt");
+        Lang.add(KEY + "missing", "有 %s 种食品的营养数据不全，清单已保存至 %s", "%s foods lack nutrition data; list written to %s");
         Lang.add(KEY + "missing_mod", "%s：%s", "%s: %s");
-        Lang.add(KEY + "missing_none", "可吃、可喝的物品都有完整的营养数据", "Every edible or drinkable item has complete nutrition data");
-        Lang.add(KEY + "write_failed", "清单写入失败：%s", "Could not write the list: %s");
+        Lang.add(KEY + "missing_none", "食品和饮料的营养数据已齐全", "Every edible or drinkable item has complete nutrition data");
+        Lang.add(KEY + "write_failed", "无法保存清单：%s", "Could not write the list: %s");
         PlatformEvents.onRegisterCommands(NutritionCommands::register);
     }
 

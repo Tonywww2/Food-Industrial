@@ -30,7 +30,7 @@ import static com.tonywww.foodindustrial.core.datagen.Features.wouldSurvive;
 /**
  * World generation of the I44 plants: a tree feature per tree (grown by its sapling too), a patch per bush, wild herb
  * and wild crop, and one biome modifier per biome group listing them. Trees spawn with leaves at mixed ages, bushes
- * and herbs grown. Rarities are drafts (I44 待审): trees 1 in 8 chunks of their biomes, bushes 1 in 32, herbs 1 in 24.
+ * and herbs grown. I44 sets the default rarities to 1 in 8 chunks for trees, 1 in 32 for bushes and 1 in 24 for herbs.
  */
 public final class SourceWorldgen {
     private static final String NS = ModInfo.MOD_ID;

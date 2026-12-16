@@ -1,14 +1,15 @@
 {
  "id": "sterile_fermenter",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "back": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\sterile_fermenter_back.png",
-  "flank": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\sterile_fermenter_flank.png",
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\sterile_fermenter_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\sterile_fermenter_inner.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\sterile_fermenter_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\sterile_fermenter_top.png"
+  "back": "src/main/resources-tools/assets/foodindustrial/textures/block/sterile_fermenter_back.png",
+  "flank": "src/main/resources-tools/assets/foodindustrial/textures/block/sterile_fermenter_flank.png",
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/sterile_fermenter_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/sterile_fermenter_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/sterile_fermenter_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/sterile_fermenter_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/sterile_fermenter_top.png"
  },
  "elements": [
   {
@@ -475,6 +476,264 @@
       2,
       1,
       11
+     ]
+    }
+   }
+  },
+  {
+   "name": "sight_2",
+   "from": [
+    3,
+    13,
+    -1
+   ],
+   "to": [
+    8,
+    14,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      2.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      3.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      2.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      3.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      2.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      2.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "sight_10",
+   "from": [
+    3,
+    5,
+    -1
+   ],
+   "to": [
+    8,
+    6,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      2.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      3.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      2.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      3.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      2.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      2.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "sampling_port",
+   "from": [
+    4,
+    3,
+    -2
+   ],
+   "to": [
+    7,
+    4,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      3.0,
+      0.0,
+      4.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      4.5,
+      0.0,
+      5.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      4.5,
+      0.0,
+      5.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      5.5,
+      0.0,
+      7.0,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      5.5,
+      0.0,
+      7.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "sampling_tip",
+   "from": [
+    5,
+    2,
+    -2
+   ],
+   "to": [
+    6,
+    3,
+    -1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      7.5,
+      0.5
      ]
     }
    }

@@ -5,7 +5,7 @@
 [registry minecraft:attribute] 1
 foodindustrial:metabolic_rate
 
-[registry minecraft:block] 2583
+[registry minecraft:block] 2609
 foodindustrial:distilled_water
 foodindustrial:seawater
 foodindustrial:bittern
@@ -2035,6 +2035,25 @@ foodindustrial:skim_milk
 foodindustrial:buttermilk
 foodindustrial:egg_custard_mix
 foodindustrial:huangjiu_mash
+foodindustrial:whipping_cream_raw
+foodindustrial:cream_cheese_curd
+foodindustrial:processed_cheese_slice_melt
+foodindustrial:milk_tofu_sour_milk
+foodindustrial:ice_cream_mix
+foodindustrial:ice_cream_mix_raw
+foodindustrial:raw_berry_juice
+foodindustrial:vanilla_ice_cream_base
+foodindustrial:chocolate_ice_cream_base
+foodindustrial:mint_ice_cream_base
+foodindustrial:berry_ice_cream_base
+foodindustrial:matcha_ice_cream_base
+foodindustrial:popsicle_raw
+foodindustrial:popsicle_base
+foodindustrial:mung_bean_popsicle_slurry
+foodindustrial:sorbet_raw
+foodindustrial:sorbet_base
+foodindustrial:egg_white_powder_desugared
+foodindustrial:fish_sauce_mash
 foodindustrial:gypsum_ore
 foodindustrial:alunite_ore
 foodindustrial:magnesite_ore
@@ -2047,6 +2066,7 @@ foodindustrial:ilmenite
 foodindustrial:pyrolusite
 foodindustrial:attapulgite_deposit
 foodindustrial:bentonite_deposit
+foodindustrial:diatomite_deposit
 foodindustrial:perlite_deposit
 foodindustrial:talc_deposit
 foodindustrial:trona_ore
@@ -2551,10 +2571,16 @@ foodindustrial:salt_pan
 foodindustrial:drying_rack
 foodindustrial:koji_tray
 foodindustrial:fumigation_box
+foodindustrial:yogurt
+foodindustrial:flavored_yogurt
+foodindustrial:fruit_yogurt
+foodindustrial:sour_cream
+foodindustrial:condensed_milk
 foodindustrial:whipping_cream
 foodindustrial:sesame_oil
 foodindustrial:sesame_paste
 foodindustrial:rice_pudding
+foodindustrial:fish_sauce
 foodindustrial:maltose_syrup
 foodindustrial:glucose_syrup
 foodindustrial:high_fructose_syrup
@@ -2679,7 +2705,7 @@ foodindustrial:civet
 foodindustrial:beaver
 foodindustrial:duck
 
-[registry minecraft:fluid] 4204
+[registry minecraft:fluid] 4254
 foodindustrial:distilled_water
 foodindustrial:flowing_distilled_water
 foodindustrial:seawater
@@ -6820,6 +6846,54 @@ foodindustrial:egg_custard_mix
 foodindustrial:flowing_egg_custard_mix
 foodindustrial:huangjiu_mash
 foodindustrial:flowing_huangjiu_mash
+foodindustrial:whipping_cream_raw
+foodindustrial:flowing_whipping_cream_raw
+foodindustrial:cream_cheese_curd
+foodindustrial:flowing_cream_cheese_curd
+foodindustrial:processed_cheese_slice_melt
+foodindustrial:flowing_processed_cheese_slice_melt
+foodindustrial:milk_tofu_sour_milk
+foodindustrial:flowing_milk_tofu_sour_milk
+foodindustrial:ice_cream_mix
+foodindustrial:flowing_ice_cream_mix
+foodindustrial:ice_cream_mix_raw
+foodindustrial:flowing_ice_cream_mix_raw
+foodindustrial:raw_berry_juice
+foodindustrial:flowing_raw_berry_juice
+foodindustrial:vanilla_ice_cream_base
+foodindustrial:flowing_vanilla_ice_cream_base
+foodindustrial:chocolate_ice_cream_base
+foodindustrial:flowing_chocolate_ice_cream_base
+foodindustrial:mint_ice_cream_base
+foodindustrial:flowing_mint_ice_cream_base
+foodindustrial:berry_ice_cream_base
+foodindustrial:flowing_berry_ice_cream_base
+foodindustrial:matcha_ice_cream_base
+foodindustrial:flowing_matcha_ice_cream_base
+foodindustrial:popsicle_raw
+foodindustrial:flowing_popsicle_raw
+foodindustrial:popsicle_base
+foodindustrial:flowing_popsicle_base
+foodindustrial:mung_bean_popsicle_slurry
+foodindustrial:flowing_mung_bean_popsicle_slurry
+foodindustrial:sorbet_raw
+foodindustrial:flowing_sorbet_raw
+foodindustrial:sorbet_base
+foodindustrial:flowing_sorbet_base
+foodindustrial:egg_white_powder_desugared
+foodindustrial:flowing_egg_white_powder_desugared
+foodindustrial:fish_sauce_mash
+foodindustrial:flowing_fish_sauce_mash
+foodindustrial:yogurt
+foodindustrial:flowing_yogurt
+foodindustrial:flavored_yogurt
+foodindustrial:flowing_flavored_yogurt
+foodindustrial:fruit_yogurt
+foodindustrial:flowing_fruit_yogurt
+foodindustrial:sour_cream
+foodindustrial:flowing_sour_cream
+foodindustrial:condensed_milk
+foodindustrial:flowing_condensed_milk
 foodindustrial:whipping_cream
 foodindustrial:flowing_whipping_cream
 foodindustrial:sesame_oil
@@ -6828,6 +6902,8 @@ foodindustrial:sesame_paste
 foodindustrial:flowing_sesame_paste
 foodindustrial:rice_pudding
 foodindustrial:flowing_rice_pudding
+foodindustrial:fish_sauce
+foodindustrial:flowing_fish_sauce
 foodindustrial:maltose_syrup
 foodindustrial:flowing_maltose_syrup
 foodindustrial:glucose_syrup
@@ -6885,7 +6961,7 @@ foodindustrial:flowing_apple_wine
 foodindustrial:purity_test_fluid
 foodindustrial:flowing_purity_test_fluid
 
-[registry minecraft:item] 4462
+[registry minecraft:item] 4503
 foodindustrial:distilled_water_bucket
 foodindustrial:seawater_bucket
 foodindustrial:bittern_bucket
@@ -10438,6 +10514,40 @@ foodindustrial:salted_egg_yolk
 foodindustrial:wheat_qu
 foodindustrial:huangjiu_mash_bucket
 foodindustrial:vinasse
+foodindustrial:whipping_cream_raw_bucket
+foodindustrial:cream_cheese_curd_bucket
+foodindustrial:processed_cheese_slice_melt_bucket
+foodindustrial:milk_tofu_sour_milk_bucket
+foodindustrial:ice_cream_mix_bucket
+foodindustrial:ice_cream_mix_raw_bucket
+foodindustrial:matcha
+foodindustrial:raw_berry_juice_bucket
+foodindustrial:ice_shavings
+foodindustrial:boiled_egg
+foodindustrial:raw_salted_egg
+foodindustrial:vanilla_ice_cream_base_bucket
+foodindustrial:chocolate_ice_cream_base_bucket
+foodindustrial:mint_ice_cream_base_bucket
+foodindustrial:berry_ice_cream_base_bucket
+foodindustrial:matcha_ice_cream_base_bucket
+foodindustrial:popsicle_raw_bucket
+foodindustrial:popsicle_base_bucket
+foodindustrial:mung_bean_popsicle_slurry_bucket
+foodindustrial:sorbet_raw_bucket
+foodindustrial:sorbet_base_bucket
+foodindustrial:egg_white_powder_desugared_bucket
+foodindustrial:cocoa_mass
+foodindustrial:cocoa_butter
+foodindustrial:cocoa_powder
+foodindustrial:minced_beef
+foodindustrial:raw_salted_pork
+foodindustrial:natural_casing
+foodindustrial:fish_fillet
+foodindustrial:fish_skin
+foodindustrial:surimi
+foodindustrial:peeled_shrimp
+foodindustrial:fish_sauce_mash_bucket
+foodindustrial:steamed_black_soybean
 foodindustrial:gypsum_ore
 foodindustrial:alunite_ore
 foodindustrial:magnesite_ore
@@ -10450,6 +10560,7 @@ foodindustrial:ilmenite
 foodindustrial:pyrolusite
 foodindustrial:attapulgite_deposit
 foodindustrial:bentonite_deposit
+foodindustrial:diatomite_deposit
 foodindustrial:perlite_deposit
 foodindustrial:talc_deposit
 foodindustrial:trona_ore
@@ -11262,10 +11373,16 @@ foodindustrial:rice_cracker
 foodindustrial:flavoured_tea_bag
 foodindustrial:collagen_casing
 foodindustrial:dry_yeast
+foodindustrial:yogurt_bucket
+foodindustrial:flavored_yogurt_bucket
+foodindustrial:fruit_yogurt_bucket
+foodindustrial:sour_cream_bucket
+foodindustrial:condensed_milk_bucket
 foodindustrial:whipping_cream_bucket
 foodindustrial:sesame_oil_bucket
 foodindustrial:sesame_paste_bucket
 foodindustrial:rice_pudding_bucket
+foodindustrial:fish_sauce_bucket
 foodindustrial:maltose_syrup_bucket
 foodindustrial:glucose_syrup_bucket
 foodindustrial:high_fructose_syrup_bucket
@@ -11435,7 +11552,7 @@ foodindustrial:player_data
 [registry neoforge:condition_codecs] 1
 foodindustrial:integration
 
-[registry neoforge:fluid_type] 2102
+[registry neoforge:fluid_type] 2127
 foodindustrial:distilled_water
 foodindustrial:seawater
 foodindustrial:bittern
@@ -13506,10 +13623,35 @@ foodindustrial:skim_milk
 foodindustrial:buttermilk
 foodindustrial:egg_custard_mix
 foodindustrial:huangjiu_mash
+foodindustrial:whipping_cream_raw
+foodindustrial:cream_cheese_curd
+foodindustrial:processed_cheese_slice_melt
+foodindustrial:milk_tofu_sour_milk
+foodindustrial:ice_cream_mix
+foodindustrial:ice_cream_mix_raw
+foodindustrial:raw_berry_juice
+foodindustrial:vanilla_ice_cream_base
+foodindustrial:chocolate_ice_cream_base
+foodindustrial:mint_ice_cream_base
+foodindustrial:berry_ice_cream_base
+foodindustrial:matcha_ice_cream_base
+foodindustrial:popsicle_raw
+foodindustrial:popsicle_base
+foodindustrial:mung_bean_popsicle_slurry
+foodindustrial:sorbet_raw
+foodindustrial:sorbet_base
+foodindustrial:egg_white_powder_desugared
+foodindustrial:fish_sauce_mash
+foodindustrial:yogurt
+foodindustrial:flavored_yogurt
+foodindustrial:fruit_yogurt
+foodindustrial:sour_cream
+foodindustrial:condensed_milk
 foodindustrial:whipping_cream
 foodindustrial:sesame_oil
 foodindustrial:sesame_paste
 foodindustrial:rice_pudding
+foodindustrial:fish_sauce
 foodindustrial:maltose_syrup
 foodindustrial:glucose_syrup
 foodindustrial:high_fructose_syrup
@@ -18840,7 +18982,7 @@ foodindustrial:palladium_on_carbon
 foodindustrial:metathesis
 foodindustrial:palladium_resin
 
-[creative tab foodindustrial:raw_materials] 385
+[creative tab foodindustrial:raw_materials] 386
 foodindustrial:seawater_bucket
 foodindustrial:premix_vitamin_mineral
 foodindustrial:premix_vitamin_b
@@ -19193,6 +19335,7 @@ foodindustrial:ilmenite
 foodindustrial:pyrolusite
 foodindustrial:attapulgite_deposit
 foodindustrial:bentonite_deposit
+foodindustrial:diatomite_deposit
 foodindustrial:perlite_deposit
 foodindustrial:talc_deposit
 foodindustrial:trona_ore
@@ -27732,7 +27875,7 @@ foodindustrial:flint_knife
 foodindustrial:fluid_bottle
 foodindustrial:manual
 
-[creative tab foodindustrial:products] 439
+[creative tab foodindustrial:products] 479
 foodindustrial:dried_apple
 foodindustrial:dried_berries
 foodindustrial:yogurt
@@ -28063,10 +28206,16 @@ foodindustrial:rice_cracker
 foodindustrial:flavoured_tea_bag
 foodindustrial:collagen_casing
 foodindustrial:dry_yeast
+foodindustrial:yogurt_bucket
+foodindustrial:flavored_yogurt_bucket
+foodindustrial:fruit_yogurt_bucket
+foodindustrial:sour_cream_bucket
+foodindustrial:condensed_milk_bucket
 foodindustrial:whipping_cream_bucket
 foodindustrial:sesame_oil_bucket
 foodindustrial:sesame_paste_bucket
 foodindustrial:rice_pudding_bucket
+foodindustrial:fish_sauce_bucket
 foodindustrial:maltose_syrup_bucket
 foodindustrial:glucose_syrup_bucket
 foodindustrial:high_fructose_syrup_bucket
@@ -28172,6 +28321,40 @@ foodindustrial:salted_egg_yolk
 foodindustrial:wheat_qu
 foodindustrial:huangjiu_mash_bucket
 foodindustrial:vinasse
+foodindustrial:whipping_cream_raw_bucket
+foodindustrial:cream_cheese_curd_bucket
+foodindustrial:processed_cheese_slice_melt_bucket
+foodindustrial:milk_tofu_sour_milk_bucket
+foodindustrial:ice_cream_mix_bucket
+foodindustrial:ice_cream_mix_raw_bucket
+foodindustrial:matcha
+foodindustrial:raw_berry_juice_bucket
+foodindustrial:ice_shavings
+foodindustrial:boiled_egg
+foodindustrial:raw_salted_egg
+foodindustrial:vanilla_ice_cream_base_bucket
+foodindustrial:chocolate_ice_cream_base_bucket
+foodindustrial:mint_ice_cream_base_bucket
+foodindustrial:berry_ice_cream_base_bucket
+foodindustrial:matcha_ice_cream_base_bucket
+foodindustrial:popsicle_raw_bucket
+foodindustrial:popsicle_base_bucket
+foodindustrial:mung_bean_popsicle_slurry_bucket
+foodindustrial:sorbet_raw_bucket
+foodindustrial:sorbet_base_bucket
+foodindustrial:egg_white_powder_desugared_bucket
+foodindustrial:cocoa_mass
+foodindustrial:cocoa_butter
+foodindustrial:cocoa_powder
+foodindustrial:minced_beef
+foodindustrial:raw_salted_pork
+foodindustrial:natural_casing
+foodindustrial:fish_fillet
+foodindustrial:fish_skin
+foodindustrial:surimi
+foodindustrial:peeled_shrimp
+foodindustrial:fish_sauce_mash_bucket
+foodindustrial:steamed_black_soybean
 
 [creative tab foodindustrial:molds] 22
 foodindustrial:granulating_screen

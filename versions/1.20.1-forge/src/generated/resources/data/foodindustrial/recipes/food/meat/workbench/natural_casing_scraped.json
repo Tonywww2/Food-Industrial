@@ -1,0 +1,19 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "ingredient": {
+        "tag": "foodindustrial:materials/small_intestine"
+      }
+    }
+  ],
+  "process": "cutting",
+  "result": {
+    "semi_finished": "natural_casing|scraped"
+  },
+  "tools": [
+    {
+      "tag": "foodindustrial:knives"
+    }
+  ]
+}

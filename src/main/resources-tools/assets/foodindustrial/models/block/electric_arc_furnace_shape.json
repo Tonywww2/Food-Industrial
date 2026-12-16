@@ -2,7 +2,8 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "#side",
-    "inner": "foodindustrial:block/electric_arc_furnace_inner"
+    "inner": "foodindustrial:block/electric_arc_furnace_inner",
+    "parts": "foodindustrial:block/electric_arc_furnace_parts"
   },
   "elements": [
     {
@@ -116,10 +117,6 @@
           "uv": [5, 2, 11, 13],
           "texture": "#side",
           "cullface": "south"
-        },
-        "up": {
-          "uv": [5, 2, 11, 16],
-          "texture": "#top"
         }
       }
     },
@@ -361,6 +358,109 @@
           "uv": [9, 11, 11, 16],
           "texture": "#top",
           "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "feed_6",
+      "from": [6, 14, 5],
+      "to": [8, 15, 7],
+      "faces": {
+        "up": {
+          "uv": [1, 0, 2, 1],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "feed_9",
+      "from": [9, 14, 9],
+      "to": [11, 15, 11],
+      "faces": {
+        "up": {
+          "uv": [1, 0, 2, 1],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "door_rail_2",
+      "from": [4, 13, -1],
+      "to": [12, 14, 0],
+      "faces": {
+        "north": {
+          "uv": [2, 0, 6, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [6, 0, 6.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [6, 0, 6.5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [2, 0, 6, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [2, 0, 6, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "door_rail_13",
+      "from": [4, 2, -1],
+      "to": [12, 3, 0],
+      "faces": {
+        "north": {
+          "uv": [2, 0, 6, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [6, 0, 6.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [6, 0, 6.5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [2, 0, 6, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [2, 0, 6, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "latch",
+      "from": [3, 6, -1],
+      "to": [4, 10, 0],
+      "faces": {
+        "north": {
+          "uv": [6.5, 0, 7, 2],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [6.5, 0, 7, 2],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [6.5, 0, 7, 2],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [7, 0, 7.5, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [7, 0, 7.5, 0.5],
+          "texture": "#parts"
         }
       }
     }

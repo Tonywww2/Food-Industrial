@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:popsicle_base",
+    "foodindustrial:flowing_popsicle_base",
+    {
+      "id": "#forge:popsicle_base",
+      "required": false
+    },
+    {
+      "id": "#c:popsicle_base",
+      "required": false
+    }
+  ]
+}

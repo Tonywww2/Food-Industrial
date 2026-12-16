@@ -1,0 +1,19 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "matcha|steamed_leaves"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "matcha|tencha"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

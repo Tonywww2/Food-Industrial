@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:chilling",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:sorbet_base"
+      }
+    }
+  ],
+  "mode": "churn_freezing",
+  "outputs": [
+    {
+      "semi_finished": "sorbet|soft"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1",
+    "temperature": "freezing"
+  },
+  "time": 400
+}

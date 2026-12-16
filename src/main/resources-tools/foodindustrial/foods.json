@@ -7,7 +7,12 @@
     "en": "Yogurt"
    },
    "category": "dairy",
-   "category_name": "乳及乳制品"
+   "category_name": "乳及乳制品",
+   "container": "glass_jar",
+   "fluid": {
+    "color": "#F4F1E6",
+    "texture": "viscous"
+   }
   },
   {
    "id": "flavored_yogurt",
@@ -16,7 +21,12 @@
     "en": "Flavored Yogurt"
    },
    "category": "dairy",
-   "category_name": "乳及乳制品"
+   "category_name": "乳及乳制品",
+   "container": "glass_jar",
+   "fluid": {
+    "color": "#F2D6DC",
+    "texture": "viscous"
+   }
   },
   {
    "id": "fruit_yogurt",
@@ -25,7 +35,12 @@
     "en": "Fruit Yogurt"
    },
    "category": "dairy",
-   "category_name": "乳及乳制品"
+   "category_name": "乳及乳制品",
+   "container": "glass_jar",
+   "fluid": {
+    "color": "#EEC8D2",
+    "texture": "viscous"
+   }
   },
   {
    "id": "sour_cream",
@@ -34,7 +49,12 @@
     "en": "Sour Cream"
    },
    "category": "dairy",
-   "category_name": "乳及乳制品"
+   "category_name": "乳及乳制品",
+   "container": "glass_jar",
+   "fluid": {
+    "color": "#F6F2E2",
+    "texture": "viscous"
+   }
   },
   {
    "id": "mozzarella",
@@ -43,7 +63,8 @@
     "en": "Mozzarella"
    },
    "category": "dairy",
-   "category_name": "乳及乳制品"
+   "category_name": "乳及乳制品",
+   "stack": 16
   },
   {
    "id": "cheddar_cheese",
@@ -52,7 +73,8 @@
     "en": "Cheddar Cheese"
    },
    "category": "dairy",
-   "category_name": "乳及乳制品"
+   "category_name": "乳及乳制品",
+   "stack": 16
   },
   {
    "id": "cream_cheese",
@@ -61,7 +83,8 @@
     "en": "Cream Cheese"
    },
    "category": "dairy",
-   "category_name": "乳及乳制品"
+   "category_name": "乳及乳制品",
+   "container": "glass_jar"
   },
   {
    "id": "processed_cheese_slice",
@@ -70,7 +93,8 @@
     "en": "Processed Cheese Slice"
    },
    "category": "dairy",
-   "category_name": "乳及乳制品"
+   "category_name": "乳及乳制品",
+   "container": "plastic_bag"
   },
   {
    "id": "condensed_milk",
@@ -79,7 +103,12 @@
     "en": "Condensed Milk"
    },
    "category": "dairy",
-   "category_name": "乳及乳制品"
+   "category_name": "乳及乳制品",
+   "container": "glass_jar",
+   "fluid": {
+    "color": "#F0E0B4",
+    "texture": "viscous"
+   }
   },
   {
    "id": "milk_powder",
@@ -88,7 +117,8 @@
     "en": "Milk Powder"
    },
    "category": "dairy",
-   "category_name": "乳及乳制品"
+   "category_name": "乳及乳制品",
+   "container": "paper_bag"
   },
   {
    "id": "formula_milk_powder",
@@ -97,7 +127,8 @@
     "en": "Formulated Milk Powder"
    },
    "category": "dairy",
-   "category_name": "乳及乳制品"
+   "category_name": "乳及乳制品",
+   "container": "paper_bag"
   },
   {
    "id": "butter",
@@ -106,7 +137,8 @@
     "en": "Butter"
    },
    "category": "dairy",
-   "category_name": "乳及乳制品"
+   "category_name": "乳及乳制品",
+   "stack": 16
   },
   {
    "id": "whipping_cream",
@@ -129,7 +161,8 @@
     "en": "Milk Tablet"
    },
    "category": "dairy",
-   "category_name": "乳及乳制品"
+   "category_name": "乳及乳制品",
+   "container": "plastic_bag"
   },
   {
    "id": "double_skin_milk",
@@ -138,7 +171,8 @@
     "en": "Double-Skin Milk"
    },
    "category": "dairy",
-   "category_name": "乳及乳制品"
+   "category_name": "乳及乳制品",
+   "stack": 16
   },
   {
    "id": "ginger_milk_curd",
@@ -147,7 +181,8 @@
     "en": "Ginger Milk Curd"
    },
    "category": "dairy",
-   "category_name": "乳及乳制品"
+   "category_name": "乳及乳制品",
+   "stack": 16
   },
   {
    "id": "milk_tofu",
@@ -156,7 +191,8 @@
     "en": "Milk Tofu"
    },
    "category": "dairy",
-   "category_name": "乳及乳制品"
+   "category_name": "乳及乳制品",
+   "stack": 16
   },
   {
    "id": "lard",
@@ -249,7 +285,8 @@
     "en": "Vanilla Ice Cream"
    },
    "category": "frozen_desserts",
-   "category_name": "冷冻饮品"
+   "category_name": "冷冻饮品",
+   "container": "paper_cup"
   },
   {
    "id": "chocolate_ice_cream",
@@ -258,7 +295,8 @@
     "en": "Chocolate Ice Cream"
    },
    "category": "frozen_desserts",
-   "category_name": "冷冻饮品"
+   "category_name": "冷冻饮品",
+   "container": "paper_cup"
   },
   {
    "id": "mint_ice_cream",
@@ -267,7 +305,8 @@
     "en": "Mint Ice Cream"
    },
    "category": "frozen_desserts",
-   "category_name": "冷冻饮品"
+   "category_name": "冷冻饮品",
+   "container": "paper_cup"
   },
   {
    "id": "berry_ice_cream",
@@ -276,7 +315,8 @@
     "en": "Berry Ice Cream"
    },
    "category": "frozen_desserts",
-   "category_name": "冷冻饮品"
+   "category_name": "冷冻饮品",
+   "container": "paper_cup"
   },
   {
    "id": "matcha_ice_cream",
@@ -285,7 +325,8 @@
     "en": "Matcha Ice Cream"
    },
    "category": "frozen_desserts",
-   "category_name": "冷冻饮品"
+   "category_name": "冷冻饮品",
+   "container": "paper_cup"
   },
   {
    "id": "ice_cream_bar",
@@ -294,7 +335,8 @@
     "en": "Ice Cream Bar"
    },
    "category": "frozen_desserts",
-   "category_name": "冷冻饮品"
+   "category_name": "冷冻饮品",
+   "container": "plastic_bag"
   },
   {
    "id": "popsicle",
@@ -303,7 +345,8 @@
     "en": "Ice Pop"
    },
    "category": "frozen_desserts",
-   "category_name": "冷冻饮品"
+   "category_name": "冷冻饮品",
+   "container": "plastic_bag"
   },
   {
    "id": "mung_bean_popsicle",
@@ -312,7 +355,8 @@
     "en": "Mung Bean Ice Pop"
    },
    "category": "frozen_desserts",
-   "category_name": "冷冻饮品"
+   "category_name": "冷冻饮品",
+   "container": "plastic_bag"
   },
   {
    "id": "sorbet",
@@ -321,7 +365,8 @@
     "en": "Sorbet"
    },
    "category": "frozen_desserts",
-   "category_name": "冷冻饮品"
+   "category_name": "冷冻饮品",
+   "container": "paper_cup"
   },
   {
    "id": "shaved_ice",
@@ -330,7 +375,8 @@
     "en": "Shaved Ice"
    },
    "category": "frozen_desserts",
-   "category_name": "冷冻饮品"
+   "category_name": "冷冻饮品",
+   "stack": 16
   },
   {
    "id": "red_bean_ice",
@@ -339,7 +385,8 @@
     "en": "Red Bean Ice"
    },
    "category": "frozen_desserts",
-   "category_name": "冷冻饮品"
+   "category_name": "冷冻饮品",
+   "stack": 16
   },
   {
    "id": "apple_jam",
@@ -357,7 +404,8 @@
     "en": "Berry Jam"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "glass_jar"
   },
   {
    "id": "glow_berry_jam",
@@ -366,7 +414,8 @@
     "en": "Glow Berry Jam"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "glass_jar"
   },
   {
    "id": "marmalade",
@@ -672,7 +721,8 @@
     "en": "Douchi"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "paper_bag"
   },
   {
    "id": "natto",
@@ -802,7 +852,8 @@
     "en": "Dark Chocolate"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "stack": 16
   },
   {
    "id": "milk_chocolate",
@@ -811,7 +862,8 @@
     "en": "Milk Chocolate"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "stack": 16
   },
   {
    "id": "white_chocolate",
@@ -820,7 +872,8 @@
     "en": "White Chocolate"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "stack": 16
   },
   {
    "id": "chocolate_chips",
@@ -1639,7 +1692,8 @@
     "en": "Cured Pork Belly"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "lap_cheong",
@@ -1648,7 +1702,8 @@
     "en": "Lap Cheong"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "salted_pork",
@@ -1657,7 +1712,8 @@
     "en": "Salted Pork"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "salted_duck",
@@ -1666,7 +1722,8 @@
     "en": "Pressed Salted Duck"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "jinhua_ham",
@@ -1675,7 +1732,8 @@
     "en": "Jinhua Ham"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "western_ham",
@@ -1684,7 +1742,8 @@
     "en": "Western Ham"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "bacon",
@@ -1693,7 +1752,8 @@
     "en": "Bacon"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "frankfurter",
@@ -1702,7 +1762,8 @@
     "en": "Hot Dog Sausage"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "luncheon_meat",
@@ -1711,7 +1772,8 @@
     "en": "Canned Luncheon Meat"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "container": "tin_can"
   },
   {
    "id": "ham_sausage",
@@ -1720,7 +1782,8 @@
     "en": "Ham Sausage"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "container": "plastic_casing"
   },
   {
    "id": "char_siu",
@@ -1729,7 +1792,8 @@
     "en": "Char Siu"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "roast_duck",
@@ -1738,7 +1802,8 @@
     "en": "Roast Duck"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "braised_beef_shank",
@@ -1747,7 +1812,8 @@
     "en": "Braised Beef"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "soy_braised_duck",
@@ -1756,7 +1822,8 @@
     "en": "Soy-Braised Duck"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "white_cut_chicken",
@@ -1765,7 +1832,8 @@
     "en": "White-Cut Chicken"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "red_braised_pork",
@@ -1774,7 +1842,8 @@
     "en": "Braised Pork Belly"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "dongpo_pork",
@@ -1783,7 +1852,8 @@
     "en": "Dongpo Pork"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "pork_floss",
@@ -1792,7 +1862,8 @@
     "en": "Pork Floss"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "container": "plastic_bag"
   },
   {
    "id": "beef_jerky",
@@ -1801,7 +1872,8 @@
     "en": "Beef Jerky"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "container": "plastic_bag"
   },
   {
    "id": "pork_jerky",
@@ -1810,7 +1882,8 @@
     "en": "Pork Jerky Sheet"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "container": "plastic_bag"
   },
   {
    "id": "pork_balls",
@@ -1819,7 +1892,8 @@
     "en": "Meatballs"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "lions_head",
@@ -1828,7 +1902,8 @@
     "en": "Lion's Head Meatball"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "pork_skin_jelly",
@@ -1837,7 +1912,8 @@
     "en": "Meat Aspic"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "braised_chicken_feet",
@@ -1846,7 +1922,8 @@
     "en": "Braised Chicken Feet"
    },
    "category": "meat",
-   "category_name": "肉及肉制品"
+   "category_name": "肉及肉制品",
+   "stack": 16
   },
   {
    "id": "fish_balls",
@@ -1855,7 +1932,8 @@
     "en": "Fish Balls"
    },
    "category": "aquatic",
-   "category_name": "水产及其制品"
+   "category_name": "水产及其制品",
+   "stack": 16
   },
   {
    "id": "crab_sticks",
@@ -1864,7 +1942,8 @@
     "en": "Crab Stick"
    },
    "category": "aquatic",
-   "category_name": "水产及其制品"
+   "category_name": "水产及其制品",
+   "stack": 16
   },
   {
    "id": "fish_tofu",
@@ -1873,7 +1952,8 @@
     "en": "Fish Tofu"
    },
    "category": "aquatic",
-   "category_name": "水产及其制品"
+   "category_name": "水产及其制品",
+   "stack": 16
   },
   {
    "id": "salted_fish",
@@ -1882,7 +1962,8 @@
     "en": "Salted Fish"
    },
    "category": "aquatic",
-   "category_name": "水产及其制品"
+   "category_name": "水产及其制品",
+   "stack": 16
   },
   {
    "id": "stockfish",
@@ -1891,7 +1972,8 @@
     "en": "Dried Fish"
    },
    "category": "aquatic",
-   "category_name": "水产及其制品"
+   "category_name": "水产及其制品",
+   "stack": 16
   },
   {
    "id": "smoked_salmon",
@@ -1900,7 +1982,8 @@
     "en": "Smoked Fish"
    },
    "category": "aquatic",
-   "category_name": "水产及其制品"
+   "category_name": "水产及其制品",
+   "stack": 16
   },
   {
    "id": "canned_fish",
@@ -1909,7 +1992,8 @@
     "en": "Canned Fish"
    },
    "category": "aquatic",
-   "category_name": "水产及其制品"
+   "category_name": "水产及其制品",
+   "container": "tin_can"
   },
   {
    "id": "fried_dace_black_bean",
@@ -1918,7 +2002,8 @@
     "en": "Canned Dace with Black Beans"
    },
    "category": "aquatic",
-   "category_name": "水产及其制品"
+   "category_name": "水产及其制品",
+   "container": "tin_can"
   },
   {
    "id": "sweet_sour_fish",
@@ -1927,7 +2012,8 @@
     "en": "Sweet and Sour Fish"
    },
    "category": "aquatic",
-   "category_name": "水产及其制品"
+   "category_name": "水产及其制品",
+   "stack": 16
   },
   {
    "id": "gravlax",
@@ -1936,7 +2022,8 @@
     "en": "Gravlax"
    },
    "category": "aquatic",
-   "category_name": "水产及其制品"
+   "category_name": "水产及其制品",
+   "stack": 16
   },
   {
    "id": "fish_skin_jelly",
@@ -1945,7 +2032,8 @@
     "en": "Fish Skin Jelly"
    },
    "category": "aquatic",
-   "category_name": "水产及其制品"
+   "category_name": "水产及其制品",
+   "stack": 16
   },
   {
    "id": "fish_sauce",
@@ -1954,7 +2042,12 @@
     "en": "Fish Sauce"
    },
    "category": "aquatic",
-   "category_name": "水产及其制品"
+   "category_name": "水产及其制品",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#AA612B",
+    "texture": "liquid"
+   }
   },
   {
    "id": "shrimp_paste",
@@ -1963,7 +2056,8 @@
     "en": "Shrimp Paste"
    },
    "category": "aquatic",
-   "category_name": "水产及其制品"
+   "category_name": "水产及其制品",
+   "container": "glass_jar"
   },
   {
    "id": "century_egg",
@@ -1972,7 +2066,8 @@
     "en": "Century Egg"
    },
    "category": "eggs",
-   "category_name": "蛋及蛋制品"
+   "category_name": "蛋及蛋制品",
+   "stack": 16
   },
   {
    "id": "salted_egg",
@@ -1981,7 +2076,8 @@
     "en": "Salted Duck Egg"
    },
    "category": "eggs",
-   "category_name": "蛋及蛋制品"
+   "category_name": "蛋及蛋制品",
+   "stack": 16
   },
   {
    "id": "braised_egg",
@@ -1990,7 +2086,8 @@
     "en": "Braised Egg"
    },
    "category": "eggs",
-   "category_name": "蛋及蛋制品"
+   "category_name": "蛋及蛋制品",
+   "stack": 16
   },
   {
    "id": "tea_egg",
@@ -1999,7 +2096,8 @@
     "en": "Tea Egg"
    },
    "category": "eggs",
-   "category_name": "蛋及蛋制品"
+   "category_name": "蛋及蛋制品",
+   "stack": 16
   },
   {
    "id": "wine_preserved_egg",
@@ -2008,7 +2106,8 @@
     "en": "Wine-Preserved Egg"
    },
    "category": "eggs",
-   "category_name": "蛋及蛋制品"
+   "category_name": "蛋及蛋制品",
+   "stack": 16
   },
   {
    "id": "ramen_egg",
@@ -2017,7 +2116,8 @@
     "en": "Soft-Boiled Marinated Egg"
    },
    "category": "eggs",
-   "category_name": "蛋及蛋制品"
+   "category_name": "蛋及蛋制品",
+   "stack": 16
   },
   {
    "id": "egg_pudding",
@@ -2026,7 +2126,8 @@
     "en": "Egg Pudding"
    },
    "category": "eggs",
-   "category_name": "蛋及蛋制品"
+   "category_name": "蛋及蛋制品",
+   "container": "glass_jar"
   },
   {
    "id": "egg_white_powder",
@@ -2035,7 +2136,8 @@
     "en": "Egg White Powder"
    },
    "category": "eggs",
-   "category_name": "蛋及蛋制品"
+   "category_name": "蛋及蛋制品",
+   "container": "paper_bag"
   },
   {
    "id": "soft_white_sugar",

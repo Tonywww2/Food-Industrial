@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:cod",
+      "required": false
+    },
+    {
+      "id": "#forge:raw_fishes/cod",
+      "required": false
+    },
+    {
+      "id": "#c:foods/raw_cod",
+      "required": false
+    },
+    {
+      "id": "#c:raw_fishes/cod",
+      "required": false
+    },
+    {
+      "id": "#forge:foods/raw_cod",
+      "required": false
+    }
+  ]
+}

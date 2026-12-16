@@ -2,7 +2,8 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "#side",
-    "inner": "foodindustrial:block/ice_salt_freezer_inner"
+    "inner": "foodindustrial:block/ice_salt_freezer_inner",
+    "parts": "foodindustrial:block/ice_salt_freezer_parts"
   },
   "elements": [
     {
@@ -442,6 +443,191 @@
           "uv": [14, 6, 16, 10],
           "texture": "#top",
           "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "liner_4",
+      "from": [4, 12, 6],
+      "to": [5, 15, 10],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 0.5, 1.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [0.5, 0, 2.5, 1.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [0, 0, 0.5, 1.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [0.5, 0, 2.5, 1.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [2.5, 0, 3, 2],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "liner_11",
+      "from": [11, 12, 6],
+      "to": [12, 15, 10],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 0.5, 1.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [0.5, 0, 2.5, 1.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [0, 0, 0.5, 1.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [0.5, 0, 2.5, 1.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [2.5, 0, 3, 2],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "rim_5",
+      "from": [5, 12, 5],
+      "to": [11, 15, 6],
+      "faces": {
+        "north": {
+          "uv": [3, 0, 6, 1.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [0, 0, 0.5, 1.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [3, 0, 6, 1.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [0, 0, 0.5, 1.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [6, 0, 9, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "rim_10",
+      "from": [5, 12, 10],
+      "to": [11, 15, 11],
+      "faces": {
+        "north": {
+          "uv": [3, 0, 6, 1.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [0, 0, 0.5, 1.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [3, 0, 6, 1.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [0, 0, 0.5, 1.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [6, 0, 9, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "ice_pickup_lug_0",
+      "from": [10, 7, -1],
+      "to": [11, 8, 0],
+      "faces": {
+        "east": {
+          "uv": [9, 0, 9.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [9, 0, 9.5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [9, 0, 9.5, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [9, 0, 9.5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "ice_pickup_lug_5",
+      "from": [5, 7, -1],
+      "to": [6, 8, 0],
+      "faces": {
+        "east": {
+          "uv": [9, 0, 9.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [9, 0, 9.5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [9, 0, 9.5, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [9, 0, 9.5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "ice_pickup",
+      "from": [5, 7, -2],
+      "to": [11, 8, -1],
+      "faces": {
+        "north": {
+          "uv": [6, 0, 9, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [9.5, 0, 10, 0.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [6, 0, 9, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [9.5, 0, 10, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [6, 0, 9, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [6, 0, 9, 0.5],
+          "texture": "#parts"
         }
       }
     }

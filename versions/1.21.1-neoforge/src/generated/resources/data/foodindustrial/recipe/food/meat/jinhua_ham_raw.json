@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:curing",
+  "inputs": [
+    {
+      "semi_finished": "jinhua_ham|cured"
+    }
+  ],
+  "mode": "aging",
+  "outputs": [
+    {
+      "semi_finished": "jinhua_ham|raw"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 12000
+}

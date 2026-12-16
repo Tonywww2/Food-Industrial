@@ -1,0 +1,31 @@
+{
+  "type": "foodindustrial:cooking",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "foodindustrial:materials/duck"
+      }
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:water"
+      }
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "water_boiling",
+  "outputs": [
+    {
+      "semi_finished": "roast_duck|scalded"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

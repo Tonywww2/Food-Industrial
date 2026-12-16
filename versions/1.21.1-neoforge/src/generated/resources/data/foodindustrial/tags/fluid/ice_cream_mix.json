@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ice_cream_mix",
+    "foodindustrial:flowing_ice_cream_mix",
+    {
+      "id": "#forge:ice_cream_mix",
+      "required": false
+    },
+    {
+      "id": "#c:ice_cream_mix",
+      "required": false
+    }
+  ]
+}

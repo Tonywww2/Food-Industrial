@@ -603,11 +603,6 @@
       "from": [9, 12, 0],
       "to": [11, 13, 1],
       "faces": {
-        "north": {
-          "uv": [5, 3, 7, 4],
-          "texture": "#front",
-          "cullface": "north"
-        },
         "down": {
           "uv": [9, 15, 11, 16],
           "texture": "#inner"
@@ -615,55 +610,82 @@
       }
     },
     {
-      "name": "gauge_a",
-      "from": [3, 11, -1],
-      "to": [6, 14, 0],
+      "name": "thermometer",
+      "from": [3, 6, -1],
+      "to": [4, 12, 0],
       "faces": {
         "north": {
-          "uv": [0, 0, 1.5, 1.5],
+          "uv": [0, 0, 0.5, 3],
           "texture": "#parts"
         },
         "east": {
-          "uv": [1.5, 0, 2, 1.5],
+          "uv": [0.5, 0, 1, 3],
           "texture": "#parts"
         },
         "west": {
-          "uv": [1.5, 0, 2, 1.5],
+          "uv": [0.5, 0, 1, 3],
           "texture": "#parts"
         },
         "up": {
-          "uv": [2, 0, 3.5, 0.5],
+          "uv": [1, 0, 1.5, 0.5],
           "texture": "#parts"
         },
         "down": {
-          "uv": [2, 0, 3.5, 0.5],
+          "uv": [1, 0, 1.5, 0.5],
           "texture": "#parts"
         }
       }
     },
     {
-      "name": "gauge_b",
-      "from": [3, 7, -1],
-      "to": [6, 10, 0],
+      "name": "port_top",
+      "from": [7, 12, -1],
+      "to": [13, 13, 0],
       "faces": {
         "north": {
-          "uv": [0, 0, 1.5, 1.5],
+          "uv": [1.5, 0, 4.5, 0.5],
           "texture": "#parts"
         },
         "east": {
-          "uv": [1.5, 0, 2, 1.5],
+          "uv": [4.5, 0, 5, 0.5],
           "texture": "#parts"
         },
         "west": {
-          "uv": [1.5, 0, 2, 1.5],
+          "uv": [4.5, 0, 5, 0.5],
           "texture": "#parts"
         },
         "up": {
-          "uv": [2, 0, 3.5, 0.5],
+          "uv": [1.5, 0, 4.5, 0.5],
           "texture": "#parts"
         },
         "down": {
-          "uv": [2, 0, 3.5, 0.5],
+          "uv": [1.5, 0, 4.5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "port_base",
+      "from": [7, 5, -1],
+      "to": [13, 6, 0],
+      "faces": {
+        "north": {
+          "uv": [1.5, 0, 4.5, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [4.5, 0, 5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [4.5, 0, 5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [1.5, 0, 4.5, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [1.5, 0, 4.5, 0.5],
           "texture": "#parts"
         }
       }

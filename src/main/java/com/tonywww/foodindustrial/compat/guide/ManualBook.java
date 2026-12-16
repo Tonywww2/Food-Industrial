@@ -152,38 +152,37 @@ public final class ManualBook {
      */
     public static void bootstrap() {
         Lang.add(Lang.item(ID), "工艺手册", "Process Handbook");
-        Lang.add(Lang.description(ID), "按阶段介绍工具、机器与工艺", "Tools, machines and processes by stage");
+        Lang.add(Lang.description(ID), "按阶段查阅设备用法与多方块结构", "Tools, machines and processes by stage");
         ModCreativeTabs.add(ModCreativeTabs.Tab.MACHINES, output -> output.accept(new ItemStack(ITEM.get())));
         Lang.add(key("name"), "工艺手册", "Process Handbook");
         Lang.add(key("subtitle"), "食品工业", "Food Industrial");
         // the handbook names stages, never tiers or 档次 (2026-11-11)
         Lang.add(key("landing"),
-            "这本手册按阶段介绍食品工业的工具、机器和工艺。$(br2)每一章是一个阶段：" + stage(Tier.T0, true) + "用手和世界，"
-                + stage(Tier.T1, true) + "烧燃料或用人力，" + stage(Tier.T2, true) + "起用电，" + stage(Tier.T3, true) + "做化学合成，"
-                + stage(Tier.T4, true) + "做发酵与精细化学品。在 JEI 里对机器按 R、U 就能查到配方。",
-            "This handbook walks through the tools, machines and processes of food industry, stage by stage.$(br2)Each chapter is one stage: "
-                + stage(Tier.T0, false) + " works by hand and with the world, " + stage(Tier.T1, false) + " burns fuel or turns by hand, "
-                + stage(Tier.T2, false) + " runs on power, " + stage(Tier.T3, false) + " does chemistry and " + stage(Tier.T4, false)
-                + " does fermentation and fine chemicals. Press R or U on any machine in JEI to see its recipes.");
-        Lang.add(key("needs_patchouli"), "需要安装 Patchouli 才能阅读", "Patchouli is needed to read it");
+            "将光标移到 JEI 中的机器图标上，用 R 和 U 分别查看配方和用途。$(br2)本手册按" + stage(Tier.T0, true) + "、"
+                + stage(Tier.T1, true) + "、" + stage(Tier.T2, true) + "、" + stage(Tier.T3, true) + "和"
+                + stage(Tier.T4, true) + "五个阶段介绍工具与机器。末章介绍传统工艺的历史原型。",
+            "Hover over a machine in JEI and press R for recipes or U for uses.$(br2)The handbook covers five stages: "
+                + stage(Tier.T0, false) + ", " + stage(Tier.T1, false) + ", " + stage(Tier.T2, false) + ", " + stage(Tier.T3, false)
+                + " and " + stage(Tier.T4, false) + ". The final chapter explores the origins of traditional processes.");
+        Lang.add(key("needs_patchouli"), "阅读工艺手册需要安装 Patchouli", "Patchouli is needed to read it");
 
         chapter("t0", "minecraft:campfire", 0, STAGE_ZH[0], STAGE_EN[0],
-            "不用机器：手持工具、放在世界里的被动设备、原版的营火和熔炉，以及世界里的自然变化。",
-            "No machines: hand tools, passive devices placed in the world, vanilla campfires and furnaces, and what the world does by itself.");
+            "初期可用工具、简易设备、营火和熔炉加工原料。部分配方对手工制品的纯度设有上限，进一步提纯时可改用后续阶段的机器。",
+            "Start with hand tools, simple devices, campfires and furnaces. Some recipes cap purity at this stage. Later machines can refine the products further.");
         chapter("t1", NS + ":stone_mill", 1, STAGE_ZH[1], STAGE_EN[1],
-            "烧燃料或用手摇柄的作坊机器，其中三台是多方块的房间。",
-            "Workshop machines that burn fuel or turn on a hand crank; three of them are rooms built as multiblocks.");
+            "作坊常用手摇柄或燃料驱动机器。曲房、土窑和烘房要按结构图搭建。",
+            "Many workshop machines use a hand crank or fuel. Follow the structure diagrams to build the koji room, clay kiln and drying room.");
         chapter("t2", NS + ":crusher", 2, STAGE_ZH[2], STAGE_EN[2],
-            "用 FE 能量的单方块机器，比作坊快一倍，产率更高。",
-            "Single-block machines on FE, twice as fast as the workshop and with better yields.");
+            "工业机器用 FE 供电，基础加工速度是作坊机器的 2 倍。部分配方也会产出更多主产物。",
+            "Industrial machines use FE and have twice the base speed of workshop machines. Some recipes also yield more of the main product.");
         chapter("t3", NS + ":high_pressure_reactor", 3, STAGE_ZH[3], STAGE_EN[3],
-            "高压、高温、电解和精馏，多数是多方块。",
+            "化工设备可用于高压反应、高温处理、电解和精馏。多数设备需要搭建多方块结构。",
             "High pressure, high heat, electrolysis and rectification, mostly multiblocks.");
         chapter("t4", NS + ":culture_bench", 4, STAGE_ZH[4], STAGE_EN[4],
-            "无菌发酵、菌种操作和膜分离。",
+            "这一阶段的设备用于菌种操作、无菌发酵和膜分离。",
             "Sterile fermentation, culture work and membranes.");
         chapter("history", "minecraft:writable_book", 5, "历史原型", "Historical Prototypes",
-            "游戏里的做法大多有真实的历史原型，这里简述它们的来历。",
+            "本章介绍晒盐、制碱等传统工艺的来历和游戏中的做法。",
             "Most methods in the game have real historical prototypes; this chapter tells where they come from.");
 
         int sort = 0;
@@ -198,7 +197,8 @@ public final class ManualBook {
         // H16 (I43): its own block, not a T0Kind
         List<Supplier<JsonObject>> pump = new ArrayList<>();
         pump.add(constant(spotlight(NS + ":hand_seawater_pump", add("entry.hand_seawater_pump.text",
-            "手摇海水泵是" + stage(Tier.T0, true) + "阶段的设备。放在海洋或沙滩群系、挨着水，空手右键抽海水，八次装满 1,000 mB。$(br2)用桶或瓶取出，正下方的储罐也会自动接走。",
+            stage(Tier.T0, true) + "阶段可用手摇海水泵取水。水泵必须放在海洋或沙滩群系，并与水相邻。"
+                + "$(br2)空手右键水泵 8 次可抽取 1,000 mB 海水。用桶或液体瓶取水，也可在泵的正下方放置储罐自动接水。",
             "The Hand Seawater Pump is a device of the " + stage(Tier.T0, false) + " stage. Set it beside water in an ocean or beach biome and right-click with an empty hand; eight strokes fill its 1,000 mB.$(br2)Take the seawater out with a bucket or bottle; a tank right below takes it too."))));
         add("entry.hand_seawater_pump", "手摇海水泵", "Hand Seawater Pump");
         ENTRIES.add(new Entry("hand_seawater_pump", "t0", NS + ":hand_seawater_pump", pump, sort++));
@@ -242,10 +242,9 @@ public final class ManualBook {
         }
         String name = add("entry." + id, zh, en);
         String body = add("entry." + id + ".text",
-            zh + "是" + stage(Tier.T0, true) + "阶段的设备。" + descZh + "。$(br2)可做：" + String.join("、", typesZh)
-                + "。产物纯度有手工上限，用后面阶段的设备能做得更纯。",
-            "The " + en + " is a device of the " + stage(Tier.T0, false) + " stage. " + descEn + ".$(br2)Recipe types: "
-                + String.join(", ", typesEn) + ". Products made by hand have a purity cap; later stages make them purer.");
+            stage(Tier.T0, true) + " · " + String.join("、", typesZh) + "配方$(br2)" + descZh + "。",
+            "The " + en + " is available in the " + stage(Tier.T0, false) + " stage. " + descEn + ".$(br2)Recipe types: "
+                + String.join(", ", typesEn) + ".");
         List<Supplier<JsonObject>> pages = new ArrayList<>();
         JsonObject spotlight = spotlight(item, body);
         spotlight.addProperty("title", name);
@@ -256,28 +255,29 @@ public final class ManualBook {
     private static void world(int sort) {
         List<Supplier<JsonObject>> pages = new ArrayList<>();
         pages.add(constant(spotlight("minecraft:furnace", add("entry.vanilla_devices.text",
-            "营火、熔炉、烟熏炉和高炉也能做本模组的干燥、烟熏和窑炉配方，只收一个物品、出一个物品。原版自己的配方优先。$(br2)营火最慢，烟熏炉和高炉最快；高炉算" + stage(Tier.T1, true) + "阶段。",
-            "Campfires, furnaces, smokers and blast furnaces also run the mod's drying, smoking and kiln recipes, one item in and one item out. Vanilla recipes come first.$(br2)The campfire is slowest, the smoker and blast furnace fastest; the blast furnace counts as the " + stage(Tier.T1, false) + " stage."))));
+            "营火、熔炉、烟熏炉和高炉支持部分干燥、烟熏、烘烤和窑炉配方。每次只加工 1 件物品，产出 1 件成品。原版配方优先。"
+                + "$(br2)按相同的基础用时计算，营火耗时是熔炉的 3 倍，也是烟熏炉和高炉的 6 倍。高炉属于" + stage(Tier.T1, true) + "阶段。",
+            "Campfires, furnaces, smokers and blast furnaces support some drying, smoking, baking and kiln recipes, one item in and one item out. Vanilla recipes come first.$(br2)The campfire is slowest, the smoker and blast furnace fastest; the blast furnace counts as the " + stage(Tier.T1, false) + " stage."))));
         add("entry.vanilla_devices", "原版设备", "Vanilla Devices");
         ENTRIES.add(new Entry("vanilla_devices", "t0", "minecraft:furnace", pages, sort++));
 
         pages = new ArrayList<>();
         pages.add(constant(spotlight(NS + ":flint_knife", add("entry.harvesting.text",
-            "主手拿刀、副手拿空瓶，右键橡胶木原木割取乳胶，右键云杉原木割取松脂。割过的木头要休息一段时间。",
+            "主手持刀、副手拿玻璃瓶时，右键原木即可采集树液。乳胶和松脂分别来自橡胶木原木和云杉原木。每次割取后，同一位置要等 5 分钟才能再次采集。",
             "Hold a knife in the main hand and a bottle in the other, then right-click a rubber log for latex or a spruce log for resin. A cut log rests for a while."))));
         add("entry.harvesting", "割取", "Harvesting");
         ENTRIES.add(new Entry("harvesting", "t0", NS + ":flint_knife", pages, sort++));
 
         pages = new ArrayList<>();
         pages.add(constant(spotlight(NS + ":nitre_soil", add("entry.nitre_soil.text",
-            "不露天的泥土在牲畜附近会慢慢变成硝土，随机刻也会让它变化。硝土加水淋出硝水，熬煮结晶得到硝石。",
-            "Sheltered dirt slowly turns into nitre soil near livestock or by random ticks. Leach it with water and boil the liquor to crystallise saltpetre."))));
+            "上方有遮挡的泥土和砂土有机会变成硝土。附近的牲畜会加快转化。在淋灰桶中用水淋出硝水，再加入草木灰熬煮，就能得到硝酸钾（硝石）。",
+            "Sheltered dirt and coarse dirt can turn into nitre soil, especially near livestock. Leach it with water and boil the liquor with wood ash to crystallise saltpetre."))));
         add("entry.nitre_soil", "硝土", "Nitre Soil");
         ENTRIES.add(new Entry("nitre_soil", "t0", NS + ":nitre_soil", pages, sort++));
 
         pages = new ArrayList<>();
         pages.add(constant(spotlight(NS + ":seawater_bucket", add("entry.seawater.text",
-            "在海洋或沙滩群系、挨着水放手摇海水泵，空手右键抽出海水，后来可换电动海水泵。倒进晒盐池，露天晴天晒出盐，剩下苦卤。",
+            "在海洋或沙滩群系的水边放置手摇海水泵，空手右键抽水。通电后可改用电动海水泵。将海水倒入露天的晒盐池，晴天白昼就能晒出氯化钠（盐）和苦卤。",
             "Set a hand seawater pump beside water in an ocean or beach biome and right-click to draw seawater; the electric pump comes later. Pour it into salt pans in the open and clear weather to get salt, with bittern left over."))));
         add("entry.seawater", "海水", "Seawater");
         ENTRIES.add(new Entry("seawater", "t0", NS + ":seawater_bucket", pages, sort));
@@ -297,20 +297,21 @@ public final class ManualBook {
             typesZh.add(typeZh(type));
             typesEn.add(typeEn(type));
         }
+        StructurePattern structure = machine.structure();
         String powerZh = switch (machine.power()) {
-            case FUEL -> "烧燃料（煤、木炭、木柴）";
-            case MANUAL -> "顶面的手摇柄，空手右键摇动";
-            case ENERGY -> "FE 能量，从任意未关闭的面输入";
-            default -> "不需要动力";
+            case FUEL -> "燃料槽可放煤、木炭或木柴";
+            case MANUAL -> "在顶部装上手摇柄，空手右键转动";
+            case ENERGY -> structure == null ? "可从任一未关闭的面接入 FE" : "结构成形后，从能量仓接入 FE";
+            default -> "运行时无需外接动力";
         };
         String powerEn = switch (machine.power()) {
             case FUEL -> "fuel (coal, charcoal or firewood)";
             case MANUAL -> "a hand crank on top, turned with an empty hand";
-            case ENERGY -> "FE through any face that is not closed";
+            case ENERGY -> structure == null ? "FE through any face that is not closed" : "FE through an energy port on the formed structure";
             default -> "none";
         };
-        StringBuilder zh = new StringBuilder(nameZh + "是" + stage(machine.tier(), true) + "阶段的机器。" + descZh + "。$(br2)可做："
-            + String.join("、", typesZh) + "。$(br)动力：" + powerZh + "。");
+        StringBuilder zh = new StringBuilder(stage(machine.tier(), true) + " · " + String.join("、", typesZh)
+            + "配方$(br2)" + descZh + "。$(br)" + powerZh + "。");
         StringBuilder en = new StringBuilder("The " + nameEn + " is a machine of the " + stage(machine.tier(), false) + " stage. " + descEn
             + ".$(br2)Recipe types: " + String.join(", ", typesEn) + ".$(br)Power: " + powerEn + ".");
         List<MachineMode> modes = machine.modes();
@@ -321,7 +322,11 @@ public final class ManualBook {
                 modeZh.add(modeZh(mode.id()));
                 modeEn.add(modeEn(mode.id()));
             }
-            zh.append("$(br)模式：").append(String.join("、", modeZh)).append("，在界面里切换。");
+            zh.append("$(br)可在界面中切换");
+            if (!modeZh.stream().allMatch(descZh::contains)) {
+                zh.append(String.join("、", modeZh));
+            }
+            zh.append("模式。");
             en.append("$(br)Modes: ").append(String.join(", ", modeEn)).append(", switched in the screen.");
         }
         List<MachineModule> modules = machine.modules();
@@ -332,7 +337,12 @@ public final class ManualBook {
                 moduleZh.add(zh(Lang.item(module.id())));
                 moduleEn.add(en(Lang.item(module.id())));
             }
-            zh.append("$(br)模块：").append(String.join("、", moduleZh)).append("。");
+            zh.append("$(br)");
+            if (moduleZh.stream().allMatch(descZh::contains)) {
+                zh.append("将所需的组件放入模块槽即可启用。");
+            } else {
+                zh.append("可安装").append(String.join("、", moduleZh)).append("。");
+            }
             en.append("$(br)Modules: ").append(String.join(", ", moduleEn)).append(".");
         }
         String body = add("entry." + id + ".text", zh.toString(), en.toString());
@@ -340,16 +350,31 @@ public final class ManualBook {
         List<Supplier<JsonObject>> pages = new ArrayList<>();
         JsonObject spotlight = spotlight(item, body);
         pages.add(() -> spotlight);
-        StructurePattern structure = machine.structure();
         if (structure != null) {
+            StructurePattern shape = structure.smallest();
             int[] repeat = structure.repeat();
-            String structureZh = "多方块：控制器放在前面一层的中间，外壳搭成 " + structure.smallest().width() + " × "
-                + structure.smallest().height() + " × " + structure.smallest().depth() + " 的结构。外壳的位置可换成物品仓、流体仓或能量仓，供自动化进出。";
-            String structureEn = "Multiblock: the controller sits in the middle of the front face of a " + structure.smallest().width() + " × "
-                + structure.smallest().height() + " × " + structure.smallest().depth() + " shell. Any shell block may be an item, fluid or energy port for automation.";
+            boolean bottom = shape.cell(shape.width() / 2, 0, shape.depth() - 1) == 'C';
+            String size = shape.width() + " × " + shape.height() + " × " + shape.depth();
+            String structureZh = "图中结构为 " + size + " 格（宽 × 高 × 深）。控制器放在"
+                + (bottom ? "底层" : "从下往上数第 2 层") + "的正面中央。物品仓、流体仓和能量仓均可替换外壳方块。";
+            String structureEn = "The structure measures " + size + " (W × H × D). Centre the controller on the front of the "
+                + (bottom ? "bottom layer" : "second layer from the bottom") + ". Item, fluid or energy ports can replace casing blocks.";
             if (repeat != null) {
-                structureZh += "中间层可重复 " + repeat[0] + "–" + repeat[1] + " 次，越高并行越多。";
-                structureEn += " The middle layer repeats " + repeat[0] + "–" + repeat[1] + " times; taller runs more in parallel.";
+                String range = repeat[0] + "–" + repeat[1];
+                structureZh += switch (id) {
+                    case "absorption_tower" -> "塔身中间可建 " + range + " 层。每加高 1 层，加工速度就会增加基础速度的 25%。";
+                    case "distillation_column" -> "塔身中间可建 " + range + " 层。每层相当于 1 块塔板，塔板数不能少于配方的馏分数。";
+                    case "gas_phase_reactor" -> "在炉顶中央竖直安装 " + range + " 段炉管。装 1 段时，裂解主产物的产量为标准值的 70%，每多装 1 段就提高 10 个百分点。";
+                    case "sterile_fermenter" -> "罐体中间可建 " + range + " 层。每层可并行处理 1 份原料，安装并行升级可增加每批的处理量。";
+                    default -> "中间层可搭建 " + range + " 层。";
+                };
+                structureEn += switch (id) {
+                    case "absorption_tower" -> " Build " + range + " middle layers. Each extra layer adds 25% of the base speed.";
+                    case "distillation_column" -> " Build " + range + " middle layers. Each provides one tray. Each fraction needs a tray.";
+                    case "gas_phase_reactor" -> " Stack " + range + " tubes in the roof centre. Cracking yields 70% with one tube, plus 10 percentage points per extra tube.";
+                    case "sterile_fermenter" -> " Build " + range + " middle layers. Each runs one copy of the recipe, multiplied by parallel upgrades.";
+                    default -> " Build " + range + " middle layers.";
+                };
             }
             pages.add(() -> {
                 JsonObject page = new JsonObject();
@@ -407,75 +432,75 @@ public final class ManualBook {
         // own line (2026-11-11)
         String[][] items = {
             {"kelp_ash", "minecraft:kelp", "海藻灰制碱", "Kelp Ash Soda",
-                "17–19 世纪，苏格兰和法国诺曼底等地的沿海居民烧海藻得到灰，从灰里淋出碱，也提取碘。",
-                "游戏里用营火烧灰、淋灰桶淋出碱液。",
+                "17–19 世纪，苏格兰和法国诺曼底等地的居民将海藻烧成灰，用来制碱和提取碘。",
+                "游戏中用营火将干海带烧成海藻灰，再用淋灰桶浸出碱液。",
                 "From the 17th to the 19th century, coastal people in Scotland, Normandy and elsewhere burned seaweed and leached soda and iodine from the ash.",
                 "In the game, ash is burned on a campfire and leached in a leaching barrel."},
             {"potash", "minecraft:oak_log", "草木灰与珍珠灰", "Potash and Pearl Ash",
-                "从古代到 19 世纪，各地都用水淋草木灰，再把淋出的灰水熬干得到钾碱。",
-                "游戏里是营火烧灰、淋灰桶、锅熬煮三步。",
+                "从古代到 19 世纪，人们常用水浸出草木灰中的碱，再将碱液熬干制成钾碱。",
+                "游戏中用营火将原木烧成草木灰，在淋灰桶中浸出钾碱液，再用锅熬出碳酸钾。",
                 "From antiquity to the 19th century, people leached wood ash with water and boiled the lye dry for potash.",
                 "In the game it takes three steps: ash on a campfire, a leaching barrel and a pot."},
             {"sea_salt", NS + ":salt_pan", "晒盐与苦卤", "Sea Salt and Bittern",
-                "中国沿海的盐田把海水引进浅池晒干得盐，剩下的苦卤用来点豆腐。",
-                "游戏里的晒盐池照此设计。",
+                "中国沿海的盐工把海水引入浅池晒盐。盐析出后，余下的苦卤可用来点豆腐。",
+                "游戏中从晒盐池收盐时，也能收集苦卤。",
                 "Salt fields on the Chinese coast let seawater dry in shallow pans; the bittern left over set tofu.",
                 "The salt pan in the game follows them."},
             {"kanten", NS + ":drying_rack", "寒天", "Kanten",
-                "日本江户时代，京都一带在冬季把石花菜冻放在室外反复冻融，脱水后得到寒天（琼脂）。",
-                "游戏里在寒冷群系用晾晒架冻融。",
+                "日本江户时代，京都一带的居民在冬季把石花菜冻放到室外，反复冻融、脱水后制成寒天（琼脂）。",
+                "游戏中要把晾晒架放在寒冷群系的露天处，再放上石花菜冻。",
                 "In Edo-period Japan, people around Kyoto froze and thawed gelidium jelly outdoors through the winter to dry it into kanten (agar).",
                 "In the game the drying rack does it in cold biomes."},
             {"red_yeast_rice", NS + ":koji_tray", "红曲", "Red Yeast Rice",
-                "中国传统的曲房培养红曲霉，宋代前后已普遍用来酿酒和着色。",
-                "游戏里曲盘和曲房都能做，纯度随机。",
+                "中国传统曲房用红曲霉制曲。宋代前后，人们已广泛使用红曲酿酒和着色。",
+                "游戏中要在曲房选择曲盘模式。每批红曲米的纯度在 40%–73% 之间随机变化。",
                 "Traditional Chinese koji rooms grew red yeast rice, widely used for wine and colouring by the Song dynasty.",
-                "In the game the koji tray and the koji room make it, with random purity."},
+                "Use the koji room in koji tray mode. Each batch of red yeast rice has a random purity of 40%–73%."},
             {"saltpetre", NS + ":nitre_soil", "熬硝", "Boiling Saltpetre",
-                "中国古代扫取墙根的硝土，淋水后加草木灰，再熬煮结晶得到硝石。",
-                "游戏里的硝土、淋灰桶和锅还原了这个过程。",
+                "古人从墙根收集硝土，用水淋出硝水，再加入草木灰熬煮，待硝石结晶。",
+                "游戏中用淋灰桶收集硝水，再用锅熬煮。",
                 "In ancient China, nitre soil scraped from the foot of walls was leached, mixed with ash lye and boiled until saltpetre crystallised.",
                 "The nitre soil, leaching barrel and pot of the game follow it."},
             {"sulfuring", NS + ":fumigation_box", "燃硫熏蒸", "Sulfur Fumigation",
-                "传统的果干、蜜饯和银耳加工在密闭的屋里燃烧硫磺熏蒸，防止褐变和霉变。",
-                "游戏里用熏蒸箱。",
+                "过去加工果干、蜜饯和银耳时，人们曾在密闭的房间内燃硫熏蒸，以防褐变和霉变。",
+                "游戏中经熏蒸箱处理的果干会带有硫熏标记。",
                 "Dried fruit, candied fruit and white fungus were traditionally fumigated with burning sulfur in a closed room against browning and mould.",
                 "The game uses the fumigation box."},
             {"hartshorn", NS + ":earth_kiln", "鹿角盐", "Hartshorn",
-                "17–18 世纪的欧洲用鹿角干馏得到碳酸铵类的膨松剂，叫鹿角盐。",
-                "游戏里用土窑干馏。",
+                "17–18 世纪，欧洲人用鹿角干馏制成膨松剂，称为鹿角盐。它的主要成分是碳酸铵类化合物。",
+                "游戏中用土窑干馏骨头或山羊角可制得碳酸铵。",
                 "In the 17th and 18th centuries, Europeans dry-distilled deer antlers into an ammonium carbonate leavening called hartshorn.",
                 "In the game, the clay kiln dry-distils it."},
             {"tartar", NS + ":wooden_tank", "酒石", "Tartar",
-                "古罗马人已经知道葡萄酒桶壁上的酒石；1769 年舍勒用酒石制得酒石酸。",
-                "游戏里把葡萄酒放在木桶罐里冷置，罐壁析出酒石。",
+                "古罗马人已发现葡萄酒桶内壁会结出酒石。1769 年，舍勒用酒石制得了酒石酸。",
+                "游戏中将盛有葡萄酒的木桶罐放在寒冷群系或冰块旁，等酒石析出后用刀刮取。",
                 "The Romans knew the tartar on the walls of wine casks; in 1769 Scheele made tartaric acid from it.",
                 "In the game, wine kept cold in a wooden tank deposits tartar."},
             {"stevia", NS + ":stevia", "甜菊", "Stevia",
-                "南美巴拉圭的瓜拉尼人用甜菊叶给马黛茶调味。",
-                "游戏里在锅里煮甜菊叶取甜液。",
+                "巴拉圭的瓜拉尼人用甜菊叶给马黛茶增甜。",
+                "游戏中用锅加水煮甜菊干叶，提取甜菊糖苷。",
                 "The Guarani of Paraguay sweetened mate with stevia leaves.",
-                "In the game, stevia leaves are boiled in a pot for a sweet liquor."},
+                "In the game, boil dried stevia leaves in water to extract steviol glycosides."},
             {"indigo", NS + ":indigo_plant", "靛蓝", "Indigo",
-                "中国古代用蓼蓝发酵制靛，“青出于蓝”说的就是它。",
-                "游戏里在陶坛中发酵。",
+                "古人用蓼蓝发酵制靛，这就是“青出于蓝”的由来。",
+                "游戏中把蓼蓝和水装入陶坛，封口后可得到蓼蓝发酵液。",
                 "Ancient China fermented indigo plants into indigo dye; the saying that blue comes from the indigo plant is about it.",
                 "In the game it ferments in a crock."},
             {"cod_liver_oil", "minecraft:cod", "鱼肝油", "Cod Liver Oil",
-                "18–19 世纪北欧沿海熬炼鳕鱼肝取油。",
-                "游戏里在锅里熬煮。",
+                "18–19 世纪，北欧沿海居民靠熬煮鳕鱼肝取油。",
+                "游戏中把鱼肝放入锅中加热，搅拌后即可取油。",
                 "In the 18th and 19th centuries, Nordic coasts rendered oil from cod livers.",
                 "In the game it is boiled in a pot."},
             {"tapping", NS + ":flint_knife", "割胶与采脂", "Tapping Latex and Resin",
-                "中美洲的奥尔梅克人已经使用橡胶树的乳胶；割取松脂的历史也很悠久。",
-                "游戏里用刀割取。",
+                "中美洲的奥尔梅克人很早就开始使用天然乳胶。割取松脂也是古老的采集方式。",
+                "游戏中主手持刀、副手拿玻璃瓶，右键橡胶木原木或云杉原木即可割取。",
                 "The Olmecs of Central America already used rubber tree latex, and tapping pine resin is just as old.",
                 "In the game, a knife cuts both."},
             {"papain", NS + ":flint_knife", "木瓜嫩肉", "Papaya Tenderising",
-                "中美洲用木瓜叶和木瓜乳汁包裹肉类，让肉变软嫩。",
-                "游戏里割取木瓜乳汁。",
+                "中美洲居民曾用木瓜叶和木瓜乳汁包裹肉块，使肉质更嫩。",
+                "游戏中用螺旋压榨机压榨木瓜，即可得到木瓜蛋白酶。",
                 "In Central America, meat was wrapped in papaya leaves and latex to tenderise it.",
-                "In the game, papaya latex is cut with a knife."}
+                "In the game, use a screw press to extract papain from papayas."}
         };
         int sort = 0;
         for (String[] row : items) {

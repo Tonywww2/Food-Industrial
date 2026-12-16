@@ -1,0 +1,7 @@
+// 26.1.2	2026-12-08T23:02:51.0912911	Food Industrial: animals
+7d662d5404b52bcd59330927f2f9537f2c61d597 data/foodindustrial/loot_table/entities/beaver.json
+99901cadd67ee4c820f6a92be6d7d5306a1a8b22 data/foodindustrial/loot_table/entities/civet.json
+54e1f57bfece449145360ed266ab05a62ed14b06 data/foodindustrial/loot_table/entities/duck.json
+c5ab4a067dd9212c661c7467d2c2ac859fd5809a data/foodindustrial/neoforge/biome_modifier/spawn_beaver.json
+7cfe0c1e218e257a368178083b95101233a1b0c6 data/foodindustrial/neoforge/biome_modifier/spawn_civet.json
+7d387db4ed54818b6d19d55ea88a013a92c4be4a data/foodindustrial/neoforge/biome_modifier/spawn_duck.json

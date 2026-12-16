@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "foodindustrial:chemicals/retinyl_acetate"
+    },
+    {
+      "tag": "foodindustrial:chemicals/cholecalciferol"
+    },
+    {
+      "tag": "foodindustrial:chemicals/thiamine_hydrochloride"
+    },
+    {
+      "tag": "foodindustrial:chemicals/ascorbic_acid"
+    },
+    {
+      "tag": "foodindustrial:chemicals/calcium_lactate"
+    },
+    {
+      "tag": "foodindustrial:chemicals/ferrous_sulfate"
+    },
+    {
+      "tag": "foodindustrial:chemicals/zinc_sulfate"
+    },
+    {
+      "tag": "foodindustrial:chemicals/maltodextrin"
+    }
+  ],
+  "results": [
+    {
+      "count": 8,
+      "id": "foodindustrial:premix_vitamin_mineral"
+    }
+  ]
+}

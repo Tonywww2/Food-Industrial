@@ -1,13 +1,13 @@
 {
  "id": "forming_line",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\forming_line_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\forming_line_inner.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\forming_line_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\forming_line_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\forming_line_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/forming_line_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/forming_line_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/forming_line_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/forming_line_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/forming_line_top.png"
  },
  "elements": [
   {
@@ -451,14 +451,176 @@
       5.0,
       3.0
      ]
+    }
+   }
+  },
+  {
+   "name": "conveyor",
+   "from": [
+    3,
+    5,
+    -2
+   ],
+   "to": [
+    13,
+    6,
+    3
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      2.0,
+      10.0,
+      2.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      2.0,
+      10.0,
+      2.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      3.0,
+      5.0,
+      5.5
+     ]
     },
     "down": {
      "texture": "parts",
      "uv": [
       0.0,
-      2.0,
+      3.0,
+      5.0,
+      5.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "edge_2",
+   "from": [
+    13,
+    5,
+    -2
+   ],
+   "to": [
+    14,
+    7,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      3.0,
+      5.5,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
       4.0,
+      2.0,
+      5.0,
       3.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      4.0,
+      2.0,
+      5.0,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      3.0,
+      5.5,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      3.0,
+      5.5,
+      4.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "edge_13",
+   "from": [
+    2,
+    5,
+    -2
+   ],
+   "to": [
+    3,
+    7,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      3.0,
+      5.5,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      4.0,
+      2.0,
+      5.0,
+      3.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      4.0,
+      2.0,
+      5.0,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      3.0,
+      5.5,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      3.0,
+      5.5,
+      4.0
      ]
     }
    }

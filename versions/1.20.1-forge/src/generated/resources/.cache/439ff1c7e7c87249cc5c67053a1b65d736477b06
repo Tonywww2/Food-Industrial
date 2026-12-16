@@ -1,0 +1,13 @@
+// 1.20.1	2026-12-14T16:34:02.9220909	Food Industrial: logistics
+3af0efa79aa256b8c7c59846cec225c74f2660bb assets/foodindustrial/blockstates/metal_tank.json
+4ca831742770c9334402bd0e844696f5c8572593 assets/foodindustrial/blockstates/wooden_tank.json
+5d9d62bbce7fc42f851ddd384a39d24ce4096c1f assets/foodindustrial/models/block/metal_tank.json
+673c49ec8dc6540488c11e5911c387e84a03bcc4 assets/foodindustrial/models/block/wooden_tank.json
+5d1a3adfd32cdbd323d1cd855bbb389e89f40d05 assets/foodindustrial/models/item/gas_cylinder.json
+869fc90e45a38fd7d5c5072690b5b1026fea9b74 assets/foodindustrial/models/item/metal_tank.json
+ae53a38ec41e696ff43ff09149dc74e82e591c2d assets/foodindustrial/models/item/wooden_tank.json
+e6df8e247ff09a11fac9fd7939cc9a97376b9cc1 data/foodindustrial/loot_tables/blocks/metal_tank.json
+f5da98603cc34e80856bb8777a63717c5c37ecd0 data/foodindustrial/loot_tables/blocks/wooden_tank.json
+2aaf967992716f7a406f72cb88303e6b51d17aa8 data/foodindustrial/recipes/gas_cylinder.json
+fd78064ea65a6b3cf1f5495b13263a983e54e956 data/foodindustrial/recipes/metal_tank.json
+ebbb1180322a6a24be097614c60325b4cda8b470 data/foodindustrial/recipes/wooden_tank.json

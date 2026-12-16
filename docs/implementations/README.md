@@ -84,18 +84,18 @@
 | [I41](I41-food-machines-t1.md) | 成品线 T1 设备与现有设备的新增能力 | D 设备 | 进行中 | I38、I40、I09、I10 |
 | [I42](I42-food-machines-t2.md) | 成品线 T2 多方块机组（M39、M40、M43–M45、M47、M49、M51、M53） | D 设备 | 进行中 | I41 |
 | [I43](I43-seawater-pumps.md) | 海水泵与取水（H16、M54、W03） | D 设备 | 已完成 | I12、I14 |
-| [I44](I44-ingredient-sources.md) | 原料来源与世界生成补齐 | B 物料 | 进行中 | I05、I06、I07 |
+| [I44](I44-ingredient-sources.md) | 原料来源与世界生成补齐 | B 物料 | 已完成 | I05、I06、I07 |
 | [I45](I45-food-nutrition-generation.md) | 成品的营养与代谢数据生成 | E 内容 | 已完成 | I34、I38、I39 |
 | [I46](I46-vitamins-and-minerals.md) | 维生素与矿物质 | E 内容 | 已完成 | I34、I35 |
 | [I47](I47-food-batch-1.md) | 第 1 批成品（油脂、甜味料、调味品） | E 内容 | 已完成 | I38、I39、I40、I41、I42、I44、I45 |
 | [I47.5](I47.5-machine-slots.md) | 槽位修订：放不下的配方 | C 框架 | 已完成 | I09、I10、I12、I14、I15、I41、I42 |
 | [I48](I48-food-batch-2.md) | 第 2 批内容（风味类型、香精与风味组） | E 内容 | 已完成 | I47、I31 |
 | [I49](I49-food-batch-3.md) | 第 3 批成品（粮食制品与焙烤食品） | E 内容 | 已完成 | I47、I48 |
-| [I50](I50-food-batch-4.md) | 第 4 批成品（乳制品、冷冻饮品、蛋制品） | E 内容 | 未开始 | I49 |
-| [I51](I51-food-batch-5.md) | 第 5 批成品（肉制品与水产制品） | E 内容 | 未开始 | I50、I44 |
-| [I52](I52-food-batch-6.md) | 第 6 批成品（果蔬豆类菌藻坚果、可可与糖果） | E 内容 | 未开始 | I51 |
+| [I50](I50-food-batch-4.md) | 第 4 批成品（乳制品、冷冻饮品、蛋制品） | E 内容 | 已完成 | I49 |
+| [I51](I51-food-batch-5.md) | 第 5 批成品（肉制品与水产制品） | E 内容 | 已完成 | I50、I44 |
+| [I52](I52-food-batch-6.md) | 第 6 批成品（果蔬豆类菌藻坚果、可可与糖果） | E 内容 | 进行中 | I51 |
 | [I53](I53-food-batch-7.md) | 第 7 批成品（饮料、特殊膳食、酒类与其他类） | E 内容 | 未开始 | I52、I46 |
-| [I54](I54-food-integrations.md) | 成品线联动与验收 | F 联动与验证 | 未开始 | I47、I48、I49、I50、I51、I52、I53 |
+| [I54](I54-food-integrations.md) | 成品线联动与验收 | F 联动与验证 | 进行中 | I47、I48、I49、I50、I51、I52、I53 |
 | [I55](I55-own-sources.md) | 本模组后备原料与提前的黄酒 | B 物料 | 已完成 | I44、I47、I49 |
 <!-- plan-index:end -->
 
@@ -112,8 +112,8 @@
 | [docs/additives/04-production-routes.md](../additives/04-production-routes.md) | [I18](I18-content-batch-1.md)、[I30](I30-content-batch-4.md)、[I31](I31-content-batch-5.md) |
 | [docs/additives/05-processes.md](../additives/05-processes.md) | [I18](I18-content-batch-1.md)、[I19](I19-content-batch-2.md)、[I20](I20-content-batch-3.md)、[I30](I30-content-batch-4.md)、[I31](I31-content-batch-5.md) |
 | [docs/additives/06-machines.md](../additives/06-machines.md) | [I14](I14-machines-t1.md)、[I15](I15-machines-t2.md)、[I16](I16-machines-t3.md)、[I17](I17-machines-t4.md)、[I23](I23-patchouli.md)、[I25](I25-mod-integrations.md)、[I30](I30-content-batch-4.md)、[I31](I31-content-batch-5.md)、[I43](I43-seawater-pumps.md) |
-| [docs/additives/07-manual-crafting.md](../additives/07-manual-crafting.md) | [I07](I07-worldgen-and-crops.md)、[I12](I12-t0-manual-devices.md)、[I13](I13-vanilla-device-bridge.md)、[I14](I14-machines-t1.md)、[I18](I18-content-batch-1.md)、[I19](I19-content-batch-2.md)、[I20](I20-content-batch-3.md)、[I23](I23-patchouli.md)、[I28](I28-purity-model-v2.md)、[I29](I29-purity-caps-compound.md)、[I43](I43-seawater-pumps.md)、[I44](I44-ingredient-sources.md)、[I47.5](I47.5-machine-slots.md) |
-| [docs/additives/08-raw-materials.md](../additives/08-raw-materials.md) | [I05](I05-materials-registry.md)、[I06](I06-tags-and-external-rules.md)、[I07](I07-worldgen-and-crops.md)、[I08](I08-recipe-framework.md)、[I17](I17-machines-t4.md)、[I18](I18-content-batch-1.md)、[I19](I19-content-batch-2.md)、[I20](I20-content-batch-3.md)、[I25](I25-mod-integrations.md)、[I28](I28-purity-model-v2.md)、[I29](I29-purity-caps-compound.md)、[I30](I30-content-batch-4.md)、[I31](I31-content-batch-5.md)、[I33](I33-chemical-textures.md)、[I43](I43-seawater-pumps.md)、[I44](I44-ingredient-sources.md)、[I48](I48-food-batch-2.md) |
+| [docs/additives/07-manual-crafting.md](../additives/07-manual-crafting.md) | [I07](I07-worldgen-and-crops.md)、[I12](I12-t0-manual-devices.md)、[I13](I13-vanilla-device-bridge.md)、[I14](I14-machines-t1.md)、[I18](I18-content-batch-1.md)、[I19](I19-content-batch-2.md)、[I20](I20-content-batch-3.md)、[I23](I23-patchouli.md)、[I28](I28-purity-model-v2.md)、[I29](I29-purity-caps-compound.md)、[I43](I43-seawater-pumps.md)、[I44](I44-ingredient-sources.md)、[I47.5](I47.5-machine-slots.md)、[I50](I50-food-batch-4.md) |
+| [docs/additives/08-raw-materials.md](../additives/08-raw-materials.md) | [I05](I05-materials-registry.md)、[I06](I06-tags-and-external-rules.md)、[I07](I07-worldgen-and-crops.md)、[I08](I08-recipe-framework.md)、[I17](I17-machines-t4.md)、[I18](I18-content-batch-1.md)、[I19](I19-content-batch-2.md)、[I20](I20-content-batch-3.md)、[I25](I25-mod-integrations.md)、[I28](I28-purity-model-v2.md)、[I29](I29-purity-caps-compound.md)、[I30](I30-content-batch-4.md)、[I31](I31-content-batch-5.md)、[I33](I33-chemical-textures.md)、[I43](I43-seawater-pumps.md)、[I44](I44-ingredient-sources.md)、[I48](I48-food-batch-2.md)、[I50](I50-food-batch-4.md) |
 | [docs/additives/09-chemical-formulas.md](../additives/09-chemical-formulas.md) | [I05](I05-materials-registry.md)、[I18](I18-content-batch-1.md)、[I19](I19-content-batch-2.md)、[I20](I20-content-batch-3.md)、[I26](I26-gtceu.md)、[I28](I28-purity-model-v2.md)、[I29](I29-purity-caps-compound.md)、[I30](I30-content-batch-4.md)、[I31](I31-content-batch-5.md)、[I33](I33-chemical-textures.md)、[I47](I47-food-batch-1.md) |
 | [docs/additives/10-purity-jei-ae2.md](../additives/10-purity-jei-ae2.md) | [I01](I01-platform-api.md)、[I02](I02-purity-core.md)、[I03](I03-purity-ingredients.md)、[I05](I05-materials-registry.md)、[I06](I06-tags-and-external-rules.md)、[I08](I08-recipe-framework.md)、[I09](I09-machine-framework.md)、[I12](I12-t0-manual-devices.md)、[I17](I17-machines-t4.md)、[I18](I18-content-batch-1.md)、[I19](I19-content-batch-2.md)、[I20](I20-content-batch-3.md)、[I21](I21-finished-products.md)、[I22](I22-jei.md)、[I23](I23-patchouli.md)、[I24](I24-ae2.md)、[I25](I25-mod-integrations.md)、[I26](I26-gtceu.md)、[I28](I28-purity-model-v2.md)、[I29](I29-purity-caps-compound.md)、[I30](I30-content-batch-4.md)、[I31](I31-content-batch-5.md)、[I54](I54-food-integrations.md) |
 | [docs/additives/11-roadmap.md](../additives/11-roadmap.md) | [I05](I05-materials-registry.md)、[I06](I06-tags-and-external-rules.md)、[I07](I07-worldgen-and-crops.md)、[I09](I09-machine-framework.md)、[I11](I11-logistics-blocks.md)、[I15](I15-machines-t2.md)、[I16](I16-machines-t3.md)、[I18](I18-content-batch-1.md)、[I19](I19-content-batch-2.md)、[I20](I20-content-batch-3.md)、[I21](I21-finished-products.md)、[I28](I28-purity-model-v2.md)、[I30](I30-content-batch-4.md)、[I31](I31-content-batch-5.md)、[I34](I34-nutrition-data.md)、[I35](I35-metabolism.md)、[I44](I44-ingredient-sources.md)、[I51](I51-food-batch-5.md) |
@@ -123,7 +123,7 @@
 | [docs/additives/15-batch-4.md](../additives/15-batch-4.md) | [I15](I15-machines-t2.md)、[I16](I16-machines-t3.md)、[I17](I17-machines-t4.md)、[I19](I19-content-batch-2.md)、[I20](I20-content-batch-3.md)、[I30](I30-content-batch-4.md)、[I31](I31-content-batch-5.md) |
 | [docs/additives/16-batch-5-backlog.md](../additives/16-batch-5-backlog.md) | [I31](I31-content-batch-5.md) |
 | [docs/additives/17-batch-5.md](../additives/17-batch-5.md) | [I31](I31-content-batch-5.md) |
-| [docs/additives/18-batch-5-flavors.md](../additives/18-batch-5-flavors.md) | [I30](I30-content-batch-4.md)、[I31](I31-content-batch-5.md) |
+| [docs/additives/18-batch-5-flavors.md](../additives/18-batch-5-flavors.md) | [I30](I30-content-batch-4.md)、[I31](I31-content-batch-5.md)、[I50](I50-food-batch-4.md) |
 | [docs/additives/19-batch-5-synthetic-flavors.md](../additives/19-batch-5-synthetic-flavors.md) | [I31](I31-content-batch-5.md) |
 | [docs/additives/README.md](../additives/README.md) | [I30](I30-content-batch-4.md) |
 | [docs/final-acceptance.md](../final-acceptance.md) | [I24](I24-ae2.md)、[I35](I35-metabolism.md)、[I54](I54-food-integrations.md) |
@@ -134,7 +134,7 @@
 | [docs/foods/05-equipment.md](../foods/05-equipment.md) | [I38](I38-food-recipe-types.md)、[I39](I39-food-quality.md)、[I40](I40-molds-and-containers.md)、[I41](I41-food-machines-t1.md)、[I42](I42-food-machines-t2.md)、[I47](I47-food-batch-1.md)、[I47.5](I47.5-machine-slots.md)、[I54](I54-food-integrations.md) |
 | [docs/foods/07-machine-basic-design.md](../foods/07-machine-basic-design.md) | [I38](I38-food-recipe-types.md)、[I41](I41-food-machines-t1.md)、[I42](I42-food-machines-t2.md) |
 | [docs/foods/08-recipe-format-and-intermediates.md](../foods/08-recipe-format-and-intermediates.md) | [I38](I38-food-recipe-types.md)、[I44](I44-ingredient-sources.md)、[I47](I47-food-batch-1.md)、[I48](I48-food-batch-2.md)、[I49](I49-food-batch-3.md)、[I50](I50-food-batch-4.md)、[I51](I51-food-batch-5.md)、[I52](I52-food-batch-6.md)、[I53](I53-food-batch-7.md)、[I55](I55-own-sources.md) |
-| [docs/foods/09-batch1-fats-sweeteners.md](../foods/09-batch1-fats-sweeteners.md) | [I45](I45-food-nutrition-generation.md)、[I47](I47-food-batch-1.md)、[I47.5](I47.5-machine-slots.md) |
+| [docs/foods/09-batch1-fats-sweeteners.md](../foods/09-batch1-fats-sweeteners.md) | [I45](I45-food-nutrition-generation.md)、[I47](I47-food-batch-1.md)、[I47.5](I47.5-machine-slots.md)、[I50](I50-food-batch-4.md) |
 | [docs/foods/10-batch1-condiments.md](../foods/10-batch1-condiments.md) | [I45](I45-food-nutrition-generation.md)、[I47](I47-food-batch-1.md)、[I47.5](I47.5-machine-slots.md) |
 | [docs/foods/11-batch2-flavorings.md](../foods/11-batch2-flavorings.md) | [I48](I48-food-batch-2.md) |
 | [docs/foods/12-flavor-groups.md](../foods/12-flavor-groups.md) | [I48](I48-food-batch-2.md) |
@@ -142,11 +142,11 @@
 | [docs/foods/14-batch3-bakery.md](../foods/14-batch3-bakery.md) | [I45](I45-food-nutrition-generation.md)、[I49](I49-food-batch-3.md) |
 | [docs/foods/15-batch4-dairy.md](../foods/15-batch4-dairy.md) | [I40](I40-molds-and-containers.md)、[I45](I45-food-nutrition-generation.md)、[I49](I49-food-batch-3.md)、[I50](I50-food-batch-4.md) |
 | [docs/foods/16-batch4-frozen-eggs.md](../foods/16-batch4-frozen-eggs.md) | [I45](I45-food-nutrition-generation.md)、[I50](I50-food-batch-4.md) |
-| [docs/foods/17-batch5-meat.md](../foods/17-batch5-meat.md) | [I44](I44-ingredient-sources.md)、[I45](I45-food-nutrition-generation.md)、[I51](I51-food-batch-5.md) |
+| [docs/foods/17-batch5-meat.md](../foods/17-batch5-meat.md) | [I40](I40-molds-and-containers.md)、[I44](I44-ingredient-sources.md)、[I45](I45-food-nutrition-generation.md)、[I51](I51-food-batch-5.md) |
 | [docs/foods/18-batch5-aquatic.md](../foods/18-batch5-aquatic.md) | [I45](I45-food-nutrition-generation.md)、[I51](I51-food-batch-5.md) |
 | [docs/foods/19-batch6-produce.md](../foods/19-batch6-produce.md) | [I45](I45-food-nutrition-generation.md)、[I52](I52-food-batch-6.md) |
 | [docs/foods/20-batch6-confectionery.md](../foods/20-batch6-confectionery.md) | [I41](I41-food-machines-t1.md)、[I45](I45-food-nutrition-generation.md)、[I52](I52-food-batch-6.md) |
-| [docs/foods/21-batch7-beverages.md](../foods/21-batch7-beverages.md) | [I44](I44-ingredient-sources.md)、[I45](I45-food-nutrition-generation.md)、[I53](I53-food-batch-7.md) |
+| [docs/foods/21-batch7-beverages.md](../foods/21-batch7-beverages.md) | [I40](I40-molds-and-containers.md)、[I44](I44-ingredient-sources.md)、[I45](I45-food-nutrition-generation.md)、[I53](I53-food-batch-7.md) |
 | [docs/foods/22-batch7-alcohol-snacks.md](../foods/22-batch7-alcohol-snacks.md) | [I38](I38-food-recipe-types.md)、[I45](I45-food-nutrition-generation.md)、[I47.5](I47.5-machine-slots.md)、[I53](I53-food-batch-7.md)、[I55](I55-own-sources.md) |
 | [docs/foods/23-own-sources.md](../foods/23-own-sources.md) | [I35](I35-metabolism.md)、[I47](I47-food-batch-1.md)、[I55](I55-own-sources.md) |
 | [docs/foods/agents/food-nutrition-data.md](../foods/agents/food-nutrition-data.md) | [I34](I34-nutrition-data.md)、[I36](I36-vanilla-nutrition.md) |
@@ -155,7 +155,7 @@
 | [docs/machines/03-io-layout.md](../machines/03-io-layout.md) | [I01](I01-platform-api.md)、[I05](I05-materials-registry.md)、[I08](I08-recipe-framework.md)、[I09](I09-machine-framework.md)、[I10](I10-machine-gui.md)、[I11](I11-logistics-blocks.md)、[I14](I14-machines-t1.md)、[I15](I15-machines-t2.md)、[I16](I16-machines-t3.md)、[I17](I17-machines-t4.md)、[I41](I41-food-machines-t1.md)、[I42](I42-food-machines-t2.md)、[I47.5](I47.5-machine-slots.md)、[I49](I49-food-batch-3.md) |
 | [docs/machines/04-gui.md](../machines/04-gui.md) | [I01](I01-platform-api.md)、[I04](I04-text-and-lang.md)、[I09](I09-machine-framework.md)、[I10](I10-machine-gui.md)、[I11](I11-logistics-blocks.md)、[I14](I14-machines-t1.md)、[I15](I15-machines-t2.md)、[I22](I22-jei.md)、[I32](I32-jade.md)、[I37](I37-immersive-display.md)、[I47.5](I47.5-machine-slots.md) |
 | [docs/machines/05-final-design.md](../machines/05-final-design.md) | [I12](I12-t0-manual-devices.md)、[I13](I13-vanilla-device-bridge.md)、[I14](I14-machines-t1.md)、[I15](I15-machines-t2.md)、[I17](I17-machines-t4.md)、[I38](I38-food-recipe-types.md)、[I40](I40-molds-and-containers.md)、[I41](I41-food-machines-t1.md)、[I42](I42-food-machines-t2.md)、[I47](I47-food-batch-1.md)、[I47.5](I47.5-machine-slots.md)、[I48](I48-food-batch-2.md)、[I49](I49-food-batch-3.md)、[I50](I50-food-batch-4.md)、[I51](I51-food-batch-5.md)、[I52](I52-food-batch-6.md)、[I53](I53-food-batch-7.md)、[I54](I54-food-integrations.md) |
-| [docs/tag-names.md](../tag-names.md) | [I54](I54-food-integrations.md) |
+| [docs/tag-names.md](../tag-names.md) | [I50](I50-food-batch-4.md)、[I54](I54-food-integrations.md) |
 | [docs/text-standard.md](../text-standard.md) | [I01](I01-platform-api.md)、[I02](I02-purity-core.md)、[I04](I04-text-and-lang.md)、[I05](I05-materials-registry.md)、[I08](I08-recipe-framework.md)、[I14](I14-machines-t1.md)、[I15](I15-machines-t2.md)、[I16](I16-machines-t3.md)、[I22](I22-jei.md)、[I23](I23-patchouli.md)、[I28](I28-purity-model-v2.md)、[I31](I31-content-batch-5.md)、[I34](I34-nutrition-data.md)、[I35](I35-metabolism.md)、[I38](I38-food-recipe-types.md)、[I39](I39-food-quality.md)、[I40](I40-molds-and-containers.md)、[I43](I43-seawater-pumps.md)、[I44](I44-ingredient-sources.md)、[I46](I46-vitamins-and-minerals.md)、[I54](I54-food-integrations.md) |
 | [docs/texture-requirements.md](../texture-requirements.md) | [I37](I37-immersive-display.md)、[I40](I40-molds-and-containers.md)、[I41](I41-food-machines-t1.md)、[I42](I42-food-machines-t2.md)、[I43](I43-seawater-pumps.md)、[I44](I44-ingredient-sources.md)、[I55](I55-own-sources.md) |
 | [tools/export/nutrition/README.md](../../tools/export/nutrition/README.md) | [I45](I45-food-nutrition-generation.md) |

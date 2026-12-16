@@ -464,6 +464,33 @@
           "texture": "#parts"
         }
       }
+    },
+    {
+      "name": "hatch_dog",
+      "from": [7, 7, -2],
+      "to": [9, 9, -1],
+      "faces": {
+        "north": {
+          "uv": [14, 0, 15, 1],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [15, 0, 15.5, 1],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [15, 0, 15.5, 1],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [0, 4, 1, 4.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [0, 4, 1, 4.5],
+          "texture": "#parts"
+        }
+      }
     }
   ]
 }

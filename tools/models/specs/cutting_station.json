@@ -1,12 +1,13 @@
 {
  "id": "cutting_station",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\cutting_station_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\cutting_station_inner.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\cutting_station_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\cutting_station_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/cutting_station_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/cutting_station_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/cutting_station_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/cutting_station_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/cutting_station_top.png"
  },
  "elements": [
   {
@@ -658,15 +659,6 @@
       16
      ]
     },
-    "up": {
-     "texture": "inner",
-     "uv": [
-      5,
-      0,
-      16,
-      3
-     ]
-    },
     "down": {
      "texture": "side",
      "uv": [
@@ -935,6 +927,228 @@
       2,
       2,
       7
+     ]
+    }
+   }
+  },
+  {
+   "name": "guide",
+   "from": [
+    3,
+    8,
+    -1
+   ],
+   "to": [
+    13,
+    9,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      0.0,
+      5.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      0.0,
+      5.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "discharge",
+   "from": [
+    5,
+    2,
+    -2
+   ],
+   "to": [
+    12,
+    3,
+    3
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      5.5,
+      0.0,
+      9.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      11.5,
+      0.0,
+      15.0,
+      2.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      11.5,
+      0.0,
+      15.0,
+      2.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "side_3",
+   "from": [
+    12,
+    2,
+    -2
+   ],
+   "to": [
+    13,
+    4,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      15.0,
+      0.0,
+      15.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      2.5,
+      1.0,
+      3.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      2.5,
+      1.0,
+      3.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      15.0,
+      0.0,
+      15.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      15.0,
+      0.0,
+      15.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "side_11",
+   "from": [
+    4,
+    2,
+    -2
+   ],
+   "to": [
+    5,
+    4,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      15.0,
+      0.0,
+      15.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      2.5,
+      1.0,
+      3.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      2.5,
+      1.0,
+      3.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      15.0,
+      0.0,
+      15.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      15.0,
+      0.0,
+      15.5,
+      1.0
      ]
     }
    }

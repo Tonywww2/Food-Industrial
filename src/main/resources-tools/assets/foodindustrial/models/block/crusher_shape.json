@@ -341,6 +341,106 @@
           "texture": "#parts"
         }
       }
+    },
+    {
+      "name": "jaw_beam",
+      "from": [2, 13, 1],
+      "to": [14, 14, 4],
+      "faces": {
+        "north": {
+          "uv": [5, 0, 11, 0.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [5, 0, 11, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [0, 1.5, 6, 3],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "upper_jaw_4",
+      "from": [10, 11, 2],
+      "to": [12, 13, 4],
+      "faces": {
+        "north": {
+          "uv": [6, 1.5, 7, 2.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [6, 1.5, 7, 2.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [6, 1.5, 7, 2.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [6, 1.5, 7, 2.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [6, 1.5, 7, 2.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "upper_jaw_7",
+      "from": [7, 11, 2],
+      "to": [9, 13, 4],
+      "faces": {
+        "north": {
+          "uv": [6, 1.5, 7, 2.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [6, 1.5, 7, 2.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [6, 1.5, 7, 2.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [6, 1.5, 7, 2.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [6, 1.5, 7, 2.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "upper_jaw_10",
+      "from": [4, 11, 2],
+      "to": [6, 13, 4],
+      "faces": {
+        "north": {
+          "uv": [6, 1.5, 7, 2.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [6, 1.5, 7, 2.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [6, 1.5, 7, 2.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [6, 1.5, 7, 2.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [6, 1.5, 7, 2.5],
+          "texture": "#parts"
+        }
+      }
     }
   ]
 }

@@ -43,7 +43,8 @@
 - [ ] 按清单逐节写配方；碳酸化按三档（M04 常压通气 T1、M19 加压 T2、跳跳糖 600 psi T3），蒸馏按 R10 的一次蒸馏与精馏两模式，陈酿按 R25 加橡木桶催化剂
 - [ ] 酒类的每份酒精与密度换算接 [I45](I45-food-nutrition-generation.md)；Tooltip 的酒精注（血液酒精浓度）由 [I35](I35-metabolism.md) 提供
 - [ ] 特殊膳食用食品的强化成分接 [I46](I46-vitamins-and-minerals.md)，婴儿米粉按 GB 10769-2025、代餐粉按 GB 28050 的门槛（[foods/21 §5](../foods/21-batch7-beverages.md)）
-- [ ] 吹瓶模与 PET 瓶的 T3 门槛、铝罐与马口铁罐的外部依赖按 [machines/05 §4](../machines/05-final-design.md)
+- [x] PET 瓶由 M39 高温成型，材料链最低 T3。两种预混料的 R19 机器调配配方已完成（[foods/21 §1](../foods/21-batch7-beverages.md)）
+- [ ] 铝罐与马口铁罐的外部依赖按 [machines/05 §4](../machines/05-final-design.md) 核对
 - [ ] 大麦、啤酒花、高粱接 [I44](I44-ingredient-sources.md) 的新作物；椰子与草本组标签按 [foods/21 §1](../foods/21-batch7-beverages.md)
 - [ ] 麦糟、酒糟等副产按联产配方写（[foods/08 §5](../foods/08-recipe-format-and-intermediates.md)）
 

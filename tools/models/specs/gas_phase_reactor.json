@@ -1,13 +1,13 @@
 {
  "id": "gas_phase_reactor",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\gas_phase_reactor_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\gas_phase_reactor_inner.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\gas_phase_reactor_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\gas_phase_reactor_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\gas_phase_reactor_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/gas_phase_reactor_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/gas_phase_reactor_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/gas_phase_reactor_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/gas_phase_reactor_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/gas_phase_reactor_top.png"
  },
  "elements": [
   {
@@ -1220,15 +1220,6 @@
     1
    ],
    "faces": {
-    "north": {
-     "texture": "front",
-     "uv": [
-      5,
-      3,
-      7,
-      4
-     ]
-    },
     "down": {
      "texture": "inner",
      "uv": [
@@ -1241,15 +1232,15 @@
    }
   },
   {
-   "name": "gauge_a",
+   "name": "thermometer",
    "from": [
     3,
-    11,
+    6,
     -1
    ],
    "to": [
-    6,
-    14,
+    4,
+    12,
     0
    ],
    "faces": {
@@ -1258,103 +1249,163 @@
      "uv": [
       0.0,
       0.0,
-      1.5,
-      1.5
+      0.5,
+      3.0
      ]
     },
     "east": {
      "texture": "parts",
      "uv": [
-      1.5,
+      0.5,
       0.0,
-      2.0,
-      1.5
+      1.0,
+      3.0
      ]
     },
     "west": {
      "texture": "parts",
      "uv": [
-      1.5,
+      0.5,
       0.0,
-      2.0,
-      1.5
+      1.0,
+      3.0
      ]
     },
     "up": {
      "texture": "parts",
      "uv": [
-      2.0,
+      1.0,
       0.0,
-      3.5,
+      1.5,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      2.0,
+      1.0,
       0.0,
-      3.5,
+      1.5,
       0.5
      ]
     }
    }
   },
   {
-   "name": "gauge_b",
+   "name": "port_top",
    "from": [
-    3,
     7,
+    12,
     -1
    ],
    "to": [
-    6,
-    10,
+    13,
+    13,
     0
    ],
    "faces": {
     "north": {
      "texture": "parts",
      "uv": [
-      0.0,
-      0.0,
       1.5,
-      1.5
+      0.0,
+      4.5,
+      0.5
      ]
     },
     "east": {
      "texture": "parts",
      "uv": [
-      1.5,
+      4.5,
       0.0,
-      2.0,
-      1.5
+      5.0,
+      0.5
      ]
     },
     "west": {
      "texture": "parts",
      "uv": [
-      1.5,
+      4.5,
       0.0,
-      2.0,
-      1.5
+      5.0,
+      0.5
      ]
     },
     "up": {
      "texture": "parts",
      "uv": [
-      2.0,
+      1.5,
       0.0,
-      3.5,
+      4.5,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      2.0,
+      1.5,
       0.0,
-      3.5,
+      4.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "port_base",
+   "from": [
+    7,
+    5,
+    -1
+   ],
+   "to": [
+    13,
+    6,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      4.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      4.5,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      4.5,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      4.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      4.5,
       0.5
      ]
     }

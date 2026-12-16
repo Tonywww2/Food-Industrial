@@ -1,5 +1,6 @@
 package com.tonywww.foodindustrial.content.handcraft;
 
+import com.tonywww.foodindustrial.core.quality.QualitySettlement;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
 import com.tonywww.foodindustrial.core.text.Lang;
 import com.tonywww.foodindustrial.core.text.Tooltips;
@@ -154,8 +155,9 @@ public class HandToolItem extends PlatformItem {
         ProcessRecipe recipe = found.entry().recipe();
         ProcessInput input = recipe.inputs().get(0);
         int value = input instanceof ProcessInput.ItemInput item ? item.purityOf(target) : ((ProcessInput.FluidInput) input).purityOf(fluid);
+        int quality = input instanceof ProcessInput.ItemInput item ? QualitySettlement.carried(target, item.ingredient()) : fluid.quality();
         InPlaceProcess.Products products = InPlaceProcess.products(tool.spec(), found.entry(), new int[]{value}, new long[]{input.weight()},
-            tool.spec().capabilities(), player.level().getRandom(), false);
+            quality, tool.spec().capabilities(), player.level().getRandom(), false);
         if (found.fluidInput()) {
             ItemStack container = PlatformFluidContainers.drained(target);
             if (!products.fluids().isEmpty()) {

@@ -31,6 +31,10 @@ public final class FoodLine {
             FoodStacks.product(food.id());
         }
         FoodStacks.carrier("semi_finished");
+        FoodStacks.carrier("fish_fillet");
+        FoodStacks.carrier("fish_skin");
+        FoodStacks.carrier("surimi");
+        FoodStacks.carrier("fish_sauce_mash");
         SemiFinished.bootstrap();
         FoodCrafting.bootstrap();
         Flavorings.bootstrap();

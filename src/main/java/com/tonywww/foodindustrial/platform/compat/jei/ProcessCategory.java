@@ -5,11 +5,13 @@ import com.tonywww.foodindustrial.core.purity.Purity;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
 import com.tonywww.foodindustrial.core.text.Lang;
 import com.tonywww.foodindustrial.core.purity.PurityText;
+import com.tonywww.foodindustrial.core.text.Tooltips;
 import com.tonywww.foodindustrial.core.gui.RecipeDevices;
 import com.tonywww.foodindustrial.core.gui.client.recipe.RecipePage;
 import com.tonywww.foodindustrial.core.recipe.DeviceSpec;
 import com.tonywww.foodindustrial.core.recipe.ProcessRecipe;
 import com.tonywww.foodindustrial.core.recipe.ProcessType;
+import com.tonywww.foodindustrial.platform.Platform;
 import com.tonywww.foodindustrial.platform.PlatformIdentifier;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
@@ -110,6 +112,7 @@ final class ProcessCategory implements IRecipeCategory<ProcessCategory.Entry> {
                     JeiSupport.displayedFluid(view).ifPresent(fluid -> {
                         List<Component> lines = new ArrayList<>();
                         PurityText.purityLine(Purity.materialOf(fluid.fluid()), Purity.get(fluid), lines);
+                        Tooltips.fluidDescription(fluid, lines, Platform.isShiftDown());
                         tooltip.addAll(lines);
                     });
                 }

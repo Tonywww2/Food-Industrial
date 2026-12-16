@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:packaging",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "shrimp_paste|bulk"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:containers/glass_jar"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": "foodindustrial:shrimp_paste"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 40
+}

@@ -240,6 +240,10 @@ def tag_imports(eight, declared=()):
             add(ticks(ref)[0], 'fluid' if '（流体）' in ref else 'item', forge, c)
     for _, rows in tables(eight, '| 催化剂 | 配方引用标签 |'):
         for row in rows:
+            # A source may list optional dust tags alongside a local deposit (diatomite).
+            tags = [ref for ref in ticks(row['来源']) if ref.startswith('#')]
+            if tags:
+                add(ticks(row['配方引用标签'])[0], 'item', tags, tags)
             if '见 09' in row['ID']:
                 item = 'foodindustrial:' + row['ID'].split('（')[0]
                 add(ticks(row['配方引用标签'])[0], 'item', [item], [item])

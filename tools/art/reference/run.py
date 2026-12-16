@@ -39,9 +39,11 @@ from . import plants  # noqa: E402
 # block textures drawn by script (tools/art/draw; user 2026-11-25: block textures are drawn, not sampled down
 # from the sheets) are left alone here
 from art.draw import machine_faces  # noqa: E402
+from art.plants.catalog import filenames, species  # noqa: E402
 from lib import paths, png  # noqa: E402
 
 DRAWN = set(machine_faces.files())
+DRAWN.update(f'{name}.png' for row in species().values() for name in filenames(row))
 
 TEXTURES = paths.TEXTURES
 SKIP = {'rubber_door_top.png', 'rubber_door_bottom.png'}

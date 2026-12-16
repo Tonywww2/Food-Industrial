@@ -1,0 +1,40 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "ingredient": "#foodindustrial:chemicals/retinyl_acetate"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/cholecalciferol"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/thiamine_hydrochloride"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/ascorbic_acid"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/calcium_lactate"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/ferrous_sulfate"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/zinc_sulfate"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/maltodextrin"
+    }
+  ],
+  "mode": "blending",
+  "outputs": [
+    {
+      "count": 8,
+      "item": "foodindustrial:premix_vitamin_mineral"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

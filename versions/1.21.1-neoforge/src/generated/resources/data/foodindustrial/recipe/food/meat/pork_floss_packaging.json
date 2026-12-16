@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:packaging",
+  "inputs": [
+    {
+      "count": 2,
+      "semi_finished": "pork_floss|bulk"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:containers/plastic_bag"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": "foodindustrial:pork_floss"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 40
+}

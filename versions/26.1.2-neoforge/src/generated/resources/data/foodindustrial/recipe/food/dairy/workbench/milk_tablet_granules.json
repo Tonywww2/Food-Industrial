@@ -1,0 +1,20 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:foods/milk_powder"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/sucrose"
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": []
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "milk_tablet|granules"
+  }
+}

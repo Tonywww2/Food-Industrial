@@ -1,0 +1,15 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "semi_finished": "white_chocolate|tempered"
+    }
+  ],
+  "process": "confectionery",
+  "result": {
+    "item": "foodindustrial:white_chocolate"
+  },
+  "tools": [
+    "#foodindustrial:molds/chocolate_mold"
+  ]
+}

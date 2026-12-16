@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:stick",
+      "required": false
+    },
+    {
+      "id": "#forge:rods/wooden",
+      "required": false
+    },
+    {
+      "id": "#c:rods/wooden",
+      "required": false
+    }
+  ]
+}

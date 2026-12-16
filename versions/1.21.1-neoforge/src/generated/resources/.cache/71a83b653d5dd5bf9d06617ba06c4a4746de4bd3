@@ -1,0 +1,4 @@
+// 1.21.1	2026-12-08T23:02:06.2554549	Food Industrial: metabolism
+af33ab9f5096c828472b0412ee313ee1f5132c10 data/foodindustrial/damage_type/alcohol_poisoning.json
+94a265fe95b84c1c0f8be4aa859fa9ef9c78e8c7 data/foodindustrial/damage_type/nitrite_poisoning.json
+bb5c00cd1cb4b799da1af7240cf98586a19d74bd data/minecraft/tags/damage_type/bypasses_armor.json

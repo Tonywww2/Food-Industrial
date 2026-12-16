@@ -1,0 +1,28 @@
+{
+  "type": "foodindustrial:cutting",
+  "catalyst": {
+    "ingredient": {
+      "tag": "foodindustrial:knives"
+    }
+  },
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "foodindustrial:materials/raw_fish"
+      }
+    }
+  ],
+  "mode": "slicing",
+  "outputs": [
+    {
+      "item": "foodindustrial:fish_fillet"
+    },
+    {
+      "item": "foodindustrial:fish_skin"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

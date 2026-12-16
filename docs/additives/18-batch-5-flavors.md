@@ -831,7 +831,7 @@ I31 的数据生成检查（按配方类型、模式、催化剂、输入物料�
 | 白兰叶 | `materials/michelia_alba_leaf` | 白兰叶；广东 | 树木类（08 §来源规则） | N030 |
 | 白芷根 | `materials/angelica_dahurica_root` | 白芷 Angelica dahurica 根；四川遂宁、浙江、河南 | 作物类（08 §来源规则） | N033 |
 | 肉豆蔻 | `materials/nutmeg` | 肉豆蔻 Myristica fragrans 种仁；印度尼西亚、格林纳达 | 树木类（08 §来源规则） | N037、N038 |
-| 红茶 | `materials/black_tea` | 茶 Camellia sinensis 鲜叶经萎凋、揉捻、发酵、干燥 | 茶叶（`materials/tea`）萎凋、揉捻后陶坛通气发酵（同 329 A 前段）、M10 烘干（待加配方） | N041 |
+| 红茶 | `materials/black_tea` | 茶 Camellia sinensis 鲜叶经萎凋、揉捻、发酵、干燥 | 茶叶（`materials/tea`）萎凋、揉捻后陶坛通气发酵 2,400 tick（同 329 A 前段），再加热烘干（M10 烘房 T1、M17 干燥机 T2，晾晒架不做）；茶叶 ×4 → 红茶 ×1（2026-12-08 用户定，I50） | N041 |
 | 印蒿 | `materials/davana_herb` | 印蒿 Artemisia pallens 花期地上部分；印度卡纳塔克 | 野生植物类（08 §来源规则） | N042 |
 | 吐鲁香脂 | `materials/tolu_balsam` | 吐鲁香树 Myroxylon balsamum 树干割伤流出的香脂；哥伦比亚、委内瑞拉 | 树木类（08 §来源规则） | N043、N044 |
 | 豆豉 | `foods/douchi` | 黑豆蒸煮、制曲后加盐发酵 | 12 成品豆豉（`douchi`）；`foods/douchi` 标签待生成 | N045 |

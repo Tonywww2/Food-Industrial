@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:curing",
+  "inputs": [
+    {
+      "semi_finished": "roast_duck|glazed"
+    }
+  ],
+  "mode": "marinating",
+  "outputs": [
+    {
+      "semi_finished": "roast_duck|air_dried"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 12000
+}

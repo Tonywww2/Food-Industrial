@@ -1,12 +1,13 @@
 {
  "id": "freezing_unit",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\freezing_unit_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\freezing_unit_inner.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\freezing_unit_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\freezing_unit_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/freezing_unit_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/freezing_unit_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/freezing_unit_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/freezing_unit_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/freezing_unit_top.png"
  },
  "elements": [
   {
@@ -278,6 +279,288 @@
       2,
       1,
       13
+     ]
+    }
+   }
+  },
+  {
+   "name": "coil_2",
+   "from": [
+    12,
+    4,
+    0
+   ],
+   "to": [
+    14,
+    13,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      1.0,
+      0.0,
+      1.5,
+      4.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "coil_12",
+   "from": [
+    2,
+    4,
+    0
+   ],
+   "to": [
+    4,
+    13,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      1.0,
+      0.0,
+      1.5,
+      4.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "fin_3",
+   "from": [
+    4,
+    12,
+    -1
+   ],
+   "to": [
+    12,
+    13,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      6.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      6.5,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      6.5,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      0.0,
+      11.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      0.0,
+      11.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "fin_6",
+   "from": [
+    4,
+    9,
+    -1
+   ],
+   "to": [
+    12,
+    10,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      6.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      6.5,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      6.5,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      0.0,
+      11.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      0.0,
+      11.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "fin_9",
+   "from": [
+    4,
+    6,
+    -1
+   ],
+   "to": [
+    12,
+    7,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      6.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      6.5,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      6.5,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      0.0,
+      11.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      0.0,
+      11.5,
+      1.0
      ]
     }
    }

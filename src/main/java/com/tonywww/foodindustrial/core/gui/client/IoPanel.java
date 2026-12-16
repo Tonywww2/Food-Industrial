@@ -29,14 +29,15 @@ import java.util.Locale;
  * fluids). {@link MachineScreen} places the panel and passes it the origin of its content.
  */
 final class IoPanel {
-    /** Face cells of the input/output panel and their pitch (half size, 2026-11-05). */
-    private static final int CELL = 12;
-    private static final int CELL_PITCH = 13;
+    /** A 4-by-3 grid. Corner switches stay centred when the cells shrink on narrow screens. */
+    private static final int CELL = 14;
+    private static final int CELL_GAP = 2;
+    private static final int GRID_WIDTH = 4 * CELL + 3 * CELL_GAP;
     /** Height of the text buttons in the advanced input/output options and the pitch of their rows. */
-    private static final int TEXT_BUTTON_H = 10;
-    private static final int ROW_PITCH = TEXT_BUTTON_H + 2;
-    /** Side of the coloured squares of a face cell's item and fluid channels. */
-    private static final int CHANNEL = 4;
+    private static final int TEXT_BUTTON_H = 14;
+    private static final int LABEL_H = 10;
+    private static final int CHANNEL_W = 6;
+    private static final int CHANNEL_H = 4;
     private static final int[][] FACE_CELLS = {
         {1, 1}, // FRONT
         {3, 1}, // BACK
@@ -74,7 +75,7 @@ final class IoPanel {
 
     /** Height of the content: the face grid, or the rows of the advanced options. */
     int contentHeight() {
-        return advancedFace >= 0 ? advancedHeight() : 3 * CELL_PITCH - 1;
+        return advanced() ? advancedHeight() : 3 * cellSize() + 2 * CELL_GAP;
     }
 
     /** Title of the advanced options of the face shown. */
@@ -86,30 +87,36 @@ final class IoPanel {
         return Component.translatable(GuiText.key("io", "advanced_title"), Component.translatable(GuiText.key("io", face.name().toLowerCase(Locale.ROOT))));
     }
 
-    /** Content width of the input/output panel: face grid, titles of both pages, advanced rows. */
+    /** Only the advanced page needs room for translated scope labels. */
     int contentWidth() {
-        int width = Math.max(4 * CELL_PITCH - 1, screen.titleRoom(Component.translatable(GuiText.key("panel", MachineScreen.Panel.IO.key)), false));
-        if (!advancedRows().isEmpty()) {
-            for (SideConfig.Face face : SideConfig.Face.values()) {
-                width = Math.max(width, screen.titleRoom(advancedTitle(face), true));
-            }
-            for (String key : new String[]{"scope_out", "scope_in"}) {
-                width = Math.max(width, screen.font().width(Component.translatable(GuiText.key("io", key))));
-            }
-            int widest = 0;
-            for (String key : new String[]{"scope_all", "scope_main", "scope_byproduct"}) {
-                widest = Math.max(widest, screen.font().width(Component.translatable(GuiText.key("io", key))));
-            }
-            widest = Math.max(widest, screen.font().width(Component.translatable(GuiText.key("io", "scope_tank"), "9")));
-            width = Math.max(width, rowLabelWidth() + 2 + widest + 6);
+        if (!advanced()) {
+            return 4 * cellSize() + 3 * CELL_GAP;
         }
-        return width;
+        int width = screen.titleRoom(advancedTitle(), true);
+        for (String key : new String[]{"scope_out", "scope_in"}) {
+            width = Math.max(width, screen.font().width(Component.translatable(GuiText.key("io", key))));
+        }
+        int widest = screen.font().width(Component.translatable(GuiText.key("io", "scope_tank"), "9"));
+        for (String key : new String[]{"scope_all", "scope_main", "scope_byproduct"}) {
+            widest = Math.max(widest, screen.font().width(Component.translatable(GuiText.key("io", key))));
+        }
+        width = Math.max(width, rowLabelWidth() + 3 + SwitchIcons.Label.ALL.size + widest + 10);
+        return Math.min(Math.max(GRID_WIDTH, width), screen.rightPanelRoom());
     }
 
     /** Width of the row labels of the advanced options ("物品：", "流体："). */
     private int rowLabelWidth() {
         return Math.max(screen.font().width(Component.translatable(GuiText.key("io", "label_items"))),
             screen.font().width(Component.translatable(GuiText.key("io", "label_fluids"))));
+    }
+
+    /** On narrow screens keep at least the grid's width for the icon and the scope name. */
+    private boolean stacked() {
+        return screen.rightPanelRoom() < rowLabelWidth() + 3 + GRID_WIDTH;
+    }
+
+    private int rowPitch() {
+        return TEXT_BUTTON_H + 2 + (stacked() ? LABEL_H : 0);
     }
 
     private boolean hasItems() {
@@ -120,9 +127,9 @@ final class IoPanel {
         return definition.layout().tanks() > 0;
     }
 
-    void draw(Canvas canvas, int cx, int cy, int mx, int my) {
+    void draw(Canvas canvas, int cx, int cy, int width, int mx, int my) {
         if (advancedFace >= 0) {
-            drawAdvanced(canvas, cx, cy, mx, my);
+            drawAdvanced(canvas, cx, cy, width, mx, my);
             return;
         }
         MachineView view = screen.view();
@@ -139,14 +146,24 @@ final class IoPanel {
         }
     }
 
-    private static GuiLayout.Box faceCell(int cx, int cy, SideConfig.Face face) {
-        return new GuiLayout.Box(cx + FACE_CELLS[face.ordinal()][0] * CELL_PITCH, cy + FACE_CELLS[face.ordinal()][1] * CELL_PITCH, CELL, CELL);
+    private int cellSize() {
+        return screen.rightPanelRoom() >= GRID_WIDTH ? CELL : Widgets.SMALL;
+    }
+
+    private GuiLayout.Box cell(int cx, int cy, int[] position, int size) {
+        int cell = cellSize();
+        int pitch = cell + CELL_GAP;
+        int inset = (cell - size) / 2;
+        return new GuiLayout.Box(cx + position[0] * pitch + inset, cy + position[1] * pitch + inset, size, size);
+    }
+
+    private GuiLayout.Box faceCell(int cx, int cy, SideConfig.Face face) {
+        return cell(cx, cy, FACE_CELLS[face.ordinal()], cellSize());
     }
 
     /** Automation switch {@code i} in a corner cell of the face grid. */
-    private static GuiLayout.Box autoButton(int cx, int cy, int i) {
-        int inset = (CELL - Widgets.SMALL) / 2;
-        return new GuiLayout.Box(cx + AUTO_CELLS[i][0] * CELL_PITCH + inset, cy + AUTO_CELLS[i][1] * CELL_PITCH + inset, Widgets.SMALL, Widgets.SMALL);
+    private GuiLayout.Box autoButton(int cx, int cy, int i) {
+        return cell(cx, cy, AUTO_CELLS[i], Widgets.SMALL);
     }
 
     private boolean hasAuto(int i) {
@@ -154,19 +171,19 @@ final class IoPanel {
     }
 
     /**
-     * A face cell: a centred square for the item channel on top and one for the fluid channel below,
+     * A face cell: a centred bar for the item channel on top and one for the fluid channel below,
      * coloured by mode; no letters, the tooltip names the modes (2026-11-05).
      */
     private void drawFace(Canvas canvas, SideConfig.Face face, GuiLayout.Box cell, MachineView view, int mx, int my) {
         int x = cell.x();
         int y = cell.y();
-        int inset = (CELL - CHANNEL) / 2;
-        int gap = CELL - 2 * CHANNEL - 2;
-        canvas.fill(x, y, x + CELL, y + CELL, 0xFF202020);
-        drawChannel(canvas, x + inset, y + 1, CHANNEL, CHANNEL, hasItems() ? view.sideItems[face.ordinal()] : -1);
-        drawChannel(canvas, x + inset, y + 1 + CHANNEL + gap, CHANNEL, CHANNEL, hasFluids() ? view.sideFluids[face.ordinal()] : -1);
+        int channelX = cell.centerX(CHANNEL_W);
+        int mid = cell.centerY(0);
+        canvas.fill(x, y, x + cell.w(), y + cell.h(), Widgets.GLASS);
+        drawChannel(canvas, channelX, mid - 1 - CHANNEL_H, CHANNEL_W, CHANNEL_H, hasItems() ? view.sideItems[face.ordinal()] : -1);
+        drawChannel(canvas, channelX, mid + 1, CHANNEL_W, CHANNEL_H, hasFluids() ? view.sideFluids[face.ordinal()] : -1);
         if (cell.contains(mx, my)) {
-            canvas.outline(x - 1, y - 1, CELL + 2, CELL + 2, 0xFFFFFFFF);
+            canvas.outline(x - 1, y - 1, cell.w() + 2, cell.h() + 2, 0xFFFFFFFF);
         }
     }
 
@@ -229,10 +246,10 @@ final class IoPanel {
         List<Integer> options = advancedRows();
         if (options.contains(0) || options.contains(1)) {
             sections.add(new int[]{0, y});
-            y += 10 + (options.contains(0) ? ROW_PITCH : 0) + (options.contains(1) ? ROW_PITCH : 0);
+            y += LABEL_H + (options.contains(0) ? rowPitch() : 0) + (options.contains(1) ? rowPitch() : 0);
         }
         if (options.contains(2)) {
-            sections.add(new int[]{1, y + (y > 0 ? 2 : 0)});
+            sections.add(new int[]{1, y + (y > 0 ? 4 : 0)});
         }
         return sections;
     }
@@ -241,11 +258,11 @@ final class IoPanel {
         List<AdvancedRow> rows = new ArrayList<>();
         List<Integer> options = advancedRows();
         for (int[] section : advancedSections()) {
-            int y = section[1] + 10;
+            int y = section[1] + LABEL_H + (stacked() ? LABEL_H : 0);
             for (int option : section[0] == 0 ? new int[]{0, 1} : new int[]{2}) {
                 if (options.contains(option)) {
                     rows.add(new AdvancedRow(option, y, option == 0));
-                    y += ROW_PITCH;
+                    y += rowPitch();
                 }
             }
         }
@@ -261,42 +278,47 @@ final class IoPanel {
      * Advanced options of one face (2026-11-05): "输出范围" with an item row and a fluid row, then
      * "输入范围" with a fluid row; each row is a label followed by its button.
      */
-    private void drawAdvanced(Canvas canvas, int cx, int cy, int mx, int my) {
+    private void drawAdvanced(Canvas canvas, int cx, int cy, int width, int mx, int my) {
         SideConfig.Face face = SideConfig.Face.values()[advancedFace];
         for (int[] section : advancedSections()) {
-            canvas.text(Component.translatable(GuiText.key("io", section[0] == 0 ? "scope_out" : "scope_in")), cx, cy + section[1], 0xFFFFFFFF, true);
+            Component heading = Component.translatable(GuiText.key("io", section[0] == 0 ? "scope_out" : "scope_in"));
+            Widgets.fitText(canvas, heading, cx, cy + section[1], width, 0xFFFFFFFF, true);
         }
         for (AdvancedRow row : advancedLayout()) {
             Component label = Component.translatable(GuiText.key("io", row.items() ? "label_items" : "label_fluids"));
-            canvas.text(label, cx, cy + row.y() + 1, 0xFFE0E0E0, true);
-            GuiLayout.Box button = scopeButton(cx, cy, row);
-            Widgets.textButton(canvas, button.x(), button.y(), button.w(), button.h(), scopeText(face, row.option()), button.contains(mx, my), false);
+            GuiLayout.Box button = scopeButton(cx, cy, width, row);
+            int labelY = stacked() ? button.y() - LABEL_H : button.centerY(8);
+            Widgets.fitText(canvas, label, cx, labelY, stacked() ? width : button.x() - cx - 3, 0xFFE0E0E0, true);
+            Scope scope = scope(face, row.option());
+            SwitchIcons.labeled(canvas, button, scope.icon(), scope.text(), button.contains(mx, my), false);
         }
     }
 
-    private GuiLayout.Box scopeButton(int cx, int cy, AdvancedRow row) {
-        int x = cx + rowLabelWidth() + 2;
-        return new GuiLayout.Box(x, cy + row.y(), cx + contentWidth() - x, TEXT_BUTTON_H);
+    private GuiLayout.Box scopeButton(int cx, int cy, int width, AdvancedRow row) {
+        int x = stacked() ? cx : cx + rowLabelWidth() + 3;
+        return new GuiLayout.Box(x, cy + row.y(), cx + width - x, TEXT_BUTTON_H);
     }
 
     /** Back button of the advanced options: top left of the panel, before the title (2026-11-05). */
-    static GuiLayout.Box backButton(int inner, int y) {
-        return new GuiLayout.Box(inner + 4, y + (GuiLayout.PANEL_HEADER - Widgets.SMALL) / 2, Widgets.SMALL, Widgets.SMALL);
+    static GuiLayout.Box backButton(int cx, int y) {
+        return new GuiLayout.Box(cx, y + (GuiLayout.PANEL_HEADER - Widgets.SMALL) / 2, Widgets.SMALL, Widgets.SMALL);
     }
 
-    private Component scopeText(SideConfig.Face face, int row) {
+    private record Scope(SwitchIcons.Label icon, Component text) {
+    }
+
+    private Scope scope(SideConfig.Face face, int row) {
         MachineView view = screen.view();
         if (row == 0) {
-            String key = switch (SideConfig.OutputScope.values()[Math.floorMod(view.itemScopes[face.ordinal()], 3)]) {
-                case ALL -> "scope_all";
-                case MAIN -> "scope_main";
-                case BYPRODUCT -> "scope_byproduct";
+            return switch (SideConfig.OutputScope.values()[Math.floorMod(view.itemScopes[face.ordinal()], 3)]) {
+                case ALL -> new Scope(SwitchIcons.Label.ALL, Component.translatable(GuiText.key("io", "scope_all")));
+                case MAIN -> new Scope(SwitchIcons.Label.MAIN, Component.translatable(GuiText.key("io", "scope_main")));
+                case BYPRODUCT -> new Scope(SwitchIcons.Label.BYPRODUCT, Component.translatable(GuiText.key("io", "scope_byproduct")));
             };
-            return Component.translatable(GuiText.key("io", key));
         }
         int tank = row == 1 ? view.fluidOutTanks[face.ordinal()] : view.fluidInTanks[face.ordinal()];
-        return tank < 0 ? Component.translatable(GuiText.key("io", "scope_all"))
-            : Component.translatable(GuiText.key("io", "scope_tank"), String.valueOf(tank + 1));
+        return tank < 0 ? new Scope(SwitchIcons.Label.ALL, Component.translatable(GuiText.key("io", "scope_all")))
+            : new Scope(SwitchIcons.Label.TANK, Component.translatable(GuiText.key("io", "scope_tank"), String.valueOf(tank + 1)));
     }
 
     /** Tooltip of a face cell or an automation switch of the face grid. */
@@ -341,12 +363,12 @@ final class IoPanel {
         return Component.translatable(GuiText.key("io", key));
     }
 
-    void click(int cx, int cy, double mx, double my, int button) {
+    void click(int cx, int cy, int width, double mx, double my, int button) {
         MachineView view = screen.view();
         if (advancedFace >= 0) {
             SideConfig.Face face = SideConfig.Face.values()[advancedFace];
             for (AdvancedRow row : advancedLayout()) {
-                if (scopeButton(cx, cy, row).contains(mx, my)) {
+                if (scopeButton(cx, cy, width, row).contains(mx, my)) {
                     boolean forwards = button != 1;
                     if (row.option() == 0) {
                         int next = Math.floorMod(view.itemScopes[face.ordinal()] + (forwards ? 1 : -1), 3);
@@ -371,7 +393,7 @@ final class IoPanel {
                     }
                     return;
                 }
-                boolean fluid = my >= cell.y() + CELL / 2;
+                boolean fluid = my >= cell.centerY(0);
                 if (fluid ? !hasFluids() : !hasItems()) {
                     return;
                 }

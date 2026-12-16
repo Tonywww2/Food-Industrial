@@ -1,0 +1,24 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "ham_sausage|meat_paste"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:containers/plastic_casing"
+      }
+    }
+  ],
+  "process": "cutting",
+  "result": {
+    "count": 4,
+    "semi_finished": "ham_sausage|stuffed"
+  },
+  "tools": [
+    {
+      "tag": "foodindustrial:molds/stuffing_nozzle"
+    }
+  ]
+}

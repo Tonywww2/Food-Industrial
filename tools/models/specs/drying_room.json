@@ -1,13 +1,13 @@
 {
  "id": "drying_room",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\drying_room_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\drying_room_inner.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\drying_room_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\drying_room_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\drying_room_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/drying_room_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/drying_room_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/drying_room_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/drying_room_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/drying_room_top.png"
  },
  "elements": [
   {
@@ -545,18 +545,18 @@
     "up": {
      "texture": "parts",
      "uv": [
-      0.0,
-      0.0,
       4.5,
+      0.0,
+      9.0,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      0.0,
-      0.0,
       4.5,
+      0.0,
+      9.0,
       0.5
      ]
     }
@@ -596,18 +596,18 @@
     "up": {
      "texture": "parts",
      "uv": [
-      0.0,
-      0.0,
       4.5,
+      0.0,
+      9.0,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      0.0,
-      0.0,
       4.5,
+      0.0,
+      9.0,
       0.5
      ]
     }
@@ -647,18 +647,18 @@
     "up": {
      "texture": "parts",
      "uv": [
-      0.0,
-      0.0,
       4.5,
+      0.0,
+      9.0,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      0.0,
-      0.0,
       4.5,
+      0.0,
+      9.0,
       0.5
      ]
     }
@@ -698,18 +698,18 @@
     "up": {
      "texture": "parts",
      "uv": [
-      0.0,
-      0.0,
       4.5,
+      0.0,
+      9.0,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      0.0,
-      0.0,
       4.5,
+      0.0,
+      9.0,
       0.5
      ]
     }
@@ -740,19 +740,181 @@
     "up": {
      "texture": "parts",
      "uv": [
-      0.0,
-      0.0,
       4.5,
+      0.0,
+      9.0,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      0.0,
-      0.0,
       4.5,
+      0.0,
+      9.0,
       0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "shelf",
+   "from": [
+    2,
+    8,
+    -2
+   ],
+   "to": [
+    14,
+    9,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      9.0,
+      0.0,
+      15.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      15.0,
+      0.0,
+      16.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      15.0,
+      0.0,
+      16.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.5,
+      6.0,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.5,
+      6.0,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "shelf_end_3",
+   "from": [
+    12,
+    7,
+    -1
+   ],
+   "to": [
+    13,
+    8,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.5,
+      6.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.5,
+      6.5,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.5,
+      6.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.5,
+      6.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "shelf_end_12",
+   "from": [
+    3,
+    7,
+    -1
+   ],
+   "to": [
+    4,
+    8,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.5,
+      6.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.5,
+      6.5,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.5,
+      6.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.5,
+      6.5,
+      1.0
      ]
     }
    }

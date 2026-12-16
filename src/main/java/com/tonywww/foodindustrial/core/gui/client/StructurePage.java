@@ -24,9 +24,9 @@ final class StructurePage {
 
     void draw(Canvas canvas, int mx, int my) {
         MachineView view = screen.view();
-        int y = 20;
+        int y = GuiLayout.HEADER + 5;
         canvas.text(Component.translatable(GuiText.key("structure", view.formed ? "formed" : "unformed")), 8, y,
-            view.formed ? 0xFF2E7D32 : 0xFFB71C1C, false);
+            view.formed ? Widgets.GOOD : Widgets.BAD, false);
         y += 11;
         if (view.layers > 0) {
             canvas.text(Component.translatable(GuiText.key("structure", "layers"), String.valueOf(view.layers)), 8, y, Widgets.TEXT, false);
@@ -44,7 +44,8 @@ final class StructurePage {
             Widgets.fitText(canvas, Component.translatable(GuiText.key("structure", "needs_ports"), names), 8, y, GuiLayout.WIDTH - 16, Widgets.TEXT, false);
             y += 10;
         }
-        int rows = Math.max(1, (layout.statusY() - 6 - y) / 10);
+        GuiLayout.Box box = highlightButton();
+        int rows = Math.max(1, (box.y() - 2 - y) / 10);
         int shown = view.wrong.size() <= rows ? view.wrong.size() : rows - 1;
         for (int i = 0; i < shown; i++) {
             BlockPos pos = view.wrong.get(i);
@@ -57,16 +58,16 @@ final class StructurePage {
         if (view.wrong.size() > shown) {
             canvas.text(Component.translatable(GuiText.key("structure", "more"), String.valueOf(view.wrong.size() - shown)), 8, y, Widgets.TEXT, false);
         }
-        canvas.text(Component.translatable(GuiText.key("structure", "ports"), String.valueOf(view.ports.size())), 8, layout.statusY(), Widgets.TEXT, false);
+        Widgets.fitText(canvas, Component.translatable(GuiText.key("structure", "ports"), String.valueOf(view.ports.size())),
+            8, box.centerY(8), box.x() - 12, Widgets.TEXT, false);
         if (!view.wrong.isEmpty()) {
-            GuiLayout.Box box = highlightButton();
             Widgets.textButton(canvas, box.x(), box.y(), box.w(), box.h(),
                 Component.translatable(GuiText.key("structure", "highlight")), box.contains(mx, my), false);
         }
     }
 
     private GuiLayout.Box highlightButton() {
-        return new GuiLayout.Box(GuiLayout.WIDTH - 8 - 44, layout.statusY() - 4, 44, 14);
+        return new GuiLayout.Box(GuiLayout.AREA_RIGHT - 60, layout.height() - GuiLayout.DRAWER - 15, 60, 14);
     }
 
     /** A click on the page: the highlight button shows the wrong blocks in the world. */

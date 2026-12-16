@@ -37,17 +37,17 @@ public final class KitchenLines {
 
     /** M39's module: extrusion cooking needs the high temperature it gives (foods/07 §5, I38: puffing is molding with the extrusion die). */
     public static final MachineModule EXTRUSION_SECTION = module("extrusion_section", "挤压膨化段", "Extrusion Section",
-        "和面成型机组模块：高温，可挤压膨化", "Forming line module: high temperature for extrusion puffing",
+        "为和面成型机组提供挤压膨化所需的高温", "Forming line module: high temperature for extrusion puffing",
         "temperature.heated", "temperature.high");
     /** M40's module: opens UHT sterilizing. */
     public static final MachineModule UHT_SECTION = module("uht_section", "超高温段", "UHT Section",
-        "均质杀菌机组模块：高温，开放超高温灭菌", "Homogenizer-sterilizer module: high temperature for UHT",
+        "装入均质杀菌机组后可进行超高温灭菌", "Homogenizer-sterilizer module: high temperature for UHT",
         "temperature.high");
 
     /** M39 (R20, all modes; I 9, O 2, FI 3, FO 1, A 8, C 1 mold, U 2, X 1 extrusion section; I47.5). */
     public static final MachineDefinition FORMING_LINE = MachineDefinition.builder("forming_line")
         .name("和面成型机组", "Forming Line")
-        .description("和面、压延、切条与成型，可装挤压膨化段", "Mixing, sheeting, slitting, molding; extrusion section")
+        .description("可和面、压延、切条和成型，也可加装挤压膨化段", "Mixing, sheeting, slitting, molding; extrusion section")
         .tier(Tier.T2)
         .types(ProcessTypes.FORMING)
         .layout(IoLayout.of(9, 2, 3, 1).withCatalyst(1).withUpgrades(2).withModules(1).withAdditives(8))
@@ -67,7 +67,7 @@ public final class KitchenLines {
      */
     public static final MachineDefinition HOMOGENIZING_STERILIZER = MachineDefinition.builder("homogenizing_sterilizer")
         .name("均质杀菌机组", "Homogenizer-Sterilizer")
-        .description("高压均质与巴氏杀菌，装超高温段可超高温灭菌", "Homogenizing and pasteurizing; UHT with its section")
+        .description("可高压均质或巴氏杀菌，超高温灭菌需加装超高温段", "Homogenizing and pasteurizing; UHT with its section")
         .tier(Tier.T2)
         .types(ProcessTypes.MIXING, ProcessTypes.STERILIZING)
         .layout(IoLayout.of(2, 1, 3, 2).withUpgrades(2).withModules(1))
@@ -85,7 +85,7 @@ public final class KitchenLines {
     /** M43 (R23 baking, pan roasting; I 4, O 2, FI 1, FO 1, C 1 mold, U 2; I47.5). */
     public static final MachineDefinition BAKING_LINE = MachineDefinition.builder("baking_line")
         .name("烘烤机组", "Baking Line")
-        .description("隧道炉烘烤与滚筒焙炒", "Tunnel-oven baking and drum roasting")
+        .description("可用隧道炉烘烤或用滚筒焙炒食材", "Tunnel-oven baking and drum roasting")
         .tier(Tier.T2)
         .types(ProcessTypes.BAKING)
         .layout(IoLayout.of(4, 2, 1, 1).withCatalyst(1).withUpgrades(2))
@@ -101,7 +101,7 @@ public final class KitchenLines {
     /** M44 (R22 boiling, steaming, braising; R24 frying; I 4, O 2, FI 3, FO 2, C 1, U 2; I47.5). */
     public static final MachineDefinition COOKER_FRYER = MachineDefinition.builder("cooker_fryer")
         .name("蒸煮油炸机组", "Cooker-Fryer")
-        .description("煮、蒸、卤与连续油炸", "Boiling, steaming, braising and continuous frying")
+        .description("可蒸煮、卤制或连续油炸食材", "Boiling, steaming, braising and continuous frying")
         .tier(Tier.T2)
         .types(ProcessTypes.COOKING, ProcessTypes.FRYING)
         .layout(IoLayout.of(4, 2, 3, 2).withCatalyst(1).withUpgrades(2))
@@ -122,7 +122,7 @@ public final class KitchenLines {
      */
     public static final MachineDefinition AGING_CELLAR = MachineDefinition.builder("aging_cellar")
         .name("发酵陈酿库", "Aging Cellar")
-        .description("醒发、腌制、陈酿与成品发酵", "Proofing, marinating, aging and food fermentation")
+        .description("用于醒发、腌制、陈酿和成品发酵", "Proofing, marinating, aging and food fermentation")
         .tier(Tier.T2)
         .types(ProcessTypes.CURING, ProcessTypes.FERMENTING)
         .layout(IoLayout.of(6, 2, 3, 2).withCatalyst(2).withUpgrades(2))
@@ -143,7 +143,7 @@ public final class KitchenLines {
     /** M47 (R26 cutting, chopping, stuffing; I 4, O 3, FI 1, FO 1, C 1, U 2; I47.5). */
     public static final MachineDefinition CUTTING_STATION = MachineDefinition.builder("cutting_station")
         .name("切配机组", "Cutting Station")
-        .description("切片切丁、斩拌与灌肠", "Slicing and dicing, chopping and stuffing")
+        .description("用于切片、切丁、斩拌和灌肠", "Slicing and dicing, chopping and stuffing")
         .tier(Tier.T2)
         .types(ProcessTypes.CUTTING)
         .layout(IoLayout.of(4, 3, 1, 1).withCatalyst(1).withUpgrades(2))
@@ -159,7 +159,7 @@ public final class KitchenLines {
     /** M49 (R27 tempering, depositing, panning; heats and cools; I 4, O 2, FI 2, FO 1, C 1, U 2; I47.5). */
     public static final MachineDefinition CONFECTIONERY_LINE = MachineDefinition.builder("confectionery_line")
         .name("糖果巧克力机组", "Confectionery Line")
-        .description("调温、浇注与包衣", "Tempering, depositing and panning")
+        .description("用于糖果和巧克力的调温、浇注和包衣", "Tempering, depositing and panning")
         .tier(Tier.T2)
         .types(ProcessTypes.CONFECTIONERY)
         .layout(IoLayout.of(4, 2, 2, 1).withCatalyst(1).withUpgrades(2))
@@ -176,7 +176,7 @@ public final class KitchenLines {
     /** M51 (R28 chilling, quick freezing, churn freezing; I 3, O 2, FI 2, FO 1, C 1 mold, U 2; I47.5). */
     public static final MachineDefinition FREEZING_UNIT = MachineDefinition.builder("freezing_unit")
         .name("冷冻机组", "Freezing Unit")
-        .description("冷却、速冻与凝冻", "Chilling, quick freezing and churn freezing")
+        .description("可冷却、速冻或凝冻食品", "Chilling, quick freezing and churn freezing")
         .tier(Tier.T2)
         .types(ProcessTypes.CHILLING)
         .layout(IoLayout.of(3, 2, 2, 1).withCatalyst(1).withUpgrades(2))
@@ -193,7 +193,7 @@ public final class KitchenLines {
     /** M53 (R29; R21 in-container sterilizing under pressure, the retort; I 4, O 2, FI 3, FO 1, C 1, U 2; I47.5). */
     public static final MachineDefinition FILLING_RETORT_LINE = MachineDefinition.builder("filling_retort_line")
         .name("灌装灭菌机组", "Filling and Retort Line")
-        .description("灌装封口与罐内加压灭菌", "Filling, sealing and retort sterilizing")
+        .description("可灌装封口，也可对罐内食品加压灭菌", "Filling, sealing and retort sterilizing")
         .tier(Tier.T2)
         .types(ProcessTypes.PACKAGING, ProcessTypes.STERILIZING)
         .layout(IoLayout.of(4, 2, 3, 1).withCatalyst(1).withUpgrades(2))

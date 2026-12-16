@@ -1,0 +1,20 @@
+{
+  "type": "foodindustrial:curing",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "cheddar_cheese|blank"
+    }
+  ],
+  "mode": "aging",
+  "outputs": [
+    {
+      "count": 4,
+      "item": "foodindustrial:cheddar_cheese"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 12000
+}

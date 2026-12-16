@@ -1,0 +1,46 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:materials/minced_pork"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/starch"
+    },
+    {
+      "ingredient": "#foodindustrial:salt_position"
+    },
+    {
+      "ingredient": "#foodindustrial:materials/ice"
+    }
+  ],
+  "mode": "blending",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "luncheon_meat|meat_mix"
+    }
+  ],
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "color_retention"
+        ],
+        "item": "color"
+      },
+      {
+        "accepts": [
+          "humectant",
+          "thickener"
+        ],
+        "item": "state"
+      }
+    ]
+  },
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

@@ -1,13 +1,14 @@
 {
  "id": "boiling_stove",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\boiling_stove_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\boiling_stove_inner.png",
-  "pot": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\boiling_stove_pot.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\boiling_stove_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\boiling_stove_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/boiling_stove_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/boiling_stove_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/boiling_stove_parts.png",
+  "pot": "src/main/resources-tools/assets/foodindustrial/textures/block/boiling_stove_pot.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/boiling_stove_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/boiling_stove_top.png"
  },
  "elements": [
   {
@@ -990,6 +991,270 @@
       12,
       10,
       16
+     ]
+    }
+   }
+  },
+  {
+   "name": "towel_rail_lug_0",
+   "from": [
+    11,
+    12,
+    -1
+   ],
+   "to": [
+    12,
+    13,
+    0
+   ],
+   "faces": {
+    "west": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "towel_rail_lug_7",
+   "from": [
+    4,
+    12,
+    -1
+   ],
+   "to": [
+    5,
+    13,
+    0
+   ],
+   "faces": {
+    "east": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "towel_rail",
+   "from": [
+    4,
+    12,
+    -2
+   ],
+   "to": [
+    12,
+    13,
+    -1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.5,
+      0.0,
+      4.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      4.5,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      0.5,
+      0.0,
+      4.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      4.5,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      0.5,
+      0.0,
+      4.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      0.5,
+      0.0,
+      4.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "ash_grille",
+   "from": [
+    4,
+    1,
+    0
+   ],
+   "to": [
+    12,
+    2,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      0.0,
+      9.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      0.0,
+      9.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      0.0,
+      9.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "pot_hook",
+   "from": [
+    12,
+    11,
+    -1
+   ],
+   "to": [
+    13,
+    14,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      9.0,
+      0.0,
+      9.5,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      9.0,
+      0.0,
+      9.5,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      9.0,
+      0.0,
+      9.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
      ]
     }
    }

@@ -5,6 +5,8 @@ import com.tonywww.foodindustrial.core.purity.Purity;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
 import com.tonywww.foodindustrial.core.text.Lang;
 import com.tonywww.foodindustrial.core.purity.PurityText;
+import com.tonywww.foodindustrial.core.text.Tooltips;
+import com.tonywww.foodindustrial.platform.Platform;
 import com.tonywww.foodindustrial.content.world.client.WorldPage;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
@@ -93,6 +95,7 @@ final class WorldCategory implements IRecipeCategory<WorldPage> {
             .addRichTooltipCallback((view, tooltip) -> JeiSupport.displayedFluid(view).ifPresent(shown -> {
                 List<Component> lines = new ArrayList<>();
                 PurityText.purityLine(Purity.materialOf(shown.fluid()), Purity.get(shown), lines);
+                Tooltips.fluidDescription(shown, lines, Platform.isShiftDown());
                 tooltip.addAll(lines);
             }));
     }

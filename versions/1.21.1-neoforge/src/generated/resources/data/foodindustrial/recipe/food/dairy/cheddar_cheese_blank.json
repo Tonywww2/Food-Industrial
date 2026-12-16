@@ -1,0 +1,25 @@
+{
+  "type": "foodindustrial:forming",
+  "catalyst": {
+    "ingredient": {
+      "tag": "foodindustrial:molds/cheese_mold"
+    }
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "cheddar_cheese|salted_curd"
+    }
+  ],
+  "mode": "molding",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "cheddar_cheese|blank"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

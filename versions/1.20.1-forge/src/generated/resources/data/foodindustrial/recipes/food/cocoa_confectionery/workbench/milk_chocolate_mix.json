@@ -1,0 +1,52 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "ingredient": {
+        "tag": "foodindustrial:materials/cocoa_mass"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:materials/cocoa_butter"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:foods/milk_powder"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/sucrose"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/lecithin"
+      }
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "emulsifier"
+        ],
+        "item": "state"
+      },
+      {
+        "accepts": [
+          "sweet_flavoring"
+        ],
+        "item": "taste"
+      },
+      "color"
+    ]
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "milk_chocolate|mix"
+  }
+}

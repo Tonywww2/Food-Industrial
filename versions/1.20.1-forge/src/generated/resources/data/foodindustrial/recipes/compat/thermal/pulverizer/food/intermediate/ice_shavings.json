@@ -1,0 +1,23 @@
+{
+  "type": "thermal:pulverizer",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "thermal_expansion"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "thermal"
+    }
+  ],
+  "energy": 1000,
+  "ingredient": {
+    "tag": "foodindustrial:materials/ice"
+  },
+  "result": [
+    {
+      "count": 2,
+      "item": "foodindustrial:ice_shavings"
+    }
+  ]
+}

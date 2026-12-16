@@ -24,7 +24,7 @@ final class SourceOrgans {
         PlatformEnchantments.bootstrap();
         String key = "enchantment." + ModInfo.MOD_ID + "." + PlatformEnchantments.DISMEMBERMENT;
         Lang.add(key, "肢解", "Dismemberment");
-        Lang.add(key + ".desc", "击杀成年的牛、猪、鸡、羊时另掉落器官与部位", "Adult cows, pigs, chickens and sheep also drop organs and cuts");
+        Lang.add(key + ".desc", "击杀成年的牛、哞菇、猪、鸡或羊时，可额外获得内脏等食材", "Adult cows, mooshrooms, pigs, chickens and sheep also drop organs and cuts");
         Map<String, List<SourceTable.Drop>> organs = SourceTable.get().organs();
         PlatformEvents.onLivingDrops((victim, attacker, drop) -> {
             if (!(attacker instanceof LivingEntity killer) || victim instanceof AgeableMob ageable && ageable.isBaby()) {

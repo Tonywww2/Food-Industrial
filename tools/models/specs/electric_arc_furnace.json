@@ -1,12 +1,13 @@
 {
  "id": "electric_arc_furnace",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\electric_arc_furnace_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\electric_arc_furnace_inner.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\electric_arc_furnace_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\electric_arc_furnace_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/electric_arc_furnace_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/electric_arc_furnace_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/electric_arc_furnace_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/electric_arc_furnace_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/electric_arc_furnace_top.png"
  },
  "elements": [
   {
@@ -227,15 +228,6 @@
       2,
       11,
       13
-     ]
-    },
-    "up": {
-     "texture": "top",
-     "uv": [
-      5,
-      2,
-      11,
-      16
      ]
     }
    }
@@ -725,6 +717,234 @@
       11,
       11,
       16
+     ]
+    }
+   }
+  },
+  {
+   "name": "feed_6",
+   "from": [
+    6,
+    14,
+    5
+   ],
+   "to": [
+    8,
+    15,
+    7
+   ],
+   "faces": {
+    "up": {
+     "texture": "parts",
+     "uv": [
+      1.0,
+      0.0,
+      2.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "feed_9",
+   "from": [
+    9,
+    14,
+    9
+   ],
+   "to": [
+    11,
+    15,
+    11
+   ],
+   "faces": {
+    "up": {
+     "texture": "parts",
+     "uv": [
+      1.0,
+      0.0,
+      2.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "door_rail_2",
+   "from": [
+    4,
+    13,
+    -1
+   ],
+   "to": [
+    12,
+    14,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      2.0,
+      0.0,
+      6.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.0,
+      6.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.0,
+      6.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      2.0,
+      0.0,
+      6.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      2.0,
+      0.0,
+      6.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "door_rail_13",
+   "from": [
+    4,
+    2,
+    -1
+   ],
+   "to": [
+    12,
+    3,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      2.0,
+      0.0,
+      6.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.0,
+      6.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.0,
+      6.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      2.0,
+      0.0,
+      6.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      2.0,
+      0.0,
+      6.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "latch",
+   "from": [
+    3,
+    6,
+    -1
+   ],
+   "to": [
+    4,
+    10,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      6.5,
+      0.0,
+      7.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      6.5,
+      0.0,
+      7.0,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      6.5,
+      0.0,
+      7.0,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      7.5,
+      0.5
      ]
     }
    }

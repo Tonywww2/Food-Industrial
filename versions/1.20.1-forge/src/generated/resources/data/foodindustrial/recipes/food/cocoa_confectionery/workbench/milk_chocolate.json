@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "semi_finished": "milk_chocolate|tempered"
+    }
+  ],
+  "process": "confectionery",
+  "result": {
+    "item": "foodindustrial:milk_chocolate"
+  },
+  "tools": [
+    {
+      "tag": "foodindustrial:molds/chocolate_mold"
+    }
+  ]
+}

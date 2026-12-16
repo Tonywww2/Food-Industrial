@@ -4,6 +4,8 @@ import com.tonywww.foodindustrial.core.Tier;
 import com.tonywww.foodindustrial.core.data.DataReader;
 import com.tonywww.foodindustrial.core.data.DataWriter;
 import com.tonywww.foodindustrial.core.purity.Purity;
+import com.tonywww.foodindustrial.core.quality.FoodQuality;
+import com.tonywww.foodindustrial.core.quality.QualitySettlement;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
 import com.tonywww.foodindustrial.core.recipe.Capabilities;
 import com.tonywww.foodindustrial.core.recipe.Catalyst;
@@ -336,16 +338,21 @@ public final class InPlaceProcess {
         ProcessRecipe recipe = choice.entry().recipe();
         int[] values = new int[recipe.inputs().size()];
         long[] amounts = new long[recipe.inputs().size()];
+        int quality = FoodQuality.NONE;
         for (int i = 0; i < recipe.inputs().size(); i++) {
             ProcessInput input = recipe.inputs().get(i);
             if (input instanceof ProcessInput.ItemInput item) {
-                values[i] = item.purityOf(contents.item(unit.slots()[choice.match().slots()[i]]));
+                ItemStack stack = contents.item(unit.slots()[choice.match().slots()[i]]);
+                values[i] = item.purityOf(stack);
+                quality = FoodQuality.merge(quality, QualitySettlement.carried(stack, item.ingredient()));
             } else {
-                values[i] = ((ProcessInput.FluidInput) input).purityOf(contents.tank(unit.tanks()[choice.match().tanks()[i]]));
+                FluidAmount fluid = contents.tank(unit.tanks()[choice.match().tanks()[i]]);
+                values[i] = ((ProcessInput.FluidInput) input).purityOf(fluid);
+                quality = FoodQuality.merge(quality, fluid.quality());
             }
             amounts[i] = input.weight();
         }
-        return products(spec, choice.entry(), values, amounts, current, random, largest);
+        return products(spec, choice.entry(), values, amounts, quality, current, random, largest);
     }
 
     /**
@@ -356,7 +363,7 @@ public final class InPlaceProcess {
      * @param values  effective purity of each input
      * @param amounts weight of each input in the start purity
      */
-    public static Products products(DeviceSpec spec, RecipeIndex.Entry entry, int[] values, long[] amounts, Capabilities current,
+    public static Products products(DeviceSpec spec, RecipeIndex.Entry entry, int[] values, long[] amounts, int quality, Capabilities current,
                                     RandomSource random, boolean largest) {
         ProcessRecipe recipe = entry.recipe();
         Tier base = entry.baseTier() != null ? entry.baseTier() : Tier.T0;
@@ -384,10 +391,10 @@ public final class InPlaceProcess {
             int b = OutcomeResolver.purity(recipe, index, spec.profile(), base, values, amounts, random);
             if (output.isFluid()) {
                 FluidAmount fluid = output.fluidAmount(amount);
-                fluids.add(b == OutcomeResolver.NONE ? fluid : fluid.withPurity(b));
+                fluids.add(QualitySettlement.stamped(b == OutcomeResolver.NONE ? fluid : fluid.withPurity(b), quality, index == 0));
             } else {
                 ItemStack stack = output.stack(amount);
-                items.add(b == OutcomeResolver.NONE ? stack : Purity.with(stack, b));
+                items.add(QualitySettlement.stamped(b == OutcomeResolver.NONE ? stack : Purity.with(stack, b), quality, index == 0));
             }
         }
         return new Products(items, fluids);

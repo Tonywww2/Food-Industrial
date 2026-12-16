@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pneumaticcraft"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "pneumaticcraft"
+    }
+  ],
+  "type": "pneumaticcraft:pressure_chamber",
+  "inputs": [
+    {
+      "count": 4,
+      "tag": "foodindustrial:materials/cocoa_mass"
+    }
+  ],
+  "pressure": 2.0,
+  "results": [
+    {
+      "count": 2,
+      "id": "foodindustrial:cocoa_butter"
+    },
+    {
+      "count": 2,
+      "id": "foodindustrial:cocoa_powder"
+    }
+  ]
+}

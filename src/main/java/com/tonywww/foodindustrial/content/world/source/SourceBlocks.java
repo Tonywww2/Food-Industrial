@@ -107,7 +107,7 @@ public final class SourceBlocks {
             PlatformBlocks.copy(Blocks.BEE_NEST).noOcclusion());
         TAB.add(PlatformRegistry.blockItem(NEST_ID, NEST, new Item.Properties()));
         Lang.add(Lang.block(NEST_ID), "燕巢", "Swiftlet Nest");
-        RecipeInfo.page("swallowroot", "山地崖壁上的燕巢，手持刀右键刮取或挖下燕巢得到",
+        RecipeInfo.page("swallowroot", "在山地崖壁找到燕巢后，可用刀右键刮取燕根，或直接挖下燕巢",
             "Scrape swiftlet nests on mountain cliffs with a knife, or break them");
         ModCreativeTabs.add(ModCreativeTabs.Tab.PLANTS, output -> TAB.forEach(item -> output.accept(new ItemStack(item.get()))));
         ModCreativeTabs.icon(ModCreativeTabs.Tab.PLANTS, () -> new ItemStack(item("clove_sapling")));

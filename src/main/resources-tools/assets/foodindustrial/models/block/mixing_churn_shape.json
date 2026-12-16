@@ -540,20 +540,110 @@
           "uv": [5, 0, 6, 0.5],
           "texture": "#parts"
         },
-        "east": {
-          "uv": [5, 0, 6, 0.5],
-          "texture": "#parts"
-        },
         "south": {
-          "uv": [5, 0, 6, 0.5],
-          "texture": "#parts"
-        },
-        "west": {
           "uv": [5, 0, 6, 0.5],
           "texture": "#parts"
         },
         "up": {
           "uv": [14, 0, 15, 1],
+          "texture": "#parts",
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "inspection_plug",
+      "from": [7, 7, -1],
+      "to": [9, 9, 0],
+      "faces": {
+        "north": {
+          "uv": [15, 0, 16, 1],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [0, 2, 0.5, 3],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [0, 2, 0.5, 3],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [0.5, 2, 1.5, 2.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [0.5, 2, 1.5, 2.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "paddle_bearing",
+      "from": [7, 13, 7],
+      "to": [9, 14, 9],
+      "faces": {
+        "north": {
+          "uv": [1.5, 2, 2.5, 2.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [1.5, 2, 2.5, 2.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [1.5, 2, 2.5, 2.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [1.5, 2, 2.5, 2.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "paddle_shoe",
+      "from": [6, 15, 7],
+      "to": [7, 16, 9],
+      "faces": {
+        "north": {
+          "uv": [3.5, 2, 4, 2.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [3.5, 2, 4, 2.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [0.5, 2, 1.5, 2.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [0, 2, 0.5, 3],
+          "texture": "#parts",
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "opposite_shoe",
+      "from": [9, 15, 7],
+      "to": [10, 16, 9],
+      "faces": {
+        "north": {
+          "uv": [3.5, 2, 4, 2.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [0.5, 2, 1.5, 2.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [3.5, 2, 4, 2.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [0, 2, 0.5, 3],
           "texture": "#parts",
           "cullface": "up"
         }

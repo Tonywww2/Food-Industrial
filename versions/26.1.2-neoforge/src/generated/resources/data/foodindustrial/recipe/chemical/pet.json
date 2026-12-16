@@ -1,0 +1,34 @@
+{
+  "type": "foodindustrial:reacting",
+  "inputs": [
+    {
+      "ingredient": "#foodindustrial:chemicals/terephthalic_acid"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:ethylene_glycol"
+      }
+    }
+  ],
+  "mode": "polymerization",
+  "outputs": [
+    {
+      "item": "foodindustrial:pet",
+      "purity": {
+        "mode": "source"
+      }
+    },
+    {
+      "amount": 2000,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t3",
+    "pressure": "pressurized",
+    "temperature": "heated"
+  },
+  "time": 200
+}

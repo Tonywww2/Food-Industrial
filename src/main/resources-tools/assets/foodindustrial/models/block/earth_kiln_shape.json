@@ -2,7 +2,8 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "#side",
-    "inner": "foodindustrial:block/earth_kiln_inner"
+    "inner": "foodindustrial:block/earth_kiln_inner",
+    "parts": "foodindustrial:block/earth_kiln_parts"
   },
   "elements": [
     {
@@ -222,11 +223,6 @@
       "from": [4, 3, 0],
       "to": [12, 4, 4],
       "faces": {
-        "north": {
-          "uv": [4, 12, 12, 13],
-          "texture": "#front",
-          "cullface": "north"
-        },
         "up": {
           "uv": [4, 0, 12, 4],
           "texture": "#inner"
@@ -301,6 +297,134 @@
         "north": {
           "uv": [4, 13, 12, 15],
           "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "damper",
+      "from": [6, 14, 6],
+      "to": [10, 16, 7],
+      "faces": {
+        "south": {
+          "uv": [0, 0, 2, 1],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [2.5, 0, 4.5, 0.5],
+          "texture": "#parts",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [2.5, 0, 4.5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "firebar_5",
+      "from": [10, 4, 1],
+      "to": [11, 6, 2],
+      "faces": {
+        "north": {
+          "uv": [2, 0, 2.5, 1],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [2, 0, 2.5, 1],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [2, 0, 2.5, 1],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [2, 0, 2.5, 1],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [4.5, 0, 5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "firebar_8",
+      "from": [7, 4, 1],
+      "to": [8, 6, 2],
+      "faces": {
+        "north": {
+          "uv": [2, 0, 2.5, 1],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [2, 0, 2.5, 1],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [2, 0, 2.5, 1],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [2, 0, 2.5, 1],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [4.5, 0, 5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "firebar_10",
+      "from": [5, 4, 1],
+      "to": [6, 6, 2],
+      "faces": {
+        "north": {
+          "uv": [2, 0, 2.5, 1],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [2, 0, 2.5, 1],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [2, 0, 2.5, 1],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [2, 0, 2.5, 1],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [4.5, 0, 5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "grate",
+      "from": [3, 3, -1],
+      "to": [13, 4, 0],
+      "faces": {
+        "north": {
+          "uv": [5, 0, 10, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [4.5, 0, 5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [4.5, 0, 5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [5, 0, 10, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [5, 0, 10, 0.5],
+          "texture": "#parts"
         }
       }
     }

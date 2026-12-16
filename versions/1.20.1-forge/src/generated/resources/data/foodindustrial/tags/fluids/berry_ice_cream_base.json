@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:berry_ice_cream_base",
+    "foodindustrial:flowing_berry_ice_cream_base",
+    {
+      "id": "#forge:berry_ice_cream_base",
+      "required": false
+    },
+    {
+      "id": "#c:berry_ice_cream_base",
+      "required": false
+    }
+  ]
+}

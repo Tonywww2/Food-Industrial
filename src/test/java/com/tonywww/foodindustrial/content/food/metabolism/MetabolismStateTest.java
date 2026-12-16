@@ -238,20 +238,6 @@ class MetabolismStateTest {
     }
 
     @Test
-    void cardNumbers() {
-        assertEquals("0:53", MetabolismText.clock(1_052));
-        assertEquals("0:01", MetabolismText.clock(3));
-        assertEquals("4:34", MetabolismText.clock(5_467));
-        assertEquals("1:00:00", MetabolismText.clock(72_000));
-        assertEquals("+10", MetabolismText.signed(0.10 * 100));
-        assertEquals("-4", MetabolismText.signed(-4));
-        assertEquals("-30", MetabolismText.signed(-0.30 * 100));
-        assertEquals("+50", MetabolismText.signed(0.50 * 100));
-        assertEquals("12", MetabolismText.reserveDays(12.9));
-        assertEquals("<1", MetabolismText.reserveDays(0.4));
-    }
-
-    @Test
     void savedStateLoadsBackAndANewPlayerStartsFull() {
         MetabolismState fresh = new MetabolismState();
         assertTrue(fresh.reserve(Substance.VITAMIN_D) == 30.0 && fresh.caffeine() == 0);

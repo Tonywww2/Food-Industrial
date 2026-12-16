@@ -1,0 +1,7 @@
+// 1.20.1	2026-12-08T23:01:09.8681069	Food Industrial: animals
+1ccf8d62a78e1cd2446fafc2b8b3db2cde8a8115 data/foodindustrial/forge/biome_modifier/spawn_beaver.json
+bc53bed1632a3b0aea7427f3307edb5fb88e6401 data/foodindustrial/forge/biome_modifier/spawn_civet.json
+f6e90e5d8e8181d1448f5eec43d3e9af09e1eade data/foodindustrial/forge/biome_modifier/spawn_duck.json
+7d662d5404b52bcd59330927f2f9537f2c61d597 data/foodindustrial/loot_tables/entities/beaver.json
+99901cadd67ee4c820f6a92be6d7d5306a1a8b22 data/foodindustrial/loot_tables/entities/civet.json
+54e1f57bfece449145360ed266ab05a62ed14b06 data/foodindustrial/loot_tables/entities/duck.json

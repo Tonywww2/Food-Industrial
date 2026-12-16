@@ -232,6 +232,7 @@ public class TankBlockItem extends PlatformBlockItem implements FluidHoldingItem
             if (Purity.bears(contents.fluid())) {
                 PurityText.purityLine(Purity.materialOf(contents.fluid()), Purity.get(contents), lines);
             }
+            Tooltips.fluidDescription(contents, lines, shiftDown);
         }
         lines.add(Component.translatable(GuiText.key("tank", useMode(stack) ? "mode_use" : "mode_place")).withStyle(ChatFormatting.DARK_GRAY));
         Tooltips.machine(Lang.description(kind.id()), lines, shiftDown);

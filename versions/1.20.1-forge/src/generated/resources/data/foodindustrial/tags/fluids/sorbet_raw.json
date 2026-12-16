@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sorbet_raw",
+    "foodindustrial:flowing_sorbet_raw",
+    {
+      "id": "#forge:sorbet_raw",
+      "required": false
+    },
+    {
+      "id": "#c:sorbet_raw",
+      "required": false
+    }
+  ]
+}

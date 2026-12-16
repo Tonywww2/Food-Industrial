@@ -1,0 +1,56 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/raw_pork"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:salt_position"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/sucrose"
+      }
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:water"
+      }
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "color_retention"
+        ],
+        "item": "color"
+      },
+      {
+        "accepts": [
+          "humectant",
+          "thickener"
+        ],
+        "item": "state"
+      },
+      {
+        "accepts": [
+          "antioxidant"
+        ],
+        "item": "preservation"
+      }
+    ]
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "western_ham|curing_mix"
+  }
+}

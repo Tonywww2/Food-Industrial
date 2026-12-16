@@ -9,6 +9,7 @@ import com.tonywww.foodindustrial.core.storage.FluidAmount;
 import com.tonywww.foodindustrial.core.quality.FlavorType;
 import com.tonywww.foodindustrial.core.quality.Flavors;
 import com.tonywww.foodindustrial.core.quality.FoodStacks;
+import com.tonywww.foodindustrial.core.quality.QualitySettlement;
 import com.tonywww.foodindustrial.content.world.interaction.FluidBottleItem;
 import com.tonywww.foodindustrial.content.world.interaction.WorldInteractions;
 import com.tonywww.foodindustrial.platform.fluid.PlatformFluidContainers;
@@ -208,7 +209,7 @@ public record FoodCrafting(ProcessType process, List<ProcessInput> ingredients, 
                     String material = QualityRules.material(stack);
                     boolean asSalt = material != null && QualityRules.NITRITES.contains(material)
                         && input instanceof ProcessInput.ItemInput item && FoodStacks.isSaltPosition(item.ingredient());
-                    inputs.add(new QualityRules.Input(QualityRules.grade(stack), FoodStacks.quality(stack), material, asSalt));
+                    inputs.add(new QualityRules.Input(QualityRules.grade(stack), QualitySettlement.ingredientQuality(stack), material, asSalt));
                 }
             }
             QualityRules.Outcome outcome = QualityRules.ingredient(quality.get(), result.id(), additives(grid, assignment), inputs);
@@ -219,11 +220,8 @@ public record FoodCrafting(ProcessType process, List<ProcessInput> ingredients, 
         for (ProcessInput input : ingredients) {
             for (int i = 0; i < units(input); i++, unit++) {
                 ItemStack stack = grid.get(assignment.units[unit]);
-                int value = FoodStacks.quality(stack);
-                // nitrite in a salt position is noted on any step (foods/02 §4.4, I47)
-                if (input instanceof ProcessInput.ItemInput item && FoodStacks.isSaltPosition(item.ingredient()) && QualityRules.isNitrite(QualityRules.material(stack))) {
-                    value |= FoodQuality.NITRITE_MISUSE;
-                }
+                int value = input instanceof ProcessInput.ItemInput item
+                    ? QualitySettlement.carried(stack, item.ingredient()) : FoodStacks.quality(stack);
                 code = FoodQuality.merge(code, value);
             }
         }

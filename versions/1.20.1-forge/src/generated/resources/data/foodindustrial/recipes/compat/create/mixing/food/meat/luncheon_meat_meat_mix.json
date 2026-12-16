@@ -1,0 +1,42 @@
+{
+  "type": "create:mixing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/minced_pork"
+    },
+    {
+      "tag": "foodindustrial:materials/minced_pork"
+    },
+    {
+      "tag": "foodindustrial:materials/minced_pork"
+    },
+    {
+      "tag": "foodindustrial:materials/minced_pork"
+    },
+    {
+      "tag": "foodindustrial:chemicals/starch"
+    },
+    {
+      "tag": "foodindustrial:salt_position"
+    },
+    {
+      "tag": "foodindustrial:materials/ice"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "item": "foodindustrial:semi_finished"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "type": "foodindustrial:packaging",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "fried_dace_black_bean|fried_fish"
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "foodindustrial:foods/douchi"
+      }
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:foods/cooking_oil"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:containers/tin_can"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "semi_finished": "fried_dace_black_bean|canned"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 40
+}

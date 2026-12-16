@@ -1,0 +1,41 @@
+{
+  "type": "foodindustrial:reacting",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 2000,
+        "tag": "foodindustrial:pasteurized_milk"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/citric_acid"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:enzymes/chymosin"
+      }
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "curdling",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "mozzarella|curd"
+    },
+    {
+      "amount": 1500,
+      "fluid": "foodindustrial:whey"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

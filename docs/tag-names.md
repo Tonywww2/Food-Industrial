@@ -66,8 +66,12 @@
 | 物品 | `food_categories/other` | 其他类 | Other Foods | GB 2760 附录 E 大类 |
 | 物品 | `foods/biscuits` | 饼干 | Biscuits | 桃酥、黄油曲奇、苏打饼干 |
 | 物品 | `foods/cake_base` | 蛋糕坯 | Cake Bases | 海绵蛋糕、戚风蛋糕 |
+| 物品 | `foods/cheese` | 奶酪 | Cheeses | 马苏里拉奶酪、切达奶酪 |
+| 物品 | `foods/chocolate` | 巧克力 | Chocolates | 黑巧克力、牛奶巧克力、白巧克力 |
 | 物品 | `foods/cooking_oil` | 烹调油 | Cooking Oils | 食用植物油、花生油、芝麻油 |
 | 流体 | `foods/cooking_oil` | 烹调油 | Cooking Oils | 同上 |
+| 物品 | `foods/ice_cream` | 冰淇淋 | Ice Creams | 五种冰淇淋 |
+| 物品 | `foods/jam` | 果酱 | Jams | 苹果酱、浆果果酱、发光浆果果酱、柑橘果酱、低糖果酱 |
 | 物品 | `foods/soy_sauce` | 酱油 | Soy Sauces | 生抽、老抽、鲜味酱油 |
 | 流体 | `foods/soy_sauce` | 酱油 | Soy Sauces | 同上 |
 | 物品 | `foods/vinegar` | 食醋 | Vinegars | 米醋、陈醋、苹果醋、白醋 |
@@ -76,6 +80,7 @@
 | 物品 | `cooking_fats` | 炼制油脂 | Rendered Fats | 猪油、牛油 |
 | 物品 | `food_emulsifiers` | 食品乳化剂 | Food Emulsifiers | 单硬脂酸甘油酯、卵磷脂 |
 | 物品 | `stock_meats` | 熬汤用肉 | Stock Meats | 熬肉汤的生肉 |
+| 物品 | `poultry_eggs` | 禽蛋 | Poultry Eggs | 鸭蛋、鸡蛋（皮蛋、生咸蛋、糟蛋） |
 | 物品 | `salt_position` | 盐位 | Salt Slot | 盐、亚硝酸钠、亚硝酸钾 |
 | 物品 | `lamian_alkali` | 拉面蓬灰 | Lamian Alkali | 草木灰、碳酸钾 |
 | 物品 | `mustard_seeds` | 芥菜籽 | Mustard Seeds | 黄芥籽、黑芥籽 |
@@ -116,6 +121,8 @@
 | 物品 | `materials/bamboo` | 竹子 | Bamboo |  |
 | 物品 | `materials/beetroot` | 甜菜根 | Beetroot |  |
 | 物品 | `materials/berries` | 浆果 | Berries |  |
+| 物品 | `materials/sweet_berries` | 甜浆果 | Sweet Berries | 浆果果酱 |
+| 物品 | `materials/glow_berries` | 发光浆果 | Glow Berries | 发光浆果果酱 |
 | 物品 | `materials/bismuth` | 铋 | Bismuth |  |
 | 物品 | `materials/bone` | 骨头 | Bone |  |
 | 物品 | `materials/bone_meal` | 骨粉 | Bone Meal |  |
@@ -127,6 +134,7 @@
 | 物品 | `materials/coal` | 煤炭与木炭 | Coal and Charcoal |  |
 | 物品 | `materials/cobalt` | 钴 | Cobalt |  |
 | 物品 | `materials/cocoa_beans` | 可可豆 | Cocoa Beans |  |
+| 物品 | `materials/cocoa_powder` | 可可粉 | Cocoa Powder | 与可可脂一同产出 |
 | 物品 | `materials/coconut` | 椰子 | Coconut |  |
 | 物品 | `materials/coke` | 焦炭 | Coke |  |
 | 物品 | `materials/copper` | 铜 | Copper |  |
@@ -174,11 +182,14 @@
 | 物品 | `materials/potato` | 马铃薯 | Potato |  |
 | 物品 | `materials/quartz` | 下界石英 | Nether Quartz |  |
 | 物品 | `materials/radish` | 萝卜 | Radish |  |
+| 物品 | `casings/edible` | 可食肠衣 | Edible Casings |  |
 | 物品 | `materials/raw_beef` | 生牛肉 | Raw Beef |  |
 | 物品 | `materials/raw_chicken` | 生鸡肉 | Raw Chicken |  |
+| 物品 | `materials/raw_cod` | 生鳕鱼 | Raw Cod |  |
 | 物品 | `materials/raw_fish` | 生鱼 | Raw Fish |  |
 | 物品 | `materials/raw_mutton` | 生羊肉 | Raw Mutton |  |
 | 物品 | `materials/raw_pork` | 生猪肉 | Raw Pork |  |
+| 物品 | `materials/raw_salmon` | 生鲑鱼 | Raw Salmon |  |
 | 物品 | `materials/raw_rabbit` | 生兔肉 | Raw Rabbit |  |
 | 物品 | `materials/rhodium` | 铑 | Rhodium |  |
 | 物品 | `materials/rubber_log` | 橡胶木原木 | Rubber Log |  |
@@ -190,6 +201,7 @@
 | 物品 | `materials/silver` | 银 | Silver |  |
 | 物品 | `materials/snow` | 雪 | Snow |  |
 | 物品 | `materials/soybean` | 大豆 | Soybean |  |
+| 物品 | `materials/stick` | 木棍 | Stick | 原版木棍与他模组的木棒（冰棍、雪糕） |
 | 物品 | `materials/straw` | 稻草 | Straw |  |
 | 物品 | `materials/sugar_cane` | 甘蔗 | Sugar Cane |  |
 | 物品 | `materials/tea` | 茶叶 | Tea Leaves |  |

@@ -1,13 +1,14 @@
 {
  "id": "culture_bench",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "flank": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\culture_bench_flank.png",
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\culture_bench_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\culture_bench_inner.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\culture_bench_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\culture_bench_top.png"
+  "flank": "src/main/resources-tools/assets/foodindustrial/textures/block/culture_bench_flank.png",
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/culture_bench_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/culture_bench_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/culture_bench_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/culture_bench_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/culture_bench_top.png"
  },
  "elements": [
   {
@@ -117,15 +118,6 @@
       14,
       1,
       16
-     ]
-    },
-    "up": {
-     "texture": "inner",
-     "uv": [
-      0,
-      0,
-      16,
-      1
      ]
     },
     "down": {
@@ -456,6 +448,297 @@
       4,
       16,
       14
+     ]
+    }
+   }
+  },
+  {
+   "name": "hood",
+   "from": [
+    2,
+    12,
+    -2
+   ],
+   "to": [
+    14,
+    13,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      6.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.0,
+      7.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.0,
+      7.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      13.0,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      13.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "sash",
+   "from": [
+    2,
+    2,
+    -1
+   ],
+   "to": [
+    14,
+    3,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      1.0,
+      6.0,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      1.0,
+      7.0,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      1.0,
+      7.0,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      1.0,
+      13.0,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      1.0,
+      13.0,
+      2.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "lift_lug_0",
+   "from": [
+    10,
+    2,
+    -2
+   ],
+   "to": [
+    11,
+    3,
+    -1
+   ],
+   "faces": {
+    "east": {
+     "texture": "parts",
+     "uv": [
+      13.0,
+      1.0,
+      13.5,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      13.0,
+      1.0,
+      13.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      13.0,
+      1.0,
+      13.5,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      13.0,
+      1.0,
+      13.5,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "lift_lug_5",
+   "from": [
+    5,
+    2,
+    -2
+   ],
+   "to": [
+    6,
+    3,
+    -1
+   ],
+   "faces": {
+    "east": {
+     "texture": "parts",
+     "uv": [
+      13.0,
+      1.0,
+      13.5,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      13.0,
+      1.0,
+      13.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      13.0,
+      1.0,
+      13.5,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      13.0,
+      1.0,
+      13.5,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "lift",
+   "from": [
+    5,
+    2,
+    -3
+   ],
+   "to": [
+    11,
+    3,
+    -2
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      2.0,
+      3.0,
+      2.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      3.0,
+      2.0,
+      3.5,
+      2.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      2.0,
+      3.0,
+      2.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      3.0,
+      2.0,
+      3.5,
+      2.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      2.0,
+      3.0,
+      2.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      2.0,
+      3.0,
+      2.5
      ]
     }
    }

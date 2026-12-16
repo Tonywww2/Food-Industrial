@@ -195,8 +195,8 @@ public final class FlavorRecipes extends Batch {
             JsonObject alias = element.getAsJsonObject();
             String id = alias.get("id").getAsString();
             String code = alias.get("code").getAsString();
-            RecipeInfo.page(alias.get("fluid").getAsBoolean() ? id + "_bucket" : id, "也是食品用香料，GB 2760 编码 " + code,
-                "Also a food flavoring, GB 2760 code " + code);
+            RecipeInfo.page(alias.get("fluid").getAsBoolean() ? id + "_bucket" : id, "食品用香料（GB 2760 编码 " + code + "）",
+                "Food flavoring (GB 2760 code " + code + ")");
         }
     }
 

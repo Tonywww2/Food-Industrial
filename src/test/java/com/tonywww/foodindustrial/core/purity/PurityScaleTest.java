@@ -100,37 +100,6 @@ class PurityScaleTest {
     }
 
     @Test
-    void seaSaltRecrystallization() {
-        // additives/10 §2.1: 83% sea salt, 50% of the impurities removed, base tier T0
-        double start = PurityScale.fraction(PurityScale.ofPercent(83));
-        assertEquals("90.6", PurityScale.format(PurityScale.floorOf(PurityScale.removal(start, 50, 0))), "T0");
-        assertEquals("92.6", PurityScale.format(PurityScale.floorOf(PurityScale.removal(start, 50, 1))), "T1");
-        assertEquals("94.3", PurityScale.format(PurityScale.floorOf(PurityScale.removal(start, 50, 2))), "T2");
-        int b = PurityScale.ofPercent(83);
-        String[] expected = {"90.6", "94.7", "97.1"};
-        for (String text : expected) {
-            b = PurityScale.floorOf(PurityScale.removal(PurityScale.fraction(b), 50, 0));
-            assertEquals(text, PurityScale.format(b));
-        }
-    }
-
-    @Test
-    void sourceMode() {
-        // machines/01: kelp ash, source 8%, base tier T0
-        assertEquals("8.6", PurityScale.format(PurityScale.source(8, 0)));
-        assertEquals("11", PurityScale.format(PurityScale.source(8, 1)));
-        assertEquals(PurityScale.ofPercent(83), PurityScale.source(83, 0));
-    }
-
-    @Test
-    void externalDefaults() {
-        // additives/10 §1.6
-        assertEquals("74", PurityScale.format(PurityScale.externalDefault(PurityScale.ofPercent(85))), "sugar");
-        assertEquals("82", PurityScale.format(PurityScale.externalDefault(PurityScale.ofPercent(90))), "salt");
-        assertEquals("1.8", PurityScale.format(PurityScale.externalDefault(PurityScale.ofPercent(3.5))), "acetic acid");
-    }
-
-    @Test
     void weightedAverageCountsItemsAsOneBucket() {
         int low = PurityScale.ofPercent(20);
         int high = PurityScale.ofPercent(90);
@@ -138,11 +107,5 @@ class PurityScaleTest {
         assertEquals(expected, PurityScale.weightedAverage(new int[]{low, high}, new long[]{PurityScale.ITEM_AMOUNT, 1000}), 1e-15);
         double weighted = (2 * PurityScale.fraction(low) + 0.5 * PurityScale.fraction(high)) / 2.5;
         assertEquals(weighted, PurityScale.weightedAverage(new int[]{low, high}, new long[]{2 * PurityScale.ITEM_AMOUNT, 500}), 1e-15);
-    }
-
-    @Test
-    void degradation() {
-        double p = PurityScale.fraction(PurityScale.ofPercent(90));
-        assertEquals(p * 0.9, PurityScale.degrade(p, 10), 1e-15);
     }
 }

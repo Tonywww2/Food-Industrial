@@ -30,33 +30,41 @@ public final class FoodTools {
     /** Molds: stack of 16, like buckets (I40, to review). */
     public static final int MOLD_STACK = 16;
 
+    /** One sheet of polymer makes four on the crafting table. Shared with the tier report. */
+    public record PlasticPackaging(String container, String ingredient) {
+    }
+
+    public static final List<PlasticPackaging> PLASTIC_PACKAGING = List.of(
+        new PlasticPackaging("plastic_bag", "chemicals/polyethylene"),
+        new PlasticPackaging("plastic_casing", "chemicals/pvdc"));
+
     /** One mold, tool or container: ID, names and the Shift description (molds only, text-standard §3.2). */
     public record Entry(String id, String zh, String en, String descriptionZh, String descriptionEn) {
     }
 
     public static final List<Entry> MOLDS = List.of(
-        new Entry("granulating_screen", "筛网", "Granulating Screen", "湿料过筛，制成颗粒", "Rubs wet mixes into granules"),
-        new Entry("tablet_die", "压片冲模", "Tablet Die", "把粉料压成片或块", "Presses powders into tablets or cubes"),
-        new Entry("filling_mold", "包馅模", "Filling Mold", "包饺子、包子等带馅面点", "Wraps dumplings, buns and other filled dough"),
-        new Entry("stretching_mold", "拉伸模", "Stretching Mold", "把面团拉成面条或麻花", "Pulls dough into noodles or twists"),
-        new Entry("extrusion_die", "挤丝模", "Extrusion Die", "把米浆或淀粉挤成丝", "Extrudes rice or starch into strands"),
-        new Entry("cake_mold", "蛋糕模", "Cake Mold", "烘烤或冷藏蛋糕", "Bakes or chills cakes"),
-        new Entry("loaf_pan", "吐司模", "Loaf Pan", "烤吐司", "Bakes sandwich loaves"),
-        new Entry("tart_pan", "挞派模", "Tart Pan", "烤蛋挞和派", "Bakes tarts and pies"),
-        new Entry("baking_iron", "夹板", "Baking Iron", "夹烤华夫饼、威化和蛋卷", "Bakes waffles, wafers and egg rolls"),
-        new Entry("mooncake_mold", "月饼模", "Mooncake Mold", "压出月饼的花纹", "Presses the pattern of mooncakes"),
-        new Entry("cheese_mold", "奶酪模", "Cheese Mold", "把凝乳压成奶酪块", "Presses curd into cheese"),
-        new Entry("popsicle_mold", "冰棍模", "Popsicle Mold", "冻冰棍和雪糕", "Freezes ice pops and ice cream bars"),
-        new Entry("stuffing_nozzle", "灌肠嘴", "Stuffing Nozzle", "把肉馅灌进肠衣", "Stuffs meat into casings"),
-        new Entry("ham_mold", "火腿模", "Ham Mold", "煮西式火腿时定形", "Shapes ham while it cooks"),
+        new Entry("granulating_screen", "筛网", "Granulating Screen", "将湿料挤过筛网制成颗粒", "Rubs wet mixes into granules"),
+        new Entry("tablet_die", "压片冲模", "Tablet Die", "压制奶片、方糖和高汤块", "Presses powders into tablets or cubes"),
+        new Entry("filling_mold", "包馅模", "Filling Mold", "制作饺子、包子和夹心饼干", "Wraps dumplings, buns and other filled dough"),
+        new Entry("stretching_mold", "拉伸模", "Stretching Mold", "拉制面条、麻花和马苏里拉奶酪", "Pulls dough into noodles or twists"),
+        new Entry("extrusion_die", "挤丝模", "Extrusion Die", "将蒸米粉团或淀粉团挤成细丝", "Extrudes steamed rice dough or starch dough into strands"),
+        new Entry("cake_mold", "蛋糕模", "Cake Mold", "烘烤蛋糕或冷藏慕斯时定形", "Bakes or chills cakes"),
+        new Entry("loaf_pan", "吐司模", "Loaf Pan", "将面团烤成整条吐司", "Bakes sandwich loaves"),
+        new Entry("tart_pan", "挞派模", "Tart Pan", "烘烤蛋挞、苹果派和浆果派", "Bakes tarts and pies"),
+        new Entry("baking_iron", "夹板", "Baking Iron", "夹烤华夫饼、威化片和蛋卷", "Bakes waffles, wafers and egg rolls"),
+        new Entry("mooncake_mold", "月饼模", "Mooncake Mold", "在月饼生坯上压出花纹", "Presses the pattern of mooncakes"),
+        new Entry("cheese_mold", "奶酪模", "Cheese Mold", "将凝乳压成奶酪坯或奶豆腐", "Presses curd into cheese"),
+        new Entry("popsicle_mold", "冰棍模", "Popsicle Mold", "冻制冰棍和雪糕，每支用 1 根木棍", "Freezes ice pops and ice cream bars"),
+        new Entry("stuffing_nozzle", "灌肠嘴", "Stuffing Nozzle", "将肉馅灌入肠衣", "Stuffs meat into casings"),
+        new Entry("ham_mold", "火腿模", "Ham Mold", "煮制西式火腿时定形", "Shapes ham while it cooks"),
         new Entry("tofu_mold", "豆腐模", "Tofu Mold", "压制豆腐和豆干", "Presses tofu and dried tofu"),
-        new Entry("chocolate_mold", "巧克力模", "Chocolate Mold", "浇注巧克力", "Casts chocolate"),
-        new Entry("hard_candy_mold", "硬糖模", "Hard Candy Mold", "浇注硬糖", "Casts hard candy"),
-        new Entry("lollipop_mold", "棒棒糖模", "Lollipop Mold", "浇注棒棒糖", "Casts lollipops"),
-        new Entry("starch_mogul", "淀粉模", "Starch Mogul", "在淀粉印模里浇注软糖", "Casts gummies in starch impressions"),
-        new Entry("panning_drum", "糖衣锅", "Panning Drum", "滚动上糖衣", "Tumbles centres to coat them"),
-        new Entry("blow_mold", "吹瓶模", "Blow Mold", "吹制玻璃瓶和塑料瓶", "Blows glass and plastic bottles"),
-        new Entry("oak_barrel", "橡木桶", "Oak Barrel", "陈酿威士忌等烈酒", "Ages whisky and other spirits"));
+        new Entry("chocolate_mold", "巧克力模", "Chocolate Mold", "浇制巧克力块、巧克力豆和酒心巧克力", "Casts chocolate"),
+        new Entry("hard_candy_mold", "硬糖模", "Hard Candy Mold", "浇制硬糖和润喉糖", "Casts hard candy"),
+        new Entry("lollipop_mold", "棒棒糖模", "Lollipop Mold", "用糖膏和木棍浇制棒棒糖", "Casts lollipops"),
+        new Entry("starch_mogul", "淀粉模", "Starch Mogul", "用淀粉印模浇制软糖和棉花糖", "Casts gummies in starch impressions"),
+        new Entry("panning_drum", "糖衣锅", "Panning Drum", "给巧克力豆裹上糖衣", "Tumbles centres to coat them"),
+        new Entry("blow_mold", "吹瓶模", "Blow Mold", "吹制灌装玻璃瓶和 PET 瓶", "Blows glass and plastic bottles"),
+        new Entry("oak_barrel", "橡木桶", "Oak Barrel", "陈酿威士忌、白兰地和朗姆酒", "Ages whisky and other spirits"));
 
     public static final List<Entry> CONTAINERS = List.of(
         new Entry("paper_bag", "纸袋", "Paper Bag", "", ""),
@@ -91,6 +99,7 @@ public final class FoodTools {
             SharedTags.item(NS + ":containers", NS + ":" + container.id());
             SharedTags.item(NS + ":containers/" + container.id(), NS + ":" + container.id());
         }
+        SharedTags.item(EDIBLE_CASINGS, NS + ":natural_casing");
         SharedTags.item(EDIBLE_CASINGS, NS + ":collagen_casing");
         ModCreativeTabs.add(ModCreativeTabs.Tab.MOLDS, output -> MOLDS.forEach(mold -> output.accept(stack(mold.id()))));
         ModCreativeTabs.add(ModCreativeTabs.Tab.CONTAINERS, output -> CONTAINERS.forEach(container -> output.accept(stack(container.id()))));

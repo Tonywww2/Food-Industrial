@@ -2,7 +2,7 @@
 """Draws all 48 item greyscale templates (plus fixed layers), the engineered strain badge, and the 6 animated
 greyscale fluid strips (+ .png.mcmeta) into tools/art/templates/.
 
-Item templates: 16x16 pixel art defined in art.py with 9-level greyscale lighting ('1'-'9') and approved material
+Item templates: 16x16 pixel art defined in template_art.py with 9-level greyscale lighting ('1'-'9') and approved material
 ramps for fixed layers (glass, lids, labels, dishes, sprouts, sticks).
 Fluid templates: seamless borderless animated vertical frame strips matching vanilla Minecraft fluid conventions:
   - still:   16 x (16 * 16) = 16x256 (16 frames of 16x16) + .png.mcmeta
@@ -37,125 +37,74 @@ FLUID_MCMETA = {
 }
 
 
-def _wave_liquid_still(x, y, f, nf=16):
-    """Seamless periodic shimmering water surface (16x16 tile, 16 frames), brightness 204..248."""
-    tau = 2.0 * math.pi
-    u = x / 16.0 * tau
-    v = y / 16.0 * tau
-    t = f / nf * tau
-    # Asymmetric periodic harmonics so 2x2 tiling has no rigid diagonal grid
-    w1 = math.sin(u + 0.55 * math.sin(v * 2.0 + t) + t)
-    w2 = math.sin(v * 2.0 - u + 0.45 * math.cos(u * 2.0 - t) - t)
-    w3 = math.cos(u * 2.0 + v + t * 2.0 + 0.9) * 0.55
-    w4 = math.sin(u * 3.0 - v * 2.0 + t + 2.1) * 0.35
-    val = (w1 * 0.34 + w2 * 0.30 + w3 * 0.22 + w4 * 0.14)
-    norm = max(0.0, min(1.0, (val + 0.90) / 1.80))
-    step = round(norm * 6) / 6.0
-    return int(round(204 + 44 * step))
+def _liquid(u, v, t, flowing):
+    """Calm bands on pooled liquid and broken glints along the current."""
+    if flowing:
+        u += .09 * math.sin(v + t) + .06 * math.cos(2 * v - u)
+        wave = (.36 * math.sin(4 * u + v) + .25 * math.cos(2 * u - v)
+                + .24 * math.sin(6 * u - v) + .17 * math.cos(u + 2 * v + t))
+    else:
+        v += .09 * math.sin(2 * u + t) + .06 * math.cos(3 * u - v - t)
+        wave = (.40 * math.sin(u + 4 * v + t) + .30 * math.cos(u - 2 * v - t)
+                + .27 * math.sin(u - 5 * v + t) + .14 * math.cos(3 * u + v + 2 * t))
+    return .43 + .46 * wave + .23 * max(0, min(1, (wave - .57) * 6))
 
 
-def _wave_liquid_flowing(x, y, f, nf=16):
-    """Seamless 16x-density downward-flowing water pattern (tiled 2x2 into 32x32 frame), brightness 202..250."""
-    tau = 2.0 * math.pi
-    sy = (y - f) % 16
-    sx = x % 16
-    u = sx / 16.0 * tau
-    v = sy / 16.0 * tau
-    t = f / nf * tau
-    streak = math.sin(u * 2.0 + 0.65 * math.sin(v + u + t) + 0.3 * math.cos(v * 2.0))
-    ripple = math.sin(v * 2.0 + 0.8 * math.sin(u * 3.0 - t) + 0.7) * 0.50
-    foam = math.cos(u * 3.0 + v - t + 1.3) * 0.35
-    val = streak * 0.48 + ripple * 0.32 + foam * 0.20
-    norm = max(0.0, min(1.0, (val + 0.92) / 1.84))
-    step = round(norm * 6) / 6.0
-    return int(round(202 + 48 * step))
+def _viscous(u, v, t, flowing):
+    """Rounded folds and a narrow band of reflected light on each shoulder."""
+    if flowing:
+        bend = u + .28 * math.sin(v + .7 * math.cos(u - t)) + .12 * math.cos(2 * v + t)
+        fold = .63 * math.sin(2 * bend) + .27 * math.cos(3 * bend + v) + .2 * math.sin(u - v - t)
+    else:
+        bend = u + .6 * math.cos(v - t) + .37 * math.sin(u - v + t)
+        curl = v + .52 * math.sin(u + t) - .28 * math.cos(u + v)
+        fold = .55 * math.cos(2 * bend + curl) + .32 * math.sin(bend - 2 * curl) + .24 * math.cos(curl + t)
+    return .43 + .39 * fold + .34 * max(0, 1 - abs(fold - .62) * 5)
 
 
-def _wave_viscous_still(x, y, f, nf=16):
-    """Thick glossy slow-rolling oil/syrup surface (16x16 tile, 16 frames), brightness 174..238."""
-    tau = 2.0 * math.pi
-    u = x / 16.0 * tau
-    v = y / 16.0 * tau
-    t = f / nf * tau
-    # Warped organic thick billows (domain-warped periodic coordinates)
-    du = 0.75 * math.sin(v + t + 0.4) + 0.35 * math.cos(u - v * 2.0)
-    dv = 0.65 * math.cos(u - t + 1.2) + 0.35 * math.sin(u * 2.0 + v)
-    fold1 = math.sin(u + du + t) * math.cos(v + dv - t * 0.5)
-    fold2 = math.sin((u + du) * 2.0 - (v + dv) + 0.6) * 0.55
-    gloss = max(0.0, fold1 + 0.35) ** 2.2
-    val = fold1 * 0.48 + fold2 * 0.32 + gloss * 0.38
-    norm = max(0.0, min(1.0, (val + 0.72) / 1.75))
-    step = round(norm * 7) / 7.0
-    return int(round(174 + 64 * step))
+def _mist(u, v, t, flowing):
+    """Soft, lobed wisps. The moving vapour drifts upwards by one tile per loop."""
+    bend = u + .43 * math.sin(v + t) + .12 * math.cos(2 * v - t)
+    if flowing:
+        return .52 + .53 * (.52 * math.sin(2 * bend) + .36 * math.cos(3 * bend - v)
+                            + .23 * math.cos(u + v - t))
+    puff = (.43 * math.cos(2 * bend - v) + .26 * math.sin(bend + 2 * v - t)
+            + .22 * math.cos(bend - 2 * v + t) + .09 * math.sin(3 * bend + v))
+    return .53 + .53 * puff
 
 
-def _wave_viscous_flowing(x, y, f, nf=16):
-    """Slow heavy syrup/oil downward ribbons (tiled 2x2 into 32x32 frame), brightness 174..240."""
-    tau = 2.0 * math.pi
-    sy = (y - f) % 16
-    sx = x % 16
-    u = sx / 16.0 * tau
-    v = sy / 16.0 * tau
-    t = f / nf * tau
-    ribbon = math.sin(u * 2.0 + 0.8 * math.sin(v))
-    lobe = math.cos(v + math.sin(u * 2.0) * 0.7 + t)
-    crest = max(0.0, math.sin(u * 2.0 - 0.6 + 0.4 * math.sin(v))) ** 2
-    val = ribbon * 0.45 + lobe * 0.35 + crest * 0.35
-    norm = max(0.0, min(1.0, (val + 0.80) / 1.85))
-    step = round(norm * 7) / 7.0
-    return int(round(174 + 66 * step))
+# Integer spatial and temporal harmonics repeat at every tile edge and after one full cycle.
+# Keeping the scale of the pattern at 16 pixels also keeps the flowing half-UV face aligned.
+FLUID_SHADES = {
+    'liquid': (_liquid, (186, 199, 209, 216, 227, 252)),
+    'viscous': (_viscous, (170, 184, 196, 205, 212, 223, 246)),
+    'gas': (_mist, (222, 230, 237, 245, 252)),
+}
 
 
-def _wave_gas_still(x, y, f, nf=16):
-    """Soft misty cloud wisps (16x16 tile, 16 frames), brightness 222..252, alpha 200."""
-    tau = 2.0 * math.pi
-    u = x / 16.0 * tau
-    v = y / 16.0 * tau
-    t = f / nf * tau
-    puff1 = math.sin(u + t) * math.cos(v - t + 0.5)
-    puff2 = math.sin(u * 2.0 - v + t) * 0.55
-    puff3 = math.cos(u + v * 2.0 - t) * 0.45
-    val = puff1 * 0.45 + puff2 * 0.32 + puff3 * 0.23
-    norm = max(0.0, min(1.0, (val + 0.85) / 1.70))
-    step = round(norm * 5) / 5.0
-    return int(round(222 + 30 * step))
-
-
-def _wave_gas_flowing(x, y, f, nf=16):
-    """Billowing drifting vapor streams (tiled 2x2 into 32x32 frame), brightness 222..252, alpha 200."""
-    tau = 2.0 * math.pi
-    sy = (y - f) % 16
-    sx = (x + (f // 2)) % 16
-    u = sx / 16.0 * tau
-    v = sy / 16.0 * tau
-    t = f / nf * tau
-    wisp1 = math.sin(u * 2.0 + math.sin(v) * 0.8)
-    wisp2 = math.cos(v + u - t) * 0.6
-    val = wisp1 * 0.6 + wisp2 * 0.4
-    norm = max(0.0, min(1.0, (val + 0.90) / 1.80))
-    step = round(norm * 5) / 5.0
-    return int(round(222 + 30 * step))
+def fluid_tile(kind, flowing, frame, frames=16):
+    shade, ramp = FLUID_SHADES[kind]
+    alpha = 200 if kind == 'gas' else 255
+    t = (frame % frames) * math.tau / frames
+    shift = (t if kind == 'gas' else -t) if flowing else 0
+    tile = Image.new('LA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            value = shade(x * math.tau / 16, y * math.tau / 16 + shift, t, flowing)
+            level = round(max(0, min(1, value)) * (len(ramp) - 1))
+            tile.putpixel((x, y), (ramp[level], alpha))
+    return tile
 
 
 def render_fluid_strip(kind, flowing, frames=16):
-    """Renders an animated vertical fluid texture strip (16x256 still, 32x512 flowing)."""
+    """Use four byte-identical quadrants for the flowing sprite's rotated half-UVs."""
     size = 32 if flowing else 16
-    alpha = 200 if kind == 'gas' else 255
-    fn = {
-        ('liquid', False): _wave_liquid_still,
-        ('liquid', True): _wave_liquid_flowing,
-        ('viscous', False): _wave_viscous_still,
-        ('viscous', True): _wave_viscous_flowing,
-        ('gas', False): _wave_gas_still,
-        ('gas', True): _wave_gas_flowing,
-    }[(kind, flowing)]
     img = Image.new('LA', (size, size * frames))
-    px = img.load()
     for f in range(frames):
-        y0 = f * size
-        for y in range(size):
-            for x in range(size):
-                px[x, y0 + y] = (fn(x, y, f, frames), alpha)
+        tile = fluid_tile(kind, flowing, f, frames)
+        for y in range(0, size, 16):
+            for x in range(0, size, 16):
+                img.paste(tile, (x, size * f + y))
     return img
 
 

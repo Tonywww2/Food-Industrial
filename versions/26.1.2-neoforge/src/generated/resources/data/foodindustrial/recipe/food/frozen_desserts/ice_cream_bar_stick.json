@@ -1,0 +1,31 @@
+{
+  "type": "foodindustrial:chilling",
+  "catalyst": {
+    "ingredient": "#foodindustrial:molds/popsicle_mold"
+  },
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:ice_cream_mix"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:materials/stick"
+    }
+  ],
+  "mode": "churn_freezing",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "ice_cream_bar|ice_cream_stick"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1",
+    "temperature": "freezing"
+  },
+  "time": 400
+}

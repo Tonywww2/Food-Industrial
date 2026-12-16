@@ -29,7 +29,7 @@ public final class Workbench {
     private static final List<Written> WRITTEN = new ArrayList<>();
 
     /** A written step: its recipe id, what it needs (each a list of alternatives) and what it makes. */
-    public record Written(String id, List<List<String>> needs, String makes) {
+    public record Written(String id, List<List<String>> needs, List<String> makes) {
     }
 
     private final PlatformDatagen.Sink sink;
@@ -68,6 +68,7 @@ public final class Workbench {
         private final JsonArray tools = new JsonArray();
         private final List<List<String>> needs = new ArrayList<>();
         private String makes;
+        private String byproduct;
         private JsonObject result;
         private JsonObject quality;
         private String condition;
@@ -146,6 +147,12 @@ public final class Workbench {
             return this;
         }
 
+        /** One co-product returned in the consumed ingredient slot (foods/18 §1). */
+        public Recipe byproduct(String item) {
+            byproduct = item.contains(":") ? item : NS + ":" + item;
+            return this;
+        }
+
         /** Dosage form of the result, a flavouring (I48). */
         public Recipe form(String dosage) {
             result.addProperty("form", dosage);
@@ -203,6 +210,11 @@ public final class Workbench {
                 body.add("tools", tools);
             }
             body.add("result", result);
+            if (byproduct != null) {
+                JsonObject second = new JsonObject();
+                second.addProperty("item", byproduct);
+                body.add("byproduct", second);
+            }
             if (quality != null) {
                 body.add("quality", quality);
             }
@@ -240,7 +252,8 @@ public final class Workbench {
             body.entrySet().forEach(entry -> json.add(entry.getKey(), entry.getValue()));
             sink.json(PlatformDatagen.Kind.RECIPE, NS, prefix + "/workbench/" + name, condition == null ? json
                 : PlatformRecipeConditions.whenTagNotEmpty(json, condition));
-            WRITTEN.add(new Written(NS + ":" + prefix + "/workbench/" + name, needs, makes));
+            WRITTEN.add(new Written(NS + ":" + prefix + "/workbench/" + name, needs,
+                byproduct == null ? List.of(makes) : List.of(makes, byproduct)));
         }
     }
 }

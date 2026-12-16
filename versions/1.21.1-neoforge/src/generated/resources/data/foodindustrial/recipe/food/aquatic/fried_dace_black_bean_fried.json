@@ -1,0 +1,30 @@
+{
+  "type": "foodindustrial:frying",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "fried_dace_black_bean|seasoned_fish"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:foods/cooking_oil"
+      }
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "fried_dace_black_bean|fried_fish"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 100
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:egg_white_powder_desugared",
+    "foodindustrial:flowing_egg_white_powder_desugared",
+    {
+      "id": "#forge:egg_white_powder_desugared",
+      "required": false
+    },
+    {
+      "id": "#c:egg_white_powder_desugared",
+      "required": false
+    }
+  ]
+}

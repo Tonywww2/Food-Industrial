@@ -1,0 +1,41 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": "#foodindustrial:foods/cheese"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/sodium_acid_pyrophosphate"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:water"
+      }
+    }
+  ],
+  "mode": "blending",
+  "outputs": [
+    {
+      "count": 2,
+      "semi_finished": "processed_cheese_slice|raw_mix"
+    }
+  ],
+  "quality": {
+    "items": [
+      "color",
+      {
+        "accepts": [
+          "preservative"
+        ],
+        "item": "preservation"
+      }
+    ]
+  },
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

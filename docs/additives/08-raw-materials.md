@@ -209,6 +209,12 @@
 
 ### 来源规则（2026-11-18 定，问题 21）
 
+2026-12-14 确认，产量、群系、种属、稀有度、村庄与矿层参数按 [I44 生成清单](../implementations/lists/I44-generation-list.md)。模组作物只进入农民 3–5 级交易，原 2 级交易移到 3 级，保留原版 2 级交易池。
+
+- 灵猫沿用豹猫，权重 4，每群 1–2 只。河狸沿用狐狸，权重 6，每群 1–3 只。均无刷怪蛋。龙涎香在钓鱼、沉船宝箱、补给箱中的概率分别为 1%、15%、5%。
+- 肢解成年动物必掉表中全部部位。燕根采自崖壁燕巢。M30 用天然碱矿取螺旋藻，用岩盐或苦卤桶取盐藻，苦卤桶连桶消耗。
+- 鸭、虾、紫菜均保留本模组来源。未查到实际使用者的外部标签只作可选兼容。
+
 §C 中原先写“暂无来源（待定）”的 269 种原料按下表分六类生成，“获取”一栏写的就是所属类别。
 
 | 类别 | 判定 | 生成方式 | 实装落点 |
@@ -237,8 +243,8 @@
 | 薄荷 | `materials/mint` | 作物 | 草原、平原野生 | 29 | 薄荷醇、薄荷酮 | mint | Mint | 原料 | — |
 | 香荚兰豆 | `materials/vanilla` | 藤本作物 | 丛林野生，长在丛林原木侧面（同可可果） | 30 | 香兰素葡萄糖苷 | vanilla_pod | Vanilla Pod | 原料 | — |
 | 甜菊 | `materials/stevia` | 作物 | 平原、热带草原野生 | 36 | 甜菊苷、莱鲍迪苷 A | stevia | Stevia | 原料 | — |
-| 维生素矿物质预混 | `premix_vitamin_mineral` | 物品 | R19 调配：09 的各维生素与矿物质盐 + 麦芽糊精载体（2026-11-18 补，[../foods/21](../foods/21-batch7-beverages.md) 第 5 节） | 成品（婴儿米粉、代餐粉、维生素水） | 各维生素、矿物质盐、麦芽糊精 | premix_vitamin_mineral | Vitamin and Mineral Premix | 原料 | — |
-| 维生素 B 族预混 | `premix_vitamin_b` | 物品 | R19 调配：09 的 B 族维生素 + 麦芽糊精载体（2026-11-18 补，21 第 3 节） | 成品（能量饮料、果味饮料） | 维生素 B2、B6、B12、烟酰胺、泛酸钙、麦芽糊精 | premix_vitamin_b | Vitamin B Premix | 原料 | — |
+| 维生素矿物质预混 | `premix_vitamin_mineral` | 物品 | R19 机器调配，右列每种各 1 份 → 8 份（[foods/21 §1.4](../foods/21-batch7-beverages.md)） | 成品（婴儿米粉、代餐粉、维生素水） | 维生素 A 乙酸酯、D3、B1、C、乳酸钙、硫酸亚铁、硫酸锌、麦芽糊精 | premix_vitamin_mineral | Vitamin and Mineral Premix | 原料 | — |
+| 维生素 B 族预混 | `premix_vitamin_b` | 物品 | R19 机器调配，右列每种各 1 份 → 8 份（[foods/21 §1.4](../foods/21-batch7-beverages.md)） | 成品（能量饮料、果味饮料） | 维生素 B2、B6、B12、烟酰胺、D-泛酸钙、麦芽糊精 | premix_vitamin_b | Vitamin B Premix | 原料 | — |
 | 石膏矿石 | `materials/gypsum` | 矿石 / 方块 | 沙漠、恶地地下；导入 `#forge:ores/gypsum`（石膏粉 `#forge:dusts/gypsum` 进 `chemicals/gypsum`） | 12 | CaSO4·2H2O | gypsum_ore | Gypsum Ore | 原料 | — |
 | 明矾石矿石 | `materials/alunite` | 矿石 | 山地、火山附近 | 9 | KAl3(SO4)2(OH)6 | alunite_ore | Alunite Ore | 原料 | — |
 | 天然碱矿 | `materials/trona` | 地表方块（碱壳） | 沙漠、恶地的干湖床 | 5 | Na3H(CO3)2·2H2O | trona_ore | Trona Ore | 原料 | — |
@@ -360,7 +366,7 @@
 | 无花果乳汁 | `ficus_latex`（流体） | 流体 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取；作物模组提供无花果树时扩展 H15 割取 | 416 | 无花果蛋白酶 | ficus_latex | Fig Latex | 原料 | #F0EEE6 |
 | 木瓜乳汁 | `papaya_latex`（流体） | 流体 | 未熟木瓜（`materials/papaya`）H15 割取（07 第 101 号；木瓜的割取暂不做） | 101 | 木瓜蛋白酶 | papaya_latex | Papaya Latex | 原料 | #F2F0E4 |
 | 大麦 | `materials/barley` | 作物 | 本模组作物，种子由村民交易或战利品；潘马斯 `#forge:crops/barley` 未核对 | 402（大麦麦芽）、378（诱导底物） | 淀粉、β-葡聚糖 | barley | Barley | 原料 | — |
-| 皱胃 | `materials/abomasum` | 物品 | 用带“肢解”附魔的武器击杀成年牛（含哞菇）时掉落，掉落率在实装草案中定（2026-11-18，11 问题 69，见 [../foods/17](../foods/17-batch5-meat.md) 第 1.1 节）；原定击杀成年牛掉落（2026-11-17，11 问题 65，[../foods/15](../foods/15-batch4-dairy.md) 第 1.1 节） | 105 A、工程菌（凝乳酶）供体 | 凝乳酶原、胃蛋白酶原 | abomasum | Abomasum | 原料 | — |
+| 皱胃 | `materials/abomasum` | 物品 | 用带“肢解”附魔的武器击杀成年牛（含哞菇）时必定掉落（2026-11-18，11 问题 69，见 [../foods/17](../foods/17-batch5-meat.md) 第 1.1 节）；原定击杀成年牛掉落（2026-11-17，11 问题 65，[../foods/15](../foods/15-batch4-dairy.md) 第 1.1 节） | 105 A、工程菌（凝乳酶）供体 | 凝乳酶原、胃蛋白酶原 | abomasum | Abomasum | 原料 | — |
 | 菊芋块茎 | `materials/jerusalem_artichoke` | 作物 | 本模组作物，种子由村民交易或战利品 | 395 | 菊粉 | jerusalem_artichoke | Jerusalem Artichoke | 原料 | — |
 | 龙脑樟枝叶 | `materials/borneol_camphor_leaf` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | S0028 | — | borneol_camphor_leaf | Borneol Camphor Leaf | 原料 | — |
 | 乌桕籽 | `materials/tallow_tree_seed` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | S0482 | — | tallow_tree_seed | Tallow Tree Seed | 原料 | — |
@@ -370,7 +376,7 @@
 | 西瓜 | `materials/melon` | 物品 | 原版 `minecraft:melon_slice` | S0862 | — | melon | Melon | 原料 | — |
 | 宽叶薄荷桉叶 | `materials/eucalyptus_dives` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | S0955 | — | eucalyptus_dives | Eucalyptus Dives | 原料 | — |
 | 山葵根茎 | `materials/wasabi` | 物品 | 本模组作物，种子由村民交易或战利品 | S1081、S1087、S1088 | — | wasabi | Wasabi | 原料 | — |
-| 香紫苏（复用 N 组标签） | `materials/clary_sage_herb` | 物品 | 本模组作物，种子由村民交易或战利品（同 N108） | S1049（经 `sclareol`）、N108 | — | clary_sage_herb | Clary Sage Herb | 原料 | — |
+| 香紫苏 | `materials/clary_sage_herb` | 物品 | 本模组作物，种子由村民交易或战利品（同 N108，复用 N 组标签） | S1049（经 `sclareol`）、N108 | — | clary_sage_herb | Clary Sage Herb | 原料 | — |
 | 山楂核 | `materials/hawthorn_kernel` | 物品 | `materials/hawthorn_fruit`（N1 组新增）去肉取核（游戏简化：M11 粉碎时副产） | S1230、S1231 | — | hawthorn_kernel | Hawthorn Kernel | 原料 | — |
 | 柏木 | `materials/cedarwood` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | S1197（经 `cedrol`）、N321 | — | cedarwood | Cedarwood | 原料 | — |
 | 高芥酸菜籽 | `materials/rapeseed` | 物品 | 本模组作物，种子由村民交易或战利品 | S1281（经 `brassylic_acid`） | — | rapeseed | Rapeseed | 原料 | — |
@@ -395,7 +401,7 @@
 | 白兰叶 | `materials/michelia_alba_leaf` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N030 | — | michelia_alba_leaf | Michelia Alba Leaf | 原料 | — |
 | 白芷根 | `materials/angelica_dahurica_root` | 物品 | 本模组作物，种子由村民交易或战利品 | N033 | — | angelica_dahurica_root | Angelica Dahurica Root | 原料 | — |
 | 肉豆蔻 | `materials/nutmeg` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N037、N038 | — | nutmeg | Nutmeg | 原料 | — |
-| 红茶 | `materials/black_tea` | 物品 | 茶叶（`materials/tea`）萎凋、揉捻后陶坛通气发酵（同 329 A 前段）、M10 烘干（待加配方） | N041 | — | black_tea | Black Tea | 原料 | — |
+| 红茶 | `materials/black_tea` | 物品 | 茶叶（`materials/tea`）萎凋、揉捻后陶坛通气发酵 2,400 tick（同 329 A 前段），再加热烘干（M10 烘房 T1、M17 干燥机 T2，晾晒架不做）；茶叶 ×4 → 红茶 ×1（2026-12-08 用户定，I50） | N041 | — | black_tea | Black Tea | 原料 | — |
 | 印蒿 | `materials/davana_herb` | 物品 | 野生采集方块，按群系生成 | N042 | — | davana_herb | Davana Herb | 原料 | — |
 | 吐鲁香脂 | `materials/tolu_balsam` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N043、N044 | — | tolu_balsam | Tolu Balsam | 原料 | — |
 | 豆豉 | `foods/douchi` | 物品 | 12 成品豆豉（`douchi`）；`foods/douchi` 标签待生成 | N045 | — | douchi | Douchi | 原料 | — |
@@ -429,7 +435,7 @@
 | 香茶菜 | `materials/rabdosia_herb` | 物品 | 野生采集方块，按群系生成 | N099 | — | rabdosia_herb | Rabdosia Herb | 原料 | — |
 | 香柠檬 | `materials/bergamot` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N101 | — | bergamot | Bergamot | 原料 | — |
 | 香根草根 | `materials/vetiver_root` | 物品 | 野生采集方块，按群系生成 | N102、N103 | — | vetiver_root | Vetiver Root | 原料 | — |
-| 发酵香荚兰豆 | `materials/cured_vanilla_bean` | 物品 | 香荚兰豆（`materials/vanilla`）热水杀青、发汗、干燥（30 A 前段，H07 晾晒架） | N104、N105 | — | cured_vanilla_bean | Cured Vanilla Bean | 原料 | — |
+| 发酵香荚兰豆 | `materials/cured_vanilla_bean` | 物品 | 香荚兰豆（`materials/vanilla`）×4 加水 1,000 mB，锅内搅拌 8 次杀青，得已杀青豆荚 ×4。H07 晾晒架上发汗、干燥，得发酵香荚兰豆 ×4。两步沿用设备标准耗时，保留原有香兰素配方（2026-12-14 用户定） | N104、N105 | — | cured_vanilla_bean | Cured Vanilla Bean | 原料 | — |
 | 香附 | `materials/cyperus_rhizome` | 物品 | 野生采集方块，按群系生成 | N106 | — | cyperus_rhizome | Cyperus Rhizome | 原料 | — |
 | 细香葱 | `materials/chives` | 物品 | 本模组作物，种子由村民交易或战利品 | N107 | — | chives | Chives | 原料 | — |
 | 香榧子壳 | `materials/torreya_shell` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N109 | — | torreya_shell | Torreya Shell | 原料 | — |
@@ -851,7 +857,7 @@
 | 铂网 | `catalysts/platinum_gauze` | Pt–Rh 网 | 24（氨氧化） | 他模组的铂、铑，按标签匹配（11 问题 4） | platinum_gauze | Platinum Gauze | 催化剂 | — |
 | 五氧化二钒 | `catalysts/vanadium` | V2O5 | 接触法硫酸 | 他模组的钒，按标签匹配（11 问题 4） | vanadium_pentoxide（见 09） | — | 催化剂 | 见 09 |
 | 金 / 钯 | `catalysts/noble_metal` | Au、Pd | 13（催化氧化，可选） | 金锭；钯由他模组提供，按标签匹配（11 问题 4） | noble_metal_catalyst | Noble Metal Catalyst | 催化剂 | — |
-| 硅藻土 | `catalysts/diatomite` | SiO2 为主 | 助滤剂、催化剂载体 | 本模组矿物、`#forge:dusts/diatomite` | diatomite | Diatomite | 催化剂 | — |
+| 硅藻土 | `catalysts/diatomite` | SiO2 为主 | 助滤剂、催化剂载体 | 硅藻土矿层（`diatomite_deposit`）在沼泽、红树林沼泽和河流 Y 32–64 生成，每区块尝试 2 次，矿脉大小 20。用铲挖得 1 份，精准采集保留方块。兼容 `#forge:dusts/diatomite` 和 `#c:dusts/diatomite`（2026-12-14 用户定） | diatomite | Diatomite | 催化剂 | — |
 | 活性炭 / 骨炭 | `catalysts/activated_carbon` | C | 脱色 | 木炭 / 骨头活化 | activated_carbon（见 09） | — | 催化剂 | 见 09 |
 | 离子交换树脂 | `catalysts/ion_exchange_resin` | 聚苯乙烯磺酸 / 季铵树脂 | 离子交换 | 聚苯乙烯（441）+ 硫酸，M14（耐腐蚀内衬）磺化（P59）→ M12 水洗 → M17 干燥；季铵型的氯甲基化与胺化并入同一步（2026-11-12 由“苯与乙烯聚合”改为苯乙烯一路，二乙烯苯交联剂省略作游戏简化，11 问题 43）。获得树脂之前，转游离酸改用钙盐酸解（P39：加硫酸，滤除硫酸钙） | ion_exchange_resin | Ion Exchange Resin | 催化剂 | — |
 | 大孔吸附树脂 | `catalysts/macroporous_resin` | 苯乙烯–二乙烯苯共聚物 | 36, 62 | 苏合香烯（苯乙烯，S0679）+ 甲苯（致孔剂）+ 水，M14 聚合模式悬浮聚合（P77）→ M22 汽提回收甲苯 → M12 过滤 → M17 干燥、筛分（2026-11-12 同离子交换树脂改为苯乙烯一路；致孔剂保留，二乙烯苯交联剂省略作游戏简化，11 问题 43） | macroporous_resin | Macroporous Adsorption Resin | 催化剂 | — |

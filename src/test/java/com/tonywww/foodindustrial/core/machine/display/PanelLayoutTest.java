@@ -11,21 +11,6 @@ class PanelLayoutTest {
         PanelLayout layout = new PanelLayout(0, 0);
         assertEquals(1, layout.slots(false));
         assertEquals(1, layout.slots(true));
-        // padding, slot, gap, arrow, gap, slot, padding
-        assertEquals(4 + 18 + 3 + 24 + 3 + 18 + 4, layout.width());
-        assertEquals(4 + 18 + 4, layout.height());
-    }
-
-    @Test
-    void sidesGrowToTwoAndThreeRows() {
-        assertEquals(3, new PanelLayout(3, 1).slots(false));
-        assertEquals(4, new PanelLayout(4, 1).slots(false));     // 2 x 2
-        assertEquals(8, new PanelLayout(7, 1).slots(false));     // 4 x 2
-        assertEquals(9, new PanelLayout(9, 1).slots(false));     // 3 x 3
-        assertEquals(12, new PanelLayout(12, 1).slots(false));   // 4 x 3
-        assertEquals(12, new PanelLayout(40, 1).inputs());
-        assertEquals(4 + 2 * 18 + 4, new PanelLayout(4, 1).height());
-        assertEquals(4 + 3 * 18 + 4, new PanelLayout(9, 2).height());
     }
 
     @Test

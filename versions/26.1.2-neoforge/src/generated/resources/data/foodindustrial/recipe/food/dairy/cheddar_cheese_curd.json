@@ -1,0 +1,38 @@
+{
+  "type": "foodindustrial:reacting",
+  "catalyst": {
+    "ingredient": "#foodindustrial:cultures/lactococcus",
+    "runs": 8
+  },
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 2000,
+        "tag": "foodindustrial:pasteurized_milk"
+      }
+    },
+    {
+      "ingredient": "#foodindustrial:enzymes/chymosin"
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "curdling",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "cheddar_cheese|curd"
+    },
+    {
+      "amount": 1500,
+      "fluid": "foodindustrial:whey"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

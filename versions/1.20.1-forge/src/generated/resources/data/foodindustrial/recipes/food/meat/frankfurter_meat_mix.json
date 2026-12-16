@@ -1,0 +1,67 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "foodindustrial:materials/minced_pork"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "foodindustrial:materials/minced_beef"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:materials/ice"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:salt_position"
+      }
+    }
+  ],
+  "mode": "blending",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "frankfurter|meat_mix"
+    }
+  ],
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "color_retention"
+        ],
+        "item": "color"
+      },
+      {
+        "accepts": [
+          "humectant"
+        ],
+        "item": "state"
+      },
+      {
+        "accepts": [
+          "savory_flavoring",
+          "smoky_flavoring"
+        ],
+        "item": "taste"
+      },
+      {
+        "accepts": [
+          "antioxidant"
+        ],
+        "item": "preservation"
+      }
+    ]
+  },
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

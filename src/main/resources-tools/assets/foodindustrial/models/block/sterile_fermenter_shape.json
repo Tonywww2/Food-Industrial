@@ -4,7 +4,8 @@
     "particle": "#side",
     "back": "foodindustrial:block/sterile_fermenter_back",
     "flank": "foodindustrial:block/sterile_fermenter_flank",
-    "inner": "foodindustrial:block/sterile_fermenter_inner"
+    "inner": "foodindustrial:block/sterile_fermenter_inner",
+    "parts": "foodindustrial:block/sterile_fermenter_parts"
   },
   "elements": [
     {
@@ -239,6 +240,122 @@
         "west": {
           "uv": [0, 2, 1, 11],
           "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "sight_2",
+      "from": [3, 13, -1],
+      "to": [8, 14, 0],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 2.5, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [2.5, 0, 3, 0.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [0, 0, 2.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [2.5, 0, 3, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [0, 0, 2.5, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [0, 0, 2.5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "sight_10",
+      "from": [3, 5, -1],
+      "to": [8, 6, 0],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 2.5, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [2.5, 0, 3, 0.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [0, 0, 2.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [2.5, 0, 3, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [0, 0, 2.5, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [0, 0, 2.5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "sampling_port",
+      "from": [4, 3, -2],
+      "to": [7, 4, 0],
+      "faces": {
+        "north": {
+          "uv": [3, 0, 4.5, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [4.5, 0, 5.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [4.5, 0, 5.5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [5.5, 0, 7, 1],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [5.5, 0, 7, 1],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "sampling_tip",
+      "from": [5, 2, -2],
+      "to": [6, 3, -1],
+      "faces": {
+        "north": {
+          "uv": [7, 0, 7.5, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [7, 0, 7.5, 0.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [7, 0, 7.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [7, 0, 7.5, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [7, 0, 7.5, 0.5],
+          "texture": "#parts"
         }
       }
     }

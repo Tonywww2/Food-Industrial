@@ -1,13 +1,13 @@
 {
  "id": "koji_room",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\koji_room_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\koji_room_inner.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\koji_room_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\koji_room_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\koji_room_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/koji_room_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/koji_room_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/koji_room_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/koji_room_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/koji_room_top.png"
  },
  "elements": [
   {
@@ -398,6 +398,204 @@
       1.5,
       0.0,
       2.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "lintel",
+   "from": [
+    3,
+    14,
+    -1
+   ],
+   "to": [
+    13,
+    15,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      2.0,
+      0.0,
+      7.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      0.0,
+      12.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      0.0,
+      12.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "hinge_4",
+   "from": [
+    10,
+    11,
+    -1
+   ],
+   "to": [
+    12,
+    12,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      12.5,
+      0.0,
+      13.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      13.5,
+      0.0,
+      14.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      12.5,
+      0.0,
+      13.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      13.5,
+      0.0,
+      14.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      12.5,
+      0.0,
+      13.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      12.5,
+      0.0,
+      13.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "hinge_10",
+   "from": [
+    10,
+    5,
+    -1
+   ],
+   "to": [
+    12,
+    6,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      12.5,
+      0.0,
+      13.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      13.5,
+      0.0,
+      14.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      12.5,
+      0.0,
+      13.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      13.5,
+      0.0,
+      14.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      12.5,
+      0.0,
+      13.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      12.5,
+      0.0,
+      13.5,
       0.5
      ]
     }

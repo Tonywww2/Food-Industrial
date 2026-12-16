@@ -43,15 +43,15 @@ public final class ChemicalMachines {
     public static final Supplier<CasingBlock> FURNACE_TUBE = casing("furnace_tube", "炉管", "Furnace Tube");
 
     public static final Supplier<Item> CHEMICAL_FRAME = described("chemical_frame", 64, "化工框架", "Chemical Frame",
-        "T3 机器共用的框架", "Shared frame of the T3 machines");
+        "用于合成 T3 机器", "Shared frame of the T3 machines");
     /** Electrode of M24 and M26, worn in their catalyst slot (tag {@code foodindustrial:catalysts/electrode}). */
     public static final Supplier<Item> GRAPHITE_ELECTRODE = described("graphite_electrode", 64, "石墨电极", "Graphite Electrode",
-        "电解槽、电弧炉的电极，放催化剂槽", "Electrode of the electrolytic cell and arc furnace");
+        "放入电解槽或电弧炉的电极槽", "Electrode of the electrolytic cell and arc furnace");
     /** T4 module of M22; crafted from I17 on. */
     public static final MachineModule MOLECULAR_DISTILLATION = MachineModule.register(new MachineModule("molecular_distillation",
         Capabilities.of("method.molecular_distillation", "pressure.vacuum", "method.vacuum"), 1000),
         described("molecular_distillation", 1, "分子蒸馏组件", "Molecular Distillation Unit",
-            "精馏塔模块：分子蒸馏、真空", "Distillation column module: molecular distillation"));
+            "装入精馏塔后可在真空下进行分子蒸馏", "Distillation column module: molecular distillation"));
 
     static {
         SharedTags.item(NS + ":catalysts/electrode", NS + ":graphite_electrode");
@@ -62,7 +62,7 @@ public final class ChemicalMachines {
     /** M22 (O 1, FI 2, FO 6, U 3, X 1; phase 1; multiblock): a column of 2–6 trays, one fraction per tray. */
     public static final MachineDefinition DISTILLATION_COLUMN = MachineDefinition.builder("distillation_column")
         .name("精馏塔", "Distillation Column")
-        .description("多馏分精馏，塔板层数即馏分数", "Fractional distillation; one tray per fraction")
+        .description("每层塔板最多分离出 1 种馏分", "Fractional distillation; one tray per fraction")
         .tier(Tier.T3)
         .types(ProcessTypes.DISTILLING)
         .layout(IoLayout.of(0, 1, 2, 6).withUpgrades(3).withModules(1))
@@ -87,7 +87,7 @@ public final class ChemicalMachines {
     /** M23 (I 2, O 2, FI 5, FO 2, C 1, U 3; phase 3; five input tanks from I31, 2026-11-11). */
     public static final MachineDefinition HIGH_PRESSURE_REACTOR = MachineDefinition.builder("high_pressure_reactor")
         .name("高压反应釜", "High-Pressure Reactor")
-        .description("加压、高压液相反应，带催化剂槽", "Pressurized reactions with a catalyst slot")
+        .description("用于加压或高压液相反应，可按配方加入催化剂", "Pressurized reactions with a catalyst slot")
         .tier(Tier.T3)
         .types(ProcessTypes.REACTING)
         .layout(IoLayout.of(2, 2, 5, 2).withCatalyst(1).withUpgrades(3))
@@ -105,7 +105,7 @@ public final class ChemicalMachines {
     /** M24 (I 1, O 1, FI 2, FO 3, C 1 electrode, U 3; phase 2). */
     public static final MachineDefinition ELECTROLYZER = MachineDefinition.builder("electrolyzer")
         .name("电解槽", "Electrolytic Cell")
-        .description("电解：氯碱、还原、氧化、电解水、熔盐", "Electrolysis: chlor-alkali, water, molten salt and more")
+        .description("可电解水和熔盐，也可用于氯碱生产、电解还原或氧化", "Electrolysis: chlor-alkali, water, molten salt and more")
         .tier(Tier.T3)
         .types(ProcessTypes.ELECTROLYZING)
         .layout(IoLayout.of(1, 1, 2, 3).withCatalyst(1).withUpgrades(3))
@@ -121,7 +121,7 @@ public final class ChemicalMachines {
     /** M25 (FI 2, FO 2, C 1 adsorbent, U 3; phase 2): saturated adsorbents regenerate. */
     public static final MachineDefinition ADSORPTION_COLUMN = MachineDefinition.builder("adsorption_column")
         .name("吸附柱", "Adsorption Column")
-        .description("吸附与离子交换，吸附剂饱和后自动再生", "Adsorption and ion exchange; regenerates its adsorbent")
+        .description("用于吸附和离子交换，吸附剂饱和后需加入再生剂", "Adsorption and ion exchange; regenerates its adsorbent")
         .tier(Tier.T3)
         .types(ProcessTypes.PURIFYING)
         .layout(IoLayout.of(0, 0, 2, 2).withCatalyst(1).withUpgrades(3))
@@ -137,7 +137,7 @@ public final class ChemicalMachines {
     /** M26 (I 3, O 2, FO 2, C 1 electrode, U 3; phase 1; multiblock 3 × 3 × 3 of refractory bricks). */
     public static final MachineDefinition ELECTRIC_ARC_FURNACE = MachineDefinition.builder("electric_arc_furnace")
         .name("电弧炉", "Electric Arc Furnace")
-        .description("极高温碳热还原，电极放催化剂槽", "Extreme-heat reduction; electrodes in the catalyst slot")
+        .description("将石墨电极放入电极槽后，可在极高温下进行碳热还原", "Uses a graphite electrode for carbothermic reduction")
         .tier(Tier.T3)
         .types(ProcessTypes.KILN)
         .layout(IoLayout.of(3, 2, 0, 2).withCatalyst(1).withUpgrades(3))
@@ -155,7 +155,7 @@ public final class ChemicalMachines {
      */
     public static final MachineDefinition GAS_PHASE_REACTOR = MachineDefinition.builder("gas_phase_reactor")
         .name("气相反应炉", "Gas-Phase Reactor")
-        .description("燃烧、气相催化、裂解、流化床，炉管越多裂解越足", "Burning, catalysis, cracking; tubes raise cracking yield")
+        .description("增设炉管可提高裂解主产物的产量，最多装 4 段", "Burning, catalysis, cracking; tubes raise cracking yield")
         .tier(Tier.T3)
         .types(ProcessTypes.GAS_REACTING)
         .layout(IoLayout.of(1, 1, 3, 3).withCatalyst(1).withUpgrades(3))
@@ -180,7 +180,7 @@ public final class ChemicalMachines {
     /** M28 (I 1, O 1, FI 1, U 3; phase 2; multiblock 3 × 3 × 4): heat-sensitive drying. */
     public static final MachineDefinition SPRAY_DRYER = MachineDefinition.builder("spray_dryer")
         .name("喷雾干燥塔", "Spray Drying Tower")
-        .description("低温瞬时喷雾干燥，热敏物料用它", "Flash spray drying for heat-sensitive goods")
+        .description("在低温下将热敏物料雾化并迅速干燥", "Flash spray drying for heat-sensitive goods")
         .tier(Tier.T3)
         .types(ProcessTypes.DRYING)
         .layout(IoLayout.of(1, 1, 1, 0).withUpgrades(3))

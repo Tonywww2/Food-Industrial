@@ -5,7 +5,6 @@ import com.tonywww.foodindustrial.core.recipe.gen.Workbench;
 
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.BOILING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.CHILLING;
-import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.DRYING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.EXTRACTING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.GRINDING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.MIXING;
@@ -62,8 +61,7 @@ public final class FatsAndOils extends FoodSteps {
             .quality("food", "state", "taste:" + DAIRY).add("non_dairy_creamer_emulsion");
         r(MIXING).fin("non_dairy_creamer_emulsion", B).fout("non_dairy_creamer_homogenized", B).mode("high_pressure_homogenizing").tier(2)
             .add("non_dairy_creamer_homogenized");
-        r(DRYING).fin("non_dairy_creamer_homogenized", B).sout("non_dairy_creamer|powder", 4).temp("heated").heat("sensitive")
-            .add("non_dairy_creamer_powder");
+        sprayDry().fin("non_dairy_creamer_homogenized", B).sout("non_dairy_creamer|powder", 4).add("non_dairy_creamer_powder");
         jar("non_dairy_creamer", "non_dairy_creamer|powder", PAPER_BAG);
     }
 

@@ -1,0 +1,20 @@
+{
+  "type": "foodindustrial:fermenting",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:materials/tea"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "black_tea|fermented_leaves"
+    }
+  ],
+  "requirements": {
+    "atmosphere": "air",
+    "min_tier": "t0"
+  },
+  "time": 2400
+}

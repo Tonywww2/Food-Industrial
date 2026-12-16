@@ -29,7 +29,7 @@ public final class QualityCommands {
     }
 
     public static void bootstrap() {
-        Lang.add(KEY + "none", "手上的物品不带品质数据", "The item in hand carries no quality data");
+        Lang.add(KEY + "none", "主手物品没有品质数据", "The item in hand carries no quality data");
         Lang.add(KEY + "summary", "%s：%s（代码 %s）", "%s: %s (code %s)");
         Lang.add(KEY + "items", "评价项：%s", "Quality items: %s");
         Lang.add(KEY + "flags", "标记：%s", "Flags: %s");

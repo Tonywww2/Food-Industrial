@@ -66,6 +66,8 @@ STEPS = [
     Step('art', 'food-tool-art', 'art.food_tool_art', note='34 molds, line modules, containers'),
     Step('art', 'flavoring-art', 'art.flavoring_art', note='33 flavourings'),
     Step('art', 'ingredient-art', 'art.ingredient_art', note='49 raw ingredients (I44, I55)'),
+    Step('art', 'plants', 'art.plants.run', note='plant blocks, all growth stages and tree surfaces '
+         '(--batch 1 2, --check, --out <directory>, --gallery <file.html>)'),
     Step('art', 'metabolism', 'art.metabolism_icons', note='textures/gui/metabolism'),
     Step('art', 'machine-faces', 'art.draw.run', note='scripted machine faces in textures/block (--sheet out.png)'),
     Step('art', 'gui', ['art.gui.gui_textures', 'art.gui.recipe_textures'],
@@ -88,6 +90,8 @@ STEPS = [
          note='<id>... [--synced | --files]: one Blockbench script for several shapes; --files writes models/specs'),
     Step('models', 'install', 'models.install', default=False,
          note='<export folder> <id>...: Blockbench export -> models/block/<id>_shape.json, models/bbmodel'),
+    Step('models', 'check-machines', 'models.check_machines', default=False,
+         note='check machine geometry, UV density, embedded textures and Java models'),
     # reports: after the data run (gradlew :<node>:runData)
     Step('reports', 'purity-stages', 'reports.purity_stages', note='[node]: appends the documents\' stages to the purity report'),
     Step('reports', 'no-source', 'reports.no_source',

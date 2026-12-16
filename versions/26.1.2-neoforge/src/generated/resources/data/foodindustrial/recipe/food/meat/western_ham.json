@@ -1,0 +1,34 @@
+{
+  "type": "foodindustrial:cooking",
+  "catalyst": {
+    "ingredient": "#foodindustrial:molds/ham_mold"
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "western_ham|cured"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:water"
+      }
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "water_boiling",
+  "outputs": [
+    {
+      "count": 4,
+      "item": "foodindustrial:western_ham"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

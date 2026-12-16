@@ -1,0 +1,42 @@
+{
+  "type": "create:mixing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "foodindustrial:semi_finished"
+    },
+    {
+      "item": "foodindustrial:semi_finished"
+    },
+    {
+      "item": "foodindustrial:semi_finished"
+    },
+    {
+      "item": "foodindustrial:semi_finished"
+    },
+    {
+      "amount": 250,
+      "fluidTag": "foodindustrial:light_soy_sauce"
+    },
+    {
+      "amount": 250,
+      "fluidTag": "foodindustrial:foods/cooking_oil"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "item": "foodindustrial:semi_finished"
+    }
+  ]
+}

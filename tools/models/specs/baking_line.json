@@ -1,12 +1,13 @@
 {
  "id": "baking_line",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\baking_line_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\baking_line_inner.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\baking_line_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\baking_line_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/baking_line_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/baking_line_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/baking_line_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/baking_line_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/baking_line_top.png"
  },
  "elements": [
   {
@@ -262,15 +263,6 @@
       8
      ]
     },
-    "up": {
-     "texture": "inner",
-     "uv": [
-      3,
-      0,
-      13,
-      2
-     ]
-    },
     "down": {
      "texture": "inner",
      "uv": [
@@ -344,6 +336,306 @@
       2,
       13,
       7
+     ]
+    }
+   }
+  },
+  {
+   "name": "baking_deck_6",
+   "from": [
+    3,
+    9,
+    -1
+   ],
+   "to": [
+    13,
+    10,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      0.0,
+      6.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      0.0,
+      6.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.0,
+      11.0,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.0,
+      11.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "baking_deck_11",
+   "from": [
+    3,
+    4,
+    -1
+   ],
+   "to": [
+    13,
+    5,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      0.0,
+      6.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      0.0,
+      6.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.0,
+      11.0,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.0,
+      11.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "insulated_pull_lug_0",
+   "from": [
+    10,
+    2,
+    -1
+   ],
+   "to": [
+    11,
+    3,
+    0
+   ],
+   "faces": {
+    "east": {
+     "texture": "parts",
+     "uv": [
+      11.0,
+      0.0,
+      11.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      11.0,
+      0.0,
+      11.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      11.0,
+      0.0,
+      11.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      11.0,
+      0.0,
+      11.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "insulated_pull_lug_5",
+   "from": [
+    5,
+    2,
+    -1
+   ],
+   "to": [
+    6,
+    3,
+    0
+   ],
+   "faces": {
+    "east": {
+     "texture": "parts",
+     "uv": [
+      11.0,
+      0.0,
+      11.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      11.0,
+      0.0,
+      11.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      11.0,
+      0.0,
+      11.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      11.0,
+      0.0,
+      11.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "insulated_pull",
+   "from": [
+    5,
+    2,
+    -2
+   ],
+   "to": [
+    11,
+    3,
+    -1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      11.5,
+      0.0,
+      14.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      14.5,
+      0.0,
+      15.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      11.5,
+      0.0,
+      14.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      14.5,
+      0.0,
+      15.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      11.5,
+      0.0,
+      14.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      11.5,
+      0.0,
+      14.5,
+      0.5
      ]
     }
    }

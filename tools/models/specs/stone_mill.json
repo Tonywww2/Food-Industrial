@@ -1,13 +1,13 @@
 {
  "id": "stone_mill",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\stone_mill_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\stone_mill_inner.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\stone_mill_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\stone_mill_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\stone_mill_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/stone_mill_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/stone_mill_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/stone_mill_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/stone_mill_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/stone_mill_top.png"
  },
  "elements": [
   {
@@ -456,6 +456,219 @@
       0.0,
       7.0,
       1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "flour_chute_left",
+   "from": [
+    11,
+    1,
+    -2
+   ],
+   "to": [
+    12,
+    3,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      7.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      0.0,
+      8.5,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      0.0,
+      8.5,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      8.5,
+      0.0,
+      9.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "flour_chute_right",
+   "from": [
+    6,
+    1,
+    -2
+   ],
+   "to": [
+    7,
+    3,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      7.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      0.0,
+      8.5,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      0.0,
+      8.5,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      8.5,
+      0.0,
+      9.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "runner_band",
+   "from": [
+    2,
+    9,
+    -1
+   ],
+   "to": [
+    14,
+    10,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      9.0,
+      0.0,
+      15.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      15.0,
+      0.0,
+      15.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      15.0,
+      0.0,
+      15.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      9.0,
+      0.0,
+      15.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      9.0,
+      0.0,
+      15.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "runner_pin",
+   "from": [
+    8,
+    10,
+    -1
+   ],
+   "to": [
+    10,
+    11,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      1.0,
+      1.0,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      1.0,
+      1.0,
+      1.5,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      1.0,
+      1.0,
+      1.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      1.0,
+      1.0,
+      1.5
      ]
     }
    }

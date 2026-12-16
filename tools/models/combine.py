@@ -33,7 +33,7 @@ if files:
     for mid, spec in zip(ids, specs):
         (folder / f'{mid}.json').write_text(json.dumps(json.loads(spec), indent=1) + '\n', encoding='utf-8')
     device = blockbench.device_path(folder)
-    load = (f'const SPECS = {json.dumps(ids)}.map((id) => JSON.parse(fs.readFileSync({json.dumps(device)} + "\\\\" + id'
+    load = (f'const SPECS = {json.dumps(ids)}.map((id) => JSON.parse(fs.readFileSync({json.dumps(device)} + "/" + id'
             ' + ".json", "utf8")));\n')
 else:
     load = '\nconst SPECS = [' + ','.join(specs) + '];\n'

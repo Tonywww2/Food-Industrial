@@ -310,6 +310,80 @@
           "texture": "#parts"
         }
       }
+    },
+    {
+      "name": "bearing",
+      "from": [6, 12, 0],
+      "to": [10, 13, 2],
+      "faces": {
+        "north": {
+          "uv": [6, 4.5, 8, 5],
+          "texture": "#parts",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [8, 4.5, 9, 5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [6, 4.5, 8, 5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [8, 4.5, 9, 5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [9, 4.5, 11, 5.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "runner_3",
+      "from": [12, 5, 1],
+      "to": [13, 12, 2],
+      "faces": {
+        "north": {
+          "uv": [11, 4.5, 11.5, 8],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [11, 4.5, 11.5, 8],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [11, 4.5, 11.5, 8],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [11.5, 4.5, 12, 5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "runner_12",
+      "from": [3, 5, 1],
+      "to": [4, 12, 2],
+      "faces": {
+        "north": {
+          "uv": [11, 4.5, 11.5, 8],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [11, 4.5, 11.5, 8],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [11, 4.5, 11.5, 8],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [11.5, 4.5, 12, 5],
+          "texture": "#parts"
+        }
+      }
     }
   ]
 }

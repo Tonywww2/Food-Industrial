@@ -1,0 +1,27 @@
+{
+  "type": "foodindustrial:forming",
+  "catalyst": {
+    "ingredient": {
+      "tag": "foodindustrial:molds/blow_mold"
+    }
+  },
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/pet"
+      }
+    }
+  ],
+  "mode": "molding",
+  "outputs": [
+    {
+      "count": 4,
+      "item": "foodindustrial:pet_bottle"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t2",
+    "temperature": "high"
+  },
+  "time": 100
+}

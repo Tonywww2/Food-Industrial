@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "pork_balls|meat_mix"
+    }
+  ],
+  "process": "cutting",
+  "result": {
+    "count": 4,
+    "semi_finished": "pork_balls|meat_emulsion"
+  },
+  "tools": [
+    "#foodindustrial:knives"
+  ]
+}

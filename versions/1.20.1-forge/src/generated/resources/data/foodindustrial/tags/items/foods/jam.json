@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#foodindustrial:foods/apple_jam",
+    "#foodindustrial:foods/berry_jam",
+    "#foodindustrial:foods/glow_berry_jam",
+    "#foodindustrial:foods/marmalade",
+    "#foodindustrial:foods/low_sugar_jam"
+  ]
+}

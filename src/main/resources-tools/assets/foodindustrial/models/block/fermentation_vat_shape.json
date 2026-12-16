@@ -68,6 +68,187 @@
           "cullface": "up"
         }
       }
+    },
+    {
+      "name": "stopper",
+      "from": [6, 14, -1],
+      "to": [10, 15, 0],
+      "faces": {
+        "north": {
+          "uv": [6, 0, 8, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [8, 0, 8.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [8, 0, 8.5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [8.5, 0, 10.5, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [8.5, 0, 10.5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "clay_handle_left_lug_0",
+      "from": [13, 10, -1],
+      "to": [14, 11, 0],
+      "faces": {
+        "east": {
+          "uv": [10.5, 0, 11, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [10.5, 0, 11, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [10.5, 0, 11, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [10.5, 0, 11, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "clay_handle_left_lug_4",
+      "from": [13, 6, -1],
+      "to": [14, 7, 0],
+      "faces": {
+        "east": {
+          "uv": [10.5, 0, 11, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [10.5, 0, 11, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [10.5, 0, 11, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [10.5, 0, 11, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "clay_handle_left",
+      "from": [13, 6, -2],
+      "to": [14, 11, -1],
+      "faces": {
+        "north": {
+          "uv": [11, 0, 11.5, 2.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [11, 0, 11.5, 2.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [11, 0, 11.5, 2.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [11, 0, 11.5, 2.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [11.5, 0, 12, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [11.5, 0, 12, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "clay_handle_right_lug_0",
+      "from": [2, 10, -1],
+      "to": [3, 11, 0],
+      "faces": {
+        "east": {
+          "uv": [10.5, 0, 11, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [10.5, 0, 11, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [10.5, 0, 11, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [10.5, 0, 11, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "clay_handle_right_lug_4",
+      "from": [2, 6, -1],
+      "to": [3, 7, 0],
+      "faces": {
+        "east": {
+          "uv": [10.5, 0, 11, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [10.5, 0, 11, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [10.5, 0, 11, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [10.5, 0, 11, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "clay_handle_right",
+      "from": [2, 6, -2],
+      "to": [3, 11, -1],
+      "faces": {
+        "north": {
+          "uv": [11, 0, 11.5, 2.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [11, 0, 11.5, 2.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [11, 0, 11.5, 2.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [11, 0, 11.5, 2.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [11.5, 0, 12, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [11.5, 0, 12, 0.5],
+          "texture": "#parts"
+        }
+      }
     }
   ]
 }

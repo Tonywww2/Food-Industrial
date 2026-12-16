@@ -148,7 +148,6 @@ public final class ModMaterials {
         if (def.commonZh() != null) {
             Lang.addCommonName(def.professionalZh(), def.commonZh());
         }
-        Lang.addName(Lang.description(def.id()), def.professionalZh(), def.professionalEn());
         if (!def.isFluid()) {
             Lang.addName(Lang.item(def.id()), def.nameZh(), def.nameEn());
             return;

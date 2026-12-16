@@ -1,12 +1,13 @@
 {
  "id": "candy_table",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\candy_table_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\candy_table_inner.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\candy_table_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\candy_table_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/candy_table_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/candy_table_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/candy_table_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/candy_table_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/candy_table_top.png"
  },
  "elements": [
   {
@@ -116,15 +117,6 @@
       14,
       3,
       16
-     ]
-    },
-    "up": {
-     "texture": "inner",
-     "uv": [
-      0,
-      0,
-      16,
-      3
      ]
     },
     "down": {
@@ -446,6 +438,270 @@
       12,
       12,
       14
+     ]
+    }
+   }
+  },
+  {
+   "name": "copper_pan",
+   "from": [
+    4,
+    11,
+    -1
+   ],
+   "to": [
+    12,
+    12,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      4.0,
+      0.0,
+      4.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      4.0,
+      0.0,
+      4.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "pan_handle_lug_0",
+   "from": [
+    10,
+    13,
+    -1
+   ],
+   "to": [
+    11,
+    14,
+    0
+   ],
+   "faces": {
+    "east": {
+     "texture": "parts",
+     "uv": [
+      4.5,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      4.5,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      4.5,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      4.5,
+      0.0,
+      5.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "pan_handle_lug_5",
+   "from": [
+    5,
+    13,
+    -1
+   ],
+   "to": [
+    6,
+    14,
+    0
+   ],
+   "faces": {
+    "east": {
+     "texture": "parts",
+     "uv": [
+      4.5,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      4.5,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      4.5,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      4.5,
+      0.0,
+      5.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "pan_handle",
+   "from": [
+    5,
+    13,
+    -2
+   ],
+   "to": [
+    11,
+    14,
+    -1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      0.0,
+      8.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      8.0,
+      0.0,
+      8.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      0.0,
+      8.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      8.0,
+      0.0,
+      8.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      0.0,
+      8.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      0.0,
+      8.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "ash_bin",
+   "from": [
+    4,
+    2,
+    0
+   ],
+   "to": [
+    12,
+    3,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      8.5,
+      0.0,
+      12.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.5,
+      4.0,
+      1.5
      ]
     }
    }

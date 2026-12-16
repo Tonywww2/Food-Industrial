@@ -62,10 +62,6 @@
           "texture": "#side",
           "cullface": "south"
         },
-        "up": {
-          "uv": [2, 0, 16, 16],
-          "texture": "#inner"
-        },
         "down": {
           "uv": [2, 0, 16, 16],
           "texture": "#side",
@@ -300,19 +296,90 @@
           "texture": "#parts"
         },
         "east": {
-          "uv": [15, 0, 15.5, 1],
+          "uv": [15.5, 0, 16, 1],
           "texture": "#parts"
         },
         "west": {
-          "uv": [15, 0, 15.5, 1],
+          "uv": [15.5, 0, 16, 1],
           "texture": "#parts"
         },
         "up": {
-          "uv": [15.5, 0, 16, 0.5],
+          "uv": [0, 4, 0.5, 4.5],
           "texture": "#parts"
         },
         "down": {
-          "uv": [15.5, 0, 16, 0.5],
+          "uv": [0, 4, 0.5, 4.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "belt",
+      "from": [2, 2, -1],
+      "to": [14, 3, 2],
+      "faces": {
+        "north": {
+          "uv": [0.5, 4, 6.5, 4.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [6.5, 4, 8, 4.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [6.5, 4, 8, 4.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [8, 4, 14, 5.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [8, 4, 14, 5.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "neck",
+      "from": [10, 4, 0],
+      "to": [12, 5, 2],
+      "faces": {
+        "north": {
+          "uv": [14, 4, 15, 4.5],
+          "texture": "#parts",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [14, 4, 15, 4.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [14, 4, 15, 4.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "jar",
+      "from": [9, 3, 0],
+      "to": [13, 4, 2],
+      "faces": {
+        "north": {
+          "uv": [0, 5.5, 2, 6],
+          "texture": "#parts",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [14, 4, 15, 4.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [14, 4, 15, 4.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [2, 5.5, 4, 6.5],
           "texture": "#parts"
         }
       }

@@ -1,0 +1,47 @@
+{
+  "type": "create:mixing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/raw_pork"
+    },
+    {
+      "tag": "foodindustrial:materials/raw_pork"
+    },
+    {
+      "tag": "foodindustrial:materials/raw_pork"
+    },
+    {
+      "tag": "foodindustrial:materials/raw_pork"
+    },
+    {
+      "tag": "foodindustrial:chemicals/sucrose"
+    },
+    {
+      "tag": "foodindustrial:salt_position"
+    },
+    {
+      "amount": 250,
+      "fluidTag": "foodindustrial:light_soy_sauce"
+    },
+    {
+      "amount": 250,
+      "fluidTag": "foodindustrial:maltose_syrup"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "item": "foodindustrial:semi_finished"
+    }
+  ]
+}

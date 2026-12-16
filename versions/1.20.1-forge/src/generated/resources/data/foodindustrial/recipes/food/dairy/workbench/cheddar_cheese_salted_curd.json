@@ -1,0 +1,24 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "cheddar_cheese|curd"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:salt_position"
+      }
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      "color"
+    ]
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "cheddar_cheese|salted_curd"
+  }
+}

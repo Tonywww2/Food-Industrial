@@ -27,32 +27,32 @@ public final class GuiText {
         // the flavour type of the ingredient-step mixers (I48)
         add("flavor", "target", "目标风味：%s", "Target flavor: %s");
         add("flavor", "auto", "自动", "Automatic");
-        add("flavor", "auto_hint", "取输入里排在最前的香料的首项风味", "Takes the first flavor group of the first flavoring material in the inputs");
-        add("need", "flavor_target", "主香不属于目标风味", "Main note is not of the target flavor");
-        add("display", "hint", "在世界里显示所有机器的原料、进度和成品", "Shows every machine's inputs, progress and products in the world");
+        add("flavor", "auto_hint", "按槽位顺序选出主香，采用其第一项风味", "Uses the first flavor of the first eligible primary note");
+        add("need", "flavor_target", "主香与目标风味不符", "Main note is not of the target flavor");
+        add("display", "hint", "在各台机器旁显示原料、进度和产物", "Shows every machine's inputs, progress and products in the world");
 
         add("status", "running", "运行中", "Running");
         add("status", "waiting", "等待原料", "Waiting for inputs");
-        add("status", "output_full", "输出已满", "Output full");
+        add("status", "output_full", "输出空间不足", "Output full");
         add("status", "no_power", "能量不足", "Not enough energy");
         add("status", "no_fuel", "燃料不足", "Not enough fuel");
-        add("status", "no_crank", "需要摇手摇柄", "Turn the hand crank");
+        add("status", "no_crank", "需要转动手摇柄", "Turn the hand crank");
         add("status", "missing", "条件不满足：%s", "Missing: %s");
         add("status", "catalyst", "催化剂", "Catalyst");
-        add("status", "redstone", "红石禁止", "Stopped by redstone");
+        add("status", "redstone", "红石控制已阻止运行", "Stopped by redstone");
         add("status", "unformed", "结构未成形", "Structure incomplete");
         add("status", "sterilizing", "在位灭菌", "Sterilizing in place");
         add("status", "inoculate", "等待接种", "Ready to inoculate");
-        add("status", "plate", "平板待挑取", "Plate ready to pick");
+        add("status", "plate", "等待挑取菌落", "Plate ready to pick");
 
         add("io", "off", "关闭", "Off");
         add("io", "input", "输入", "Input");
         add("io", "output", "输出", "Output");
-        add("io", "both", "输入 + 输出", "Input + output");
+        add("io", "both", "双向传输", "Input + output");
         add("io", "additive", "添加剂", "Additives");
         add("io", "items", "物品：%s", "Items: %s");
         add("io", "fluids", "流体：%s", "Fluids: %s");
-        add("io", "neighbour", "相邻：%s", "Next to: %s");
+        add("io", "neighbour", "相邻方块：%s", "Next to: %s");
         add("io", "front", "前", "Front");
         add("io", "back", "后", "Back");
         add("io", "left", "左", "Left");
@@ -65,8 +65,8 @@ public final class GuiText {
         add("io", "auto_output_fluids", "自动输出流体：%s", "Auto output fluids: %s");
         add("io", "on", "开", "On");
         add("io", "switched_off", "关", "Off");
-        add("io", "advanced", "Alt + 单击：高级选项", "Alt + click: advanced options");
-        add("io", "advanced_title", "高级：%s", "Advanced: %s");
+        add("io", "advanced", "按住 Alt 单击可打开高级选项", "Alt + click: advanced options");
+        add("io", "advanced_title", "高级选项：%s", "Advanced: %s");
         add("io", "scope_out", "输出范围", "Output range");
         add("io", "scope_in", "输入范围", "Input range");
         add("io", "label_items", "物品：", "Items:");
@@ -77,32 +77,32 @@ public final class GuiText {
         add("io", "scope_tank", "储罐 %s", "Tank %s");
         add("io", "back_to_faces", "返回", "Back");
 
-        add("redstone", "ignore", "忽略", "Ignore");
-        add("redstone", "low", "低电平运行", "Run on low signal");
-        add("redstone", "high", "高电平运行", "Run on high signal");
-        add("redstone", "disabled", "禁用", "Disabled");
+        add("redstone", "ignore", "忽略红石信号", "Ignore");
+        add("redstone", "low", "无信号时运行", "Run on low signal");
+        add("redstone", "high", "有信号时运行", "Run on high signal");
+        add("redstone", "disabled", "禁止运行", "Disabled");
 
-        add("info", "recipe", "配方：%s", "Recipe: %s");
+        add("info", "recipe", "主产物：%s", "Recipe: %s");
         add("info", "none", "无", "None");
         add("info", "progress", "进度：%s / %s tick", "Progress: %s / %s tick");
-        add("info", "remaining", "剩余：%s s", "Remaining: %s s");
+        add("info", "remaining", "剩余：%s 秒", "Remaining: %s s");
         add("info", "speed", "速率：×%s", "Speed: ×%s");
         add("info", "energy", "能耗：%s FE/t", "Energy use: %s FE/t");
-        add("info", "purity", "产出纯度：%s", "Output purity: %s");
+        add("info", "purity", "产物纯度：%s", "Output purity: %s");
         add("info", "yield", "产率：%s%%", "Yield: %s%%");
-        add("info", "capabilities", "能力：", "Capabilities:");
+        add("info", "capabilities", "工艺条件：", "Capabilities:");
         // M06 climate (I14, additives/06 §T1 作坊)
         add("info", "climate", "温湿度：%s", "Climate: %s");
-        add("info", "contaminated", "上一批：染菌，主产物减半", "Last batch contaminated: main product halved");
+        add("info", "contaminated", "上批染菌导致主产物减半", "Last batch contaminated: main product halved");
         // Jade overlay (2026-11-11): condition states, fuel, crank, catalysts, progress text
         add("jade", "temperature", "温度：%s", "Temperature: %s");
         add("jade", "pressure", "压力：%s", "Pressure: %s");
         add("jade", "atmosphere", "气氛：%s", "Atmosphere: %s");
         add("jade", "environment", "环境：%s", "Surroundings: %s");
-        add("jade", "air_blocked", "进气口被挡住", "Air intake blocked");
-        add("jade", "interrupted", "本批中途停过，完成时可能染菌", "This batch stopped on the way and may come out contaminated");
+        add("jade", "air_blocked", "进气口受阻", "Air intake blocked");
+        add("jade", "interrupted", "本批曾中断，完成时可能染菌", "This batch stopped on the way and may come out contaminated");
         add("jade", "fuel", "燃料：剩余 %s", "Fuel: %s left");
-        add("jade", "crank", "手摇：可运行 %s", "Crank: runs for %s");
+        add("jade", "crank", "手摇动力可维持 %s", "Crank: runs for %s");
         add("jade", "catalyst", "%s：剩余 %s 次", "%s: %s uses left");
         add("jade", "saturated", "%s：已饱和", "%s: saturated");
         add("jade", "remaining", "剩余 %s", "%s left");
@@ -118,43 +118,43 @@ public final class GuiText {
         add("plate", "unidentified", "未鉴定菌落", "Unidentified colony");
         add("plate", "incubating", "培养中", "Incubating");
         add("plate", "identifying", "鉴定中", "Identifying");
-        add("climate", "met", "达标", "Met");
-        add("climate", "warm", "温暖", "Warm");
-        add("climate", "humid", "湿润", "Humid");
-        add("climate", "none", "未达标", "Not met");
+        add("climate", "met", "均达标", "Met");
+        add("climate", "warm", "仅温度达标", "Warm");
+        add("climate", "humid", "仅湿度达标", "Humid");
+        add("climate", "none", "均未达标", "Not met");
 
         add("upgrades", "speed", "速率 ×%s", "Speed ×%s");
         add("upgrades", "energy", "能耗 ×%s", "Energy use ×%s");
-        add("upgrades", "parallel", "并行 %s", "Parallel %s");
+        add("upgrades", "parallel", "并行 %s 份", "Parallel %s");
         add("upgrades", "normalizing", "规范化", "Standardization");
-        add("upgrades", "adds", "增加能力：", "Adds:");
+        add("upgrades", "adds", "模块提供：", "Adds:");
 
         add("tank", "amount", "%s / %s mB", "%s / %s mB");
         add("vent", "title", "排放：%s", "Venting: %s");
-        add("vent", "off", "无行为", "Off");
-        add("vent", "overflow", "排出溢出", "Vent overflow");
-        add("vent", "all", "全部排出", "Vent all");
-        add("vent", "gas_only", "只排气体，每 tick 最多 100 mB", "Gases only, at most 100 mB per tick");
+        add("vent", "off", "关闭", "Off");
+        add("vent", "overflow", "仅在输出受阻时", "Vent overflow");
+        add("vent", "all", "持续", "Vent all");
+        add("vent", "gas_only", "仅排放气体，每 0.2 秒最多 400 mB", "Gases only, up to 400 mB every 0.2 s");
         add("tank", "empty", "空", "Empty");
-        add("tank", "too_tall", "储罐最多叠 8 层", "At most 8 tanks in a column");
-        add("tank", "mixed", "相连的储罐只能装同种流体", "Stacked tanks hold one fluid");
+        add("tank", "too_tall", "储罐最多堆叠 8 层", "At most 8 tanks in a column");
+        add("tank", "mixed", "堆叠的储罐只能存放同种流体", "Stacked tanks hold one fluid");
         add("tank", "tartar", "酒石 %s", "Tartar %s");
         add("tank", "draining_on", "自动排出：开", "Draining: on");
         add("tank", "draining_off", "自动排出：关", "Draining: off");
         add("tank", "mode_place", "放置模式", "Place mode");
         add("tank", "mode_use", "使用模式", "Use mode");
         add("tank", "locked", "已锁定：%s", "Locked: %s");
-        add("tank", "dump", "再点一次清空", "Click again to empty");
+        add("tank", "dump", "2 秒内再按 Shift + 右键将清空储罐", "Shift + right-click again within 2 s to empty the tank");
         // T0 tools and devices (I12, additives/07 §操作与实现规格)
         add("manual", "grind", "研磨 %s / %s", "Grinding %s / %s");
         add("manual", "filter", "过滤 %s / %s", "Filtering %s / %s");
         add("manual", "press", "拧压 %s / %s", "Pressing %s / %s");
         add("manual", "stir", "搅拌 %s / %s", "Stirring %s / %s");
-        add("manual", "in_progress", "进行中：%s 步", "In progress: %s steps");
-        add("manual", "done", "完成", "Done");
-        add("manual", "no_recipe", "不能这样加工", "Cannot be processed this way");
-        add("manual", "cannot_hold", "放不下", "Does not fit");
-        add("manual", "not_heated", "下方没有点燃的营火", "No lit campfire below");
+        add("manual", "in_progress", "已操作 %s 次", "In progress: %s steps");
+        add("manual", "done", "加工完成", "Done");
+        add("manual", "no_recipe", "未找到匹配的配方", "Cannot be processed this way");
+        add("manual", "cannot_hold", "无法放入该材料", "Does not fit");
+        add("manual", "not_heated", "需要在锅下点燃营火", "No lit campfire below");
         add("manual", "sealed", "封口", "Sealed");
         add("manual", "open", "开口", "Open");
         add("manual", "progress", "进度 %s%%", "Progress %s%%");
@@ -163,7 +163,7 @@ public final class GuiText {
         add("manual", "sulfured", "硫熏", "Sulfured");
         add("slot", "locked", "已锁定：%s", "Locked: %s");
         add("slot", "uses", "剩余 %s 次", "%s uses left");
-        add("slot", "saturated", "已饱和，用再生液再生", "Saturated; regenerate it");
+        add("slot", "saturated", "吸附剂已饱和，需加入再生液", "Saturated; regenerate it");
         // slot names shown on hover (2026-11-11): the roles, then the machines' own words
         add("slot", "input", "输入", "Input");
         add("slot", "output", "输出", "Output");
@@ -186,15 +186,15 @@ public final class GuiText {
         add("tank", "input", "输入储罐", "Input tank");
         add("tank", "output", "输出储罐", "Output tank");
         // what a T3/T4 machine lacks for a recipe (I16, I17)
-        add("need", "trays", "塔板层数", "Trays");
+        add("need", "trays", "塔板层数不足", "Trays");
         // the additive slots of an ingredient step (foods/05 §3, I38)
-        add("need", "additive_not_accepted", "配方不收的添加剂", "An additive the recipe does not take");
-        add("need", "additive_too_many", "同一品质项的添加剂多于两种", "More than two additives for one quality");
+        add("need", "additive_not_accepted", "添加剂与配方不符", "An additive the recipe does not take");
+        add("need", "additive_too_many", "每项品质限 2 种添加剂", "More than two additives for one quality");
         add("need", "additive_short", "添加剂数量不足", "Not enough additive");
-        add("need", "regenerant", "再生液", "Regenerant");
+        add("need", "regenerant", "缺少再生液", "Regenerant");
         add("energy", "amount", "%s / %s FE", "%s / %s FE");
-        add("energy", "manual", "人力：%s / %s s", "Crank power: %s / %s s");
-        add("fuel", "burning", "燃烧：%s s", "Burning: %s s");
+        add("energy", "manual", "手摇动力：%s / %s 秒", "Crank power: %s / %s s");
+        add("fuel", "burning", "剩余燃烧时间：%s 秒", "Burning: %s s");
         add("fuel", "out", "未点燃", "Not lit");
         add("mode", "current", "模式：%s", "Mode: %s");
 
@@ -205,8 +205,8 @@ public final class GuiText {
         add("structure", "wrong", "%s：需要 %s", "%s: needs %s");
         add("structure", "more", "另有 %s 处", "%s more");
         add("structure", "highlight", "高亮", "Highlight");
-        add("structure", "ports", "仓口：%s", "Ports: %s");
-        add("structure", "needs_ports", "需要仓口：%s", "Needs ports: %s");
+        add("structure", "ports", "仓口数：%s", "Ports: %s");
+        add("structure", "needs_ports", "缺少：%s", "Needs ports: %s");
         add("structure", "layers", "层数：%s", "Layers: %s");
         add("port_need", "item_input", "输入物品仓", "Item input");
         add("port_need", "item_output", "输出物品仓", "Item output");

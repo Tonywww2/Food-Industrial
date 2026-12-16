@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#foodindustrial:foods/vanilla_ice_cream",
+    "#foodindustrial:foods/chocolate_ice_cream",
+    "#foodindustrial:foods/mint_ice_cream",
+    "#foodindustrial:foods/berry_ice_cream",
+    "#foodindustrial:foods/matcha_ice_cream"
+  ]
+}

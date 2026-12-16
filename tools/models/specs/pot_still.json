@@ -1,13 +1,13 @@
 {
  "id": "pot_still",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\pot_still_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\pot_still_inner.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\pot_still_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\pot_still_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\pot_still_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/pot_still_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/pot_still_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/pot_still_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/pot_still_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/pot_still_top.png"
  },
  "elements": [
   {
@@ -951,6 +951,66 @@
       0.0,
       6.5,
       0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "hatch_dog",
+   "from": [
+    7,
+    7,
+    -2
+   ],
+   "to": [
+    9,
+    9,
+    -1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      14.0,
+      0.0,
+      15.0,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      15.0,
+      0.0,
+      15.5,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      15.0,
+      0.0,
+      15.5,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      4.0,
+      1.0,
+      4.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      4.0,
+      1.0,
+      4.5
      ]
     }
    }

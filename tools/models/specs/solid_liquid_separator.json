@@ -1,13 +1,14 @@
 {
  "id": "solid_liquid_separator",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "back": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\solid_liquid_separator_back.png",
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\solid_liquid_separator_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\solid_liquid_separator_inner.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\solid_liquid_separator_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\solid_liquid_separator_top.png"
+  "back": "src/main/resources-tools/assets/foodindustrial/textures/block/solid_liquid_separator_back.png",
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/solid_liquid_separator_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/solid_liquid_separator_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/solid_liquid_separator_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/solid_liquid_separator_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/solid_liquid_separator_top.png"
  },
  "elements": [
   {
@@ -96,15 +97,6 @@
      "texture": "front",
      "uv": [
       13,
-      0,
-      16,
-      13
-     ]
-    },
-    "east": {
-     "texture": "inner",
-     "uv": [
-      12,
       0,
       16,
       13
@@ -802,14 +794,245 @@
       16,
       10
      ]
+    }
+   }
+  },
+  {
+   "name": "retainer_2",
+   "from": [
+    13,
+    6,
+    -1
+   ],
+   "to": [
+    14,
+    13,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      3.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      0.5,
+      0.0,
+      1.5,
+      3.5
+     ]
     },
     "west": {
-     "texture": "inner",
+     "texture": "parts",
      "uv": [
-      0,
-      3,
-      1,
-      10
+      0.5,
+      0.0,
+      1.5,
+      3.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.0,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "retainer_12",
+   "from": [
+    3,
+    6,
+    -1
+   ],
+   "to": [
+    4,
+    13,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      3.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      0.5,
+      0.0,
+      1.5,
+      3.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      0.5,
+      0.0,
+      1.5,
+      3.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.0,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "drain",
+   "from": [
+    8,
+    3,
+    -1
+   ],
+   "to": [
+    12,
+    5,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      2.0,
+      0.0,
+      4.0,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.0,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.0,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      4.0,
+      0.0,
+      6.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      4.0,
+      0.0,
+      6.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "drain_valve",
+   "from": [
+    9,
+    4,
+    -2
+   ],
+   "to": [
+    11,
+    5,
+    -1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.0,
+      7.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.0,
+      7.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.0,
+      7.0,
+      0.5
      ]
     }
    }

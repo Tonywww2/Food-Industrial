@@ -118,8 +118,8 @@ loom {
             programArgs(
                 "--mod", modId, "--all",
                 "--output", generatedResources.absolutePath,
-                "--existing", rootProject.file("src/main/resources").absolutePath,
-                "--existing", rootProject.file("src/main/resources-tools").absolutePath,
+                // processResources merges both roots and expands pack.mcmeta for this node.
+                "--existing", requireNotNull(sourceSets.main.get().output.resourcesDir).absolutePath,
             )
             // The other mods' jars, so integration recipes that clash with their own are left out (I25).
             property("foodindustrial.externalJars", externalJarList.absolutePath)

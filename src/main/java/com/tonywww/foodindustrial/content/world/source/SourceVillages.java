@@ -14,11 +14,11 @@ import java.util.Map;
 /**
  * Where crop produce comes from (additives/08 §C: 种子由村民交易或战利品给出), and the other loot sources of I44:
  * farmers sell the produce, village house chests hold the produce of their climate, oak leaves drop acorn shells,
- * ripe carrots carrot seeds, fishing and shipwrecks ambergris. Numbers are drafts (I44 待审).
+ * ripe carrots carrot seeds, fishing and shipwrecks ambergris. See the I44 generation list.
  */
 final class SourceVillages {
     private static final String NS = ModInfo.MOD_ID;
-    /** Crop "level" 1–5 of the list → items per offer, emeralds, villager level (farmers keep their level 1 offers). */
+    /** Count and price follow crop rarity. Only the experience follows the farmer's level. */
     private static final int[] COUNT = {0, 6, 4, 3, 2, 1};
     private static final int[] EMERALDS = {0, 1, 1, 2, 3, 4};
     private static final int[] XP = {0, 2, 5, 10, 15, 30};
@@ -48,9 +48,9 @@ final class SourceVillages {
         }
     }
 
-    /** Farmers sell the commoner produce from level 2 (their level 1 offers stay vanilla's), the rarest at level 5. */
+    /** Leave the first two levels to vanilla. The two commonest crop groups both start at level 3. */
     static int villagerLevel(SourceTable.Crop crop) {
-        return Math.max(2, Math.min(5, crop.level() + 1));
+        return Math.max(3, Math.min(5, crop.level() + 1));
     }
 
     /** Up to two stacks of 1–3 produce of the climate's crops. */

@@ -79,7 +79,7 @@ RAMPS = {
     'terracotta': Ramp('#4a2216', '#683222', '#864430', '#a25840', '#bc6e52', '#d28668', '#e4a084', '#f1beaa', '#fadcd0'),
 }
 
-# 9-level grayscale values tuned for generate.py tint() (BASE=166/255, SHADOW=0.25, LIGHT=0.6)
+# Item tinting uses level 6 as its base. Fixed layers and fluids bypass this ramp.
 # Level '1' (28) yields ~38% brightness -> rich crisp tinted outline even for very pale materials (salt/flour/milk)
 # Level '6' (166) yields exact 100% base color; '9' (246) yields crisp specular highlight.
 GRAY_LEVELS = {
@@ -108,6 +108,67 @@ def make_palette(spec):
         else:
             raise ValueError(f'Invalid palette entry {ch!r}: {val!r}')
     return out
+
+
+# Standalone inventory items use higher contrast at 16 px. Keep the fixed layers
+# of tinted templates on RAMPS so a change to an icon cannot recolour every jar.
+ITEM_RAMPS = {
+    # Neutral iron, blue-black cast parts, warm fittings and high-chroma inlays.
+    'iron':        Ramp('#252527', '#343435', '#515153', '#656566', '#79797b', '#a2a2a4', '#c4c4c6', '#dfdfdf', '#ffffff'),
+    'steel':       Ramp('#353434', '#535354', '#717073', '#959597', '#acaeb0', '#c7c9cc', '#e2e3e5', '#f0f1f2', '#ffffff'),
+    'slate':       Ramp('#181d22', '#252c30', '#333d42', '#485256', '#626e73', '#859195', '#9fabad', '#cad2d3', '#eff5f5'),
+    'brass':       Ramp('#69300b', '#874009', '#ab6110', '#d58b12', '#e9ad18', '#f7ce39', '#ffe458', '#fff8a1', '#fffff1'),
+    'copper':      Ramp('#572617', '#763622', '#94432a', '#b95632', '#dc6c42', '#f48962', '#fca080', '#ffc2ae', '#ffe4c9'),
+    'lead':        Ramp('#22263a', '#34394c', '#484d63', '#60637a', '#787e93', '#999eb1', '#b0b7ca', '#d7dbe6', '#eef1f9'),
+    'graphite':    Ramp('#0e0d12', '#1a191d', '#27262e', '#36343e', '#474754', '#595e6d', '#757d91', '#9da4b6', '#d1d6df'),
+    'glass':       Ramp('#3a5986', '#5584b4', '#6b97c4', '#87aed3', '#a1c3e6', '#bdd5f0', '#d4e7f8', '#e7f3ff', '#fbffff'),
+    'green_glass': Ramp('#0d321e', '#12482e', '#14633d', '#208851', '#32a266', '#54c98b', '#89e0a8', '#bbf2cb', '#edfff0'),
+    'cyan':        Ramp('#104844', '#115f58', '#107e7b', '#159b97', '#20c2b5', '#37e2d0', '#67f7df', '#b2fff1', '#f2fffa'),
+    # Gold-brown wood, pale paper and warm cloth.
+    'wood':        Ramp('#322111', '#4c3315', '#66491e', '#815d29', '#977038', '#b58a49', '#d0a761', '#e6c689', '#fbe8b8'),
+    'oak':         Ramp('#3b2813', '#56401e', '#745629', '#92703a', '#ac874d', '#c7a365', '#e2bf7f', '#f2d59c', '#fff1cc'),
+    'paper':       Ramp('#4b4743', '#726d65', '#9a958a', '#b5b2a9', '#d4d2c9', '#e3e3dc', '#f0f0e9', '#fcfbf0', '#fffffc'),
+    'kraft':       Ramp('#472913', '#68401c', '#8b571f', '#a86c2b', '#c08943', '#dca75a', '#edc17a', '#f8d99d', '#fff0c5'),
+    'cloth':       Ramp('#514034', '#72614f', '#958069', '#b09d82', '#ccbb9c', '#e0d4b4', '#efe7d0', '#fbf5e6', '#fffdf2'),
+    'red_paper':   Ramp('#681425', '#8c1d2d', '#a92732', '#c73437', '#df4140', '#f6584d', '#ff7965', '#ffa388', '#ffd9ad'),
+    # Fruit, blossoms, leaves and grain. Keep the highlights warm and the red shadows cool.
+    'red':         Ramp('#50090f', '#780e17', '#a7101e', '#d61626', '#f52232', '#ff4047', '#ff6468', '#ff9a9e', '#ffd1c4'),
+    'crimson':     Ramp('#430d19', '#640e20', '#890d29', '#aa1c38', '#c93247', '#e74862', '#f47386', '#ffa6ad', '#ffcec9'),
+    'orange':      Ramp('#652209', '#8a3401', '#b44500', '#d76504', '#f8860b', '#ffa232', '#ffb95c', '#ffd484', '#fff0b9'),
+    'yellow':      Ramp('#753704', '#995008', '#be7412', '#dc9716', '#f0bb26', '#fbd747', '#ffeb69', '#fff593', '#fffeda'),
+    'lime':        Ramp('#243d0e', '#385512', '#486e1b', '#518d1c', '#68ac27', '#7dce30', '#9de643', '#bff26a', '#e4ffad'),
+    'green':       Ramp('#0d3515', '#15491c', '#166124', '#207c2b', '#339b36', '#50bb41', '#7ad959', '#a4ef7c', '#dbffb3'),
+    'olive':       Ramp('#303813', '#464f16', '#59681c', '#708426', '#859e32', '#a1b73e', '#bccf56', '#d9e986', '#eff6b3'),
+    'teal':        Ramp('#0d342f', '#114e45', '#12695b', '#188475', '#2aa58d', '#4ac1a4', '#78ddbe', '#a2ecd5', '#e0fff0'),
+    'blue':        Ramp('#081a49', '#0c286e', '#143f92', '#2154b1', '#376cdc', '#5689f1', '#78a4fa', '#a4c6ff', '#e2eeff'),
+    'ice':         Ramp('#233e75', '#3d68a6', '#598cc9', '#73afe4', '#96d2f9', '#b2e3ff', '#d4f4ff', '#edffff', '#ffffff'),
+    'purple':      Ramp('#37194d', '#4e2c78', '#673f9c', '#8053c4', '#9b68df', '#b78bf5', '#d39dff', '#f1bef1', '#ffe8d0'),
+    'pink':        Ramp('#5c1131', '#862144', '#b12f59', '#d44973', '#ec638d', '#f68ba8', '#ffaabe', '#ffccd6', '#fff0ef'),
+    'brown':       Ramp('#2e1a0e', '#472714', '#66381c', '#844e27', '#a56836', '#c0884f', '#d6a66e', '#ebc391', '#f9ddb4'),
+    'choco':       Ramp('#24120b', '#391c10', '#4a271a', '#603522', '#794329', '#985b33', '#b57b4f', '#d19d74', '#eabe96'),
+    'gold_grain':  Ramp('#514322', '#6e5623', '#8c6c2d', '#a88436', '#c7a04b', '#deb65c', '#f1ce78', '#f9e39b', '#fff3bc'),
+    'cream':       Ramp('#544934', '#736449', '#938159', '#b4a273', '#d7c58c', '#ead8a6', '#f5e8bf', '#fbf3d6', '#fffdf0'),
+    # Skin, fat and meat.
+    'flesh':       Ramp('#6a362e', '#905345', '#b4725e', '#cd8b75', '#e7a990', '#f4bfab', '#ffd3c4', '#ffe7d9', '#fff4e9'),
+    'meat':        Ramp('#551216', '#7d2223', '#a73536', '#d84a4b', '#f46565', '#ff8082', '#ffa0a3', '#ffc4bc', '#ffe2d3'),
+    # Separate food pigments from the copper, gold and gem colours in machinery.
+    'russet':      Ramp('#431f13', '#642d18', '#81351a', '#a44922', '#c56b37', '#dc8c50', '#efab69', '#f8c798', '#ffdfae'),
+    'berry':       Ramp('#2f103f', '#401956', '#5d277c', '#7d38a1', '#9b52c2', '#b472da', '#d18def', '#f3b6fc', '#ffe3fc'),
+    'shell':       Ramp('#601c1c', '#8c3524', '#ae492a', '#d45232', '#ed7046', '#fc9866', '#ffb188', '#ffccad', '#ffead1'),
+    'duck_meat':   Ramp('#571416', '#771e18', '#9a2d26', '#c43b30', '#e05445', '#f67a68', '#ff9784', '#ffb4a1', '#ffdfce'),
+    'eggshell':    Ramp('#234744', '#39675e', '#558d81', '#6cad9d', '#8bc9b5', '#a9e1ce', '#c1f0dc', '#ddf8e9', '#f1fff9'),
+}
+
+
+def item_palette(*materials):
+    """One nine-step ramp per material, from deep shadow to highlight."""
+    groups = ('012345678', 'abcdefghi', 'ABCDEFGHI', 'jklmnopqr', 'JKLMNOPQR')
+    if len(materials) > len(groups):
+        raise ValueError('Too many material ramps for an item')
+    ramps = [ITEM_RAMPS[name] if name in ITEM_RAMPS else RAMPS[name] for name in materials]
+    return {symbol: ramp[level]
+            for ramp, symbols in zip(ramps, groups)
+            for level, symbol in enumerate(symbols)}
 
 
 def parse_rows(grid_text, name='sprite'):

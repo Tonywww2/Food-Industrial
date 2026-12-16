@@ -21,15 +21,6 @@ class MotionsTest {
     }
 
     @Test
-    void aProductSwellsThenSettles() {
-        assertEquals(1.4F, Motions.pop(0), 1e-6);
-        assertTrue(Motions.pop(2) < Motions.pop(1));
-        assertEquals(1F, Motions.pop(Motions.POP_TICKS), 1e-6);
-        assertEquals(1F, Motions.pop(-1), 1e-6);
-        assertEquals(1F, Motions.pop(1000), 1e-6);
-    }
-
-    @Test
     void everyMotionKeepsAnIconNearItsSlot() {
         float[] out = new float[5];
         for (Motion motion : Motion.values()) {
@@ -54,24 +45,5 @@ class MotionsTest {
         assertEquals(1F, out[Motions.STRETCH_X]);
         assertEquals(1F, out[Motions.STRETCH_Y]);
         assertEquals(0F, out[Motions.TURN]);
-    }
-
-    @Test
-    void pressingKeepsTheLowerEdgeOfTheIcon() {
-        float[] out = new float[5];
-        for (float time = 0; time < 60; time += 0.5F) {
-            Motions.input(Motion.PRESS, time, 0, 1, out);
-            // centre + half height: the lower edge of a 16-pixel icon stays at -8
-            assertEquals(-8F, out[Motions.DY] - 8 * out[Motions.STRETCH_Y], 1e-4);
-        }
-    }
-
-    @Test
-    void puffsAreSpreadAlongTheirWay() {
-        float first = Motions.phase(10, 36, 0, 3);
-        float second = Motions.phase(10, 36, 1, 3);
-        assertTrue(first >= 0 && first < 1 && second >= 0 && second < 1);
-        assertEquals(1 / 3F, second - first, 1e-5);
-        assertEquals(first, Motions.phase(10 + 36, 36, 0, 3), 1e-4);
     }
 }

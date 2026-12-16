@@ -1,12 +1,13 @@
 {
  "id": "brick_oven",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\brick_oven_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\brick_oven_inner.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\brick_oven_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\brick_oven_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/brick_oven_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/brick_oven_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/brick_oven_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/brick_oven_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/brick_oven_top.png"
  },
  "elements": [
   {
@@ -482,6 +483,168 @@
       8,
       4,
       13
+     ]
+    }
+   }
+  },
+  {
+   "name": "hearth",
+   "from": [
+    2,
+    2,
+    -2
+   ],
+   "to": [
+    14,
+    3,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      6.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.0,
+      7.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      0.0,
+      7.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      13.0,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      7.0,
+      0.0,
+      13.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "baking_stone",
+   "from": [
+    4,
+    4,
+    1
+   ],
+   "to": [
+    12,
+    5,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      1.0,
+      4.0,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      5.5,
+      1.0,
+      9.5,
+      2.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      5.5,
+      1.0,
+      9.5,
+      2.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "lintel",
+   "from": [
+    4,
+    11,
+    -1
+   ],
+   "to": [
+    12,
+    12,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      9.5,
+      1.0,
+      13.5,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      13.5,
+      1.0,
+      14.0,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      13.5,
+      1.0,
+      14.0,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      9.5,
+      1.0,
+      13.5,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      9.5,
+      1.0,
+      13.5,
+      1.5
      ]
     }
    }

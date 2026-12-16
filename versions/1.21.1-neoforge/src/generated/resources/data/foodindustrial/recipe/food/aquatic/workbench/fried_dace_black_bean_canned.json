@@ -1,0 +1,31 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "fried_dace_black_bean|fried_fish"
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "foodindustrial:foods/douchi"
+      }
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:foods/cooking_oil"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:containers/tin_can"
+      }
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "semi_finished": "fried_dace_black_bean|canned"
+  }
+}

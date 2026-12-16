@@ -264,6 +264,79 @@
           "texture": "#parts"
         }
       }
+    },
+    {
+      "name": "tray",
+      "from": [5, 3, -3],
+      "to": [13, 4, 0],
+      "faces": {
+        "north": {
+          "uv": [12, 0, 16, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [4, 0, 5.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [4, 0, 5.5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [0, 3.5, 4, 5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [0, 3.5, 4, 5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "retaining_nut",
+      "from": [9, 8, -2],
+      "to": [10, 9, -1],
+      "faces": {
+        "north": {
+          "uv": [4, 3.5, 4.5, 4],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [4, 3.5, 4.5, 4],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [4, 3.5, 4.5, 4],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [4, 3.5, 4.5, 4],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [4, 3.5, 4.5, 4],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "auger",
+      "from": [3, 10, 7],
+      "to": [13, 12, 9],
+      "faces": {
+        "north": {
+          "uv": [4.5, 3.5, 9.5, 4.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [4.5, 3.5, 9.5, 4.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [4.5, 3.5, 9.5, 4.5],
+          "texture": "#parts"
+        }
+      }
     }
   ]
 }

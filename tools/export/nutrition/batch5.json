@@ -1023,7 +1023,9 @@
    "free_sugar": {
     "g": 0
    },
-   "free_sugar_note": "腌料的盐与糖冲洗掉，渗入量未计（同卡片）"
+   "free_sugar_note": "腌料的盐与糖冲洗掉，渗入量未计（同卡片）",
+   "misuse_salt_g": 6.39,
+   "misuse_note": "误用（卡片）：熏鱼沿用腌三文鱼每份的 6.39 g"
   },
   {
    "id": "gravlax",

@@ -1,13 +1,14 @@
 """The faces of the parts the machine models build from cubes (tools/models/machines.py): the press's screw, nut,
-plate, bed and trough, the vat's tap, the tank's gauges and handwheel (user 2026-11-26: the parts get drawn textures
+plate, bed and trough, the vat's tap, the pressure dials and fittings (user 2026-11-26: the parts get drawn textures
 and models of their own, as the machines' faces do). Drawn in light levels like the faces (pixels.Layer), one pixel
 per unit, at whatever size the cube's face is; machines.Part(painter, ...) puts a painter on a cube face and calls
 painter(w, h, face, ...), which returns a Layer (or, for the gauge's dial, a Canvas with its own transparency).
 """
 import numpy as np
 
-from .pixels import (BRASS, CHOCO, COPPER, CYAN, DOUGH, FLOUR, IRON_DARK, ORANGE, STEEL, STEEL_DARK, WHITE, WOOD,
-                    WOOD_DARK, Canvas, Layer, staves)
+from .foundry import (GOLD as BRASS, COPPER, TEAL as CYAN, IRON as IRON_DARK, GOLD as ORANGE,
+                      TIN as STEEL, SLATE as STEEL_DARK, ENAMEL as WHITE, OAK as WOOD, HEAT)
+from .pixels import CHOCO, DOUGH, FLOUR, WOOD as STAVE, WOOD_DARK, Canvas, Layer, staves
 
 
 def metal(w, h, face, ramp, level=0.0):
@@ -89,11 +90,11 @@ def bed(w, h, face):
 def boards(w, h, face, seed=81):
     """A wooden part's face: one board along its length, lit along its upper or left edge, the seam along the
     other."""
-    L = Layer(WOOD, WOOD.flat, w, h)
-    if w >= h:
-        staves(L, 0, 0, w, h, (h,), False, seed, specks=1)
-    else:
-        staves(L, 0, 0, w, h, (w,), True, seed, specks=1)
+    L = Layer(STAVE, STAVE.flat, w, h)
+    if min(w, h) > 1:
+        staves(L, 0, 0, w, h, (min(w, h),), w < h, seed, specks=1, seam=(1, 0.5))
+    elif face in ('north', 'east', 'south', 'west'):
+        L.add(0, 0, w, h, -0.5)
     return L
 
 
@@ -143,17 +144,34 @@ def lit_ring(L, ring, ramp, level, n):
     L.mask(ring & (xx + yy > n - 1), add=-1.0)
 
 
+def pressure_dial(n):
+    """Enamel face with a steel bezel. Keep the bottom half clear below the pointer."""
+    def paint(L, inside, ring):
+        L.mask(inside, ramp=WHITE, level=0.5)
+        L.set(2, 1, n-2, 2, level=0.0)
+        lit_ring(L, ring, IRON_DARK, -0.5, n)
+        if n >= 7:
+            for x in (1, n-2):
+                L.px(x, n//2, ramp=STEEL, level=-0.5)
+            L.px(n-3, 2, ramp=COPPER, level=0.5)
+            L.px(2, 2, ramp=STEEL, level=-0.5)
+        L.px(n//2, n//2, ramp=IRON_DARK, level=-1.5)
+    return crossed(n, paint)
+
+
 def dial(n=5):
     """A gauge's face, n × n with the corners cut (an octagon, as its two crossed cubes are): a white dial in a
     steel bezel; the bezel lit at the top left, turned away at the bottom right, its shadow on the dial under its
     top edge; a bigger dial has its scale's marks. Returns a Canvas, transparent outside the octagon."""
     def paint(L, inside, ring):
-        L.mask(inside, ramp=WHITE, level=1.0)
-        L.set(1, 1, n - 1, 2, level=0.0)
+        L.mask(inside, ramp=BRASS, level=2.0)
+        L.set(1, 1, n - 1, 2, level=1.5)
         if n >= 7:
             for x, y in ((1, n // 2), (n // 2, 1), (n - 2, n // 2), (2, 2), (n - 3, 2)):
                 L.px(x, y, ramp=STEEL_DARK, level=-1.0)
-        lit_ring(L, ring, STEEL_DARK, 0.5, n)
+        lit_ring(L, ring, IRON_DARK, 0.5, n)
+        L.px(n-2, 1 if n<7 else 2, ramp=HEAT, level=0.0)
+        L.px(1, n//2, ramp=CYAN, level=0.5)
     return crossed(n, paint)
 
 
@@ -291,13 +309,21 @@ def bezel(w, h, face):
 
 
 def needle(w, h, face):
-    return metal(w, h, face, IRON_DARK, -1.0)
+    L = metal(w, h, face, IRON_DARK, -1.5)
+    if face == 'north' and h > 1:
+        L.px(0, 0, ramp=HEAT, level=-0.5)
+    return L
 
 
 def wheel(w, h, face, level=0.0):
     """A piece of the handwheel's rim, its spokes or hub: dark iron; level lifts the pieces at the wheel's upper
     left and lowers those at its lower right, so the ring reads round."""
     return metal(w, h, face, IRON_DARK, level)
+
+
+def wheel_rim(w, h, face, level=0.0):
+    """Enamelled yellow handwheel, legible against the cast housing."""
+    return metal(w, h, face, BRASS, level)
 
 
 def hub(w, h, face):

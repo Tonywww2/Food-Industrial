@@ -69,7 +69,7 @@ public final class MetabolismText {
         Lang.add(KEY + "panel", "体内", "Body");
         // metabolic rate attribute (2026-11-13 user request)
         Lang.add("attribute.foodindustrial." + MetabolismRules.RATE_ATTRIBUTE, "代谢速率", "Metabolic Rate");
-        Lang.add("attribute.foodindustrial." + MetabolismRules.RATE_ATTRIBUTE + ".desc", "体内成分消退、营养素消耗的快慢",
+        Lang.add("attribute.foodindustrial." + MetabolismRules.RATE_ATTRIBUTE + ".desc", "代谢速率越高，酒精分解和营养消耗就越快",
             "How fast substances leave the body and nutrient reserves are used");
         Lang.add(KEY + "rate", "代谢速率 ×%s", "Metabolic rate ×%s");
         Lang.add(KEY + "change", "%s：%s", "%s: %s");
@@ -77,16 +77,16 @@ public final class MetabolismText {
         Lang.add(KEY + "no_sleep", "咖啡因过多，无法入睡", "Too much caffeine to sleep");
         // hover card of the body panel (I35 UI, 2026-11-13)
         Lang.add(KEY + "no_effect", "暂无效果", "No effects");
-        Lang.add(KEY + "drops_in", "%s 后降为 %s", "%2$s in %1$s");
+        Lang.add(KEY + "drops_in", "%s 后转为%s", "%2$s in %1$s");
         Lang.add(KEY + "normal_in", "%s 后恢复正常", "Normal in %s");
-        Lang.add(KEY + "drops_in_days", "约 %s 天后降为 %s", "%2$s in about %1$s days");
+        Lang.add(KEY + "drops_in_days", "约 %s 天后转为%s", "%2$s in about %1$s days");
         Lang.add(KEY + "normal_in_days", "约 %s 天后恢复正常", "Normal in about %s days");
         Lang.add(KEY + "runs_out", "%s 天后储备耗尽", "Runs out in %s days");
-        Lang.add(KEY + "deficient_day", "缺乏第 %s 天，%s 天后转为 %s", "Day %s of deficiency; %3$s in %2$s days");
-        Lang.add(KEY + "deficient_for", "已缺乏 %s 天，进食后恢复", "Deficient for %s days; eat to recover");
+        Lang.add(KEY + "deficient_day", "缺乏第 %s 天，%s 天后将转为%s", "Day %s of deficiency; %3$s in %2$s days");
+        Lang.add(KEY + "deficient_for", "已缺乏 %s 天，补充该营养素后恢复", "Deficient for %s days; replenish this nutrient to recover");
         Lang.add(KEY + "empty", "储备耗尽", "Reserve empty");
         Lang.add(KEY + "deficient_days", "缺乏 %s 天", "%s days deficient");
-        Lang.add(KEY + "need", "每日需要 %s，储备上限 %s 天", "Daily need %s; reserve up to %s days");
+        Lang.add(KEY + "need", "每日需要 %s，储备达到 %s 天时满格", "Daily need %s; the reserve bar fills at %s days");
         Lang.add(KEY + "stat_percent", "%s%% %s", "%s%% %s");
         Lang.add(KEY + "stat_add", "%s %s", "%s %s");
         Lang.add(KEY + "stat.attack_damage", "攻击伤害", "Attack damage");
@@ -95,27 +95,27 @@ public final class MetabolismText {
         Lang.add(KEY + "stat.max_health", "最大生命值", "Max health");
         Lang.add(KEY + "stat.mining_speed", "挖掘速度", "Mining speed");
         Lang.add(KEY + "stat.jump", "跳跃高度", "Jump height");
-        Lang.add(KEY + "stat.healing", "受到的治疗", "Healing received");
+        Lang.add(KEY + "stat.healing", "受到的治疗量", "Healing received");
         Lang.add(KEY + "stat.fall_damage", "摔落伤害", "Fall damage");
         Lang.add(KEY + "stat.exhaustion", "饥饿消耗", "Exhaustion");
         Lang.add(KEY + "effect.sleepless", "无法入睡", "Can't sleep");
         Lang.add(KEY + "effect.sway", "视野摇晃", "Swaying view");
         Lang.add(KEY + "effect.vomit", "每 %s 秒呕吐一次", "Vomiting every %s s");
-        Lang.add(KEY + "effect.blackout", "画面变黑", "Blacked-out screen");
-        Lang.add(KEY + "effect.helpless", "不能行动", "Can't act");
-        Lang.add(KEY + "effect.unconscious", "画面变黑，不能行动", "Blacked-out screen, can't act");
+        Lang.add(KEY + "effect.blackout", "视野全黑", "Blacked-out screen");
+        Lang.add(KEY + "effect.helpless", "行动受限", "Actions restricted");
+        Lang.add(KEY + "effect.unconscious", "视野全黑，行动受限", "Blacked-out screen, restricted actions");
         Lang.add(KEY + "effect.poison", "每 %s 秒受到 %s 点伤害", "%2$s damage every %1$s s");
-        Lang.add(KEY + "effect.cancelled", "警觉、耐力取消", "Alert and endurance end");
-        Lang.add(KEY + "effect.cap", "与咖啡因合计不超过 %s%%", "At most %s%% with caffeine");
+        Lang.add(KEY + "effect.cancelled", "警觉和耐力效果消失", "Alert and endurance end");
+        Lang.add(KEY + "effect.cap", "与咖啡因叠加时，效果上限为 %s%%", "At most %s%% with caffeine");
         Lang.add(KEY + "effect.darken", "视野变暗", "Darkened view");
-        Lang.add(KEY + "nitrite_today", "今日摄入 %s mg，为每日允许量的 %s%%", "%s mg today, %s%% of the acceptable daily intake");
+        Lang.add(KEY + "nitrite_today", "今日摄入 %s mg，占每日允许量的 %s%%", "%s mg today, %s%% of the acceptable daily intake");
         // upper levels of the nutrients (I46)
-        Lang.add(KEY + "upper_today", "今日摄入 %s，为可耐受最高摄入量的 %s%%", "%s today, %s%% of the upper level");
-        Lang.add(KEY + "upper_today_preformed", "今日预成型维生素 A %s，为可耐受最高摄入量的 %s%%",
+        Lang.add(KEY + "upper_today", "今日摄入 %s，占每日摄入上限的 %s%%", "%s today, %s%% of the upper level");
+        Lang.add(KEY + "upper_today_preformed", "今日摄入预成型维生素 A %s，占每日摄入上限的 %s%%",
             "%s of preformed vitamin A today, %s%% of the upper level");
-        Lang.add(KEY + "upper", "可耐受最高摄入量每日 %s", "Upper level %s a day");
-        Lang.add(KEY + "upper_preformed", "可耐受最高摄入量每日 %s（只算预成型）", "Upper level %s a day (preformed only)");
-        Lang.add(KEY + "overflow", "储备达 %s 天也算过量", "A reserve of %s days is excess too");
+        Lang.add(KEY + "upper", "每日摄入上限为 %s", "Upper level %s a day");
+        Lang.add(KEY + "upper_preformed", "预成型维生素 A 的每日摄入上限为 %s", "Upper level %s a day (preformed only)");
+        Lang.add(KEY + "overflow", "储备达到 %s 天时也会过量", "A reserve of %s days is excess too");
         Lang.add(KEY + "per_day", "%s/日", "%s a day");
         Lang.add(KEY + "stat.damage_taken", "受到的伤害", "Damage taken");
         // food tooltip notes (text standard §3.3)
@@ -123,7 +123,7 @@ public final class MetabolismText {
         Lang.add(KEY + "blood_alcohol", "≈ %s%%", "≈ %s%%");
         Lang.add(KEY + "methemoglobin", "高铁血红蛋白 +%s%%", "Methemoglobin +%s%%");
         Lang.add(KEY + "nitrite_curing", "护色剂", "Colour retention agent");
-        Lang.add(KEY + "nitrite_misuse", "误用亚硝酸盐", "Nitrite mistaken for salt");
+        Lang.add(KEY + "nitrite_misuse", "将亚硝酸盐误作食盐", "Nitrite mistaken for salt");
         Lang.add("death.attack.foodindustrial.alcohol_poisoning", "%1$s 死于酒精中毒", "%1$s died of alcohol poisoning");
         Lang.add("death.attack.foodindustrial.nitrite_poisoning", "%1$s 死于亚硝酸盐中毒", "%1$s died of nitrite poisoning");
     }

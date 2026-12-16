@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:curing",
+  "inputs": [
+    {
+      "semi_finished": "jinhua_ham|salted"
+    }
+  ],
+  "mode": "marinating",
+  "outputs": [
+    {
+      "semi_finished": "jinhua_ham|cured"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 12000
+}

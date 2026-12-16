@@ -3,8 +3,8 @@
 
   python tools/fi.py models blockbench <machine id> [--keep]   writes build/models/<id>.mjs
 
-The script is run on the user's computer (desktop-commander node:local); it saves <id>.json (the exported model),
-<id>.bbmodel and <id>_preview<n>.png to the device's FoodIndustrial/build/blockbench/.
+Run the script with Node from the repository root while Blockbench is open. It saves <id>.json (the exported
+model), <id>.bbmodel and <id>_preview<n>.png under build/blockbench/.
 """
 import base64
 import hashlib
@@ -19,8 +19,8 @@ from . import machines
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = paths.ROOT
 
-DEVICE_ROOT = r'C:\Users\Tony\Documents\EX\ForgeDev\FoodIndustrial'
-DEVICE_OUT = DEVICE_ROOT + r'\build\blockbench'
+# Paths in checked-in specs are relative to the repository, including after moving the checkout.
+DEVICE_OUT = 'build/blockbench'
 CAMERAS = [{'position': [-30, 28, -30]}, {'position': [30, 28, -30]}, {'position': [30, 28, 30]}]  # front-left, front-right, back-right
 
 
@@ -29,7 +29,7 @@ def data_url(path):
 
 
 def device_path(path):
-    return DEVICE_ROOT + '\\' + str(path.relative_to(ROOT)).replace('/', '\\')
+    return path.relative_to(ROOT).as_posix()
 
 
 def script(mid, close=True, synced=False):

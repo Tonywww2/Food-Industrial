@@ -15,8 +15,8 @@ import static com.tonywww.foodindustrial.core.datagen.Crafting.keys;
 import static com.tonywww.foodindustrial.core.datagen.Crafting.shapeless;
 
 /**
- * Item models and recipes of the molds and containers (I40). Container recipes follow machines/05 §4; the plastic
- * casing and the PET bottle wait for their materials (PVDC, batch 5; PET, batch 7). Mold recipes as the user
+ * Item models and workbench recipes of the molds and containers (I40). The PET bottle uses a machine recipe
+ * in the food line (foods/21 §1.2). Mold recipes as the user
  * confirmed them (2026-11-18, machines/05 §7 #3).
  */
 public final class FoodToolData {
@@ -40,7 +40,10 @@ public final class FoodToolData {
             "P P", " P "));
         sink.json(PlatformDatagen.Kind.RECIPE, NS, "glass_jar", shapeless("misc", "glass_jar", 3,
             "minecraft:glass", "minecraft:glass", "minecraft:glass", "#" + common + ":nuggets/iron"));
-        sink.json(PlatformDatagen.Kind.RECIPE, NS, "plastic_bag", shapeless("misc", "plastic_bag", 4, "#" + NS + ":chemicals/polyethylene"));
+        for (FoodTools.PlasticPackaging packaging : FoodTools.PLASTIC_PACKAGING) {
+            sink.json(PlatformDatagen.Kind.RECIPE, NS, packaging.container(),
+                shapeless("misc", packaging.container(), 4, "#" + NS + ":" + packaging.ingredient()));
+        }
         sink.json(PlatformDatagen.Kind.RECIPE, NS, "tea_bag", shapeless("misc", "tea_bag", 8, "minecraft:paper"));
         String tin = common + ":ingots/tin";
         sink.json(PlatformDatagen.Kind.RECIPE, NS, "tin_can", PlatformRecipeConditions.whenTagNotEmpty(

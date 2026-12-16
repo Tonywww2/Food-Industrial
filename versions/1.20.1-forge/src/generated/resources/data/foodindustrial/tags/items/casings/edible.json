@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "foodindustrial:natural_casing",
     "foodindustrial:collagen_casing"
   ]
 }

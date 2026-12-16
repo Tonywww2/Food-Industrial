@@ -29,6 +29,7 @@ from lib import paths
 
 from . import parts
 from . import shape
+from . import fittings
 
 ROOT = paths.ROOT
 BLOCK = paths.TEXTURES / 'block'
@@ -48,9 +49,8 @@ SCREW, PLATEN, BED, BOARDS, WET = (Part(f) for f in (pf.screw, pf.platen, pf.bed
 DOUGH, FLOURED, ROLLER, THERMO, STEEL, COPPER = (Part(f) for f in (pf.dough, pf.floured, pf.roller, pf.thermometer,
                                                                pf.steel, pf.copper))
 IRON = Part(pf.wheel)
-LAMPS, CHOCOLATE, ENAMEL = Part(pf.lamps), Part(pf.chocolate), Part(pf.enamel)
-INDICATOR_ORANGE, INDICATOR_RED = Part(pf.indicator), Part(pf.indicator, ramp=pf.COPPER)
-MEMBRANE, MINIGAUGE = Part(pf.membrane), Part(pf.minigauge)
+CHOCOLATE, ENAMEL = Part(pf.chocolate), Part(pf.enamel)
+MEMBRANE = Part(pf.membrane)
 BRASS, OPENING = Part(pf.brass), Part(pf.opening)
 BEZEL, NEEDLE, HUB = Part(pf.bezel), Part(pf.needle), Part(pf.hub)
 
@@ -417,10 +417,10 @@ def octagon_bands(b, name, cx, cy, n, tile, rim, z0=-1, z1=0):
 crossed = octagon_bands
 
 
-def gauge(b, name, cx, cy, angle, n=5, z=-1):
+def gauge(b, name, cx, cy, angle, n=5, z=-1, face=pf.dial):
     """A round gauge n units across, its case one unit deep from z (the front of whatever it stands on, -1 on the
     block's front), centred at (cx, cy): non-overlapping octagon bands + a rotated needle cube."""
-    octagon_bands(b, name, cx, cy, n, pf.dial(n).a, BEZEL, z, z + 1)
+    octagon_bands(b, name, cx, cy, n, face(n).a, BEZEL, z, z + 1)
     if n % 2:
         frm, to = (cx - 0.5, cy - 0.5, z - 1), (cx + 0.5, cy + (1.5 if n <= 5 else 2.5), z)
     else:
@@ -441,9 +441,9 @@ def handwheel(b, name, x0, y0):
            ((1, 1), (2, 2)), ((5, 1), (6, 2)), ((1, 5), (2, 6)), ((5, 5), (6, 6)))
     for i, ((x1, y1), (x2, y2)) in enumerate(rim):
         lean = (x1 + x2) / 2 - 3.5 + (y1 + y2) / 2 - 3.5
-        iron = Part(pf.wheel, level=0.5 if lean > 1 else (-0.5 if lean < -1 else 0.0))
-        b.add(f'{name}_rim{i}', (x0 + x1, y0 + y1, -2), (x0 + x2, y0 + y2, -1), sides(iron))
-    iron = Part(pf.wheel)
+        rim_part = Part(pf.wheel_rim, level=0.5 if lean > 1 else (-0.5 if lean < -1 else 0.0))
+        b.add(f'{name}_rim{i}', (x0 + x1, y0 + y1, -2), (x0 + x2, y0 + y2, -1), sides(rim_part))
+    iron = Part(pf.wheel_rim, level=-0.5)
     b.add(f'{name}_spoke_h', (x0 + 1, y0 + 3, -2), (x0 + 6, y0 + 4, -1),
           {'north': iron, 'south': iron, 'up': iron, 'down': iron})
     b.add(f'{name}_spoke_up', (x0 + 3, y0 + 4, -2), (x0 + 4, y0 + 6, -1),
@@ -475,15 +475,16 @@ def screw_press(b):
 
 
 def steeping_vat(b):
-    """The sheet's barrel cube as it is, with a brass tap low on its front, over the lower hoop."""
-    b.add('vat', (0, 0, 0), (16, 16, 16), {'north': 'front', 'sides': 'side', 'up': 'top', 'down': 'side'})
+    """Barrel with an inset wooden lid and a brass tap above the lower hoop."""
+    b.add('vat', (0, 0, 0), (16, 15, 16), {'north': 'front', 'sides': 'side', 'up': 'top', 'down': 'side'})
+    b.add('lid', (1, 15, 1), (15, 16, 15), {'up': 'top', 'sides': BOARDS})
     b.add('tap_pipe', (7, 4, -3), (9, 6, 0), {'north': BRASS, 'east': BRASS, 'west': BRASS, 'up': BRASS, 'down': BRASS})
     b.add('tap_spout', (7, 2, -3), (9, 4, -2), {'north': BRASS, 'east': BRASS, 'west': BRASS, 'south': BRASS, 'down': OPENING})
     b.add('tap_key', (6, 6, -2), (10, 8, -1), {'north': BRASS, 'east': BRASS, 'west': BRASS, 'south': BRASS, 'up': BRASS,
                                                 'down': BRASS})
 
 
-# the masonry machines (tools/art/draw/kilns.py draws their faces and holds their openings)
+# Masonry machines use openings from kilns.py and faces from cast_workshop.py.
 
 def stone_mill(b):
     """The sheet's millstone on its stone base: the flour spout's opening low on the front with a wooden lip."""
@@ -505,7 +506,7 @@ def drying_room(b):
         b.add(f'slat{i}', (4, 15, z), (13, 16, z + 1), {'north': BOARDS, 'south': BOARDS, 'up': BOARDS, 'down': BOARDS})
 
 
-# the crafted machines (tools/art/draw/crafts.py draws their faces and holds their openings)
+# Crafted machines use openings from crafts.py and faces from cast_workshop.py.
 
 def cut(mid):
     return opening_cuts(crafts.OPENINGS[mid])
@@ -565,13 +566,13 @@ def pot_still(b):
 def seawater_pump(b):
     """The copper pump: its pressure gauge on the front, the intake's collar standing out of the west side."""
     carve(b, cut('seawater_pump'), faces={'west': 'flank'})
-    gauge(b, 'gauge', 9.5, 7.5, 45, n=7)
+    gauge(b, 'gauge', 9.5, 7.5, 45, n=7, face=pf.pressure_dial)
     for name, frm, to in (('collar_up', (-2, 10, 5), (0, 11, 11)), ('collar_down', (-2, 5, 5), (0, 6, 11)),
                           ('collar_north', (-2, 6, 5), (0, 10, 6)), ('collar_south', (-2, 6, 10), (0, 10, 11))):
         b.add(name, frm, to, sides(BEZEL, 'east'))
 
 
-# the steel machines of the second tier (tools/art/draw/steelworks.py draws their faces, holds their openings)
+# Steel machines use openings from steelworks.py and faces from cast_industry.py.
 
 def steel_cut(mid):
     return opening_cuts(steelworks.OPENINGS[mid])
@@ -588,23 +589,6 @@ def crusher(b):
     carve(b, steel_cut('crusher'))
     for i, (x0, h) in enumerate(((3, 2), (5, 3), (7, 2), (9, 3), (11, 2))):
         b.add(f'tooth{i}', (x0, 4, 1), (x0 + 2, 4 + h, 4), sides(BEZEL, 'down'))
-
-
-def stirred_reactor(b):
-    """The reactor's tall window, two instrument boxes beside it; in the top mouth, zero-overlap stirrer & blades."""
-    carve(b, steel_cut('stirred_reactor'))
-    b.add('indicator_a', (3, 11, -1), (6, 14, 0), sides(INDICATOR_ORANGE, 'south'))
-    b.add('indicator_b', (3, 7, -1), (6, 10, 0), sides(INDICATOR_RED, 'south'))
-    b.add('stirrer', (7, 14, 7), (9, 16, 9), {'sides': IRON, 'up': IRON})
-    b.add('blade_x', (4, 13, 7), (12, 14, 9), sides(IRON, 'down'))
-    b.add('blade_zn', (7, 13, 4), (9, 14, 7), sides(IRON, 'south', 'down'))
-    b.add('blade_zs', (7, 13, 9), (9, 14, 12), sides(IRON, 'north', 'down'))
-
-
-def evaporating_crystallizer(b):
-    """The glass tube's window, a strip of lamps standing out beside it; the glass ring round the vessel's mouth."""
-    carve(b, steel_cut('evaporating_crystallizer'))
-    b.add('lamps', (4, 8, -1), (5, 13, 0), sides(LAMPS, 'south'))
 
 
 def dryer(b):
@@ -635,10 +619,9 @@ def forming_line(b):
 
 
 def homogenizing_sterilizer(b):
-    """A steel block with its two gauges standing out of the front."""
-    body(b)
-    gauge(b, 'gauge_a', 10.5, 11.5, 22.5)
-    gauge(b, 'gauge_b', 4.5, 11.5, -22.5)
+    """A single central pressure gauge above a recessed temperature strip."""
+    carve(b, steel_cut('homogenizing_sterilizer'))
+    gauge(b, 'gauge', 8, 10, 22.5, n=8, face=pf.pressure_dial)
 
 
 def cooker_fryer(b):
@@ -676,7 +659,7 @@ def filling_retort_line(b):
     gauge(b, 'gauge', 4.5, 11.5, -22.5, z=1)
 
 
-# the third and fourth tiers (tools/art/draw/labworks.py draws their faces and holds their openings)
+# The third and fourth tiers use openings from labworks.py and faces from cast_industry.py.
 
 def lab_cut(mid):
     return opening_cuts(labworks.OPENINGS[mid])
@@ -691,30 +674,26 @@ def distillation_column(b):
 def high_pressure_reactor(b):
     """The big pressure gauge standing out of the front."""
     body(b)
-    gauge(b, 'gauge', 9, 10, 45, n=8)
+    gauge(b, 'gauge', 8, 9, 45, n=8, face=pf.pressure_dial)
 
 
 def gas_phase_reactor(b):
-    """The round window onto the flame, two small gauges standing out beside it, the reactor's mouth in the top."""
+    """One temperature gauge beside the inspection port."""
     carve(b, lab_cut('gas_phase_reactor'))
-    b.add('gauge_a', (3, 11, -1), (6, 14, 0), sides(MINIGAUGE, 'south'))
-    b.add('gauge_b', (3, 7, -1), (6, 10, 0), sides(MINIGAUGE, 'south'))
+    b.add('thermometer', (3, 6, -1), (4, 12, 0), sides(THERMO, 'south'))
 
 
 def membrane_separator(b):
-    """The rack of three membrane tubes in their chamber, the gauge standing out above the lamps."""
+    """A rack of three membrane tubes with one pressure dial and a status strip."""
     carve(b, lab_cut('membrane_separator'))
     for i, y in enumerate((10, 7, 4)):
         b.add(f'tube{i}', (7, y, 1), (14, y + 2, 3), {'north': MEMBRANE, 'up': MEMBRANE, 'down': MEMBRANE})
-    gauge(b, 'gauge', 3.5, 11.5, 22.5)
+    gauge(b, 'gauge', 3.5, 9.5, 22.5, face=pf.pressure_dial)
 
 
 def extraction_tank(b):
-    """The sheet's steel cube; its two gauges and the handwheel stand out of the front."""
-    b.add('tank', (0, 0, 0), (16, 16, 16), {'north': 'front', 'sides': 'side', 'up': 'top', 'down': 'side'})
-    gauge(b, 'gauge_a', 11.5, 11.5, 22.5)
-    gauge(b, 'gauge_b', 4.5, 11.5, -45)
-    handwheel(b, 'wheel', 7, 1)
+    """One recessed graduated glass. Leave the entire top flush for the condenser."""
+    carve(b, steel_cut('extraction_tank'))
 
 
 def culture_bench(b):
@@ -735,7 +714,7 @@ def culture_bench(b):
 SHAPES_BUILD = {
     'screw_press': (screw_press, True),
     'steeping_vat': (steeping_vat, False),
-    'extraction_tank': (extraction_tank, False),
+    'extraction_tank': (extraction_tank, True),
     'culture_bench': (culture_bench, True),
     'stone_mill': (stone_mill, True),
     'boiling_stove': (masonry('boiling_stove'), True),
@@ -755,14 +734,14 @@ SHAPES_BUILD = {
     'seawater_pump': (seawater_pump, True),
     'crusher': (crusher, True),
     'solid_liquid_separator': (lambda b: carve(b, steel_cut('solid_liquid_separator'), faces={'south': 'back'}), True),
-    'stirred_reactor': (stirred_reactor, True),
-    'evaporating_crystallizer': (evaporating_crystallizer, True),
+    'stirred_reactor': (lambda b: carve(b, steel_cut('stirred_reactor')), True),
+    'evaporating_crystallizer': (lambda b: carve(b, steel_cut('evaporating_crystallizer')), True),
     'dryer': (dryer, True),
     'absorption_tower': (lambda b: carve(b, steel_cut('absorption_tower')), True),
     'rotary_kiln': (rotary_kiln, True),
     'mixer': (lambda b: carve(b, steel_cut('mixer')), True),
     'forming_line': (forming_line, True),
-    'homogenizing_sterilizer': (homogenizing_sterilizer, False),
+    'homogenizing_sterilizer': (homogenizing_sterilizer, True),
     'baking_line': (lambda b: carve(b, steel_cut('baking_line')), True),
     'cooker_fryer': (cooker_fryer, True),
     'aging_cellar': (aging_cellar, False),
@@ -787,6 +766,7 @@ def build(mid):
     fn, recessed = SHAPES_BUILD[mid]
     b = Builder(mid)
     fn(b)
+    fittings.fit(b, Part)
     prune_occluded_faces(b.elements)
     return b
 

@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "foodindustrial:cream_cheese_curd",
+  "loader": "neoforge:fluid_container"
+}

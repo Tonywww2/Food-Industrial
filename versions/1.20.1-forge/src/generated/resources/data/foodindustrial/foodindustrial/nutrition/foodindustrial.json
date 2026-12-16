@@ -3758,7 +3758,8 @@
       "basis": {
         "assumptions": [
           "快吸收糖：卡片给出每份 0 g",
-          "腌料的盐与糖冲洗掉，渗入量未计（同卡片）"
+          "腌料的盐与糖冲洗掉，渗入量未计（同卡片）",
+          "误用（卡片）：熏鱼沿用腌三文鱼每份的 6.39 g"
         ],
         "card": "foods/18",
         "food": "熏鱼",
@@ -3771,6 +3772,7 @@
       "items": [
         "foodindustrial:smoked_salmon"
       ],
+      "misuse_nitrite_mg": 6390,
       "per_serving": {
         "alcohol_g": 0,
         "caffeine_mg": 0,

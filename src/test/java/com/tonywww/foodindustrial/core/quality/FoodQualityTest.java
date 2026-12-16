@@ -32,13 +32,16 @@ class FoodQualityTest {
     }
 
     @Test
-    void misuseOnAStepWithoutQualityIsAHiddenFlag() {
+    void hiddenFlagsSurviveMixingAndLaterQualitySteps() {
         // I47: nitrite in the salt position of a step with no ingredient segment marks the product with the flag alone
         int code = FoodQuality.merge(FoodQuality.NONE, FoodQuality.NITRITE_MISUSE);
         assertTrue(FoodQuality.has(code, FoodQuality.NITRITE_MISUSE));
         assertFalse(FoodQuality.shown(code), "no quality line for the flag alone");
         assertEquals(FoodQuality.ORDINARY, FoodQuality.grade(code));
-        int carried = FoodQuality.merge(items(-1, 2, -1, -1), code);
+        int mixed = FoodQuality.merge(code, FoodQuality.PUFFERFISH);
+        assertFalse(FoodQuality.shown(mixed));
+        int carried = FoodQuality.merge(items(-1, 2, -1, -1), mixed);
+        assertTrue(FoodQuality.has(carried, FoodQuality.PUFFERFISH));
         assertTrue(FoodQuality.has(carried, FoodQuality.NITRITE_MISUSE), "carried to later steps");
         assertEquals(2, FoodQuality.item(carried, QualityItem.TASTE));
         assertFalse(QualityRules.isNitrite(null));

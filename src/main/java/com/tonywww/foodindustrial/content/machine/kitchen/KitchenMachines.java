@@ -43,7 +43,7 @@ public final class KitchenMachines {
     /** M38 (machines/03 §3, I47.5: I 9, O 2, FI 3, FO 1, A 8, C 1 mold; hand crank). */
     public static final MachineDefinition NOODLE_PRESS = MachineDefinition.builder("noodle_press")
         .name("手摇压面机", "Noodle Press")
-        .description("人力和面、压延、切条与成型", "Hand-cranked dough mixing, sheeting, slitting, molding")
+        .description("转动手摇柄可和面、压延、切条或成型", "Hand-cranked dough mixing, sheeting, slitting, molding")
         .tier(Tier.T1)
         .types(ProcessTypes.FORMING)
         .layout(IoLayout.of(9, 2, 3, 1).withCatalyst(1).withAdditives(8))
@@ -58,7 +58,7 @@ public final class KitchenMachines {
     /** M41 (I 9, O 2, FI 3, FO 1, A 8; hand crank; I47.5; C 1 for brewer's yeast from I49). */
     public static final MachineDefinition MIXING_CHURN = MachineDefinition.builder("mixing_churn")
         .name("手摇搅拌桶", "Mixing Churn")
-        .description("人力调配、搅打与搅乳", "Hand-cranked blending, whipping and churning")
+        .description("转动手摇柄可配料、搅打或搅乳", "Hand-cranked blending, whipping and churning")
         .tier(Tier.T1)
         .types(ProcessTypes.MIXING)
         .layout(IoLayout.of(9, 2, 3, 1).withCatalyst(1).withAdditives(8))
@@ -74,7 +74,7 @@ public final class KitchenMachines {
     /** M42 (I 4, O 2, FI 1, F 1, C 1 mold; fuel; I47.5). */
     public static final MachineDefinition BRICK_OVEN = MachineDefinition.builder("brick_oven")
         .name("砖烤炉", "Brick Oven")
-        .description("烧燃料烘烤与焙炒", "Fuel-fired baking and pan roasting")
+        .description("用燃料加热，可烘烤或焙炒食材", "Fuel-fired baking and pan roasting")
         .tier(Tier.T1)
         .types(ProcessTypes.BAKING)
         .layout(IoLayout.of(4, 2, 1, 0).withCatalyst(1).withFuel(1))
@@ -89,7 +89,7 @@ public final class KitchenMachines {
     /** M46 (I 4, O 2, FI 1, C 1 knife or stuffing nozzle; hand crank; I47.5). */
     public static final MachineDefinition MEAT_GRINDER = MachineDefinition.builder("meat_grinder")
         .name("手摇绞肉机", "Meat Grinder")
-        .description("人力切割、斩拌与灌肠", "Hand-cranked cutting, chopping and stuffing")
+        .description("转动手摇柄可切割、斩拌或灌肠", "Hand-cranked cutting, chopping and stuffing")
         .tier(Tier.T1)
         .types(ProcessTypes.CUTTING)
         .layout(IoLayout.of(4, 2, 1, 0).withCatalyst(1))
@@ -104,7 +104,7 @@ public final class KitchenMachines {
     /** M48 (I 4, O 2, FI 2, F 1, C 1 mold; fuel heats, a stone block underneath cools; I47.5). */
     public static final MachineDefinition CANDY_TABLE = MachineDefinition.builder("candy_table")
         .name("糖果台", "Candy Table")
-        .description("烧燃料加热，放在石块上才能冷却", "Fuel heats; cools only when set on stone")
+        .description("用燃料加热糖料，台下需垫石块才能冷却", "Fuel heats; cools only when set on stone")
         .tier(Tier.T1)
         .types(ProcessTypes.CONFECTIONERY)
         .layout(IoLayout.of(4, 2, 2, 0).withCatalyst(1).withFuel(1))
@@ -125,7 +125,7 @@ public final class KitchenMachines {
      */
     public static final MachineDefinition ICE_SALT_FREEZER = MachineDefinition.builder("ice_salt_freezer")
         .name("冰盐冷冻桶", "Ice-Salt Freezer")
-        .description("人力冷却，加冰与盐才能冷冻", "Hand-cranked chilling; ice and salt to freeze")
+        .description("手摇时用冰冷却，加入氯化钠（盐）后才能冷冻", "Hand-cranked chilling; ice and salt to freeze")
         .tier(Tier.T1)
         .types(ProcessTypes.CHILLING)
         .layout(IoLayout.of(3, 2, 2, 0).withCatalyst(1).withFuel(2))
@@ -146,7 +146,7 @@ public final class KitchenMachines {
     /** M52 (I 4 — product, container, lid —, O 2, FI 2, C 1; hand crank; I47.5). */
     public static final MachineDefinition FILLING_SEALER = MachineDefinition.builder("filling_sealer")
         .name("手摇灌装封口机", "Filling Sealer")
-        .description("人力灌装与封口", "Hand-cranked filling and sealing")
+        .description("转动手摇柄可将食品装入容器并封口", "Hand-cranked filling and sealing")
         .tier(Tier.T1)
         .types(ProcessTypes.PACKAGING)
         .layout(IoLayout.of(4, 2, 2, 0).withCatalyst(1))

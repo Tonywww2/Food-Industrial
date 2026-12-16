@@ -3,6 +3,7 @@ package com.tonywww.foodindustrial.core.gui.client;
 import com.tonywww.foodindustrial.core.purity.Purity;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
 import com.tonywww.foodindustrial.core.purity.PurityText;
+import com.tonywww.foodindustrial.core.text.Tooltips;
 import com.tonywww.foodindustrial.core.quality.QualityText;
 import com.tonywww.foodindustrial.core.gui.GuiLayout;
 import com.tonywww.foodindustrial.core.gui.GuiText;
@@ -47,22 +48,34 @@ public class PortScreen extends PlatformScreen<PortMenu> {
         super(menu, inventory, title, GuiLayout.WIDTH, menu.height());
     }
 
-    private int statusY() {
-        return menu.layout() != null ? menu.layout().statusY() : 60;
+    private boolean hasAdditivePanel() {
+        return menu.kind() == PortBlockEntity.Kind.ITEM && menu.controller() != null && menu.controller().layout().additives() > 0;
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        if (hasAdditivePanel()) {
+            leftPos = Math.max(leftPos, GuiLayout.UPGRADES_WIDTH);
+        }
     }
 
     private GuiLayout.Box modeButton() {
-        return new GuiLayout.Box(8, statusY() - 4, 78, 14);
+        return GuiLayout.portButton(imageHeight, hasAuto(), 0);
     }
 
     private GuiLayout.Box autoButton() {
-        return new GuiLayout.Box(90, statusY() - 4, 78, 14);
+        return GuiLayout.portButton(imageHeight, true, 1);
+    }
+
+    /** The energy port has just one key. Align its gauge and readout over that key. */
+    private GuiLayout.Box energyGauge(GuiLayout.Box bar) {
+        return new GuiLayout.Box(modeButton().x(), bar.y(), bar.w(), bar.h());
     }
 
     /** Item ports of machines with additive slots also have the additive direction (I42). */
     private SideConfig.Mode[] directions() {
-        return menu.kind() == PortBlockEntity.Kind.ITEM && menu.controller() != null && menu.controller().layout().additives() > 0
-            ? ADDITIVE_DIRECTIONS : DIRECTIONS;
+        return hasAdditivePanel() ? ADDITIVE_DIRECTIONS : DIRECTIONS;
     }
 
     private boolean hasAuto() {
@@ -76,26 +89,33 @@ public class PortScreen extends PlatformScreen<PortMenu> {
         MachineView view = menu.view();
         canvas.push();
         canvas.translate(leftPos, topPos);
-        Widgets.window(canvas, 0, 0, imageWidth, imageHeight);
+        Widgets.window(canvas, imageHeight, getTitle(), playerInventoryName, GuiLayout.WIDTH - 8);
         GuiLayout layout = menu.layout();
-        if (layout != null && menu.controller() != null && menu.kind() == PortBlockEntity.Kind.ITEM && menu.controller().layout().additives() > 0) {
+        if (layout != null && hasAdditivePanel()) {
             // the additives panel (I42), drawn open like the one of a single-block machine
             IoLayout io = menu.controller().layout();
             int top = GuiLayout.additivesPanelTop(io);
             Widgets.panel(canvas, Widgets.Color.GREEN, -GuiLayout.UPGRADES_WIDTH, top, GuiLayout.UPGRADES_WIDTH + 4,
                 GuiLayout.additivesSlotsBottom(io) + 6);
-            canvas.text(Component.translatable(GuiText.key("panel", "additives")), -GuiLayout.UPGRADES_WIDTH + 8, top + 6, 0xFFFFFFFF, true);
+            Widgets.fitText(canvas, Component.translatable(GuiText.key("panel", "additives")), -GuiLayout.UPGRADES_WIDTH + 5,
+                top + 7, GuiLayout.UPGRADES_WIDTH - 10, Widgets.Color.GREEN.accent, true);
         }
         for (int i = 0; i < menu.slots.size(); i++) {
             Slot slot = menu.slots.get(i);
             boolean catalyst = menu.controller() != null && menu.kind() == PortBlockEntity.Kind.ITEM
                 && i < menu.controller().layout().itemSlots() && menu.controller().layout().roleOf(i) == SlotRole.CATALYST;
-            Widgets.slot(canvas, catalyst ? Widgets.SlotKind.CATALYST : Widgets.SlotKind.NORMAL, slot.x - 1, slot.y - 1);
+            Widgets.SlotKind kind = catalyst ? Widgets.SlotKind.CATALYST
+                : slot.y == imageHeight - 25 ? Widgets.SlotKind.HOTBAR : Widgets.SlotKind.NORMAL;
+            Widgets.slot(canvas, kind, slot.x - 1, slot.y - 1);
         }
         if (layout == null || menu.controller() == null) {
-            canvas.text(Component.translatable(GuiText.key("port", "unattached")), 8, 24, 0xFFB71C1C, false);
+            Component message = Component.translatable(GuiText.key("port", "unattached"));
+            int width = Math.min(GuiLayout.AREA_RIGHT - GuiLayout.AREA_LEFT, canvas.width(message));
+            Widgets.fitText(canvas, message, (GuiLayout.WIDTH - width) / 2,
+                (GuiLayout.HEADER + modeButton().y() - 8) / 2, width, Widgets.BAD, true);
         } else if (menu.kind() == PortBlockEntity.Kind.FLUID) {
             IoLayout io = menu.controller().layout();
+            drawTankGroups(canvas, layout, io, menu.controller().block().getName());
             for (int i = 0; i < io.tanks(); i++) {
                 GuiLayout.Box box = layout.tank(i);
                 FluidAmount fluid = i < view.tanks.length ? view.tanks[i] : FluidAmount.EMPTY;
@@ -106,8 +126,7 @@ public class PortScreen extends PlatformScreen<PortMenu> {
                 GuiLayout.Box vent = layout.vent(i);
                 if (vent != null) {
                     int ventMode = i < view.tankVents.length ? view.tankVents[i] : 0;
-                    Widgets.button(canvas, vent.x(), vent.y(), vent.w(), vent.h(), vent.contains(mx, my), ventMode != 0);
-                    Widgets.vent(canvas, ventMode, vent.x() + (vent.w() - 8) / 2, vent.y() + (vent.h() - 8) / 2);
+                    Widgets.ventButton(canvas, ventMode, vent, vent.contains(mx, my));
                 }
             }
         } else if (menu.kind() == PortBlockEntity.Kind.ITEM && layout.flame() != null) {
@@ -115,21 +134,65 @@ public class PortScreen extends PlatformScreen<PortMenu> {
             int lit = view.burnTotal > 0 && view.burnLeft > 0 ? Math.max(1, view.burnLeft * 14 / view.burnTotal) : 0;
             Widgets.flame(canvas, flame.x(), flame.y(), lit);
         } else if (menu.kind() == PortBlockEntity.Kind.ENERGY && layout.energy() != null) {
-            GuiLayout.Box box = layout.energy();
-            Widgets.energy(canvas, box.x(), box.y(), box.w(), box.h(), view.energy, view.energyCapacity);
+            GuiLayout.Box box = energyGauge(layout.energy());
+            Widgets.energy(canvas, box, view.energy, view.energyCapacity, false);
+            int x = box.x() + box.w() + 4;
+            int width = modeButton().w() - box.w() - 4;
+            int center = box.centerY(0);
+            Component name = menu.controller().block().getName();
+            Component charge = Component.literal(view.energy + " FE");
+            canvas.fill(x, center - 1, x + width, center, Widgets.GLASS);
+            Widgets.fitText(canvas, name, x + (width - Math.min(width, canvas.width(name))) / 2, center - 14, width, Widgets.TEXT, true);
+            Widgets.fitText(canvas, charge, x + (width - Math.min(width, canvas.width(charge))) / 2, center + 5, width, Widgets.AMBER, true);
         }
         SideConfig.Mode mode = SideConfig.Mode.of(view.portMode);
         GuiLayout.Box modeBox = modeButton();
-        Widgets.textButton(canvas, modeBox.x(), modeBox.y(), modeBox.w(), modeBox.h(),
+        SwitchIcons.labeled(canvas, modeBox, SwitchIcons.Label.direction(mode),
             Component.translatable(GuiText.key("port", "mode"), Component.translatable(GuiText.key("io", mode.name().toLowerCase(Locale.ROOT)))),
             modeBox.contains(mx, my), false);
         if (hasAuto()) {
             GuiLayout.Box autoBox = autoButton();
-            Widgets.textButton(canvas, autoBox.x(), autoBox.y(), autoBox.w(), autoBox.h(),
+            SwitchIcons.labeled(canvas, autoBox, view.portAuto ? SwitchIcons.Label.AUTO_ON : SwitchIcons.Label.AUTO_OFF,
                 Component.translatable(GuiText.key("port", "auto"), Component.translatable(GuiText.key("io", view.portAuto ? "on" : "switched_off"))),
                 autoBox.contains(mx, my), view.portAuto);
         }
         canvas.pop();
+    }
+
+    /** A fluid port uses only the tank columns of a full layout. Decorate the spare space only. */
+    private static void drawTankGroups(Canvas canvas, GuiLayout layout, IoLayout io, Component controller) {
+        int left = GuiLayout.AREA_LEFT;
+        int right = GuiLayout.AREA_RIGHT;
+        if (io.fluidIn() > 0) {
+            GuiLayout.Box last = layout.tank(io.fluidIn() - 1);
+            tankGroup(canvas, layout.tank(0), last, left, true);
+            left = last.x() + last.w() + 3;
+        }
+        if (io.fluidOut() > 0) {
+            GuiLayout.Box first = layout.tank(io.fluidIn());
+            right = tankGroup(canvas, first, layout.tank(io.tanks() - 1), left, false);
+        }
+        if (right - left >= 45) {
+            int center = (left + right) / 2;
+            int room = right - left - 4;
+            int width = Math.min(room, canvas.width(controller));
+            Widgets.fitText(canvas, controller, center - width / 2, GuiLayout.TOP + 3, room, Widgets.TEXT, true);
+            canvas.blit(Widgets.ELEMENTS, center - 22, GuiLayout.TOP + 16, 104, 32, 45, 34, 256, 256);
+        }
+    }
+
+    private static int tankGroup(Canvas canvas, GuiLayout.Box first, GuiLayout.Box last, int bound, boolean input) {
+        int start = Math.max(bound, first.x() - 23);
+        int end = Math.min(GuiLayout.AREA_RIGHT, last.x() + last.w() + 3);
+        int top = GuiLayout.TOP - 2;
+        canvas.fill(start, top, end, GuiLayout.TOP + GuiLayout.ROWS * GuiLayout.SLOT + 1, Widgets.GLASS);
+        canvas.fill(start, top, end, top + 1, input ? 0xFF60BAB5 : 0xFFE69B45);
+        if (first.x() - start >= 21) {
+            Component label = Component.translatable(GuiText.key("io", input ? "input" : "output"));
+            int width = Math.min(19, canvas.width(label));
+            Widgets.fitText(canvas, label, start + (21 - width) / 2, GuiLayout.TOP + 23, 19, Widgets.TEXT, false);
+        }
+        return start;
     }
 
     @Override
@@ -154,6 +217,7 @@ public class PortScreen extends PlatformScreen<PortMenu> {
                             if (Purity.bears(fluid.fluid())) {
                                 PurityText.purityLine(Purity.materialOf(fluid.fluid()), Purity.get(fluid), lines);
                             }
+                            Tooltips.fluidDescription(fluid, lines, Platform.isShiftDown());
                             lines.add(role.copy().withStyle(ChatFormatting.GRAY));
                         }
                         lines.add(Component.translatable(GuiText.key("tank", "amount"), String.valueOf(fluid.amount()), String.valueOf(view.tankCapacity))
@@ -178,7 +242,7 @@ public class PortScreen extends PlatformScreen<PortMenu> {
                         lines.add(name);
                     }
                 }
-            } else if (menu.kind() == PortBlockEntity.Kind.ENERGY && layout.energy() != null && layout.energy().contains(mx, my)) {
+            } else if (menu.kind() == PortBlockEntity.Kind.ENERGY && layout.energy() != null && energyGauge(layout.energy()).contains(mx, my)) {
                 lines.add(Component.translatable(GuiText.key("energy", "amount"), String.valueOf(view.energy), String.valueOf(view.energyCapacity)));
             }
         }

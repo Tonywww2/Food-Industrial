@@ -6039,7 +6039,7 @@
    "table": "gameplay/fishing/fish",
    "item": "shrimp",
    "chance": 0.2,
-   "zh": "钓鱼钓到鱼时有时一并钓到",
+   "zh": "虾有时会和鱼一起上钩",
    "en": "Sometimes fished up with a fish"
   },
   {
@@ -6122,6 +6122,9 @@
   "duck_egg": {
    "common": [
     "eggs/duck"
+   ],
+   "items": [
+    "#theducksmod:eggs"
    ]
   },
   "shrimp": {
@@ -6406,12 +6409,13 @@
   "pyrolusite": "pyrolusite",
   "attapulgite_deposit": "attapulgite",
   "bentonite_deposit": "bentonite_ore",
+  "diatomite_deposit": "diatomite",
   "perlite_deposit": "perlite_ore",
   "talc_deposit": "talc_ore"
  },
  "info": {
   "straw": {
-   "zh": "收获成熟的稻谷、糯稻时一并得到",
+   "zh": "收获成熟的稻谷或糯稻时，会额外获得稻草",
    "en": "Comes with a ripe paddy or glutinous paddy harvest"
   }
  }

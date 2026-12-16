@@ -12,12 +12,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.BAKING;
+import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.BOILING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.CHILLING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.COOKING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.CURING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.DRYING;
+import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.FERMENTING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.FRYING;
+import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.FUMIGATING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.PACKAGING;
+import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.REACTING;
+import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.STERILIZING;
 
 /**
  * What the finished-product recipes share (foods/08 §2): the amounts, containers, molds and ingredient tags of the
@@ -68,6 +73,8 @@ abstract class FoodSteps extends Batch {
     static final String FLOUR = "materials/wheat_flour";
     static final String SUGAR = "chemicals/sucrose";
     static final String EGG = "materials/egg";
+    /** 鸭蛋或鸡蛋 (foods/16 §1.1): duck eggs, this mod's and other mods', or hen eggs. */
+    static final String POULTRY_EGGS = "poultry_eggs";
     static final String STARCH = "chemicals/starch";
     static final String SODA = "chemicals/sodium_bicarbonate";
     static final String BUTTER = "foods/butter";
@@ -83,6 +90,15 @@ abstract class FoodSteps extends Batch {
     static final String BAKING_IRON = "molds/baking_iron";
     static final String MOONCAKE_MOLD = "molds/mooncake_mold";
     static final String PLASTIC_BAG = "containers/plastic_bag";
+    static final String COOKING_OIL = "foods/cooking_oil";
+    static final String SOY_SAUCE = "foods/soy_sauce";
+    static final String TIN_CAN = "containers/tin_can";
+    /** Batch 4's mold and container (foods/15 §1.2, foods/16 §1.2, §1.3; registered by I40). */
+    static final String CHEESE_MOLD = "molds/cheese_mold";
+    static final String POPSICLE_MOLD = "molds/popsicle_mold";
+    static final String PAPER_CUP = "containers/paper_cup";
+    /** One stick to a popsicle or ice cream bar, an ordinary input (machines/05 §7 #6): vanilla sticks, other mods' wooden rods. */
+    static final String STICK = "materials/stick";
     /** The cards' quality items (foods/04 §2): the classes each card names, so that no other step's input passes as an additive. */
     static final String LEAVENED = "state:leavening,sodium_acid_pyrophosphate";
     static final String FRUITY = "taste:fruity_flavoring";
@@ -111,6 +127,15 @@ abstract class FoodSteps extends Batch {
         r(PACKAGING).fin(fluid, BOTTLE).in(container, 1).out(product, 1).add(product + "_packaging");
     }
 
+    /**
+     * R29 of a liquid product both ways: {@link #BOTTLE} mB of the bulk fluid into a container in a machine; a bucket of it
+     * into four containers on the crafting table, the bucket coming back.
+     */
+    void fill(String product, String container) {
+        bottle(product, product, container);
+        bench.of(PACKAGING).in(NS + ":" + product + "_bucket", 1).in(container, 4).out(product, 4).add(product + "_packaging");
+    }
+
     /** R29: a solid product packed from its last semi-finished stage. */
     void jar(String product, String semi, String container) {
         r(PACKAGING).semi(semi, 1).in(container, 1).out(product, 1).add(product + "_packaging");
@@ -133,6 +158,18 @@ abstract class FoodSteps extends Batch {
         return r(FRYING).temp("heated").manual(STIRS).tier(0);
     }
 
+    /** R21: low-acid cans need the pressurized retort of M53 (foods/07 §7). */
+    void retort(String product) {
+        r(STERILIZING).mode("retorting").temp("heated").pressure("pressurized").tier(2)
+            .semi(product + "|canned", 1).out(product, 1).add(product);
+    }
+
+    /** R08 in the T1 drying room. Only hot smoking requires heat. */
+    ContentRecipe smoke(boolean hot) {
+        ContentRecipe recipe = r(FUMIGATING).tier(1);
+        return hot ? recipe.temp("heated") : recipe;
+    }
+
     /** R25 proofing: the crock from T0, the fermentation vat, the aging cellar. */
     ContentRecipe proof() {
         return r(CURING).mode("proofing").tier(0);
@@ -146,6 +183,51 @@ abstract class FoodSteps extends Batch {
     /** R28 quick freezing: the drying rack out in a cold biome (T0), the ice-salt freezer, the freezing unit. */
     ContentRecipe freeze() {
         return r(CHILLING).mode("quick_freezing").temp("freezing").tier(0);
+    }
+
+    /** R22 braising in a liquid: the pots with stirs from T0, the boiling stove, the cooker-fryer. */
+    ContentRecipe braise() {
+        return r(COOKING).mode("braising").temp("heated").manual(STIRS).tier(0);
+    }
+
+    /** R21 pasteurizing: the pots with stirs from T0, the boiling stove, the homogenizer-sterilizer. */
+    ContentRecipe pasteurize() {
+        return r(STERILIZING).mode("pasteurizing").temp("heated").manual(STIRS).tier(0);
+    }
+
+    /** R11 curdling over heat: the pots with stirs from T0, the boiling stove, the stirred reactor. */
+    ContentRecipe curdle() {
+        return r(REACTING).mode("curdling").temp("heated").manual(STIRS).tier(0);
+    }
+
+    /** R05 boiling down: the pots with stirs from T0, the boiling stove, the evaporating crystallizer. */
+    ContentRecipe simmer() {
+        return r(BOILING).temp("heated").manual(STIRS).tier(0);
+    }
+
+    /** R16 fermenting: the crock from T0, the fermentation vat, the aging cellar. */
+    ContentRecipe ferment() {
+        return r(FERMENTING).tier(0);
+    }
+
+    /** R25 marinating: the crock from T0, the fermentation vat, the aging cellar. */
+    ContentRecipe marinate() {
+        return r(CURING).mode("marinating").tier(0);
+    }
+
+    /** R28 chilling: the crock in a cold biome or next to ice (T0), the ice-salt freezer on ice, the freezing unit. */
+    ContentRecipe chill() {
+        return r(CHILLING).mode("chilling").temp("cooling").tier(0);
+    }
+
+    /** R28 churn freezing: the ice-salt freezer on ice and salt (T1), the freezing unit. */
+    ContentRecipe churnFreeze() {
+        return r(CHILLING).mode("churn_freezing").temp("freezing");
+    }
+
+    /** R07 spray drying of a heat-sensitive liquid: the spray drying tower (T3). */
+    ContentRecipe sprayDry() {
+        return r(DRYING).temp("heated").heat("sensitive").tier(3);
     }
 
     /** R23 baking: the brick oven and the baking line (T1). */
@@ -229,6 +311,12 @@ abstract class FoodSteps extends Batch {
         Step sout(String key, int count) {
             machine.sout(key, count);
             hand.sout(key, count);
+            return this;
+        }
+
+        Step byproduct(String item) {
+            machine.out(item, 1);
+            hand.byproduct(item);
             return this;
         }
 

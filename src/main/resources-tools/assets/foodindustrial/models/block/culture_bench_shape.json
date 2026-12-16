@@ -3,7 +3,8 @@
   "textures": {
     "particle": "#side",
     "flank": "foodindustrial:block/culture_bench_flank",
-    "inner": "foodindustrial:block/culture_bench_inner"
+    "inner": "foodindustrial:block/culture_bench_inner",
+    "parts": "foodindustrial:block/culture_bench_parts"
   },
   "elements": [
     {
@@ -60,10 +61,6 @@
           "uv": [0, 14, 1, 16],
           "texture": "#flank",
           "cullface": "west"
-        },
-        "up": {
-          "uv": [0, 0, 16, 1],
-          "texture": "#inner"
         },
         "down": {
           "uv": [0, 15, 16, 16],
@@ -231,6 +228,137 @@
           "uv": [14, 4, 16, 14],
           "texture": "#flank",
           "cullface": "west"
+        }
+      }
+    },
+    {
+      "name": "hood",
+      "from": [2, 12, -2],
+      "to": [14, 13, 0],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 6, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [6, 0, 7, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [6, 0, 7, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [7, 0, 13, 1],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [7, 0, 13, 1],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "sash",
+      "from": [2, 2, -1],
+      "to": [14, 3, 1],
+      "faces": {
+        "north": {
+          "uv": [0, 1, 6, 1.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [6, 1, 7, 1.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [6, 1, 7, 1.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [7, 1, 13, 2],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [7, 1, 13, 2],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "lift_lug_0",
+      "from": [10, 2, -2],
+      "to": [11, 3, -1],
+      "faces": {
+        "east": {
+          "uv": [13, 1, 13.5, 1.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [13, 1, 13.5, 1.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [13, 1, 13.5, 1.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [13, 1, 13.5, 1.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "lift_lug_5",
+      "from": [5, 2, -2],
+      "to": [6, 3, -1],
+      "faces": {
+        "east": {
+          "uv": [13, 1, 13.5, 1.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [13, 1, 13.5, 1.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [13, 1, 13.5, 1.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [13, 1, 13.5, 1.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "lift",
+      "from": [5, 2, -3],
+      "to": [11, 3, -2],
+      "faces": {
+        "north": {
+          "uv": [0, 2, 3, 2.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [3, 2, 3.5, 2.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [0, 2, 3, 2.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [3, 2, 3.5, 2.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [0, 2, 3, 2.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [0, 2, 3, 2.5],
+          "texture": "#parts"
         }
       }
     }

@@ -30,10 +30,10 @@ public final class Logistics {
     }
 
     public static final Tank WOODEN_TANK = tank(TankKind.WOODEN, "木桶罐", "Wooden Tank",
-        "存放液体，空手 Shift + 右键切换向下排出", "Stores liquids; Shift + right-click toggles draining",
+        "储存液体，空手按 Shift + 右键切换底部自动排液", "Stores liquids; Shift + right-click toggles draining",
         BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.WOOD).noOcclusion());
     public static final Tank METAL_TANK = tank(TankKind.METAL, "金属储罐", "Metal Tank",
-        "存放液体或气体，竖直相连共用容量", "Stores liquids or gases; stacked tanks share storage",
+        "储存液体或气体，竖直叠放时最多 8 个储罐共用容量", "Stores liquids or gases; stacked tanks share storage",
         BlockBehaviour.Properties.of().strength(3.5F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion());
 
     public static final Supplier<GasCylinderItem> GAS_CYLINDER = cylinder();
@@ -57,7 +57,7 @@ public final class Logistics {
     private static Supplier<GasCylinderItem> cylinder() {
         Supplier<GasCylinderItem> item = PlatformRegistry.item(GasCylinderItem.ID, GasCylinderItem::new, new Item.Properties().stacksTo(1));
         Lang.add(Lang.item(GasCylinderItem.ID), "气瓶", "Gas Cylinder");
-        Lang.add(Lang.description(GasCylinderItem.ID), "搬运气体，在机器界面与储罐上装入取出", "Carries gases; fills and empties at machines and tanks");
+        Lang.add(Lang.description(GasCylinderItem.ID), "在机器界面或金属储罐处装入或取出气体", "Carries gases; fills and empties at machines and tanks");
         ModCreativeTabs.add(ModCreativeTabs.Tab.MACHINES, output -> output.accept(new ItemStack(item.get())));
         return item;
     }

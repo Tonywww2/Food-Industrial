@@ -1,13 +1,13 @@
 {
  "id": "noodle_press",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\noodle_press_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\noodle_press_inner.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\noodle_press_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\noodle_press_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\noodle_press_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/noodle_press_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/noodle_press_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/noodle_press_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/noodle_press_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/noodle_press_top.png"
  },
  "elements": [
   {
@@ -608,15 +608,6 @@
     4
    ],
    "faces": {
-    "north": {
-     "texture": "parts",
-     "uv": [
-      7.5,
-      2.0,
-      12.5,
-      2.5
-     ]
-    },
     "south": {
      "texture": "parts",
      "uv": [
@@ -642,6 +633,108 @@
       3.5,
       5.0,
       4.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "guide_roll",
+   "from": [
+    3,
+    10,
+    0
+   ],
+   "to": [
+    13,
+    11,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      3.5,
+      10.0,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      11.0,
+      3.5,
+      16.0,
+      4.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      11.0,
+      3.5,
+      16.0,
+      4.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "flour_lip",
+   "from": [
+    3,
+    4,
+    -2
+   ],
+   "to": [
+    13,
+    5,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      4.5,
+      5.0,
+      5.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      4.5,
+      6.0,
+      5.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      5.0,
+      4.5,
+      6.0,
+      5.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      4.5,
+      11.0,
+      5.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      6.0,
+      4.5,
+      11.0,
+      5.5
      ]
     }
    }

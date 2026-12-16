@@ -1,6 +1,7 @@
 package com.tonywww.foodindustrial.content.food.metabolism;
 
 import com.tonywww.foodindustrial.core.quality.FoodStacks;
+import com.tonywww.foodindustrial.core.quality.FoodQuality;
 import com.tonywww.foodindustrial.content.food.ProductGrade;
 import com.tonywww.foodindustrial.content.food.metabolism.MetabolismView.Unconscious;
 import com.tonywww.foodindustrial.content.food.metabolism.client.MetabolismClient;
@@ -240,6 +241,9 @@ public final class Metabolism {
     }
 
     private static void consumed(ServerPlayer player, ItemStack stack) {
+        if (FoodStacks.isProduct(stack.getItem()) && FoodQuality.has(FoodStacks.quality(stack), FoodQuality.PUFFERFISH)) {
+            PlatformPlayers.applyPufferfishEffects(player);
+        }
         eat(player, stack, ProductGrade.of(stack));
     }
 

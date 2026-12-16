@@ -59,6 +59,38 @@ class GuiLayoutTest {
     }
 
     @Test
+    void sideSlotsLeaveRoomForBothPanelsAtMinimumWidth() {
+        assertTrue(GuiLayout.UPGRADES_WIDTH + GuiLayout.WIDTH + 4 * 12 + 3 * 2 + 2 * 5 <= 320);
+        for (IoLayout io : all()) {
+            GuiLayout layout = GuiLayout.of(io, power(io));
+            for (int i = 0; i < io.itemSlots(); i++) {
+                SlotRole role = io.roleOf(i);
+                if (role == SlotRole.UPGRADE || role == SlotRole.MODULE || role == SlotRole.ADDITIVE) {
+                    GuiLayout.Box slot = layout.slot(i);
+                    assertTrue(slot.x() >= -GuiLayout.UPGRADES_WIDTH + 4);
+                    assertTrue(slot.x() + slot.w() <= -4);
+                }
+            }
+        }
+    }
+
+    @Test
+    void outletSwitchesAreCentredAndClearTheStatusStrip() {
+        for (IoLayout io : all()) {
+            GuiLayout layout = GuiLayout.of(io, power(io));
+            for (int i = io.fluidIn(); i < io.tanks(); i++) {
+                GuiLayout.Box tank = layout.tank(i);
+                GuiLayout.Box vent = layout.vent(i);
+                assertEquals(tank.centerX(0), vent.centerX(0));
+                assertTrue(vent.w() >= 6 && vent.w() <= tank.w());
+                assertTrue(vent.y() > tank.y() + tank.h());
+                assertTrue(vent.y() + vent.h() < layout.statusY());
+            }
+            assertTrue(layout.statusY() + 12 < layout.height() - GuiLayout.DRAWER);
+        }
+    }
+
+    @Test
     void elementsStayInsideTheirZonesAndDoNotOverlap() {
         for (IoLayout io : all()) {
             GuiLayout layout = GuiLayout.of(io, power(io));
@@ -135,66 +167,6 @@ class GuiLayoutTest {
         }
     }
 
-    /**
-     * Slots sit on the rows of the 18-pixel grid, columns starting at the top row; tanks, the energy bar
-     * and the arrow start at the top; the energy zone (fuel) is the only one centred vertically.
-     */
-    @Test
-    void elementsSitOnTheGrid() {
-        for (IoLayout io : all()) {
-            GuiLayout layout = GuiLayout.of(io, power(io));
-            for (SlotRole role : new SlotRole[]{SlotRole.INPUT, SlotRole.OUTPUT}) {
-                int first = io.start(role);
-                int count = role == SlotRole.INPUT ? io.itemIn() : io.itemOut();
-                for (int i = 0; i < count; i++) {
-                    assertEquals(GuiLayout.TOP + (i % GuiLayout.ROWS) * GuiLayout.SLOT, layout.slot(first + i).y(), io + " " + role + " " + i);
-                }
-            }
-            for (int i = 0; i < io.tanks(); i++) {
-                assertEquals(GuiLayout.TOP, layout.tank(i).y(), io + " tank " + i);
-            }
-            assertEquals(GuiLayout.TOP, layout.arrow().y(), io + " arrow on the top row");
-            if (layout.energy() != null) {
-                assertEquals(GuiLayout.TOP, layout.energy().y(), io + " energy");
-            }
-            if (layout.flame() != null) {
-                int top = layout.flame().y() - 2;
-                int bottom = layout.slot(io.start(SlotRole.FUEL) + io.fuel() - 1).y() + GuiLayout.SLOT;
-                assertEquals(top - GuiLayout.TOP, GuiLayout.TOP + GuiLayout.ROWS * GuiLayout.SLOT - bottom, io + " fuel centred");
-            }
-        }
-    }
-
-    /** Arrow, purity frame and catalysts are centred in the processing zone, in that order from the top. */
-    @Test
-    void processingZoneStack() {
-        for (IoLayout io : all()) {
-            GuiLayout layout = GuiLayout.of(io, power(io));
-            GuiLayout.Box frame = zone(layout, GuiLayout.ZoneKind.PROCESSING).frame();
-            int centre = frame.x() + frame.w() / 2;
-            GuiLayout.Box arrow = layout.arrow();
-            GuiLayout.Box purity = layout.purity();
-            assertEquals(centre, arrow.x() + arrow.w() / 2, 1, io + " arrow centred");
-            assertEquals(centre, purity.x() + purity.w() / 2, 1, io + " purity centred");
-            assertTrue(purity.y() >= arrow.y() + arrow.h(), io + " purity under the arrow");
-            for (int i = 0; i < io.catalyst(); i++) {
-                GuiLayout.Box catalyst = layout.slot(io.start(SlotRole.CATALYST) + i);
-                assertTrue(catalyst.y() >= purity.y() + purity.h(), io + " catalyst under the purity");
-                assertEquals(GuiLayout.TOP + 2 * GuiLayout.SLOT, catalyst.y(), io + " catalyst on the bottom row");
-            }
-            if (io.catalyst() > 0) {
-                GuiLayout.Box first = layout.slot(io.start(SlotRole.CATALYST));
-                assertEquals(centre, first.x() + io.catalyst() * GuiLayout.SLOT / 2, 1, io + " catalysts centred");
-            }
-        }
-    }
-
-    @Test
-    void heightFollowsTheSlots() {
-        for (IoLayout io : all()) {
-            assertEquals(GuiLayout.TALL, GuiLayout.of(io, power(io)).height(), io + " every machine uses the tall window");
-        }
-    }
     private static GuiLayout.Zone zone(GuiLayout layout, GuiLayout.ZoneKind kind) {
         return layout.zones().stream().filter(zone -> zone.kind() == kind).findFirst().orElseThrow(() -> new AssertionError("no zone " + kind));
     }

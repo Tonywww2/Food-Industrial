@@ -221,9 +221,82 @@
         "west": {
           "uv": [4, 2, 5, 3],
           "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "conveyor",
+      "from": [3, 5, -2],
+      "to": [13, 6, 3],
+      "faces": {
+        "north": {
+          "uv": [5, 2, 10, 2.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [5, 2, 10, 2.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [0, 3, 5, 5.5],
+          "texture": "#parts"
         },
         "down": {
-          "uv": [0, 2, 4, 3],
+          "uv": [0, 3, 5, 5.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "edge_2",
+      "from": [13, 5, -2],
+      "to": [14, 7, 0],
+      "faces": {
+        "north": {
+          "uv": [5, 3, 5.5, 4],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [4, 2, 5, 3],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [4, 2, 5, 3],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [5, 3, 5.5, 4],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [5, 3, 5.5, 4],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "edge_13",
+      "from": [2, 5, -2],
+      "to": [3, 7, 0],
+      "faces": {
+        "north": {
+          "uv": [5, 3, 5.5, 4],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [4, 2, 5, 3],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [4, 2, 5, 3],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [5, 3, 5.5, 4],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [5, 3, 5.5, 4],
           "texture": "#parts"
         }
       }

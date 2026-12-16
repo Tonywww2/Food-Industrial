@@ -106,6 +106,10 @@
    "en": "Animal Fats",
    "zh": "动物脂肪"
   },
+  "casings/edible": {
+   "en": "Edible Casings",
+   "zh": "可食肠衣"
+  },
   "chemicals": {
    "en": "Chemicals",
    "zh": "化学品"
@@ -274,9 +278,25 @@
    "en": "Cake Bases",
    "zh": "蛋糕坯"
   },
+  "foods/cheese": {
+   "en": "Cheeses",
+   "zh": "奶酪"
+  },
+  "foods/chocolate": {
+   "en": "Chocolates",
+   "zh": "巧克力"
+  },
   "foods/cooking_oil": {
    "en": "Cooking Oils",
    "zh": "烹调油"
+  },
+  "foods/ice_cream": {
+   "en": "Ice Creams",
+   "zh": "冰淇淋"
+  },
+  "foods/jam": {
+   "en": "Jams",
+   "zh": "果酱"
   },
   "foods/soy_sauce": {
    "en": "Soy Sauces",
@@ -358,6 +378,10 @@
    "en": "Cocoa Beans",
    "zh": "可可豆"
   },
+  "materials/cocoa_powder": {
+   "en": "Cocoa Powder",
+   "zh": "可可粉"
+  },
   "materials/coconut": {
    "en": "Coconut",
    "zh": "椰子"
@@ -405,6 +429,10 @@
   "materials/glass_bottle": {
    "en": "Glass Bottle",
    "zh": "玻璃瓶"
+  },
+  "materials/glow_berries": {
+   "en": "Glow Berries",
+   "zh": "发光浆果"
   },
   "materials/gold": {
    "en": "Gold",
@@ -554,6 +582,10 @@
    "en": "Raw Chicken",
    "zh": "生鸡肉"
   },
+  "materials/raw_cod": {
+   "en": "Raw Cod",
+   "zh": "生鳕鱼"
+  },
   "materials/raw_fish": {
    "en": "Raw Fish",
    "zh": "生鱼"
@@ -569,6 +601,10 @@
   "materials/raw_rabbit": {
    "en": "Raw Rabbit",
    "zh": "生兔肉"
+  },
+  "materials/raw_salmon": {
+   "en": "Raw Salmon",
+   "zh": "生鲑鱼"
   },
   "materials/rhodium": {
    "en": "Rhodium",
@@ -610,6 +646,10 @@
    "en": "Soybean",
    "zh": "大豆"
   },
+  "materials/stick": {
+   "en": "Stick",
+   "zh": "木棍"
+  },
   "materials/straw": {
    "en": "Straw",
    "zh": "稻草"
@@ -617,6 +657,10 @@
   "materials/sugar_cane": {
    "en": "Sugar Cane",
    "zh": "甘蔗"
+  },
+  "materials/sweet_berries": {
+   "en": "Sweet Berries",
+   "zh": "甜浆果"
   },
   "materials/tea": {
    "en": "Tea Leaves",
@@ -669,6 +713,10 @@
   "mustard_seeds": {
    "en": "Mustard Seeds",
    "zh": "芥菜籽"
+  },
+  "poultry_eggs": {
+   "en": "Poultry Eggs",
+   "zh": "禽蛋"
   },
   "rubber_logs": {
    "en": "Rubber Wood",

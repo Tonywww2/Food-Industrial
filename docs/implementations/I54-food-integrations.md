@@ -2,7 +2,8 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 状态 | 未开始 |
+| 状态 | 进行中 |
+| 状态说明 | 已提前接入 JEI 子类型、工作台配方及其自动合成兼容，详见实现记录。整条成品线的联动和验收仍等各批完成 |
 | 阶段 | F 联动与验证 |
 | 依赖 | I47、I48、I49、I50、I51、I52、I53 |
 | 原文档 | [additives/10 §6、§7](../additives/10-purity-jei-ae2.md)、[machines/05](../machines/05-final-design.md)、[foods/01 §10](../foods/01-overview.md)、[final-acceptance](../final-acceptance.md) |

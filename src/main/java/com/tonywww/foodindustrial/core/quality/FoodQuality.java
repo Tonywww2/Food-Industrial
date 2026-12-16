@@ -7,9 +7,9 @@ package com.tonywww.foodindustrial.core.quality;
  * <ul>
  *   <li>bits 0–7: two bits per {@link QualityItem}: 0 not evaluated, 1 ordinary, 2 good, 3 excellent;</li>
  *   <li>bits 8–9: label: 0 none, 1 premium, 2 homemade, 3 poor (foods/01 §5);</li>
- *   <li>bits 10–13: {@link #ASPARTAME}, {@link #ASPARTAME_ACESULFAME} (declaration lines, text-standard §3.3),
+ *   <li>bits 10–14: {@link #ASPARTAME}, {@link #ASPARTAME_ACESULFAME} (declaration lines, text-standard §3.3),
  *       {@link #CURING_AGENT} (a colour-retention agent on the colour item), {@link #NITRITE_MISUSE} (nitrite taken
- *       as salt, foods/02 §4.4).</li>
+ *       as salt, foods/02 §4.4), {@link #PUFFERFISH} (foods/18 §6).</li>
  * </ul>
  * Stacks with different codes do not stack; the same recipe with the same additives always writes the same code.
  */
@@ -29,7 +29,8 @@ public final class FoodQuality {
     public static final int ASPARTAME_ACESULFAME = 1 << 11;
     public static final int CURING_AGENT = 1 << 12;
     public static final int NITRITE_MISUSE = 1 << 13;
-    private static final int FLAGS = ASPARTAME | ASPARTAME_ACESULFAME | CURING_AGENT | NITRITE_MISUSE;
+    public static final int PUFFERFISH = 1 << 14;
+    private static final int FLAGS = ASPARTAME | ASPARTAME_ACESULFAME | CURING_AGENT | NITRITE_MISUSE | PUFFERFISH;
     private static final int LABEL_SHIFT = 8;
 
     private FoodQuality() {

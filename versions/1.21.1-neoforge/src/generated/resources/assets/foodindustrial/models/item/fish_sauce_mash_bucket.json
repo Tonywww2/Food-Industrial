@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "foodindustrial:fish_sauce_mash",
+  "loader": "neoforge:fluid_container"
+}

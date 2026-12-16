@@ -2,7 +2,8 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "#side",
-    "inner": "foodindustrial:block/absorption_tower_inner"
+    "inner": "foodindustrial:block/absorption_tower_inner",
+    "parts": "foodindustrial:block/absorption_tower_parts"
   },
   "elements": [
     {
@@ -142,6 +143,114 @@
         "west": {
           "uv": [0, 3, 1, 12],
           "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "visor",
+      "from": [2, 13, -2],
+      "to": [14, 14, 0],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 6, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [6, 0, 7, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [6, 0, 7, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [7, 0, 13, 1],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [7, 0, 13, 1],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "selector_4",
+      "from": [10, 5, -1],
+      "to": [12, 6, 1],
+      "faces": {
+        "north": {
+          "uv": [13, 0, 14, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [13, 0, 14, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [13, 0, 14, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [14, 0, 15, 1],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [14, 0, 15, 1],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "selector_8",
+      "from": [6, 5, -1],
+      "to": [8, 6, 1],
+      "faces": {
+        "north": {
+          "uv": [13, 0, 14, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [13, 0, 14, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [13, 0, 14, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [14, 0, 15, 1],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [14, 0, 15, 1],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "pressure_line",
+      "from": [2, 3, -1],
+      "to": [3, 12, 0],
+      "faces": {
+        "north": {
+          "uv": [15, 0, 15.5, 4.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [15, 0, 15.5, 4.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [15, 0, 15.5, 4.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [15.5, 0, 16, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [15.5, 0, 16, 0.5],
+          "texture": "#parts"
         }
       }
     }

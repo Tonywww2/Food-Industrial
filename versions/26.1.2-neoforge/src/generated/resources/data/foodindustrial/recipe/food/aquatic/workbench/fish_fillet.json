@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "byproduct": {
+    "item": "foodindustrial:fish_skin"
+  },
+  "ingredients": [
+    {
+      "ingredient": "#foodindustrial:materials/raw_fish"
+    }
+  ],
+  "process": "cutting",
+  "result": {
+    "item": "foodindustrial:fish_fillet"
+  },
+  "tools": [
+    "#foodindustrial:knives"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:whipping_cream_raw",
+    "foodindustrial:flowing_whipping_cream_raw",
+    {
+      "id": "#forge:whipping_cream_raw",
+      "required": false
+    },
+    {
+      "id": "#c:whipping_cream_raw",
+      "required": false
+    }
+  ]
+}

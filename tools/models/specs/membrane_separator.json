@@ -1,13 +1,13 @@
 {
  "id": "membrane_separator",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\membrane_separator_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\membrane_separator_inner.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\membrane_separator_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\membrane_separator_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\membrane_separator_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/membrane_separator_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/membrane_separator_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/membrane_separator_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/membrane_separator_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/membrane_separator_top.png"
  },
  "elements": [
   {
@@ -395,12 +395,12 @@
    "name": "gauge_a",
    "from": [
     2.0,
-    13.0,
+    11.0,
     -1
    ],
    "to": [
     5.0,
-    14.0,
+    12.0,
     0
    ],
    "faces": {
@@ -446,12 +446,12 @@
    "name": "gauge_b",
    "from": [
     1.0,
-    10.0,
+    8.0,
     -1
    ],
    "to": [
     6.0,
-    13.0,
+    11.0,
     0
    ],
    "faces": {
@@ -462,15 +462,6 @@
       0.5,
       6.0,
       2.0
-     ]
-    },
-    "east": {
-     "texture": "parts",
-     "uv": [
-      8.0,
-      0.0,
-      8.5,
-      1.5
      ]
     },
     "west": {
@@ -506,12 +497,12 @@
    "name": "gauge_c",
    "from": [
     2.0,
-    9.0,
+    7.0,
     -1
    ],
    "to": [
     5.0,
-    10.0,
+    8.0,
     0
    ],
    "faces": {
@@ -557,12 +548,12 @@
    "name": "gauge_needle",
    "from": [
     3.0,
-    11.0,
+    9.0,
     -2
    ],
    "to": [
     4.0,
-    13.0,
+    11.0,
     -1
    ],
    "faces": {
@@ -578,36 +569,36 @@
     "east": {
      "texture": "parts",
      "uv": [
-      11.0,
-      0.0,
       11.5,
+      0.0,
+      12.0,
       1.0
      ]
     },
     "west": {
      "texture": "parts",
      "uv": [
-      11.0,
-      0.0,
       11.5,
+      0.0,
+      12.0,
       1.0
      ]
     },
     "up": {
      "texture": "parts",
      "uv": [
-      11.5,
-      0.0,
       12.0,
+      0.0,
+      12.5,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      11.5,
-      0.0,
       12.0,
+      0.0,
+      12.5,
       0.5
      ]
     }
@@ -619,9 +610,129 @@
    ],
    "origin": [
     3.5,
-    11.5,
+    9.5,
     -1.5
    ]
+  },
+  {
+   "name": "input",
+   "from": [
+    14,
+    4,
+    -1
+   ],
+   "to": [
+    15,
+    12,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      12.5,
+      0.0,
+      13.0,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      12.5,
+      0.0,
+      13.0,
+      4.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      12.5,
+      0.0,
+      13.0,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      13.0,
+      0.0,
+      13.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      13.0,
+      0.0,
+      13.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "output",
+   "from": [
+    6,
+    4,
+    -1
+   ],
+   "to": [
+    7,
+    12,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      12.5,
+      0.0,
+      13.0,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      12.5,
+      0.0,
+      13.0,
+      4.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      12.5,
+      0.0,
+      13.0,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      13.0,
+      0.0,
+      13.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      13.0,
+      0.0,
+      13.5,
+      0.5
+     ]
+    }
+   }
   }
  ],
  "cameras": [

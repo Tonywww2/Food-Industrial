@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Generates the placeholder GUI textures of the machine screens (I10, machines/04).
-
-Thermal-like flat colour blocks drawn by code (2026-11-05); replace the PNGs by hand later. Existing
-files are overwritten only with --force.
+"""Draw the cast-steel machine screens (machines/04). Rebuild existing PNGs with --force.
 
   textures/gui/window.png         256 x 256 window frame, cut into four corners by the screen
   textures/gui/panel_<colour>.png 256 x 256 side panel frames (blue info, green upgrades,
                                   orange input/output, red redstone)
   textures/gui/elements.png       slots, tank and energy frames, arrow, flame, lock, icons, buttons
+  textures/gui/switches.png       native toolbar, port, scope and culture plate controls
+  textures/gui/mode/<id>.png      12 x 12 process icons shared by machines with the same mode
+  textures/gui/flavor/<id>.png    12 x 12 flavour selectors, including automatic selection
   textures/gui/immersive_panel.png  64 x 64 pieces of the panels of the immersive display (I37)
 
 The element coordinates are mirrored in gui/client/Widgets.java, those of the panel texture in
@@ -20,18 +20,27 @@ import sys
 
 from PIL import Image, ImageDraw
 
+from art.draw.cast_steel import CASING, INSTRUMENT
+from art.gui import mode_icons
 from lib import assets, paths
 
 ROOT = paths.ROOT
 TEXTURES = paths.TEXTURES
 FORCE = '--force' in sys.argv
 
-BLACK = (0, 0, 0, 255)
-WHITE = (255, 255, 255, 255)
-GRAY = (198, 198, 198, 255)
-SHADOW = (85, 85, 85, 255)
-SLOT_DARK = (55, 55, 55, 255)
-SLOT_FILL = (139, 139, 139, 255)
+# Shared material targets for machine casings (docs/machines/04-gui.md).
+BLACK = CASING[0]
+WHITE = '#ffffff'
+STEEL = CASING[4]
+SHADE = CASING[2]
+RIM = CASING[7]
+DEEP = '#22232c'
+RECESS = CASING[1]
+AMBER = INSTRUMENT[4]
+LIGHT = INSTRUMENT[7]
+SYMBOL = '#e1ddc9'
+SLOT_DARK = '#191c27'
+SLOT_FILL = CASING[6]
 CLEAR = (0, 0, 0, 0)
 
 
@@ -39,56 +48,115 @@ def save(image, relative):
     assets.save_missing(image, TEXTURES / relative, FORCE)
 
 
-def shade(color, factor):
-    return tuple(max(0, min(255, int(c * factor))) for c in color[:3]) + (255,)
+def bevel(draw, x, y, w, h, fill, top, bottom):
+    draw.rectangle((x, y, x + w - 1, y + h - 1), fill)
+    draw.line((x, y + h - 1, x, y, x + w - 1, y), top)
+    draw.line((x + 1, y + h - 1, x + w - 1, y + h - 1, x + w - 1, y + 1), bottom)
 
 
-def bevel_frame(size, fill, border=BLACK, light=WHITE, dark=SHADOW, round_corners=True):
-    """Vanilla-like window: black outline with cut corners, light top-left and dark bottom-right."""
-    image = Image.new('RGBA', (size, size), CLEAR)
+def rivet(draw, x, y):
+    draw.rectangle((x + 1, y, x + 2, y + 3), DEEP)
+    draw.rectangle((x, y + 1, x + 3, y + 2), DEEP)
+    draw.line((x + 1, y, x + 2, y), RIM)
+    draw.point((x, y + 1), RIM)
+    draw.point((x + 1, y + 1), STEEL)
+    draw.point((x + 2, y + 2), STEEL)
+
+
+def frame(accent=None):
+    image = Image.new('RGBA', (256, 256), CLEAR)
     draw = ImageDraw.Draw(image)
-    last = size - 1
-    draw.rectangle([1, 1, last - 1, last - 1], fill=fill)
-    draw.line([2, 0, last - 2, 0], fill=border)
-    draw.line([2, last, last - 2, last], fill=border)
-    draw.line([0, 2, 0, last - 2], fill=border)
-    draw.line([last, 2, last, last - 2], fill=border)
-    if round_corners:
-        for x, y in [(1, 1), (last - 1, 1), (1, last - 1), (last - 1, last - 1)]:
-            draw.point((x, y), fill=border)
-    draw.line([2, 1, last - 3, 1], fill=light)
-    draw.line([1, 2, 1, last - 3], fill=light)
-    draw.line([2, 2, 3, 2], fill=light)
-    draw.line([2, 2, 2, 3], fill=light)
-    draw.line([3, last - 1, last - 2, last - 1], fill=dark)
-    draw.line([last - 1, 3, last - 1, last - 2], fill=dark)
-    draw.line([last - 3, last - 2, last - 2, last - 2], fill=dark)
-    draw.line([last - 2, last - 3, last - 2, last - 2], fill=dark)
+    for i, color in enumerate((BLACK, DEEP, STEEL)):
+        draw.polygon([(i, 4), (4, i), (251, i), (255 - i, 4), (255 - i, 251),
+                      (251, 255 - i), (4, 255 - i), (i, 251)], color)
+    draw.line((1, 251, 1, 4, 4, 1, 251, 1), RIM)
+    bevel(draw, 2, 2, 252, 252, SHADE if accent else STEEL, RIM, SHADE)
+    if accent:
+        # The header is above the 22 px content boundary even on a collapsed tab.
+        draw.rectangle((3, 3, 252, 18), '#272933')
+        draw.line((3, 19, 252, 19), accent)
+        return image
+    # The window is always 176 wide. The rightmost four pixels come from the far edge.
+    # 18 px header. One clear pixel below the toolbar before the first zone.
+    draw.rectangle((3, 3, 252, 16), '#34343e')
+    draw.line((3, 17, 252, 17), BLACK)
+    draw.rectangle((11, 6, 12, 13), AMBER)
+    for x in (4, 168):
+        rivet(draw, x, 8)
+    # The inventory drawer is anchored to the bottom of both window heights.
+    y = 256 - 98
+    draw.line((3, y, 252, y), BLACK)
+    bevel(draw, 3, y + 1, 250, 12, STEEL, '#696772', BLACK)
+    for x in range(139, 168, 5):
+        bevel(draw, x, y + 4, 3, 6, DEEP, BLACK, '#66666c')
+    draw.rectangle((5, y + 13, 170, y + 91), DEEP)
+    draw.rectangle((6, y + 69, 169, y + 70), SHADE)
+    for x in (7, 154):
+        draw.line((x, y + 69, x + 14, y + 69), AMBER)
+    for x in (5, 167):
+        rivet(draw, x, y + 91)
+    draw.line((72, y + 92, 103, y + 92), BLACK)
+    draw.line((74, y + 93, 101, y + 93), '#676772')
     return image
 
 
-def slot(draw, x, y, fill):
-    draw.rectangle([x, y, x + 17, y + 17], fill=fill)
-    draw.line([x, y, x + 16, y], fill=SLOT_DARK)
-    draw.line([x, y, x, y + 16], fill=SLOT_DARK)
-    draw.line([x + 1, y + 17, x + 17, y + 17], fill=WHITE)
-    draw.line([x + 17, y + 1, x + 17, y + 17], fill=WHITE)
+def slot(draw, x, y, fill, corner=None):
+    bevel(draw, x, y, 18, 18, fill, SLOT_DARK, '#99969a')
+    draw.line((x + 1, y + 16, x + 1, y + 1, x + 16, y + 1), '#444550')
+    draw.point((x + 17, y), SHADE)
+    draw.point((x, y + 17), SHADE)
+    if corner:
+        draw.line((x + 1, y + 3, x + 1, y + 1, x + 4, y + 1), corner)
+        draw.line((x + 13, y + 16, x + 16, y + 16, x + 16, y + 14), corner)
 
 
-def inset(draw, x, y, w, h, fill):
-    """Recessed frame like a slot: dark top-left, white bottom-right."""
-    draw.rectangle([x, y, x + w - 1, y + h - 1], fill=fill)
-    draw.line([x, y, x + w - 2, y], fill=SLOT_DARK)
-    draw.line([x, y, x, y + h - 2], fill=SLOT_DARK)
-    draw.line([x + 1, y + h - 1, x + w - 1, y + h - 1], fill=WHITE)
-    draw.line([x + w - 1, y + 1, x + w - 1, y + h - 1], fill=WHITE)
+def inset(draw, x, y, w, h):
+    bevel(draw, x, y, w, h, RECESS, SLOT_DARK, '#99969a')
+    draw.line((x + 1, y + 1, x + 1, y + h - 2), '#414652')
 
 
-def arrow(draw, x, y, color):
-    """24 x 17 progress arrow pointing right."""
-    draw.rectangle([x, y + 6, x + 15, y + 10], fill=color)
-    for i in range(9):
-        draw.line([x + 15 + i, y + i, x + 15 + i, y + 16 - i], fill=color)
+def arrow(draw, x, y, lit):
+    """Both states use the same mask, so the advancing edge stays crisp."""
+    for i in range(24):
+        if i in (5, 11):
+            continue
+        height = 3 if i < 13 else 8 - round((i - 13) * 0.8)
+        a, b = y + 8 - height, y + 8 + height
+        draw.line((x + i, a, x + i, b), BLACK if lit else '#686975')
+        if height:
+            draw.line((x + i, a + 1, x + i, b - 1), AMBER if lit else '#53545f')
+            draw.point((x + i, a + 1), LIGHT if lit else '#80808c')
+
+
+def instruments(draw):
+    # 12 x 64 strips are clipped from the bottom. Ribs mark five pixels each.
+    for x, colors in ((50, ('#a02622', '#ff9361', '#dd4831')), (64, ('#944925', '#ffcc78', '#d68b3f'))):
+        edge, light, fill = colors
+        draw.rectangle((x, 32, x + 11, 95), edge)
+        draw.rectangle((x + 1, 32, x + 8, 95), fill)
+        draw.rectangle((x + 1, 32, x + 2, 95), light)
+        for y in range(91, 31, -5):
+            draw.line((x, y, x + 11, y), RECESS)
+    for x, rows in ((80, ('...##.', '..##..', '.##...', '#####.', '..##..', '.##...', '.#....')),
+                    (88, ('.####.', '#....#', '#.##.#', '#..###', '.##...', '..#...', '..###.'))):
+        for j, row in enumerate(rows):
+            for i, mark in enumerate(row):
+                if mark == '#':
+                    draw.point((x + i, 32 + j), LIGHT)
+    for i in range(18):
+        for j in range(5):
+            draw.point((80 + i, 42 + j), AMBER if (i + j) % 6 < 3 else SHADE)
+    # Port controller pictogram and its two feed pipes.
+    for x, y, w in ((104, 54, 17), (133, 39, 16)):
+        bevel(draw, x, y, w, 4, SHADE, RIM, DEEP)
+        bevel(draw, x + (3 if x == 104 else 9), y - 2, 3, 8, STEEL, RIM, BLACK)
+    draw.rounded_rectangle((120, 32, 133, 63), 3, SHADE, BLACK)
+    draw.rectangle((123, 34, 124, 61), RIM)
+    draw.rectangle((129, 34, 130, 61), DEEP)
+    for y in (36, 43, 50, 57):
+        bevel(draw, 119, y, 16, 3, AMBER, LIGHT, INSTRUMENT[2])
+    for x in (121, 130):
+        draw.rectangle((x, 64, x + 2, 65), DEEP)
 
 
 FLAME = [
@@ -138,8 +206,8 @@ def gas(draw, x, y):
 
 def vent_icons(draw, x, y):
     """8 x 8 venting switch icons: off, overflow, all."""
-    gray = (120, 120, 120, 255)
-    draw.line([x + 1, y + 4, x + 6, y + 4], fill=gray)
+    bevel(draw, x, y + 2, 8, 4, DEEP, BLACK, RIM)
+    bevel(draw, x, y + 1, 4, 6, SLOT_FILL, '#b2aeb0', BLACK)
     for i, color in enumerate([(235, 235, 240, 255), (255, 120, 90, 255)]):
         ox = x + 8 * (i + 1)
         draw.ellipse([ox, y + 3, ox + 4, y + 7], fill=color)
@@ -155,16 +223,17 @@ def icon(draw, index, row, painter):
 
 
 def icon_info(draw, x, y):
-    draw.ellipse([x + 1, y + 1, x + 14, y + 14], fill=(60, 120, 200, 255), outline=(20, 50, 100, 255))
-    draw.rectangle([x + 7, y + 3, x + 8, y + 4], fill=WHITE)
-    draw.rectangle([x + 7, y + 6, x + 8, y + 12], fill=WHITE)
+    draw.ellipse((x + 1, y + 1, x + 14, y + 14), '#467cc3', '#173960')
+    draw.rectangle((x + 7, y + 3, x + 8, y + 4), WHITE)
+    draw.rectangle((x + 7, y + 6, x + 8, y + 12), WHITE)
+    draw.line((x + 6, y + 12, x + 9, y + 12), WHITE)
 
 
 def icon_upgrades(draw, x, y):
-    green = (70, 170, 80, 255)
-    for i in range(6):
-        draw.line([x + 7 - i, y + 2 + i, x + 8 + i, y + 2 + i], fill=green)
-    draw.rectangle([x + 5, y + 8, x + 10, y + 13], fill=green)
+    draw.polygon([(x + 1, y + 8), (x + 7, y + 2), (x + 8, y + 2), (x + 14, y + 8),
+                  (x + 11, y + 8), (x + 11, y + 14), (x + 4, y + 14), (x + 4, y + 8)], '#4dae59', '#1c472f')
+    draw.line((x + 3, y + 7, x + 7, y + 3, x + 8, y + 3), '#bbef91')
+    draw.line((x + 5, y + 8, x + 5, y + 13), '#9dde82')
 
 
 def icon_structure(draw, x, y):
@@ -203,8 +272,8 @@ def icon_display(draw, x, y):
 # 8 x 8 icons of the small buttons in the redstone and input/output panels (2026-11-05)
 
 def small_ignore(draw, x, y):
-    draw.ellipse([x, y, x + 7, y + 7], outline=SHADOW)
-    draw.rectangle([x + 2, y + 3, x + 5, y + 4], fill=SHADOW)
+    draw.ellipse([x, y, x + 7, y + 7], outline=SYMBOL)
+    draw.rectangle([x + 2, y + 3, x + 5, y + 4], fill=SYMBOL)
 
 
 def small_torch(draw, x, y, head):
@@ -268,8 +337,8 @@ def small_out_fluids(draw, x, y):
 
 
 def small_back(draw, x, y):
-    draw.polygon([(x, y + 3), (x + 3, y), (x + 3, y + 7), (x, y + 4)], fill=SLOT_DARK)
-    draw.rectangle([x + 3, y + 3, x + 7, y + 4], fill=SLOT_DARK)
+    draw.polygon([(x, y + 3), (x + 3, y), (x + 3, y + 7), (x, y + 4)], fill=WHITE)
+    draw.rectangle([x + 3, y + 3, x + 7, y + 4], fill=WHITE)
 
 
 def button(draw, x, y, w, h, fill, light, dark):
@@ -285,27 +354,39 @@ def elements():
     draw = ImageDraw.Draw(image)
     # row 0: slots (normal, catalyst, main output, upgrade), arrow, flame, lock, gas
     slot(draw, 0, 0, SLOT_FILL)
-    slot(draw, 18, 0, (150, 132, 172, 255))
-    slot(draw, 36, 0, (170, 146, 112, 255))
-    slot(draw, 54, 0, (120, 160, 124, 255))
-    arrow(draw, 80, 0, (139, 139, 139, 255))
-    arrow(draw, 104, 0, WHITE)
-    flame(draw, 128, 0, (139, 139, 139, 255))
-    flame(draw, 142, 0, (255, 150, 30, 255))
+    slot(draw, 18, 0, '#755e81', '#ead2ff')
+    slot(draw, 36, 0, '#917044', LIGHT)
+    slot(draw, 54, 0, '#76624d', '#ffcf80')
+    slot(draw, 152, 32, CASING[5])
+    arrow(draw, 80, 0, False)
+    arrow(draw, 104, 0, True)
+    flame(draw, 128, 0, '#898893')
+    flame(draw, 142, 0, AMBER)
+    draw.polygon([(145, 11), (149, 5), (152, 11), (150, 13), (147, 13)], LIGHT)
     lock(draw, 160, 0)
     gas(draw, 168, 0)
     vent_icons(draw, 176, 0)
-    # row 32: tank frame, tank gauge, energy frame, energy fill
-    inset(draw, 0, 32, 18, 64, (43, 43, 43, 255))
-    for i in range(1, 8):
-        y = 32 + i * 8
-        length = 6 if i % 2 == 0 else 3
-        draw.line([18, y, 18 + length - 1, y], fill=(255, 255, 255, 110))
-    inset(draw, 36, 32, 14, 64, (43, 43, 43, 255))
-    for i in range(64):
-        t = i / 63
-        color = (int(255 - 70 * t), int(40 + 20 * (1 - t)), int(30 * (1 - t)), 255)
-        draw.line([50, 32 + i, 61, 32 + i], fill=color)
+    # row 32: gauges, energy strips, power symbols, header stripes and controller.
+    inset(draw, 0, 32, 18, 64)
+    inset(draw, 36, 32, 14, 64)
+    instruments(draw)
+    for y in (32, 35, 38):
+        bevel(draw, 176, y, 12, 2, SHADE, DEEP, STEEL)
+    # Narrow vent switches: closed, overflow only, always open.
+    draw.line((192, 34, 195, 34), RECESS)
+    draw.line((192, 35, 195, 35), RIM)
+    draw.line((196, 35, 199, 35), WHITE)
+    draw.rectangle((197, 32, 198, 34), WHITE)
+    for x in (200, 202):
+        draw.line((x, 32, x, 36), '#ff895a')
+        draw.line((x + 1, 32, x + 1, 36), '#893629')
+    # Compact padlock and vapour glyph for 6-8 px tanks.
+    draw.rectangle((209, 32, 212, 36), outline=LIGHT)
+    draw.rectangle((208, 35, 213, 38), AMBER, BLACK)
+    draw.point((210, 36), BLACK)
+    for x in (215, 218):
+        draw.line((x, 37, x, 36, x + 1, 35, x + 1, 34, x, 33, x, 32), WHITE)
+    draw.line((214, 38, 219, 38), RIM)
     # row 100: panel icons
     # (columns 2 and 3 were the input/output and redstone panel icons; those tabs show items since 2026-11-05)
     for index, painter in {0: icon_info, 1: icon_upgrades, 4: icon_structure, 5: icon_mode, 6: icon_highlight,
@@ -316,9 +397,9 @@ def elements():
                                      small_in_fluids, small_out_items, small_out_fluids, small_back]):
         painter(draw, index * 8, 132)
     # row 160: buttons 120 x 20 (normal, hover), row 180: selected
-    button(draw, 0, 160, 120, 20, (150, 150, 150, 255), (220, 220, 220, 255), (90, 90, 90, 255))
-    button(draw, 120, 160, 120, 20, (170, 180, 210, 255), (230, 235, 250, 255), (100, 110, 140, 255))
-    button(draw, 0, 180, 120, 20, (70, 150, 80, 255), (40, 95, 50, 255), (140, 210, 150, 255))
+    button(draw, 0, 160, 120, 20, '#51515e', '#9b9aa4', '#272631')
+    button(draw, 120, 160, 120, 20, '#766044', LIGHT, '#47382e')
+    button(draw, 0, 180, 120, 20, '#397857', '#244331', '#89cc94')
     return image
 
 
@@ -330,13 +411,13 @@ def immersive_panel():
     """
     image = Image.new('RGBA', (64, 64), CLEAR)
     draw = ImageDraw.Draw(image)
-    # backing: dark translucent glass, a thin steel edge, cyan corner marks
-    draw.rectangle([0, 0, 15, 15], fill=(16, 22, 30, 196))
-    draw.rectangle([0, 0, 15, 15], outline=(86, 104, 122, 235))
+    # backing: dark translucent glass, a thin steel edge, amber corner marks
+    draw.rectangle([0, 0, 15, 15], fill=(27, 27, 37, 196))
+    draw.rectangle([0, 0, 15, 15], outline=(141, 139, 145, 235))
     for x, y in [(0, 0), (15, 0), (0, 15), (15, 15)]:
         draw.point((x, y), fill=CLEAR)
     for x, y in [(1, 1), (14, 1), (1, 14), (14, 14)]:
-        draw.point((x, y), fill=(66, 224, 240, 235))
+        draw.point((x, y), fill=(230, 145, 73, 235))
     # slot: sunken, dark, lit from the top left
     draw.rectangle([16, 0, 33, 17], fill=(8, 12, 18, 150))
     draw.line([16, 0, 33, 0], fill=(40, 52, 64, 255))
@@ -344,7 +425,7 @@ def immersive_panel():
     draw.line([17, 17, 33, 17], fill=(120, 138, 154, 255))
     draw.line([33, 1, 33, 17], fill=(120, 138, 154, 255))
     # arrows: the outline of the window's arrow, empty and lit
-    for x, colour, edge in ((0, (58, 70, 84, 230), (30, 38, 48, 255)), (24, (66, 224, 240, 255), (16, 84, 104, 255))):
+    for x, colour, edge in ((0, (58, 70, 84, 230), (30, 38, 48, 255)), (24, AMBER, (83, 46, 28, 255))):
         y = 20
         draw.rectangle([x + 1, y + 6, x + 13, y + 10], fill=colour, outline=edge)
         for i in range(8):
@@ -369,10 +450,14 @@ def immersive_panel():
 
 
 def main():
-    save(bevel_frame(256, GRAY), 'gui/window.png')
-    for name, color in {'blue': (59, 110, 170), 'green': (62, 140, 75), 'orange': (205, 120, 40), 'red': (170, 50, 50)}.items():
-        save(bevel_frame(256, shade(color, 1.0), light=shade(color, 1.35), dark=shade(color, 0.6)), f'gui/panel_{name}.png')
+    save(frame(), 'gui/window.png')
+    for name, color in {'blue': '#6eb0ef', 'green': '#80c680', 'orange': '#f3ac52', 'red': '#ec7362'}.items():
+        save(frame(color), f'gui/panel_{name}.png')
     save(elements(), 'gui/elements.png')
+    save(mode_icons.switches(), 'gui/switches.png')
+    for folder, icons in (('mode', mode_icons.MODES), ('flavor', mode_icons.FLAVORS)):
+        for name, pattern in icons.items():
+            save(mode_icons.sprite(pattern), f'gui/{folder}/{name}.png')
     save(immersive_panel(), 'gui/immersive_panel.png')
 
 

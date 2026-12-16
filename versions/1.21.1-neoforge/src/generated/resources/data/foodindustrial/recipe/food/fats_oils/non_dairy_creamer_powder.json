@@ -17,7 +17,7 @@
   ],
   "requirements": {
     "heat_sensitivity": "sensitive",
-    "min_tier": "t1",
+    "min_tier": "t3",
     "temperature": "heated"
   },
   "time": 200

@@ -40,10 +40,13 @@ public final class GuiLayout {
     public static final int SLOT = 18;
     public static final int ARROW_W = 24;
     public static final int ARROW_H = 17;
-    /** Top of the zone contents; the zone frames are {@link #ZONE_PAD} outside. */
-    public static final int TOP = 19;
+    /** The 18 px title strip ends just before the machine frames. */
+    public static final int HEADER = 18;
     /** Frame line plus padding around a zone's contents. */
     public static final int ZONE_PAD = 3;
+    public static final int TOP = HEADER + ZONE_PAD;
+    /** The inventory drawer stays anchored to the lower edge on both window heights. */
+    public static final int DRAWER = 98;
     /** Space between two zone frames. */
     public static final int ZONE_GAP = 2;
     /** Padding and gap of the closed-up zones, used when the normal ones do not fit (I47.5). */
@@ -60,16 +63,38 @@ public final class GuiLayout {
     public static final int PANEL_TOP = 4;
     public static final int TAB = 24;
     public static final int PANEL_GAP = 2;
-    /** Width of the upgrades panel (left 2). */
-    public static final int UPGRADES_WIDTH = 100;
+    /** Four slots and four pixels of padding on each side, also used by the additive ports. */
+    public static final int UPGRADES_WIDTH = 4 * SLOT + 8;
     /** Header height of an expanded panel (icon and title). */
     public static final int PANEL_HEADER = 22;
 
     /** A rectangle relative to the window. */
     public record Box(int x, int y, int w, int h) {
+        public int centerX(int width) {
+            return x + (w - width) / 2;
+        }
+
+        public int centerY(int height) {
+            return y + (h - height) / 2;
+        }
+
         public boolean contains(double px, double py) {
             return px >= x && px < x + w && py >= y && py < y + h;
         }
+    }
+
+    /** Numbered from the right. The rivet starts at x=168, two pixels after the last key. */
+    public static Box toolbarButton(int fromRight) {
+        int width = 18;
+        return new Box(WIDTH - 10 - width - fromRight * (width + 3), 3, width, 14);
+    }
+
+    /** Port controls share the width of the machine zones. A lone direction key sits in the centre. */
+    public static Box portButton(int height, boolean pair, int index) {
+        int gap = 6;
+        int width = (AREA_RIGHT - AREA_LEFT - gap) / 2;
+        int x = pair ? AREA_LEFT + index * (width + gap) : (WIDTH - width) / 2;
+        return new Box(x, height - DRAWER - 15, width, 14);
     }
 
     /** The zones of the machine area, left to right. */
@@ -169,7 +194,7 @@ public final class GuiLayout {
         return zones;
     }
 
-    /** Baseline of the status line. */
+    /** Top of the recessed status strip. */
     public int statusY() {
         return statusY;
     }
@@ -298,7 +323,8 @@ public final class GuiLayout {
                     for (int i = 0; i < io.fluidOut(); i++) {
                         int tank = io.fluidIn() + i;
                         tanks[tank] = new Box(x + i * tankWidth, TOP, tankWidth, area - VENT_H - 1);
-                        vents[tank] = new Box(x + i * tankWidth, TOP + area - VENT_H, tankWidth, VENT_H);
+                        int inset = tankWidth >= 12 ? 1 : 0;
+                        vents[tank] = new Box(tanks[tank].x() + inset, TOP + area - VENT_H, tankWidth - 2 * inset, VENT_H);
                     }
                 }
             }
@@ -313,7 +339,7 @@ public final class GuiLayout {
             }
         }
         int panelTop = upgradesPanelTop() + PANEL_HEADER;
-        int panelLeft = -UPGRADES_WIDTH + 8;
+        int panelLeft = -UPGRADES_WIDTH + 4;
         int upgradeRows = (io.upgrades() + 3) / 4;
         for (int i = 0; i < io.upgrades(); i++) {
             slots[io.start(SlotRole.UPGRADE) + i] = new Box(panelLeft + (i % 4) * SLOT, panelTop + (i / 4) * SLOT, SLOT, SLOT);
@@ -328,7 +354,7 @@ public final class GuiLayout {
             slots[io.start(SlotRole.ADDITIVE) + i] = controller ? HIDDEN
                 : new Box(panelLeft + (i % 4) * SLOT, additiveTop + (i / 4) * SLOT, SLOT, SLOT);
         }
-        return new GuiLayout(TALL, slots, tanks, vents, energy, flame, arrow, purity, List.copyOf(zones), TOP + area + ZONE_PAD + 2, pad, gap);
+        return new GuiLayout(TALL, slots, tanks, vents, energy, flame, arrow, purity, List.copyOf(zones), TOP + area + ZONE_PAD + 1, pad, gap);
     }
 
     /** Width of the zones with their frames and gaps for the given content widths (0 = no zone). */

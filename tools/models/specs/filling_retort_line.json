@@ -1,13 +1,13 @@
 {
  "id": "filling_retort_line",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\filling_retort_line_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\filling_retort_line_inner.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\filling_retort_line_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\filling_retort_line_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\filling_retort_line_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/filling_retort_line_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/filling_retort_line_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/filling_retort_line_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/filling_retort_line_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/filling_retort_line_top.png"
  },
  "elements": [
   {
@@ -115,15 +115,6 @@
      "uv": [
       2,
       14,
-      16,
-      16
-     ]
-    },
-    "up": {
-     "texture": "inner",
-     "uv": [
-      2,
-      0,
       16,
       16
      ]
@@ -614,37 +605,37 @@
     "east": {
      "texture": "parts",
      "uv": [
-      15.0,
-      0.0,
       15.5,
+      0.0,
+      16.0,
       1.0
      ]
     },
     "west": {
      "texture": "parts",
      "uv": [
-      15.0,
-      0.0,
       15.5,
+      0.0,
+      16.0,
       1.0
      ]
     },
     "up": {
      "texture": "parts",
      "uv": [
-      15.5,
       0.0,
-      16.0,
-      0.5
+      4.0,
+      0.5,
+      4.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      15.5,
       0.0,
-      16.0,
-      0.5
+      4.0,
+      0.5,
+      4.5
      ]
     }
    },
@@ -658,6 +649,159 @@
     11.5,
     0.5
    ]
+  },
+  {
+   "name": "belt",
+   "from": [
+    2,
+    2,
+    -1
+   ],
+   "to": [
+    14,
+    3,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.5,
+      4.0,
+      6.5,
+      4.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      6.5,
+      4.0,
+      8.0,
+      4.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      6.5,
+      4.0,
+      8.0,
+      4.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      8.0,
+      4.0,
+      14.0,
+      5.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      8.0,
+      4.0,
+      14.0,
+      5.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "neck",
+   "from": [
+    10,
+    4,
+    0
+   ],
+   "to": [
+    12,
+    5,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      14.0,
+      4.0,
+      15.0,
+      4.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      14.0,
+      4.0,
+      15.0,
+      4.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      14.0,
+      4.0,
+      15.0,
+      4.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "jar",
+   "from": [
+    9,
+    3,
+    0
+   ],
+   "to": [
+    13,
+    4,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      5.5,
+      2.0,
+      6.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      14.0,
+      4.0,
+      15.0,
+      4.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      14.0,
+      4.0,
+      15.0,
+      4.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      2.0,
+      5.5,
+      4.0,
+      6.5
+     ]
+    }
+   }
   }
  ],
  "cameras": [

@@ -47,9 +47,9 @@ public final class ModMachines {
 
     /** Device wrench and redprint (machines/04 §4, 2026-11-05; English names pending review). */
     public static final Supplier<DeviceWrenchItem> DEVICE_WRENCH = tool(DeviceWrenchItem.ID, DeviceWrenchItem::new,
-        "设备扳手", "Device Wrench", "右键旋转机器，Shift + 右键拆下并保留设置", "Rotates machines; Shift + right-click dismantles");
+        "设备扳手", "Device Wrench", "右键旋转机器，按住 Shift 再右键可拆下机器并保留设置", "Rotates machines; Shift + right-click dismantles");
     public static final Supplier<RedprintItem> REDPRINT = tool(RedprintItem.ID, RedprintItem::new,
-        "红图", "Redprint", "Shift + 右键复制机器设置，右键粘贴到同类机器", "Shift + right-click copies settings; right-click pastes");
+        "红图", "Redprint", "用 Shift + 右键复制设置，再右键单击同类机器粘贴", "Shift + right-click copies settings; right-click pastes");
 
     private ModMachines() {
     }
@@ -90,12 +90,12 @@ public final class ModMachines {
      * construction, before the machine groups.
      */
     public static void bootstrap() {
-        Lang.add(Lang.gui("machine", "configured"), "带有设置", "Has saved settings");
+        Lang.add(Lang.gui("machine", "configured"), "已保存机器设置", "Has saved settings");
         Lang.add(Lang.gui("redprint", "recorded"), "已记录：%s", "Recorded: %s");
         Lang.add(Lang.gui("redprint", "copied"), "已复制设置", "Settings copied");
         Lang.add(Lang.gui("redprint", "pasted"), "已粘贴设置", "Settings pasted");
-        Lang.add(Lang.gui("redprint", "mismatch"), "机器类型不同", "Different machine");
-        Lang.add(Lang.gui("redprint", "empty"), "红图为空", "Redprint is empty");
+        Lang.add(Lang.gui("redprint", "mismatch"), "机器类型不符，无法粘贴", "Different machine");
+        Lang.add(Lang.gui("redprint", "empty"), "红图尚未记录设置", "Redprint is empty");
         Lang.add(Lang.gui("redprint", "cleared"), "红图已清空", "Redprint cleared");
     }
 

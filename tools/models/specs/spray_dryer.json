@@ -1,12 +1,13 @@
 {
  "id": "spray_dryer",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\spray_dryer_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\spray_dryer_inner.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\spray_dryer_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\spray_dryer_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/spray_dryer_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/spray_dryer_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/spray_dryer_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/spray_dryer_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/spray_dryer_top.png"
  },
  "elements": [
   {
@@ -641,6 +642,273 @@
       8,
       9,
       16
+     ]
+    }
+   }
+  },
+  {
+   "name": "funnel_4",
+   "from": [
+    10,
+    6,
+    -1
+   ],
+   "to": [
+    12,
+    9,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      1.0,
+      0.0,
+      1.5,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      1.0,
+      0.0,
+      1.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "funnel_10",
+   "from": [
+    4,
+    6,
+    -1
+   ],
+   "to": [
+    6,
+    9,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      1.0,
+      0.0,
+      1.5,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      1.0,
+      0.0,
+      1.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "throat",
+   "from": [
+    5,
+    5,
+    -2
+   ],
+   "to": [
+    11,
+    6,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      5.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      5.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      5.5,
+      0.0,
+      8.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      5.5,
+      0.0,
+      8.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "powder_nozzle",
+   "from": [
+    7,
+    3,
+    -2
+   ],
+   "to": [
+    9,
+    5,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      8.5,
+      0.0,
+      9.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      8.5,
+      0.0,
+      9.5,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "parts",
+     "uv": [
+      8.5,
+      0.0,
+      9.5,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      8.5,
+      0.0,
+      9.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      8.5,
+      0.0,
+      9.5,
+      1.0
      ]
     }
    }

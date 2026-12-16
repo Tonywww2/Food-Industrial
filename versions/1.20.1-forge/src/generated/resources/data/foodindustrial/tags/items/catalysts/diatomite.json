@@ -1,6 +1,14 @@
 {
   "replace": false,
   "values": [
-    "foodindustrial:diatomite"
+    "foodindustrial:diatomite",
+    {
+      "id": "#forge:dusts/diatomite",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/diatomite",
+      "required": false
+    }
   ]
 }

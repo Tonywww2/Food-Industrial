@@ -61,11 +61,11 @@ public final class WorkshopMachines {
 
     static {
         describedBlockItem(HandCrankBlock.ID, HAND_CRANK, "手摇柄", "Hand Crank",
-            "装在人力机器顶上，空手右键摇动", "Goes on a hand-cranked machine; right-click to turn");
+            "装在人力机器顶部，空手右键转动手摇柄", "Goes on a hand-cranked machine; right-click to turn");
         // Create's transmission interface (I25, 2026-11-11): registered only with Create; texts and assets always.
         PlatformKinetics.registerInterface();
         Lang.add(Lang.block(PlatformKinetics.INTERFACE_ID), "传动接口", "Transmission Interface");
-        Lang.add(Lang.description(PlatformKinetics.INTERFACE_ID), "装在人力机器顶上，接机械动力传动轴",
+        Lang.add(Lang.description(PlatformKinetics.INTERFACE_ID), "装在人力机器顶部，连接机械动力的传动轴",
             "Goes on a hand-cranked machine; takes a Create shaft");
         PlatformKinetics.onSpeedChanged((level, pos) -> {
             if (level.getBlockEntity(pos.below()) instanceof MachineBlockEntity machine) {
@@ -73,9 +73,9 @@ public final class WorkshopMachines {
             }
         });
         describedBlockItem("condenser", CONDENSER, "冷凝器", "Condenser",
-            "装在蒸馏甑顶上，冷凝馏出的蒸气", "Goes on top of a pot still to condense the vapour");
+            "装在蒸馏甑或萃取罐顶部，使蒸气凝结成液体", "Goes on top of a pot still to condense the vapour");
         Lang.add(Lang.item("essential_oil_separator"), "精油分层器", "Essential Oil Separator");
-        Lang.add(Lang.description("essential_oil_separator"), "蒸馏甑模块：水蒸气蒸馏时分出精油",
+        Lang.add(Lang.description("essential_oil_separator"), "装入蒸馏甑后，可在水蒸气蒸馏时分离精油",
             "Pot still module: separates oil in steam distillation");
         ModCreativeTabs.add(ModCreativeTabs.Tab.MACHINES, output -> output.accept(new ItemStack(ESSENTIAL_OIL_SEPARATOR.get())));
     }
@@ -85,7 +85,7 @@ public final class WorkshopMachines {
     /** M01 (machines/03 §3: I 2 from I47.5, O 2, FI 1, FO 1; hand crank; phase 0). */
     public static final MachineDefinition STONE_MILL = MachineDefinition.builder("stone_mill")
         .name("石磨", "Stone Mill")
-        .description("人力研磨，可干磨或加水湿磨", "Hand-cranked grinding, dry or wet with water")
+        .description("转动手摇柄即可干磨或加水湿磨", "Hand-cranked grinding, dry or wet with water")
         .tier(Tier.T1)
         .types(ProcessTypes.GRINDING)
         .layout(IoLayout.of(2, 2, 1, 1))
@@ -99,7 +99,7 @@ public final class WorkshopMachines {
     /** M02 (I 1, O 1, FI 1 from I47.5 for fluid mashes, FO 1; hand crank; phase 0). */
     public static final MachineDefinition SCREW_PRESS = MachineDefinition.builder("screw_press")
         .name("螺旋压榨机", "Screw Press")
-        .description("人力压榨：取汁、取油、凝胶脱水", "Hand-cranked pressing: juice, oil, gel dewatering")
+        .description("转动手摇柄可榨汁、榨油或为凝胶脱水", "Hand-cranked pressing: juice, oil, gel dewatering")
         .tier(Tier.T1)
         .types(ProcessTypes.PRESSING)
         .layout(IoLayout.of(1, 1, 1, 1))
@@ -115,7 +115,7 @@ public final class WorkshopMachines {
      */
     public static final MachineDefinition BOILING_STOVE = MachineDefinition.builder("boiling_stove")
         .name("熬煮灶", "Boiling Stove")
-        .description("烧燃料熬煮、蒸发、热浸提与重结晶", "Fuel-fired boiling, hot extraction and recrystallizing")
+        .description("用燃料加热，可熬煮、蒸发、热浸提或重结晶", "Fuel-fired boiling, hot extraction and recrystallizing")
         .tier(Tier.T1)
         .types(ProcessTypes.BOILING, ProcessTypes.REACTING, ProcessTypes.EXTRACTING, ProcessTypes.CRYSTALLIZING,
             ProcessTypes.STERILIZING, ProcessTypes.COOKING, ProcessTypes.BAKING, ProcessTypes.FRYING)
@@ -136,7 +136,7 @@ public final class WorkshopMachines {
     /** M04 (I 2, O 2, FI 2 — water or solvent, the gas let in —, FO 1; no power; phase 0); settling and filtration (2026-11-10). */
     public static final MachineDefinition STEEPING_VAT = MachineDefinition.builder("steeping_vat")
         .name("浸提桶", "Steeping Vat")
-        .description("浸泡、淋洗、过滤、澄清、浸提，可通入气体", "Soaking, leaching, filtering, extracting; takes gases")
+        .description("可浸泡、淋洗、过滤、澄清或浸提原料，也可通入气体", "Soaking, leaching, filtering, extracting; takes gases")
         .tier(Tier.T1)
         .types(ProcessTypes.SEPARATING, ProcessTypes.EXTRACTING, ProcessTypes.ABSORBING)
         .layout(IoLayout.of(2, 2, 2, 1))
@@ -149,7 +149,7 @@ public final class WorkshopMachines {
     /** M05 (I 6, O 1, FI 2, FO 2 — broth, CO2 or biogas —, C 2 — a culture and a second catalyst —; no power; phase 3; I 6, FI 2, C 2 from I47.5). */
     public static final MachineDefinition FERMENTATION_VAT = MachineDefinition.builder("fermentation_vat")
         .name("发酵缸", "Fermentation Vat")
-        .description("液态发酵，可开口、密闭或厌氧", "Liquid fermentation: open, sealed or anaerobic")
+        .description("可开口或密闭发酵，也可用于厌氧消化", "Liquid fermentation: open, sealed or anaerobic")
         .tier(Tier.T1)
         .types(ProcessTypes.FERMENTING, ProcessTypes.CURING)
         .layout(IoLayout.of(6, 1, 2, 2).withCatalyst(2))
@@ -168,7 +168,7 @@ public final class WorkshopMachines {
     /** M06 (I 2, O 2, FI 1 water, C 1 culture, F 1 brazier; optional fuel; phase 3; multiblock). */
     public static final MachineDefinition KOJI_ROOM = MachineDefinition.builder("koji_room")
         .name("曲房", "Koji Room")
-        .description("固态发酵与制曲，燃料和水调温湿度", "Solid fermentation; fuel and water set the climate")
+        .description("固态发酵或制曲时，可用燃料和水调节温湿度", "Solid fermentation; fuel and water set the climate")
         .tier(Tier.T1)
         .types(ProcessTypes.SOLID_FERMENTING)
         .layout(IoLayout.of(2, 2, 1, 0).withCatalyst(1).withFuel(1))
@@ -184,7 +184,7 @@ public final class WorkshopMachines {
     /** M07 (I 2, O 3 — product, ash, charcoal —, FO 2 — condensate, gas —, F 1; fuel; phase 1; multiblock). */
     public static final MachineDefinition EARTH_KILN = MachineDefinition.builder("earth_kiln")
         .name("土窑", "Earthen Kiln")
-        .description("煅烧、烧灰与干馏", "Calcining, ashing and dry distillation")
+        .description("用燃料加热原料，可煅烧、烧灰或干馏", "Calcining, ashing and dry distillation")
         .tier(Tier.T1)
         .types(ProcessTypes.KILN)
         .layout(IoLayout.of(2, 3, 0, 2).withFuel(1))
@@ -201,7 +201,7 @@ public final class WorkshopMachines {
     /** M08 (I 1, O 1 residue, FI 1, FO 2 — distillate, residual liquid —, F 1, X 1; fuel; phase 1). */
     public static final MachineDefinition POT_STILL = MachineDefinition.builder("pot_still")
         .name("蒸馏甑", "Pot Still")
-        .description("蒸馏、水蒸气蒸馏、升华，顶上装冷凝器", "Distilling and subliming; needs a condenser on top")
+        .description("顶部装上冷凝器后，可用于蒸馏、水蒸气蒸馏或升华", "Distilling and subliming; needs a condenser on top")
         .tier(Tier.T1)
         .types(ProcessTypes.DISTILLING)
         .layout(IoLayout.of(1, 1, 1, 2).withFuel(1).withModules(1))
@@ -218,7 +218,7 @@ public final class WorkshopMachines {
     /** M09 (I 1 seed or modifier, O 1, FI 1, FO 1 mother liquor; no power; phase 2). */
     public static final MachineDefinition CRYSTALLIZING_TANK = MachineDefinition.builder("crystallizing_tank")
         .name("结晶槽", "Crystallizing Tank")
-        .description("冷却结晶或露天晾晒结晶，留下母液", "Cooling or sun crystallizing; leaves mother liquor")
+        .description("通过冷却或露天晾晒使溶液结晶，并保留母液", "Cooling or sun crystallizing; leaves mother liquor")
         .tier(Tier.T1)
         .types(ProcessTypes.CRYSTALLIZING)
         .layout(IoLayout.of(1, 1, 1, 1))
@@ -231,7 +231,7 @@ public final class WorkshopMachines {
     /** M10 (I 4, O 4, FO 1 flue gas, F 1; fuel; phase 1; multiblock). */
     public static final MachineDefinition DRYING_ROOM = MachineDefinition.builder("drying_room")
         .name("烘房", "Drying Room")
-        .description("烘干、烟熏与燃硫熏蒸", "Drying, smoking and sulfur burning")
+        .description("可烘干或烟熏原料，也可燃硫制取烟气", "Drying, smoking and sulfur burning")
         .tier(Tier.T1)
         .types(ProcessTypes.DRYING, ProcessTypes.FUMIGATING, ProcessTypes.GAS_REACTING)
         .layout(IoLayout.of(4, 4, 0, 1).withFuel(1))
@@ -252,7 +252,7 @@ public final class WorkshopMachines {
     /** M54 (I43, additives/07 §M54: FO 1 of 4,000 mB, 10 FE/t; W03 every 40 ticks on the coast). */
     public static final MachineDefinition SEAWATER_PUMP = MachineDefinition.builder("seawater_pump")
         .name("电动海水泵", "Seawater Pump")
-        .description("放在海边水旁，通电抽海水", "Set by the sea; pumps seawater on power")
+        .description("在海洋或沙滩群系，紧挨水放置并通电后即可抽取海水", "Set by the sea; pumps seawater on power")
         .tier(Tier.T1)
         .types(ProcessTypes.PUMPING)
         .layout(IoLayout.of(0, 0, 0, 1))

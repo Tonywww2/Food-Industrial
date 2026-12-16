@@ -6,6 +6,7 @@ import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.BAKING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.BOILING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.COOKING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.CUTTING;
+import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.DRYING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.EXTRACTING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.FORMING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.GRINDING;
@@ -18,8 +19,9 @@ import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.STERILIZING;
 
 /**
  * The food intermediates the products share (foods/08 §4 共用食品中间体): those of the fats, sweeteners and condiments
- * (foods/09 §2, foods/10 §1), of the grain products (foods/13 §1.1, §2) and of the bakery with the dairy and egg
- * intermediates it takes first (foods/14 §2, foods/15 §2, foods/16 §2).
+ * (foods/09 §2, foods/10 §1), of the grain products (foods/13 §1.1, §2), of the bakery with the dairy and egg
+ * intermediates it takes first (foods/14 §2, foods/15 §2, foods/16 §2), the rest of batch 4's (foods/15 §2,
+ * foods/16 §2), cocoa products (foods/20 §2) and the packaging and premixes of foods/21.
  */
 public final class Intermediates extends FoodSteps {
     private Intermediates(RecipeGen.Output out) {
@@ -34,7 +36,24 @@ public final class Intermediates extends FoodSteps {
         oilSugarCondimentIntermediates();
         grainIntermediates();
         bakeryIntermediates();
+        dairyEggIntermediates();
+        // foods/20 §2: the two solid outputs fit the solid-liquid separator (M12).
+        r(GRINDING).in("materials/cocoa_nibs", 4).out("cocoa_mass", 4).add("cocoa_mass");
+        r(PRESSING).in("materials/cocoa_mass", 4).out("cocoa_butter", 2).out("cocoa_powder", 2).add("cocoa_butter");
+        beverageSupplies();
         logMachineOnly();
+    }
+
+    /** Machine-only steps. The T3 requirement is on the PET feed, the hot M39 supplies the forming step. */
+    private void beverageSupplies() {
+        r(FORMING).mode("molding").temp("high").tier(2).in("chemicals/pet", 1).cat("molds/blow_mold", MOLD)
+            .out("pet_bottle", 4).add("pet_bottle");
+        x(MIXING).mode("blending").in("riboflavin").in("pyridoxine_hydrochloride").in("cyanocobalamin")
+            .in("nicotinamide").in("calcium_d_pantothenate").in("maltodextrin")
+            .out("premix_vitamin_b", 8).add("premix_vitamin_b");
+        x(MIXING).mode("blending").in("retinyl_acetate").in("cholecalciferol").in("thiamine_hydrochloride")
+            .in("ascorbic_acid").in("calcium_lactate").in("ferrous_sulfate").in("zinc_sulfate").in("maltodextrin")
+            .out("premix_vitamin_mineral", 8).add("premix_vitamin_mineral");
     }
 
     /** foods/09 §2, foods/10 §1 and the ginger juice of foods/15 §2 (first used by cooking wine). */
@@ -114,5 +133,36 @@ public final class Intermediates extends FoodSteps {
         // egg custard mix (foods/16 §2): first used by the egg tart
         r(MIXING).in(EGG, 2).in(SUGAR, 1).fin(MILK, BOTTLE).fout("egg_custard_mix", BOTTLE).mode("blending").quality("food", "state:thickener")
             .add("egg_custard_mix");
+    }
+
+    /** foods/15 §2 and foods/16 §2: the rest of batch 4's dairy, frozen and egg intermediates. */
+    private void dairyEggIntermediates() {
+        // ice cream mix: milk, cream and sugar (the ingredient step: emulsifier, thickener), pasteurized; aging goes into the
+        // churn freezing downstream
+        r(MIXING).fin(MILK, 500).fin("cream", 500).in(SUGAR, 2).fout("ice_cream_mix_raw", B).mode("blending")
+            .quality("food", "state:emulsifier,thickener").add("ice_cream_mix_raw");
+        pasteurize().fin("ice_cream_mix_raw", B).fout("ice_cream_mix", B).add("ice_cream_mix");
+        // Route 30 A (additives/08 §C): blanch the pods, then sweat and dry them together on H07.
+        boil().in("materials/vanilla", 4).fin(WATER, B).sout("vanilla_pod|blanched", 4).add("vanilla_pod_blanched");
+        dry().semi("vanilla_pod|blanched", 4).out("cured_vanilla_bean", 4).add("cured_vanilla_bean");
+        // matcha: tea steamed, dried to tencha (cutting and destemming merged in), ground
+        steam().in("materials/tea", 4).sout("matcha|steamed_leaves", 4).add("matcha_steamed_leaves");
+        dry().semi("matcha|steamed_leaves", 4).sout("matcha|tencha", 4).add("matcha_tencha");
+        r(GRINDING).semi("matcha|tencha", 4).out("matcha", 4).manual(GRIND).tier(0).add("matcha");
+        // black tea (additives/08 §C, 2026-12-08 user): withered, rolled and oxidized in the open crock (the front part of
+        // route 329 A; the theaflavins take water as well, so the two stay apart), then dried with heat (drying room T1,
+        // dryer T2; not the drying rack); four fresh leaves give one black tea, the weight going with the moisture in the drying
+        ferment().in("materials/tea", 4).sout("black_tea|fermented_leaves", 4).air().time(2400).add("black_tea_fermented_leaves");
+        r(DRYING).semi("black_tea|fermented_leaves", 4).out("black_tea", 1).temp("heated").add("black_tea");
+        // berry juice: pressed like the apple juice (crushing merged in)
+        r(PRESSING).in("materials/berries", 4).fout("raw_berry_juice", B).add("raw_berry_juice");
+        // ice shavings: ice shaved (R01)
+        r(GRINDING).in("materials/ice", 1).out("ice_shavings", 2).manual(GRIND).tier(0).add("ice_shavings");
+        // boiled egg (the ramen egg is boiled on its own, with ice)
+        boil().in(EGG, 4).fin(WATER, B).out("boiled_egg", 4).add("boiled_egg");
+        // raw salted egg: duck or hen eggs in brine (not sealed: 2026-12-08 user, so the vat and the cellar run it too)
+        marinate().in(POULTRY_EGGS, 8).in(SALT, 2).fin(WATER, B).out("raw_salted_egg", 8).add("raw_salted_egg");
+        // salted egg yolk: separated like the fresh yolk (manual egg separating), the salted white not kept
+        r(SEPARATING).in("materials/raw_salted_egg", 1).out("salted_egg_yolk", 1).method("filtration").manual(4).tier(0).add("salted_egg_yolk");
     }
 }

@@ -33,9 +33,19 @@ public final class FoodRecipes {
         FlavoringBlends.bootstrap();
         grainBakeryStages();
         grainBakeryTags();
+        dairyFrozenEggStages();
+        dairyFrozenEggTags();
+        meatAndFishStages();
         Intermediates.bootstrap();
         Cereals.bootstrap();
         Bakery.bootstrap();
+        Dairy.bootstrap();
+        FrozenDesserts.bootstrap();
+        Eggs.bootstrap();
+        Meat.bootstrap();
+        Aquatic.bootstrap();
+        Produce.bootstrap();
+        Confectionery.bootstrap();
         FoodTiers.bootstrap();
     }
 
@@ -146,6 +156,57 @@ public final class FoodRecipes {
         // foods/14 §7 #5, #6: group tags
         group("cake_base", "sponge_cake", "chiffon_cake");
         group("biscuits", "taosu", "butter_cookie", "soda_cracker");
+    }
+
+    /** foods/15, foods/16: the stages batch 4 adds (blank, powder, granules, raw and frozen are earlier batches'). */
+    private static void dairyFrozenEggStages() {
+        String[][] stages = {
+            {"curd", "凝乳", "Curd"}, {"hot_curd", "热凝乳", "Hot Curd"}, {"salted_curd", "盐渍凝乳", "Salted Curd"},
+            {"curd_block", "凝乳块", "Curd Block"}, {"final_mix", "成料", "Finished Mix"}, {"raw_mix", "生料", "Raw Mix"},
+            {"slice", "片", "Slice"}, {"curd_mass", "凝块", "Curd Mass"}, {"tablet", "片", "Tablet"},
+            {"skinned_milk", "结皮奶", "Skinned Milk"}, {"soft", "软", "Soft"}, {"ice_cream_stick", "冰淇淋棒", "Ice Cream Stick"},
+            {"dipped", "挂衣", "Coated"}, {"cooked_beans", "煮豆", "Cooked Beans"}, {"sweet_beans", "蜜豆", "Sweetened Beans"},
+            {"steamed_leaves", "蒸青叶", "Steamed Leaves"}, {"tencha", "碾茶", "Tencha"}, {"soft_boiled", "溏心", "Soft-boiled"},
+            {"fermented_leaves", "发酵叶", "Fermented Leaves"}, {"blanched", "已杀青", "Blanched"}};
+        for (String[] stage : stages) {
+            SemiFinished.stage(stage[0], stage[1], stage[2]);
+        }
+    }
+
+    private static void dairyFrozenEggTags() {
+        // foods/08 §4.6 groups; jam and chocolate are batch 6's products, the ice cream group is kept without a use
+        group("cheese", "mozzarella", "cheddar_cheese");
+        group("jam", "apple_jam", "berry_jam", "glow_berry_jam", "marmalade", "low_sugar_jam");
+        group("chocolate", "dark_chocolate", "milk_chocolate", "white_chocolate");
+        group("ice_cream", "vanilla_ice_cream", "chocolate_ice_cream", "mint_ice_cream", "berry_ice_cream", "matcha_ice_cream");
+        // 鸭蛋或鸡蛋 (foods/16 §1.1): century, raw salted and wine-preserved eggs
+        ModTags.extra(FoodSteps.POULTRY_EGGS, "#" + NS + ":materials/duck_egg");
+        ModTags.extra(FoodSteps.POULTRY_EGGS, "#" + NS + ":materials/egg");
+        // 木棍 (foods/16 §1.1): the vanilla stick; recipes name this mod's tags only
+        ModTags.extra(FoodSteps.STICK, "minecraft:stick");
+        ModTags.extraCommon(FoodSteps.STICK, "rods/wooden");
+    }
+
+    /** foods/17–19: shared names for processing stages, including the douchi used in canned fish. */
+    private static void meatAndFishStages() {
+        String[][] stages = {
+            {"scraped", "刮净", "Scraped"}, {"salted", "腌坯", "Salted"}, {"brined", "卤坯", "Brined"},
+            {"cured", "腌好", "Cured"}, {"curing_mix", "腌料", "Curing Mix"}, {"air_dried", "风干", "Air-dried"},
+            {"meat_mix", "肉料", "Meat Mix"}, {"meat_paste", "肉糊", "Meat Paste"}, {"stuffed", "生肠", "Stuffed"},
+            {"smoked", "熏肠", "Smoked"}, {"canned", "封罐", "Sealed Can"}, {"scalded", "烫皮", "Scalded"},
+            {"glazed", "坯", "Glazed"}, {"cooked_chicken", "熟鸡", "Cooked Chicken"}, {"browned", "上色", "Browned"},
+            {"braised", "焖", "Braised"}, {"raw_balls", "生丸", "Raw Balls"}, {"fried_balls", "炸丸", "Fried Balls"},
+            {"meat_emulsion", "肉胶", "Meat Emulsion"}, {"skin_broth", "皮汤", "Skin Broth"}, {"cooked_meat", "熟肉", "Cooked Meat"},
+            {"shredded", "肉丝", "Shredded Meat"}, {"fried_strips", "炸条", "Fried Strips"}, {"braised_strips", "卤条", "Braised Strips"},
+            {"meat_sheet", "肉片", "Meat Sheet"}, {"fish_paste", "鱼浆", "Fish Paste"}, {"cooked_sheet", "熟片", "Cooked Sheet"},
+            {"fish_cake", "鱼糕", "Fish Cake"}, {"ground_shrimp", "虾泥", "Ground Shrimp"}, {"mash", "酱醅", "Mash"},
+            {"seasoned_fish", "调味坯", "Seasoned Fish"}, {"fried_fish", "炸鱼", "Fried Fish"},
+            {"battered_fish", "挂糊鱼块", "Battered Fish"}, {"fried_pieces", "炸鱼块", "Fried Pieces"},
+            {"gelatin_stock", "胶液", "Gelatin Stock"}, {"black_bean_koji", "豆曲", "Bean Koji"},
+            {"salted_mash", "盐醅", "Salted Mash"}, {"wet_douchi", "湿豆豉", "Wet Douchi"}};
+        for (String[] stage : stages) {
+            SemiFinished.stage(stage[0], stage[1], stage[2]);
+        }
     }
 
     private static void group(String group, String... products) {

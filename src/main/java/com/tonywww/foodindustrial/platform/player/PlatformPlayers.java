@@ -6,6 +6,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.level.Level;
@@ -20,6 +22,17 @@ import net.minecraft.world.phys.Vec3;
 /** Player helpers whose vanilla signatures differ between versions. */
 public final class PlatformPlayers {
     private PlatformPlayers() {
+    }
+
+    /** Vanilla 1.20.1 Foods.PUFFERFISH, applied when eating a product made with that fish (foods/18 §6). */
+    public static void applyPufferfishEffects(ServerPlayer player) {
+        player.addEffect(new MobEffectInstance(MobEffects.POISON, 1200, 1));
+        player.addEffect(new MobEffectInstance(MobEffects.HUNGER, 300, 2));
+        //? if >=26.1 {
+        /*player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 300, 0));
+        *///?} else {
+        player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 300, 0));
+        //?}
     }
 
     /** Shows {@code message} above the hotbar (the action bar). */

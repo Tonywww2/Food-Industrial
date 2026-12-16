@@ -618,6 +618,87 @@
           "texture": "#parts"
         }
       }
+    },
+    {
+      "name": "dog_3",
+      "from": [12, 7, -2],
+      "to": [13, 10, -1],
+      "faces": {
+        "north": {
+          "uv": [13.5, 9, 14, 10.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [13.5, 9, 14, 10.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [13.5, 9, 14, 10.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [14, 9, 14.5, 9.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [14, 9, 14.5, 9.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "dog_11",
+      "from": [4, 7, -2],
+      "to": [5, 10, -1],
+      "faces": {
+        "north": {
+          "uv": [13.5, 9, 14, 10.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [13.5, 9, 14, 10.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [13.5, 9, 14, 10.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [14, 9, 14.5, 9.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [14, 9, 14.5, 9.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "catch",
+      "from": [7, 12, -2],
+      "to": [10, 13, -1],
+      "faces": {
+        "north": {
+          "uv": [14.5, 9, 16, 9.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [0, 13.5, 0.5, 14],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [0, 13.5, 0.5, 14],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [14.5, 9, 16, 9.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [14.5, 9, 16, 9.5],
+          "texture": "#parts"
+        }
+      }
     }
   ]
 }

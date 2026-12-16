@@ -17,7 +17,7 @@ Kinds (user, 2026-11-19):
          with a knife (W02), wood by breaking it
   bush   a one-block shrub or woody vine (like the gardenia bush): the same stages on the bush itself
 
-Numbers (counts, villager levels, rarities, biomes) are drafts to review (I44 待审).
+Counts, villager levels, rarities and biomes follow I44 (confirmed 2026-12-14).
 
 Run: python tools/fi.py export world-sources   (with --markdown, as fi.py runs it: also the I44 list)
 """
@@ -137,7 +137,9 @@ EXTRA_TAGS = {'hawthorn': ['hawthorn_fruit'], 'ilmenite': ['ilmenite'], 'pyrolus
 
 # materials/<tag> joins these: 'common' paths under forge: (1.20.1) and c: (1.21 on), optional; 'items' ids; 'own'
 # tags of this mod; 'forge'/'c' entries for one convention. Pam's HarvestCraft 2 tag names checked 2026-11-19 in
-# pamhc2crops/pamhc2trees (1.20 and 1.21.1 jars); the duck, duck egg, shrimp and laver names are not checked.
+# pamhc2crops/pamhc2trees (1.20 and 1.21.1 jars); the duck, shrimp and laver names are not checked. Duck eggs checked
+# 2026-12-08 (I50) in the 1.20.1 Forge jars of Naturalist 2.0.9, Untitled Duck Mod 1.7.0 and The Ducks 1.2.3: the first two
+# put theirs only in forge:eggs and c:eggs (which materials/egg holds), The Ducks in theducksmod:eggs (its two duck eggs).
 LINKED = {
     # only other mods (foods/08 §6, 13, 16, 17, 19, 21, 22)
     'coconut': {'common': ['crops/coconut']},
@@ -149,7 +151,7 @@ LINKED = {
     'beetroot': {'items': ['minecraft:beetroot'], 'common': ['crops/beetroot']},
     'leafy_greens': {'common': ['crops/cabbage', 'crops/lettuce', 'crops/spinach', 'crops/kale', 'crops/bokchoy']},
     'duck': {'common': ['raw_duck', 'foods/raw_duck']},
-    'duck_egg': {'common': ['eggs/duck']},
+    'duck_egg': {'common': ['eggs/duck'], 'items': ['#theducksmod:eggs']},
     'shrimp': {'common': ['raw_shrimp', 'foods/raw_shrimp']},
     'laver': {'common': ['crops/laver', 'foods/laver']},
     'cowhide': {'items': ['minecraft:leather'], 'forge': ['#forge:leather'], 'c': ['#c:leathers']},
@@ -559,16 +561,17 @@ ORGANS = {
 LOOT = [
     {'table': 'gameplay/fishing', 'item': 'ambergris', 'chance': 0.01},
     # foods/23 §5 (2026-11-25): shrimp now and then with a fish; oysters rarely (their source is the oyster reef)
-    {'table': 'gameplay/fishing/fish', 'item': 'shrimp', 'chance': 0.2, 'zh': '钓鱼钓到鱼时有时一并钓到', 'en': 'Sometimes fished up with a fish'},
+    {'table': 'gameplay/fishing/fish', 'item': 'shrimp', 'chance': 0.2, 'zh': '虾有时会和鱼一起上钩', 'en': 'Sometimes fished up with a fish'},
     {'table': 'gameplay/fishing/fish', 'item': 'oyster', 'chance': 0.05, 'zh': '', 'en': ''},
     {'table': 'chests/shipwreck_treasure', 'item': 'ambergris', 'chance': 0.15},
     {'table': 'chests/shipwreck_supply', 'item': 'ambergris', 'chance': 0.05},
 ]
 # information pages written here instead of from the entries: straw also comes from the paddy of world.ModWorldBlocks
-INFO = {'straw': ('收获成熟的稻谷、糯稻时一并得到', 'Comes with a ripe paddy or glutinous paddy harvest')}
+INFO = {'straw': ('收获成熟的稻谷或糯稻时，会额外获得稻草', 'Comes with a ripe paddy or glutinous paddy harvest')}
 # ores and deposits of I44 in world.ModWorldBlocks: block -> what it drops (for the no-source report)
 DEPOSITS = {'ilmenite': 'ilmenite', 'pyrolusite': 'pyrolusite', 'attapulgite_deposit': 'attapulgite',
-            'bentonite_deposit': 'bentonite_ore', 'perlite_deposit': 'perlite_ore', 'talc_deposit': 'talc_ore'}
+            'bentonite_deposit': 'bentonite_ore', 'diatomite_deposit': 'diatomite',
+            'perlite_deposit': 'perlite_ore', 'talc_deposit': 'talc_ore'}
 # 08 §C categories handled by other code (I44): insects scraped with a knife, two new animals, organs, ores, cultures
 OTHER = {
     'ilmenite': 'ore', 'pyrolusite': 'ore', 'attapulgite': 'ore', 'bentonite_ore': 'ore', 'perlite_ore': 'ore', 'talc_ore': 'ore',
@@ -689,12 +692,12 @@ def markdown():
     def parts(drops):
         return '、'.join(f'{names.get(i, i)} {lo}–{hi}' if lo != hi else f'{names.get(i, i)} {lo}' for i, lo, hi in drops)
 
-    level = {1: 2, 2: 3, 3: 4, 4: 5, 5: 5}
+    level = {1: 3, 2: 3, 3: 4, 4: 5, 5: 5}
     climate = {'temperate': '温带（平原、针叶林村庄）', 'cold': '寒带（针叶林、雪原村庄）', 'arid': '干旱（沙漠村庄）',
                'tropical': '热带（热带草原村庄）'}
-    out = ['# I44 生成清单', '', '由 `tools/export/world_sources.py` 生成（`python tools/fi.py export world-sources`），数值为实装草案，待审。'
+    out = ['# I44 生成清单', '', '由 `tools/export/world_sources.py` 生成（`python tools/fi.py export world-sources`）。2026-12-14 用户确认生成参数和农民交易等级。'
            '群系组见文末。', '']
-    out += ['## 作物（产物即种子，2026-11-19 用户定）', '', '成熟时掉落下列产物（第一个用于栽种）；农民出售该产物（第一列等级），村庄箱子按气候放入。', '',
+    out += ['## 作物（产物即种子，2026-11-19 用户定）', '', '成熟时掉落下列产物，第一个用于栽种。农民从 3 级起出售，村庄箱子按气候放入。', '',
             '| 作物 | ID | 成熟掉落 | 农民等级 | 村庄 | 野生 |', '| --- | --- | --- | --- | --- | --- |']
     for c in CROPS:
         out.append(f"| {c['zh']} | `{c['id']}_crop` | {parts(c['drops'])} | {level[c['level']]} | {climate[c['climate']]} | "
@@ -727,6 +730,7 @@ def markdown():
             f"- 栀子丛（I07）：第 3 阶采{parts(GARDENIA['flower'])}，第 4 阶采{parts(GARDENIA['fruit'])}",
             '- 原版同种：' + '；'.join(f"{d['zh']} {int(d['chance'] * 100)}% 掉落{names[d['item']]}" for d in VANILLA_DROPS),
             '- 乌梅：梅子在烟熏炉熏制（R08）',
+            '- 硅藻土矿层在沼泽、红树林沼泽和河流 Y 32–64 生成，每区块尝试 2 次，矿脉大小 20。用铲挖得硅藻土 ×1，精准采集保留方块。',
             '- 虫类刮取（持刀右键，休息 6,000 tick）：' + '；'.join(f"{s['zh']}→{names[s['item']]}" for s in SCRAPE),
             '- 燕巢（山地崖壁，Y 64–192）：持刀刮取燕根（休息 12,000 tick），挖下得燕根 1–2',
             '- 新生物：' + '；'.join(f"{a['zh']}（{BODIES[a['body']]}体型，"

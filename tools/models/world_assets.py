@@ -49,6 +49,7 @@ FULL_BLOCKS = {  # plain cube blocks: base colour, speck colour
     'nitre_soil': ((134, 96, 67), (232, 232, 224)),
     'attapulgite_deposit': ((196, 186, 160), (226, 220, 200)),  # I44
     'bentonite_deposit': ((186, 176, 150), (210, 200, 176)),  # I44
+    'diatomite_deposit': ((202, 202, 189), (239, 236, 218)),
     'perlite_deposit': ((176, 176, 180), (226, 226, 232)),  # I44
     'talc_deposit': ((206, 214, 206), (236, 240, 236)),  # I44
 }
@@ -212,9 +213,25 @@ def blob(colour, seed):
     return img
 
 
+def diatomite(base, speck):
+    """Pale, porous earth with short broken sediment bands wrapping the cube."""
+    image = noise(base, speck, 'diatomite', density=0.10, size=1)
+    for x, y, length in [(13, 1, 8), (6, 2, 5), (2, 6, 7), (10, 5, 5), (11, 10, 8), (5, 11, 4), (1, 14, 6)]:
+        for i in range(length):
+            col = (x + i) % 16
+            image.putpixel((col, y), (*speck, 255))
+            if i % 4 != 0:
+                image.putpixel((col, y + 1), (172, 173, 164, 255))
+    for x, y in [(2, 3), (12, 3), (6, 5), (0, 8), (10, 8), (4, 10), (14, 12), (9, 14)]:
+        image.putpixel((x, y), (149, 153, 146, 255))
+        image.putpixel((x, y + 1), (*speck, 255))
+    return image
+
+
 def textures():
     for name, (base, speck) in {**ORES, **FULL_BLOCKS}.items():
-        save(noise(base, speck, name), f'block/{name}')
+        texture = diatomite(base, speck) if name == 'diatomite_deposit' else noise(base, speck, name)
+        save(texture, f'block/{name}')
     for crop, (leaf, produce) in CROPS.items():
         for stage in range(4):
             save(plant(leaf, 4 + stage * 3, f'{crop}{stage}', produce if stage == 3 else None), f'block/{crop}_stage{stage}')

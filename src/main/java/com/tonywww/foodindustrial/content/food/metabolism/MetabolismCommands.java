@@ -25,7 +25,7 @@ final class MetabolismCommands {
     }
 
     static void bootstrap() {
-        Lang.add(KEY + "title", "%s 的体内状况", "%s's body");
+        Lang.add(KEY + "title", "%s 的代谢状况", "%s's body");
         Lang.add(KEY + "line", "%s：%s（%s）", "%s: %s (%s)");
         PlatformEvents.onRegisterCommands(MetabolismCommands::register);
     }

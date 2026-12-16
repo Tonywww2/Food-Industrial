@@ -1,14 +1,14 @@
 {
  "id": "dryer",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "back": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\dryer_back.png",
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\dryer_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\dryer_inner.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\dryer_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\dryer_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\dryer_top.png"
+  "back": "src/main/resources-tools/assets/foodindustrial/textures/block/dryer_back.png",
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/dryer_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/dryer_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/dryer_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/dryer_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/dryer_top.png"
  },
  "elements": [
   {
@@ -1545,15 +1545,6 @@
     0
    ],
    "faces": {
-    "north": {
-     "texture": "parts",
-     "uv": [
-      1.0,
-      0.0,
-      1.5,
-      2.0
-     ]
-    },
     "east": {
      "texture": "parts",
      "uv": [
@@ -1587,6 +1578,126 @@
       0.5,
       0.0,
       1.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "grip",
+   "from": [
+    2,
+    6,
+    -2
+   ],
+   "to": [
+    3,
+    10,
+    -1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.0,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      1.5,
+      0.0,
+      2.0,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      2.0,
+      0.0,
+      2.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      2.0,
+      0.0,
+      2.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "weatherstrip",
+   "from": [
+    3,
+    13,
+    -1
+   ],
+   "to": [
+    13,
+    14,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      0.0,
+      8.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      0.0,
+      8.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      2.5,
+      0.0,
+      7.5,
       0.5
      ]
     }

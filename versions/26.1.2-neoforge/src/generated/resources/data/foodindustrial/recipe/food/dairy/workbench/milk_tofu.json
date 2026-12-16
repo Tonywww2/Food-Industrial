@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 2,
+      "semi_finished": "milk_tofu|curd_mass"
+    }
+  ],
+  "process": "forming",
+  "result": {
+    "count": 2,
+    "item": "foodindustrial:milk_tofu"
+  },
+  "tools": [
+    "#foodindustrial:molds/cheese_mold"
+  ]
+}

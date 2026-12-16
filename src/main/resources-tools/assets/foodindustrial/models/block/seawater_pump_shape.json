@@ -549,19 +549,19 @@
           "texture": "#parts"
         },
         "east": {
-          "uv": [12, 0, 12.5, 1.5],
+          "uv": [12.5, 0, 13, 1.5],
           "texture": "#parts"
         },
         "west": {
-          "uv": [12, 0, 12.5, 1.5],
+          "uv": [12.5, 0, 13, 1.5],
           "texture": "#parts"
         },
         "up": {
-          "uv": [12.5, 0, 13, 0.5],
+          "uv": [13, 0, 13.5, 0.5],
           "texture": "#parts"
         },
         "down": {
-          "uv": [12.5, 0, 13, 0.5],
+          "uv": [13, 0, 13.5, 0.5],
           "texture": "#parts"
         }
       }
@@ -572,11 +572,11 @@
       "to": [0, 11, 11],
       "faces": {
         "north": {
-          "uv": [13, 0, 14, 0.5],
+          "uv": [13.5, 0, 14.5, 0.5],
           "texture": "#parts"
         },
         "south": {
-          "uv": [13, 0, 14, 0.5],
+          "uv": [13.5, 0, 14.5, 0.5],
           "texture": "#parts"
         },
         "west": {
@@ -599,11 +599,11 @@
       "to": [0, 6, 11],
       "faces": {
         "north": {
-          "uv": [13, 0, 14, 0.5],
+          "uv": [13.5, 0, 14.5, 0.5],
           "texture": "#parts"
         },
         "south": {
-          "uv": [13, 0, 14, 0.5],
+          "uv": [13.5, 0, 14.5, 0.5],
           "texture": "#parts"
         },
         "west": {
@@ -654,6 +654,60 @@
         },
         "west": {
           "uv": [5, 3.5, 5.5, 5.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "sight_cap",
+      "from": [2, 11, -1],
+      "to": [6, 12, 0],
+      "faces": {
+        "north": {
+          "uv": [5.5, 3.5, 7.5, 4],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [7.5, 3.5, 8, 4],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [7.5, 3.5, 8, 4],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [5.5, 3.5, 7.5, 4],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [5.5, 3.5, 7.5, 4],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "sight_sill",
+      "from": [2, 4, -1],
+      "to": [6, 5, 0],
+      "faces": {
+        "north": {
+          "uv": [5.5, 3.5, 7.5, 4],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [7.5, 3.5, 8, 4],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [7.5, 3.5, 8, 4],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [5.5, 3.5, 7.5, 4],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [5.5, 3.5, 7.5, 4],
           "texture": "#parts"
         }
       }

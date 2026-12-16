@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "byproduct": {
+    "item": "foodindustrial:crustacean_shell"
+  },
+  "ingredients": [
+    {
+      "ingredient": "#foodindustrial:materials/shrimp"
+    }
+  ],
+  "process": "cutting",
+  "result": {
+    "item": "foodindustrial:peeled_shrimp"
+  },
+  "tools": [
+    "#foodindustrial:knives"
+  ]
+}

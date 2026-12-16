@@ -25,6 +25,24 @@ public final class Petrochemicals extends Batch {
     private void generate() {
         petrochemicals();
         cracking();
+        packagingPolymers();
+    }
+
+    /** Packaging for the meat and beverage lines (foods/17 §1.6, foods/21 §1.3). */
+    private void packagingPolymers() {
+        // The vinyl chloride feed comes from the T3 cracking recipe (ST30).
+        m14cold().method("corrosion_resistant").in("vinyl_chloride").in("chlorine").cat("materials/iron", 64)
+            .out("trichloroethane").add("trichloroethane");
+        m14().mode("reaction").in("trichloroethane", 2).in("slaked_lime")
+            .out("vinylidene_chloride", 2).out("calcium_chloride").add("vinylidene_chloride");
+        x(REACTING).mode("polymerization").in("vinylidene_chloride", 3).in("vinyl_chloride")
+            .out("pvdc", 4).tier(2).add("pvdc");
+
+        m27("gas_catalysis").tier(3).in("toluene", 2).out("p_xylene").out("benzene").add("p_xylene");
+        // M23 has one catalyst slot. Cobalt acetate represents the cobalt/manganese system.
+        m23("pressure_oxidation").tier(3).in("p_xylene").in("oxygen", 3).inMb("acetic_acid", 500).cat("catalysts/cobalt", 64)
+            .out("terephthalic_acid").outMb("acetic_acid", 450).add("terephthalic_acid");
+        m23("polymerization").tier(3).in("terephthalic_acid").in("ethylene_glycol").out("pet").out("water", 2).add("pet");
     }
 
     // ---- shared: petrochemicals (P57), solvents, catalysts ----

@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "semi_finished": "mint_ice_cream|soft"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:containers/paper_cup"
+      }
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "item": "foodindustrial:mint_ice_cream"
+  }
+}

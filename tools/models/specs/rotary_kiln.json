@@ -1,13 +1,13 @@
 {
  "id": "rotary_kiln",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\rotary_kiln_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\rotary_kiln_inner.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\rotary_kiln_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\rotary_kiln_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\rotary_kiln_top.png"
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/rotary_kiln_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/rotary_kiln_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/rotary_kiln_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/rotary_kiln_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/rotary_kiln_top.png"
  },
  "elements": [
   {
@@ -1277,6 +1277,186 @@
       12.5,
       9.0,
       13.0,
+      9.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "dog_3",
+   "from": [
+    12,
+    7,
+    -2
+   ],
+   "to": [
+    13,
+    10,
+    -1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      13.5,
+      9.0,
+      14.0,
+      10.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      13.5,
+      9.0,
+      14.0,
+      10.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      13.5,
+      9.0,
+      14.0,
+      10.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      14.0,
+      9.0,
+      14.5,
+      9.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      14.0,
+      9.0,
+      14.5,
+      9.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "dog_11",
+   "from": [
+    4,
+    7,
+    -2
+   ],
+   "to": [
+    5,
+    10,
+    -1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      13.5,
+      9.0,
+      14.0,
+      10.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      13.5,
+      9.0,
+      14.0,
+      10.5
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      13.5,
+      9.0,
+      14.0,
+      10.5
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      14.0,
+      9.0,
+      14.5,
+      9.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      14.0,
+      9.0,
+      14.5,
+      9.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "catch",
+   "from": [
+    7,
+    12,
+    -2
+   ],
+   "to": [
+    10,
+    13,
+    -1
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      14.5,
+      9.0,
+      16.0,
+      9.5
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      13.5,
+      0.5,
+      14.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      0.0,
+      13.5,
+      0.5,
+      14.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      14.5,
+      9.0,
+      16.0,
+      9.5
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      14.5,
+      9.0,
+      16.0,
       9.5
      ]
     }

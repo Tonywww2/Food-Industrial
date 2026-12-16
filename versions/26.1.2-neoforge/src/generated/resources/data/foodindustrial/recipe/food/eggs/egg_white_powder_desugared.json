@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:fermenting",
+  "catalyst": {
+    "ingredient": "#foodindustrial:cultures/yeast",
+    "runs": 8
+  },
+  "inputs": [
+    {
+      "count": 8,
+      "ingredient": "#foodindustrial:materials/egg_white"
+    }
+  ],
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:egg_white_powder_desugared"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 12000
+}

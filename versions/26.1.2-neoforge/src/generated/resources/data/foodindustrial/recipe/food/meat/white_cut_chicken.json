@@ -1,0 +1,24 @@
+{
+  "type": "foodindustrial:chilling",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "white_cut_chicken|cooked_chicken"
+    },
+    {
+      "ingredient": "#foodindustrial:materials/ice"
+    }
+  ],
+  "mode": "chilling",
+  "outputs": [
+    {
+      "count": 4,
+      "item": "foodindustrial:white_cut_chicken"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "cooling"
+  },
+  "time": 400
+}

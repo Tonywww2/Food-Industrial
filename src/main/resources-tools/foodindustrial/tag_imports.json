@@ -1448,6 +1448,18 @@
    ]
   },
   {
+   "tag": "catalysts/diatomite",
+   "kind": "item",
+   "forge": [
+    "#forge:dusts/diatomite",
+    "#c:dusts/diatomite"
+   ],
+   "c": [
+    "#forge:dusts/diatomite",
+    "#c:dusts/diatomite"
+   ]
+  },
+  {
    "tag": "catalysts/activated_carbon",
    "kind": "item",
    "forge": [

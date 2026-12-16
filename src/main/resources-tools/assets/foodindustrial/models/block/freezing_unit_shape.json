@@ -2,7 +2,8 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "#side",
-    "inner": "foodindustrial:block/freezing_unit_inner"
+    "inner": "foodindustrial:block/freezing_unit_inner",
+    "parts": "foodindustrial:block/freezing_unit_parts"
   },
   "elements": [
     {
@@ -142,6 +143,135 @@
         "west": {
           "uv": [0, 2, 1, 13],
           "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "coil_2",
+      "from": [12, 4, 0],
+      "to": [14, 13, 1],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 1, 4.5],
+          "texture": "#parts",
+          "cullface": "north"
+        },
+        "west": {
+          "uv": [1, 0, 1.5, 4.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [1.5, 0, 2.5, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [1.5, 0, 2.5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "coil_12",
+      "from": [2, 4, 0],
+      "to": [4, 13, 1],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 1, 4.5],
+          "texture": "#parts",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [1, 0, 1.5, 4.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [1.5, 0, 2.5, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [1.5, 0, 2.5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "fin_3",
+      "from": [4, 12, -1],
+      "to": [12, 13, 1],
+      "faces": {
+        "north": {
+          "uv": [2.5, 0, 6.5, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [6.5, 0, 7.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [6.5, 0, 7.5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [7.5, 0, 11.5, 1],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [7.5, 0, 11.5, 1],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "fin_6",
+      "from": [4, 9, -1],
+      "to": [12, 10, 1],
+      "faces": {
+        "north": {
+          "uv": [2.5, 0, 6.5, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [6.5, 0, 7.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [6.5, 0, 7.5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [7.5, 0, 11.5, 1],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [7.5, 0, 11.5, 1],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "fin_9",
+      "from": [4, 6, -1],
+      "to": [12, 7, 1],
+      "faces": {
+        "north": {
+          "uv": [2.5, 0, 6.5, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [6.5, 0, 7.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [6.5, 0, 7.5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [7.5, 0, 11.5, 1],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [7.5, 0, 11.5, 1],
+          "texture": "#parts"
         }
       }
     }

@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "semi_finished": "dark_chocolate|tempered"
+    }
+  ],
+  "process": "confectionery",
+  "result": {
+    "item": "foodindustrial:dark_chocolate"
+  },
+  "tools": [
+    {
+      "tag": "foodindustrial:molds/chocolate_mold"
+    }
+  ]
+}

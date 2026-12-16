@@ -98,9 +98,9 @@ public final class WorldInteractions {
 
     public static void bootstrap() {
         Lang.add(Lang.item("flint_knife"), "燧石小刀", "Flint Knife");
-        Lang.add(Lang.description("flint_knife"), "割取橡胶、松脂，刮下酒石", "Taps latex and resin, scrapes off tartar");
+        Lang.add(Lang.description("flint_knife"), "可割取乳胶和松脂，或刮下罐壁上的酒石", "Taps latex and resin, scrapes off tartar");
         Lang.add(Lang.item(FluidBottleItem.ID), "液体瓶", "Liquid Bottle");
-        Lang.add(Lang.description(FluidBottleItem.ID), "装 250 mB 液体，可倒进锅、陶坛和储罐", "Holds 250 mB of a liquid for pots, crocks and tanks");
+        Lang.add(Lang.description(FluidBottleItem.ID), "容量为 250 mB，瓶中液体可倒入锅、陶坛或储罐", "Holds 250 mB of a liquid for pots, crocks and tanks");
         ModCreativeTabs.add(ModCreativeTabs.Tab.MACHINES, output -> {
             output.accept(new ItemStack(FLINT_KNIFE.get()));
             output.accept(new ItemStack(FLUID_BOTTLE.get()));

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sorbet_base",
+    "foodindustrial:flowing_sorbet_base",
+    {
+      "id": "#forge:sorbet_base",
+      "required": false
+    },
+    {
+      "id": "#c:sorbet_base",
+      "required": false
+    }
+  ]
+}

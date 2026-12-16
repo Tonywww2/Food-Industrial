@@ -67,13 +67,15 @@ public final class ModWorldBlocks {
     /** I31 (additives/08 世界生成表, values to review): sources of 509 B and of the chromium salts. */
     public static final Entry SELENIUM_ORE = block("selenium_ore", Kind.ORE, "硒矿石", "Selenium Ore", Block::new, Blocks.COAL_ORE);
     public static final Entry CHROMITE_ORE = block("chromite_ore", Kind.ORE, "铬铁矿石", "Chromite Ore", Block::new, Blocks.IRON_ORE);
-    /** I44 (08 §C 矿类, values to review): titanium and manganese ores, and four rocks and clays that drop their lumps. */
+    /** I44 (08 §C): titanium and manganese ores, and rock and clay deposits that drop their lumps. */
     public static final Entry ILMENITE = block("ilmenite", Kind.ORE, "钛铁矿石", "Ilmenite Ore", Block::new, Blocks.IRON_ORE);
     public static final Entry PYROLUSITE = block("pyrolusite", Kind.ORE, "软锰矿石", "Pyrolusite Ore", Block::new, Blocks.IRON_ORE);
     public static final Entry ATTAPULGITE_DEPOSIT = deposit("attapulgite_deposit", Kind.CLAY_DEPOSIT, "凹凸棒石黏土矿层", "Attapulgite Deposit",
         Blocks.CLAY, "attapulgite");
     public static final Entry BENTONITE_DEPOSIT = deposit("bentonite_deposit", Kind.CLAY_DEPOSIT, "膨润土矿层", "Bentonite Deposit", Blocks.CLAY,
         "bentonite_ore");
+    public static final Entry DIATOMITE_DEPOSIT = deposit("diatomite_deposit", Kind.CLAY_DEPOSIT, "硅藻土矿层", "Diatomite Deposit", Blocks.CLAY,
+        "diatomite");
     public static final Entry PERLITE_DEPOSIT = deposit("perlite_deposit", Kind.DEPOSIT, "珍珠岩矿层", "Perlite Deposit", Blocks.STONE, "perlite_ore");
     public static final Entry TALC_DEPOSIT = deposit("talc_deposit", Kind.DEPOSIT, "滑石矿层", "Talc Deposit", Blocks.STONE, "talc_ore");
     public static final Entry TRONA_ORE = block("trona_ore", Kind.CRUST, "天然碱矿", "Trona Ore", Block::new, Blocks.SAND);

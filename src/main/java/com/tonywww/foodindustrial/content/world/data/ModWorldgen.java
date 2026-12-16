@@ -41,6 +41,7 @@ public final class ModWorldgen {
     private static final List<String> MOUNTAINS = List.of("minecraft:jagged_peaks", "minecraft:stony_peaks", "minecraft:frozen_peaks",
         "minecraft:snowy_slopes", "minecraft:windswept_hills", "minecraft:windswept_gravelly_hills", "minecraft:windswept_forest");
     private static final String OVERWORLD = "#minecraft:is_overworld";
+    private static final List<String> WETLANDS = List.of("minecraft:swamp", "minecraft:mangrove_swamp", "minecraft:river");
     private static final List<String> JUNGLES = List.of("minecraft:jungle", "minecraft:sparse_jungle", "minecraft:bamboo_jungle");
     private static final String ORES = "underground_ores";
     private static final String VEGETATION = "vegetal_decoration";
@@ -58,11 +59,12 @@ public final class ModWorldgen {
         ore(sink, ModWorldBlocks.SULFUR_ORE.id(), 7, 5, 0, 32, OVERWORLD, Fallbacks.SULFUR);
         ore(sink, ModWorldBlocks.SELENIUM_ORE.id(), 6, 2, 0, 48, OVERWORLD, null);
         ore(sink, ModWorldBlocks.CHROMITE_ORE.id(), 8, 3, 0, 64, MOUNTAINS, null);
-        // I44 (08 §C 矿类, values to review)
+        // I44 (08 §C 矿类 and the diatomite catalyst carrier).
         ore(sink, ModWorldBlocks.ILMENITE.id(), 8, 3, 0, 48, OVERWORLD, null);
         ore(sink, ModWorldBlocks.PYROLUSITE.id(), 8, 3, 0, 64, OVERWORLD, null);
         ore(sink, ModWorldBlocks.ATTAPULGITE_DEPOSIT.id(), 20, 2, 40, 80, DESERTS, null);
         ore(sink, ModWorldBlocks.BENTONITE_DEPOSIT.id(), 20, 2, 32, 80, DESERTS, null);
+        ore(sink, ModWorldBlocks.DIATOMITE_DEPOSIT.id(), 20, 2, 32, 64, WETLANDS, null);
         ore(sink, ModWorldBlocks.PERLITE_DEPOSIT.id(), 16, 3, 32, 160, MOUNTAINS, null);
         ore(sink, ModWorldBlocks.TALC_DEPOSIT.id(), 12, 3, 0, 96, MOUNTAINS, null);
         crust(sink, ModWorldBlocks.TRONA_ORE.id(), 20, 6);
@@ -79,7 +81,7 @@ public final class ModWorldgen {
             List.of("minecraft:meadow", "minecraft:windswept_hills", "minecraft:windswept_gravelly_hills", "minecraft:windswept_forest"), null);
         patch(sink, "wild_indigo_plant", state("wild_indigo_plant", null, null), 16, List.of("minecraft:river", "minecraft:swamp"), null);
         // wild paddy on every node since 2026-11-12 (11 问题 43: paddy apart from the milled rice, no longer a fallback)
-        patch(sink, "wild_paddy", state("wild_paddy", null, null), 16, List.of("minecraft:swamp", "minecraft:mangrove_swamp", "minecraft:river"), null);
+        patch(sink, "wild_paddy", state("wild_paddy", null, null), 16, WETLANDS, null);
         patch(sink, "gardenia_bush", state("gardenia_bush", "age", "3"), 32, JUNGLES, null);
         vanillaPods(sink);
         seaPlant(sink, "gelidium", 8, List.of("minecraft:warm_ocean", "minecraft:lukewarm_ocean", "minecraft:deep_lukewarm_ocean"));

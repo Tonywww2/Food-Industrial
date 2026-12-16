@@ -1,0 +1,31 @@
+{
+  "type": "foodindustrial:reacting",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:milk_tofu_sour_milk"
+      }
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "curdling",
+  "outputs": [
+    {
+      "count": 2,
+      "semi_finished": "milk_tofu|curd_mass"
+    },
+    {
+      "amount": 750,
+      "fluid": "foodindustrial:whey"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

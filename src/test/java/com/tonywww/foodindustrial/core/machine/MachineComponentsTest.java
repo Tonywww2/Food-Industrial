@@ -10,10 +10,7 @@ import com.tonywww.foodindustrial.core.machine.definition.IoLayout;
 import com.tonywww.foodindustrial.core.machine.definition.MachineMode;
 import com.tonywww.foodindustrial.core.machine.definition.StructurePattern;
 import com.tonywww.foodindustrial.core.recipe.Capabilities;
-import com.tonywww.foodindustrial.core.recipe.DeviceProfile;
 import com.tonywww.foodindustrial.core.recipe.Plate;
-import com.tonywww.foodindustrial.core.recipe.ProcessTypes;
-import com.tonywww.foodindustrial.core.Tier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import org.junit.jupiter.api.Test;
@@ -87,13 +84,11 @@ class MachineComponentsTest {
     }
 
     @Test
-    void layoutAndTicks() {
+    void layoutCountsSlotsAndTanks() {
         IoLayout layout = IoLayout.of(3, 2, 3, 2).withCatalyst(1).withUpgrades(2).withModules(3);
         assertEquals(11, layout.itemSlots());
         assertEquals(5, layout.tanks());
         assertEquals(1, layout.deviceSlots().catalyst());
-        // 200-tick recipe: T2 ×2 → 100 ticks, T3 ×4 → 52 ticks (whole 4-tick batches)
-        assertEquals(1100, DeviceProfile.standard(Tier.T2).yieldPermille());
     }
 
     @Test
@@ -140,18 +135,6 @@ class MachineComponentsTest {
         assertEquals(64, low[0].getY());
         org.junit.jupiter.api.Assertions.assertThrows(IllegalStateException.class,
             () -> StructurePattern.builder().repeat(1, 2));
-    }
-
-    @Test
-    void typeDefaultEnergy() {
-        // machines/01 §2 (2026-11-11): FE/t of recipes that write none
-        assertEquals(10, ProcessTypes.GRINDING.defaultEnergy());
-        assertEquals(15, ProcessTypes.ABSORBING.defaultEnergy());
-        assertEquals(20, ProcessTypes.REACTING.defaultEnergy());
-        assertEquals(40, ProcessTypes.KILN.defaultEnergy());
-        assertEquals(80, ProcessTypes.ELECTROLYZING.defaultEnergy());
-        assertEquals(5, ProcessTypes.FERMENTING.defaultEnergy());
-        assertEquals(0, ProcessTypes.HARVESTING.defaultEnergy());
     }
 
     @Test

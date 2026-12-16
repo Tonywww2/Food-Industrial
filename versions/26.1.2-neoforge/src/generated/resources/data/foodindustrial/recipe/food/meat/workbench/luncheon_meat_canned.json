@@ -1,0 +1,16 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "luncheon_meat|meat_paste"
+    },
+    {
+      "ingredient": "#foodindustrial:containers/tin_can"
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "semi_finished": "luncheon_meat|canned"
+  }
+}

@@ -31,7 +31,7 @@
 
 ## 任务
 
-- [x] 输入文件 `tools/foods/nutrition/batch3.json`–`batch7.json`（第 1、2 批的成品都不能直接食用，没有输入）：每种成品一条，份量、能量、饱食度、卡片的三大营养素、成分来源、游离糖、咖啡因、酒精、亚硝酸盐照各批“能食用成品的数值”一节与卡片录入；字段说明见 [tools/foods/nutrition/README.md](../../tools/foods/nutrition/README.md)
+- [x] 输入文件 `tools/foods/nutrition/batch3.json`–`batch7.json`（第 1、2 批的成品都不能直接食用，没有输入）：每种成品一条，份量、能量、饱食度、卡片的三大营养素、成分来源、游离糖、咖啡因、酒精、亚硝酸盐照各批“能食用成品的数值”一节与卡片录入；字段说明见 [tools/foods/nutrition/README.md](../../tools/export/nutrition/README.md)
 - [x] 能量与饱食度：饱食度按 `round(20 × √(kcal / 2,000))` 生成并与设计值核对；饱和度系数按蛋白质与游离糖的能量占比（4 kcal/g）；能量换算的警告按 17/37/17 kJ/g、酒精 29 kJ/g
 - [x] 酒类：每份酒精取卡片的数（酒精度 × 容量 × 0.789），份量按 TTB/NIAAA 标准份；一份的克数按密度（发酵酒与低度混成酒 1.00 g/mL，蒸馏酒按三点拟合式）
 - [x] 杂质：“土法”“劣质”的杂质随物品的标签在吃下时加（I35 已做，0.2 与 2 单位），不进每份数据；成品数据的 `impurity` 都为 0

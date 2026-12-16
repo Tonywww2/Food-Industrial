@@ -2,7 +2,8 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "#side",
-    "inner": "foodindustrial:block/spray_dryer_inner"
+    "inner": "foodindustrial:block/spray_dryer_inner",
+    "parts": "foodindustrial:block/spray_dryer_parts"
   },
   "elements": [
     {
@@ -318,6 +319,126 @@
           "uv": [7, 8, 9, 16],
           "texture": "#top",
           "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "funnel_4",
+      "from": [10, 6, -1],
+      "to": [12, 9, 0],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 1, 1.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [1, 0, 1.5, 1.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [0, 0, 1, 1.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [1, 0, 1.5, 1.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [1.5, 0, 2.5, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [1.5, 0, 2.5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "funnel_10",
+      "from": [4, 6, -1],
+      "to": [6, 9, 0],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 1, 1.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [1, 0, 1.5, 1.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [0, 0, 1, 1.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [1, 0, 1.5, 1.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [1.5, 0, 2.5, 0.5],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [1.5, 0, 2.5, 0.5],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "throat",
+      "from": [5, 5, -2],
+      "to": [11, 6, 0],
+      "faces": {
+        "north": {
+          "uv": [2.5, 0, 5.5, 0.5],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [1.5, 0, 2.5, 0.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [2.5, 0, 5.5, 0.5],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [1.5, 0, 2.5, 0.5],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [5.5, 0, 8.5, 1],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [5.5, 0, 8.5, 1],
+          "texture": "#parts"
+        }
+      }
+    },
+    {
+      "name": "powder_nozzle",
+      "from": [7, 3, -2],
+      "to": [9, 5, 0],
+      "faces": {
+        "north": {
+          "uv": [8.5, 0, 9.5, 1],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [8.5, 0, 9.5, 1],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [8.5, 0, 9.5, 1],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [8.5, 0, 9.5, 1],
+          "texture": "#parts"
+        },
+        "down": {
+          "uv": [8.5, 0, 9.5, 1],
+          "texture": "#parts"
         }
       }
     }

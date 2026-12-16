@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "foodindustrial:milk_tofu_sour_milk",
+  "loader": "neoforge:fluid_container"
+}

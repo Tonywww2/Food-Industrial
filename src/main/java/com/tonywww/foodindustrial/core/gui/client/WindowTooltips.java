@@ -7,11 +7,11 @@ import com.tonywww.foodindustrial.core.machine.component.SlotRole;
 import com.tonywww.foodindustrial.core.machine.component.VentMode;
 import com.tonywww.foodindustrial.core.machine.definition.IoLayout;
 import com.tonywww.foodindustrial.core.machine.definition.MachineDefinition;
-import com.tonywww.foodindustrial.core.machine.definition.MachineMode;
 import com.tonywww.foodindustrial.core.machine.definition.PowerKind;
 import com.tonywww.foodindustrial.core.machine.display.client.ImmersiveDisplay;
 import com.tonywww.foodindustrial.core.purity.Purity;
 import com.tonywww.foodindustrial.core.purity.PurityText;
+import com.tonywww.foodindustrial.core.text.Tooltips;
 import com.tonywww.foodindustrial.core.quality.FlavorType;
 import com.tonywww.foodindustrial.core.quality.QualityText;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
@@ -50,8 +50,7 @@ final class WindowTooltips {
     void window(int mx, int my, List<Component> lines) {
         MachineView view = screen.view();
         if (!definition.modes().isEmpty() && screen.modeButton().contains(mx, my)) {
-            MachineMode mode = definition.modes().get(Math.floorMod(view.mode, definition.modes().size()));
-            lines.add(Component.translatable(GuiText.key("mode", "current"), Component.translatable(Lang.condition("mode." + mode.id()))));
+            lines.add(Component.translatable(GuiText.key("mode", "current"), Component.translatable(Lang.condition("mode." + screen.currentModeId()))));
             return;
         }
         if (definition.isMultiblock() && screen.structureButton().contains(mx, my)) {
@@ -150,6 +149,7 @@ final class WindowTooltips {
             if (Purity.bears(fluid.fluid())) {
                 PurityText.purityLine(Purity.materialOf(fluid.fluid()), Purity.get(fluid), lines);
             }
+            Tooltips.fluidDescription(fluid, lines, Platform.isShiftDown());
             lines.addAll(QualityText.declarations(fluid.quality()));
             lines.add(role.copy().withStyle(ChatFormatting.GRAY));
         }

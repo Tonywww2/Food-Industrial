@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "foodindustrial:foods/cheese"
+    },
+    {
+      "tag": "foodindustrial:foods/cheese"
+    },
+    {
+      "tag": "foodindustrial:chemicals/sodium_acid_pyrophosphate"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 250,
+      "tag": "foodindustrial:water"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "foodindustrial:semi_finished"
+    }
+  ]
+}

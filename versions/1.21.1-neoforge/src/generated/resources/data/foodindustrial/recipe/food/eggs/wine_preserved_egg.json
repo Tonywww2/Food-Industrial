@@ -1,0 +1,33 @@
+{
+  "type": "foodindustrial:curing",
+  "inputs": [
+    {
+      "count": 8,
+      "ingredient": {
+        "tag": "foodindustrial:poultry_eggs"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/vinasse"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:salt_position"
+      }
+    }
+  ],
+  "mode": "marinating",
+  "outputs": [
+    {
+      "count": 8,
+      "item": "foodindustrial:wine_preserved_egg"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 12000
+}

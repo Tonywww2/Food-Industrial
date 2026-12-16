@@ -8,7 +8,7 @@ import com.tonywww.foodindustrial.core.gui.MachineMenu;
 import com.tonywww.foodindustrial.core.gui.MachineView;
 import com.tonywww.foodindustrial.core.gui.MenuActions;
 import com.tonywww.foodindustrial.core.gui.client.ProcessingWidget;
-import com.tonywww.foodindustrial.core.gui.client.Widgets;
+import com.tonywww.foodindustrial.core.gui.client.SwitchIcons;
 import com.tonywww.foodindustrial.content.machine.bio.ColonyLook;
 import com.tonywww.foodindustrial.content.machine.bio.CultureBenchBlockEntity;
 import com.tonywww.foodindustrial.platform.client.gui.Canvas;
@@ -27,7 +27,9 @@ import java.util.List;
  */
 public final class PlateWidget implements ProcessingWidget {
     static final int BUTTONS = 4;
-    private static final int BUTTON = 12;
+    private static final int BUTTON_W = 14;
+    private static final int BUTTON_H = 12;
+    private static final int DISH_GAP = 4;
     private static final int COLONY = 10;
     private static final int RIM = 0xFFB4BCC4;
     private static final int AGAR = 0xFFE6D9A2;
@@ -46,16 +48,14 @@ public final class PlateWidget implements ProcessingWidget {
 
     /** The dish: the largest circle left of the buttons. */
     GuiLayout.Box dish() {
-        int size = Math.min(zone.h(), zone.w() - BUTTON - 2);
-        int x = zone.x() + (zone.w() - BUTTON - 2 - size) / 2;
-        int y = zone.y() + (zone.h() - size) / 2;
-        return new GuiLayout.Box(x, y, size, size);
+        int room = zone.w() - BUTTON_W - DISH_GAP;
+        int size = Math.min(zone.h(), room);
+        return new GuiLayout.Box(zone.x() + (room - size) / 2, zone.centerY(size), size, size);
     }
 
     GuiLayout.Box button(int index) {
-        int gap = Math.max(1, (zone.h() - BUTTONS * BUTTON) / (BUTTONS - 1));
-        int total = BUTTONS * BUTTON + (BUTTONS - 1) * gap;
-        return new GuiLayout.Box(zone.x() + zone.w() - BUTTON, zone.y() + (zone.h() - total) / 2 + index * (BUTTON + gap), BUTTON, BUTTON);
+        int pitch = (zone.h() - BUTTON_H) / (BUTTONS - 1);
+        return new GuiLayout.Box(zone.x() + zone.w() - BUTTON_W, zone.y() + index * pitch, BUTTON_W, BUTTON_H);
     }
 
     /** Colony {@code index} of {@code count}: on a ring around the dish centre (one colony in the middle). */
@@ -149,8 +149,7 @@ public final class PlateWidget implements ProcessingWidget {
         for (int i = 0; i < BUTTONS; i++) {
             GuiLayout.Box box = button(i);
             boolean on = enabled(view, i, selected);
-            Widgets.button(canvas, box.x(), box.y(), box.w(), box.h(), on && box.contains(mx, my), false);
-            glyph(canvas, i, box.x() + 2, box.y() + 2, on ? 0xFF202020 : 0xFF6E6E6E);
+            SwitchIcons.action(canvas, box, i, box.contains(mx, my), on);
         }
     }
 
@@ -258,32 +257,6 @@ public final class PlateWidget implements ProcessingWidget {
                 disc(canvas, x + 4, y + 4, 2, dark);
             }
             default -> {
-            }
-        }
-    }
-
-    /** The 8 × 8 glyph of button {@code index}: plus, magnifier, tweezers (up arrow), cross. */
-    private static void glyph(Canvas canvas, int index, int x, int y, int argb) {
-        switch (index) {
-            case CultureBenchBlockEntity.INOCULATE -> {
-                canvas.fill(x + 3, y, x + 5, y + 8, argb);
-                canvas.fill(x, y + 3, x + 8, y + 5, argb);
-            }
-            case CultureBenchBlockEntity.IDENTIFY -> {
-                canvas.outline(x, y, 6, 6, argb);
-                canvas.fill(x + 5, y + 5, x + 8, y + 8, argb);
-            }
-            case CultureBenchBlockEntity.PICK -> {
-                canvas.fill(x + 3, y + 2, x + 5, y + 8, argb);
-                canvas.fill(x + 1, y + 3, x + 7, y + 4, argb);
-                canvas.fill(x + 2, y + 2, x + 6, y + 3, argb);
-                canvas.fill(x + 3, y + 1, x + 5, y + 2, argb);
-            }
-            default -> {
-                for (int i = 0; i < 8; i++) {
-                    canvas.fill(x + i, y + i, x + i + 1, y + i + 1, argb);
-                    canvas.fill(x + 7 - i, y + i, x + 8 - i, y + i + 1, argb);
-                }
             }
         }
     }

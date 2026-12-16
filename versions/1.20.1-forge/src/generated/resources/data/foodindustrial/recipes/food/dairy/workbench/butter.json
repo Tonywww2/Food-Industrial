@@ -1,0 +1,22 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:cream"
+      }
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      "color"
+    ]
+  },
+  "result": {
+    "count": 4,
+    "item": "foodindustrial:butter"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "foodindustrial:mung_bean_popsicle_slurry",
+  "loader": "neoforge:fluid_container"
+}

@@ -1,14 +1,14 @@
 {
  "id": "seawater_pump",
- "out": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\build\\blockbench",
+ "out": "build/blockbench",
  "close": true,
  "textures": {
-  "flank": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\seawater_pump_flank.png",
-  "front": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\seawater_pump_front.png",
-  "inner": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\seawater_pump_inner.png",
-  "parts": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\seawater_pump_parts.png",
-  "side": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\seawater_pump_side.png",
-  "top": "C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\FoodIndustrial\\src\\main\\resources-tools\\assets\\foodindustrial\\textures\\block\\seawater_pump_top.png"
+  "flank": "src/main/resources-tools/assets/foodindustrial/textures/block/seawater_pump_flank.png",
+  "front": "src/main/resources-tools/assets/foodindustrial/textures/block/seawater_pump_front.png",
+  "inner": "src/main/resources-tools/assets/foodindustrial/textures/block/seawater_pump_inner.png",
+  "parts": "src/main/resources-tools/assets/foodindustrial/textures/block/seawater_pump_parts.png",
+  "side": "src/main/resources-tools/assets/foodindustrial/textures/block/seawater_pump_side.png",
+  "top": "src/main/resources-tools/assets/foodindustrial/textures/block/seawater_pump_top.png"
  },
  "elements": [
   {
@@ -1122,36 +1122,36 @@
     "east": {
      "texture": "parts",
      "uv": [
-      12.0,
-      0.0,
       12.5,
+      0.0,
+      13.0,
       1.5
      ]
     },
     "west": {
      "texture": "parts",
      "uv": [
-      12.0,
-      0.0,
       12.5,
+      0.0,
+      13.0,
       1.5
      ]
     },
     "up": {
      "texture": "parts",
      "uv": [
-      12.5,
-      0.0,
       13.0,
+      0.0,
+      13.5,
       0.5
      ]
     },
     "down": {
      "texture": "parts",
      "uv": [
-      12.5,
-      0.0,
       13.0,
+      0.0,
+      13.5,
       0.5
      ]
     }
@@ -1183,18 +1183,18 @@
     "north": {
      "texture": "parts",
      "uv": [
-      13.0,
+      13.5,
       0.0,
-      14.0,
+      14.5,
       0.5
      ]
     },
     "south": {
      "texture": "parts",
      "uv": [
-      13.0,
+      13.5,
       0.0,
-      14.0,
+      14.5,
       0.5
      ]
     },
@@ -1243,18 +1243,18 @@
     "north": {
      "texture": "parts",
      "uv": [
-      13.0,
+      13.5,
       0.0,
-      14.0,
+      14.5,
       0.5
      ]
     },
     "south": {
      "texture": "parts",
      "uv": [
-      13.0,
+      13.5,
       0.0,
-      14.0,
+      14.5,
       0.5
      ]
     },
@@ -1367,6 +1367,126 @@
       3.5,
       5.5,
       5.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "sight_cap",
+   "from": [
+    2,
+    11,
+    -1
+   ],
+   "to": [
+    6,
+    12,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      5.5,
+      3.5,
+      7.5,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      3.5,
+      8.0,
+      4.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      3.5,
+      8.0,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      5.5,
+      3.5,
+      7.5,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      5.5,
+      3.5,
+      7.5,
+      4.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "sight_sill",
+   "from": [
+    2,
+    4,
+    -1
+   ],
+   "to": [
+    6,
+    5,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "parts",
+     "uv": [
+      5.5,
+      3.5,
+      7.5,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      3.5,
+      8.0,
+      4.0
+     ]
+    },
+    "west": {
+     "texture": "parts",
+     "uv": [
+      7.5,
+      3.5,
+      8.0,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "parts",
+     "uv": [
+      5.5,
+      3.5,
+      7.5,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "parts",
+     "uv": [
+      5.5,
+      3.5,
+      7.5,
+      4.0
      ]
     }
    }

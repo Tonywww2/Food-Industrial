@@ -266,6 +266,15 @@ public final class ContentRecipe {
         return this;
     }
 
+    /** A process that needs both temperature capabilities on the same device (R27 tempering). */
+    public ContentRecipe temp(String first, String second) {
+        JsonArray temperatures = new JsonArray();
+        temperatures.add(first);
+        temperatures.add(second);
+        requirements.add("temperature", temperatures);
+        return this;
+    }
+
     /** Pressure: {@code pressurized}, {@code high} or {@code vacuum}. */
     public ContentRecipe pressure(String value) {
         requirements.addProperty("pressure", value);

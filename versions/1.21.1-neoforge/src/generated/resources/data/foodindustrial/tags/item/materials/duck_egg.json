@@ -7,6 +7,10 @@
       "required": false
     },
     {
+      "id": "#theducksmod:eggs",
+      "required": false
+    },
+    {
       "id": "#forge:eggs/duck",
       "required": false
     }

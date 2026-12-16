@@ -1,0 +1,5 @@
+{
+  "parent": "forge:item/bucket",
+  "fluid": "foodindustrial:fish_sauce_mash",
+  "loader": "forge:fluid_container"
+}
