@@ -2,12 +2,15 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.tonywww.foodindustrial.platform.mixin",
+  "plugin": "com.tonywww.foodindustrial.platform.mixin.MixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "AbstractFurnaceBlockEntityMixin",
     "BlockStateBaseMixin",
     "CakeBlockMixin",
     "FarmersDelightPieMixin",
+    "FarmersDelightSkilletMixin",
+    "FarmersDelightStoveMixin",
     "FireBlockAccessor",
     "PlayerExhaustionMixin"
   ],

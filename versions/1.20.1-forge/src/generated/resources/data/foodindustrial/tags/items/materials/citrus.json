@@ -34,6 +34,8 @@
       "required": false
     },
     "foodindustrial:orange",
-    "foodindustrial:lemon"
+    "foodindustrial:lemon",
+    "foodindustrial:grapefruit",
+    "foodindustrial:lime"
   ]
 }

@@ -80,7 +80,7 @@
 | 生羊肉 | `materials/raw_mutton` | `minecraft:mutton`、`#forge:raw_mutton` | `minecraft:mutton`、`#c:foods/raw_mutton` | 27（熬动物脂），24（腌肉） | 甘油三酯、蛋白质 |
 | 生鸡肉 | `materials/raw_chicken` | `minecraft:chicken`、`#forge:raw_chicken` | `minecraft:chicken`、`#c:foods/raw_chicken` | 27（熬动物脂），24（腌肉） | 甘油三酯、蛋白质 |
 | 生兔肉 | `materials/raw_rabbit` | `minecraft:rabbit` | `minecraft:rabbit` | 27（熬动物脂），24（腌肉） | 甘油三酯、蛋白质 |
-| 鱼 | `materials/raw_fish` | `#minecraft:fishes`、`#forge:raw_fishes` | `#minecraft:fishes`、`#c:foods/raw_fish` | 107（鱼肝油），成品 | 甘油三酯、胶原 |
+| 鱼 | `materials/raw_fish` | `minecraft:cod`、`minecraft:salmon`、`minecraft:tropical_fish`、`minecraft:pufferfish`、`#forge:raw_fishes` | `minecraft:cod`、`minecraft:salmon`、`minecraft:tropical_fish`、`minecraft:pufferfish`、`#c:foods/raw_fish` | 107（鱼肝油），成品；只收生鱼（用户定（2026-12-15）：原用 `#minecraft:fishes`，其中有熟鳕鱼、熟鲑鱼） | 甘油三酯、胶原 |
 | 原木 | `materials/logs` | `#minecraft:logs` | `#minecraft:logs` | 1（干馏），7（草木灰），30（木质素），123（麦芽酚） | 纤维素、木质素 |
 | 树叶 | `materials/leaves` | `#minecraft:leaves` | `#minecraft:leaves` | 22 | 叶绿素 |
 | 草 / 蕨 | `materials/grass` | `minecraft:grass`、`minecraft:fern`、`minecraft:tall_grass` | `minecraft:short_grass`、`minecraft:fern`、`minecraft:tall_grass` | 22 | 叶绿素 |
@@ -102,9 +102,17 @@
 | 石英 | `materials/quartz` | `minecraft:quartz`、`#forge:gems/quartz` | `minecraft:quartz`、`#c:gems/quartz` | 163（沙子只作低纯度替代） | SiO2 |
 | 竹子 | `materials/bamboo` | `minecraft:bamboo` | `minecraft:bamboo` | 162、229、327 | 纤维素、半纤维素、木质素 |
 | 越橘（甜浆果代用） | `materials/lingonberry` | `minecraft:sweet_berries` | `minecraft:sweet_berries` | 208（游戏简化，见 15；I30 实装时补入标签） | 花青素、有机酸 |
+| 西瓜 | `materials/melon` | `minecraft:melon_slice` | 同左 | 18 S0862 | 糖、有机酸 |
+| 玫瑰花 | `materials/rose_flower` | `minecraft:rose_bush` | 同左 | 18 N054、N056（经 N056 供 N055；游戏简化，与 N2 `materials/crimson_glory_rose` 重叠，见存疑） | 香叶醇、苯乙醇 |
+| 白栎木 | `materials/oak_log` | `#minecraft:oak_logs` | 同左 | 18 N163 | 木质素、单宁、内酯 |
+| 冷杉针叶 | `materials/fir_needles` | `minecraft:spruce_leaves` | 同左 | 18 N192（游戏简化：香脂冷杉与云杉同为松科） | 蒎烯、乙酸冰片酯 |
+| 蒲公英 | `materials/dandelion` | `minecraft:dandelion` | 同左 | 18 N291、N292（游戏简化：花代全株） | 倍半萜内酯、菊糖 |
+| 食用菌 | `materials/mushroom` | `minecraft:brown_mushroom` | 同左 | 17 512（分离菌种） | 多糖、蛋白质 |
 | 玻璃瓶 | `materials/glass_bottle` | `minecraft:glass_bottle` | `minecraft:glass_bottle` | 成品葡萄汁、柑橘汁、花生油装瓶（2026-11-12，I30 实装补） | 玻璃 |
 
 > 生肉按 2026-11-04 的回答补全为猪、牛、羊、鸡、兔；原版兔肉没有通用标签。草在 1.20.3 起改名为 `minecraft:short_grass`。原表“方解石”的候选 `#forge:stone/limestone` 未核实到，未写入。
+
+> 西瓜、玫瑰花、白栎木、冷杉针叶、蒲公英、食用菌六项与越橘原在 §C（本模组另注册一个同名物品），2026-12-17 用户定：只留标签，取消本模组的注册（没有任何配方产出它们，配方用的本来就是标签里的原版物品），改列本节，同其余 53 个只收原版物品的物料标签。
 
 ## B 他模组原料
 
@@ -120,18 +128,18 @@
 | 硫（硫磺） | `chemicals/sulfur` | 本模组硫（硫磺）、`#forge:dusts/sulfur`、`#forge:gems/sulfur` | 本模组硫（硫磺）、`#c:dusts/sulfur`、`#c:gems/sulfur` | 25，硫酸 |
 | 硝酸钾（硝石） | `chemicals/potassium_nitrate` | 本模组硝酸钾（硝石）、`#forge:dusts/niter`、`#forge:gems/niter`、`#forge:dusts/saltpeter` | 本模组硝酸钾（硝石）、`#c:dusts/niter`、`#c:gems/niter`、`#c:dusts/saltpeter` | 24 |
 | 磷灰石 | `materials/apatite` | `#forge:gems/apatite`、`#forge:dusts/apatite` | `#c:gems/apatite`、`#c:dusts/apatite` | 10 |
-| 镍 | `materials/nickel` | `#forge:ingots/nickel`、`#forge:dusts/nickel` | `#c:ingots/nickel`、`#c:dusts/nickel` | 26（镍催化剂） |
+| 镍 | `materials/nickel` | 本模组镍锭（后备镍矿石，见 §C）、`#forge:ingots/nickel`、`#forge:dusts/nickel` | 本模组镍锭（后备镍矿石，见 §C）、`#c:ingots/nickel`、`#c:dusts/nickel` | 26（镍催化剂） |
 | 铅 | `materials/lead` | `#forge:ingots/lead` | `#c:ingots/lead` | 铅室法硫酸、电解阴极 |
-| 焦炭 | `materials/coke` | `#forge:coal_coke`、`#forge:gems/coke` | `#c:coal_coke`、`#c:gems/coke` | 5、10 还原剂 |
-| 原油 | `crude_oil`（流体） | 本模组原油、`#forge:crude_oil` | 本模组原油、`#c:crude_oil` | 23（甲苯） |
+| 焦炭 | `materials/coke` | 本模组焦炭（煤干馏副产，见 §C）、`#forge:coal_coke`、`#forge:gems/coke` | 本模组焦炭（煤干馏副产，见 §C）、`#c:coal_coke`、`#c:gems/coke` | 5、10 还原剂 |
+| 原油 | `crude_oil`（流体） | 本模组原油（油页岩干馏，见 §C）、`#forge:crude_oil` | 本模组原油（油页岩干馏，见 §C）、`#c:crude_oil` | 23（甲苯） |
 | 木焦油 | `wood_tar`（流体） | 本模组干馏产物、`#forge:creosote` | 本模组干馏产物、`#c:creosote` | 30（愈创木酚） |
 | 植物油 | `vegetable_oil`（流体） | `#forge:plantoil`、`pneumaticcraft:vegetable_oil` | `#c:plantoil`、`pneumaticcraft:vegetable_oil` | 27 |
-| 树皮 | `materials/tannin_source` | `farmersdelight:tree_bark`、本模组树皮（后备）、`#minecraft:oak_logs` | `farmersdelight:tree_bark`、`#minecraft:oak_logs` | 93（单宁 → 没食子酸） |
+| 树皮 | `materials/tannin_source` | `farmersdelight:tree_bark`、本模组树皮（后备）、`#minecraft:oak_logs` | `farmersdelight:tree_bark`、`#minecraft:oak_logs` | 93（单宁 → 没食子酸）；384 A（单宁酶的诱导物） |
 | 乳胶 | `latex`（流体） | 本模组乳胶、`thermal:latex`、`#forge:latex` | 本模组乳胶、`#c:latex` | 136 |
 | 松脂 | `resin`（流体） | 本模组松脂、`thermal:resin` | 本模组松脂 | 137 |
 | 动物血 | `animal_blood`（流体） | 本模组动物血、`#forge:blood` | 本模组动物血、`#c:blood` | 485、486、493（I31 补，2026-11-11；他模组血液标签未核对） |
-| 锡 | `materials/tin` | `#forge:ingots/tin` | `#c:ingots/tin` | 87（有机锡催化剂） |
-| 银 | `materials/silver` | `#forge:ingots/silver` | `#c:ingots/silver` | 银催化剂：72、120（环氧乙烷） |
+| 锡 | `materials/tin` | 本模组锡锭（后备锡矿石，见 §C）、`#forge:ingots/tin` | 本模组锡锭（后备锡矿石，见 §C）、`#c:ingots/tin` | 87（有机锡催化剂）、马口铁罐 |
+| 银 | `materials/silver` | 本模组银锭（后备银矿石，见 §C）、`#forge:ingots/silver` | 本模组银锭（后备银矿石，见 §C）、`#c:ingots/silver` | 银催化剂：72、120（环氧乙烷） |
 
 > 金属镍用 `materials/nickel`，`catalysts/nickel` 只放镍催化剂（2026-11-04 定）。焦炭：原表候选 `#forge:gems/coal_coke` 不存在，GTCEu 的焦炭是 `gems/coke`。`#forge:straw`、`#forge:vegetable_oil` 未核实到，未写入。乳胶另导入热力的 `#forge:latex`。
 
@@ -161,13 +169,13 @@
 | 柠檬草 | `materials/lemongrass` | 本模组柠檬草（作物，同上） | 同左 | 125, 126, 133 |
 | 桂皮 | `materials/cinnamon` | `#forge:crops/cinnamon` | `#c:crops/cinnamon` | 125, 126, 133 |
 | 葛缕子 | `materials/caraway` | 本模组葛缕籽（作物葛缕子，同上） | 同左 | 125, 126, 133 |
-| 蓖麻 | `materials/castor_bean` | — | — | 130（蓖麻油） |
+| 蓖麻 | `materials/castor_bean` | 本模组蓖麻籽（作物蓖麻，2026-12-17 用户定，见 [../foods/23](../foods/23-own-sources.md) 第 10 节） | 同左 | 130（蓖麻油）、18 N343 |
 | 橙 | `materials/orange` | `#forge:fruits/orange` | `#c:fruits/orange` | 133（橙皮油中的 d-柠檬烯） |
 | 萝卜 | `materials/radish` | #forge:crops/radish、#forge:vegetables/radish（照 I44 接入，见 tools/export/world_sources.py 的 LINKED） | #c: 同名 | 成品（四川泡菜，2026-11-18 补） |
 | 黄瓜 | `materials/cucumber` | #forge:crops/cucumber、#forge:vegetables/cucumber（照 I44 接入，同上） | #c: 同名 | 成品（腌黄瓜，2026-11-18 补） |
 | 核桃 | `materials/walnut` | #forge:crops/walnut、#forge:nuts/walnut（照 I44 接入，同上） | #c: 同名 | 成品（琥珀核桃、五仁月饼），青核桃皮（N123，2026-11-18 补） |
 | 坚果 | `materials/nuts` | #forge:nuts（潘马斯的核桃、杏仁、开心果等都在其中；照 I44 接入，同上） | #c:nuts | 成品（椒盐坚果、牛轧糖、龙须酥，2026-11-18 补） |
-| 草本 | `materials/herbs` | 本模组已有的草本与花类物料的并集：甘草根、母菊花、罗马春黄菊花、薄荷、迷迭香等 13 种（照 I44 接入，同上，不新增作物） | 同左 | 成品（凉茶、龟苓膏、草本药酒，2026-11-18 补，[../foods/21](../foods/21-batch7-beverages.md) 第 1.1 节） |
+| 草本 | `materials/herbs` | 本模组已有的草本与花类物料的并集：甘草根、母菊花、罗马春黄菊花、迷迭香等 11 种（照 I44 接入，同上，不新增作物；用户定（2026-12-15），I53：薄荷与椒样薄荷移出，薄荷饮料、薄荷利口酒与调味茶包按名收薄荷） | 同左 | 成品（凉茶、龟苓膏、草本药酒，2026-11-18 补，[../foods/21](../foods/21-batch7-beverages.md) 第 1.1 节） |
 | 紫菜 | `materials/laver` | #forge:crops/laver、#forge:foods/laver（照 I44 接入，同上；标签名未核对） | #c: 同名 | 成品（调味海苔，2026-11-18 补） |
 | 椰子 | `materials/coconut` | #forge:crops/coconut（照 I44 接入，同上；现有椰子干另计） | #c: 同名 | 成品（椰果，2026-11-18 补，[../foods/21](../foods/21-batch7-beverages.md) 第 1.1 节） |
 
@@ -187,19 +195,20 @@
 | 氧气 | `oxygen`（流体） | 本模组氧气、`#forge:oxygen` | 本模组氧气、`#c:oxygen` |
 | 氯气 | `chlorine`（流体） | 本模组氯气、`#forge:chlorine` | 本模组氯气、`#c:chlorine` |
 | 乙醇 | `ethanol`（流体） | 本模组乙醇（酒精）、`#forge:ethanol` | 本模组乙醇（酒精）、`#c:ethanol` |
-| 锌 | `materials/zinc` | `#forge:ingots/zinc` | `#c:ingots/zinc` |
-| 钨 | `materials/tungsten` | `#forge:dusts/tungsten`、`#forge:ingots/tungsten` | `#c:dusts/tungsten`、`#c:ingots/tungsten` |
-| 钴 | `materials/cobalt` | `#forge:ingots/cobalt`、`#forge:dusts/cobalt` | `#c:ingots/cobalt`、`#c:dusts/cobalt` |
-| 铂 | `materials/platinum` | `#forge:ingots/platinum`、`#forge:dusts/platinum` | `#c:ingots/platinum`、`#c:dusts/platinum` |
-| 铑 | `materials/rhodium` | `#forge:ingots/rhodium`、`#forge:dusts/rhodium` | `#c:ingots/rhodium`、`#c:dusts/rhodium` |
-| 钯 | `materials/palladium` | `#forge:ingots/palladium`、`#forge:dusts/palladium` | `#c:ingots/palladium`、`#c:dusts/palladium` |
-| 钒 | `materials/vanadium` | `#forge:ingots/vanadium`、`#forge:dusts/vanadium` | `#c:ingots/vanadium`、`#c:dusts/vanadium` |
-| 钼 | `materials/molybdenum` | —（候选 GTCEu `#forge:dusts/molybdenum`、`#forge:ingots/molybdenum`，未核对） | —（未核对） |
-| 铋 | `materials/bismuth` | —（候选 GTCEu `#forge:dusts/bismuth`、`#forge:ingots/bismuth`，未核对） | —（未核对） |
+| 锌 | `materials/zinc` | 本模组锌锭（锌矿石，见 §C）、`#forge:ingots/zinc` | 本模组锌锭（锌矿石，见 §C）、`#c:ingots/zinc` |
+| 铝 | `materials/aluminum` | 本模组铝锭（铝矿石，见 §C）、`#forge:ingots/aluminum` | 本模组铝锭（铝矿石，见 §C）、`#c:ingots/aluminum` | 铝罐（2026-12-17 补；配方直接用 `ingots/aluminum`） |
+| 钨 | `materials/tungsten` | 本模组钨锭（钨矿石，见 §C）、`#forge:dusts/tungsten`、`#forge:ingots/tungsten` | 本模组钨锭（钨矿石，见 §C）、`#c:dusts/tungsten`、`#c:ingots/tungsten` |
+| 钴 | `materials/cobalt` | 本模组钴锭（钴矿石，见 §C）、`#forge:ingots/cobalt`、`#forge:dusts/cobalt` | 本模组钴锭（钴矿石，见 §C）、`#c:ingots/cobalt`、`#c:dusts/cobalt` |
+| 铂 | `materials/platinum` | 本模组铂锭（铂矿石，见 §C）、`#forge:ingots/platinum`、`#forge:dusts/platinum` | 本模组铂锭（铂矿石，见 §C）、`#c:ingots/platinum`、`#c:dusts/platinum` |
+| 铑 | `materials/rhodium` | 本模组铑锭（铑矿石，见 §C）、`#forge:ingots/rhodium`、`#forge:dusts/rhodium` | 本模组铑锭（铑矿石，见 §C）、`#c:ingots/rhodium`、`#c:dusts/rhodium` |
+| 钯 | `materials/palladium` | 本模组钯锭（钯矿石，见 §C）、`#forge:ingots/palladium`、`#forge:dusts/palladium` | 本模组钯锭（钯矿石，见 §C）、`#c:ingots/palladium`、`#c:dusts/palladium` |
+| 钒 | `materials/vanadium` | 本模组钒锭（钒矿石，见 §C）、`#forge:ingots/vanadium`、`#forge:dusts/vanadium` | 本模组钒锭（钒矿石，见 §C）、`#c:ingots/vanadium`、`#c:dusts/vanadium` |
+| 钼 | `materials/molybdenum` | 本模组钼锭（钼矿石，见 §C）；他模组候选 GTCEu `#forge:dusts/molybdenum`、`#forge:ingots/molybdenum`，未核对 | 本模组钼锭（钼矿石，见 §C）；他模组标签未核对 |
+| 铋 | `materials/bismuth` | 本模组铋锭（铋矿石，见 §C）；他模组候选 GTCEu `#forge:dusts/bismuth`、`#forge:ingots/bismuth`，未核对 | 本模组铋锭（铋矿石，见 §C）；他模组标签未核对 |
 | 粗硒 | `materials/selenium` | 本模组粗硒、`#forge:dusts/selenium`（候选，未核对） | 本模组粗硒、`#c:dusts/selenium`（未核对） |
 | 铬 | `materials/chromium` | 本模组铬、`#forge:ingots/chrome`、`#forge:dusts/chrome`（GTCEu 命名，未核对） | 本模组铬、`#c:ingots/chrome`、`#c:dusts/chrome`（未核对） |
 
-> 钴、铂、铑、钯、钒（I18 补，2026-11-11）：催化剂原料，由其他模组提供（11 待定问题 4），只导入他模组标签，未装时标签为空；候选标签未在各模组 jar 中核对。
+> 钴、铂、铑、钯、钒（I18 补，2026-11-11）：催化剂原料，由其他模组提供（11 待定问题 4），只导入他模组标签，未装时标签为空；候选标签未在各模组 jar 中核对。2026-12-17 用户改定：镍、钴、锡、铝、锌、钒、铑、钼、铋、铂、钨与银一样有本模组的矿石、粗金属和锭（§C、世界生成表），锭并入各自的 `materials/<名>`，只装本模组也有；同日晚再定钯也一样（钯矿石，总是生成），铬与粗硒由配方做出（17 §C），只有铅照旧只靠其他模组。
 >
 > 粗硒、铬、动物血（I31 补，2026-11-11）：第 C 节写的他模组标签写入本表，由 I06 数据生成导入；本模组物品照常在标签内；粗硒与铬按问题 14 的做法依赖其他模组，不做本模组后备矿石（2026-11-18 定，问题 21）。
 >
@@ -228,10 +237,10 @@
 
 - 同一物种的不同部位共用一个方块或作物（丁香叶、丁香花蕾、丁香花梗同出一株丁香树；锡兰肉桂皮与肉桂叶同出一株），按采集工具、生长阶段或破坏产物区分，不为每个部位单设方块。
 - 装有对应模组时优先用其标签（潘马斯等作物模组、GTCEu 的矿石与粉），本模组的来源作后备，判定与节点差异同问题 14。
-- 金属与类金属（镍、锡、银、铅、粗硒、铬、钴、铂、铑、钯、钒）不在上表之内，照问题 4、问题 14 依赖其他模组。
+- 金属与类金属（镍、锡、银、铅、粗硒、铬、钴、铂、铑、钯、钒）不在上表之内，照问题 4、问题 14 依赖其他模组。例外：银另有本模组的后备银矿石（2026-12-16 用户定，问题 14）；2026-12-17 用户再定镍、钴、锡、铝、锌、钒、铑、钼、铋、铂、钨也有本模组矿石（镍、锡未装热力时生成，其余九种总是生成），见下表与世界生成表。2026-12-17 晚用户再定：钯也加本模组矿石（总是生成），铬由铬铁矿铝热还原得出，粗硒由二氧化硒还原得出（见 17 §C）。仍只靠其他模组的只有铅。
 - 具体群系、生长条件、掉落源、村民交易等级与产量由实装的数据生成按上表落地，逐种列进 I07 的清单。
 - 动物与虫类里的龙涎香改走战利品（钓鱼、沉船箱），燕根（燕窝）改走结构生成（崖壁燕巢方块）：两者在现实中都不靠猎捕取得，也没有合适的生物。其余四种（紫胶原胶、胭脂虫干、海狸香囊、灵猫香）由对应生物掉落。
-- 烯烃复分解催化剂不属上面六类，按次数消耗，来源同 §C 催化剂与助剂。
+- 烯烃复分解催化剂不属上面六类，按次数消耗，来源同 §C 催化剂与助剂（2026-12-17 用户定：钨锭 + 氧化铝，同银催化剂）。
 
 
 | 原料 | 配方引用标签 | 类型 | 获取 | 用于 | 主要组成 | ID | 英文名（待审） | 分类 | 颜色 |
@@ -259,15 +268,32 @@
 | 蓼蓝 | `materials/indigo_plant` | 作物 | 河边、沼泽野生 | 84 | 靛苷 | indigo_plant | Indigo Plant | 原料 | — |
 | 橡胶木原木 | `materials/rubber_log` | 树木 | 丛林生成；导入热力的 `#forge:rubberwood_logs`、GTCEu 的 `#gtceu:rubber_logs`（原写 `#forge:logs/rubber`，核对不存在） | 136 | 顺式聚异戊二烯 | rubber_log | Rubber Log | 原料 | — |
 | 硫矿石（后备） | 掉落硫，进 `chemicals/sulfur` | 矿石 | 未装热力（Thermal Foundation）时生成 | 25 | S | sulfur_ore | Sulfur Ore | 原料 | — |
+| 银矿石（后备） | 掉落粗银；进 `#forge:ores/silver`、`#c:ores/silver` | 矿石 | 未装热力（Thermal Foundation）时生成（2026-12-16 用户定，问题 14）；铁镐开采，精准采集保留矿石 | 银催化剂（72、120 环氧乙烷），经银锭 | Ag | silver_ore | Silver Ore | 原料 | — |
+| 粗银 | 进 `#forge:raw_materials/silver`、`#c:raw_materials/silver` | 金属物品（I07） | 银矿石掉落，时运加成同原版金矿石（2026-12-16） | 烧炼成银锭 | Ag | raw_silver | Raw Silver | 原料 | — |
+| 银锭 | `materials/silver`；另进 `#forge:ingots/silver`、`#c:ingots/silver` | 金属物品（I07） | 粗银或银矿石在熔炉、高炉中烧炼，经验与时间同原版金锭（2026-12-16） | 银催化剂（72、120） | Ag | silver_ingot | Silver Ingot | 原料 | — |
+| 镍矿石、粗镍、镍锭 | 锭进 `materials/nickel`；矿石进 `#forge:ores/nickel`、`#c:ores/nickel`，粗镍进 `raw_materials/nickel`，锭进 `ingots/nickel` | 矿石 / 方块；金属物品（I07） | 世界生成（未装热力时生成，2026-12-17 用户定，问题 14）；铁镐开采，掉落粗镍，时运加成同原版金矿石，精准采集保留矿石；粗镍或矿石在熔炉、高炉中烧炼成锭，经验与时间同原版金锭 | 镍催化剂（26），经锭 | Ni | nickel_ore、raw_nickel、nickel_ingot | Nickel Ore、Raw Nickel、Nickel Ingot | 原料 | — |
+| 钴矿石、粗钴、钴锭 | 锭进 `materials/cobalt`；矿石进 `#forge:ores/cobalt`、`#c:ores/cobalt`，粗钴进 `raw_materials/cobalt`，锭进 `ingots/cobalt` | 矿石 / 方块；金属物品（I07） | 世界生成（总是生成，2026-12-17 用户定，问题 14）；铁镐开采，掉落粗钴，时运加成同原版金矿石，精准采集保留矿石；粗钴或矿石在熔炉、高炉中烧炼成锭，经验与时间同原版金锭 | 乙酸钴、氯化钴，经锭 | Co | cobalt_ore、raw_cobalt、cobalt_ingot | Cobalt Ore、Raw Cobalt、Cobalt Ingot | 原料 | — |
+| 锡矿石、粗锡、锡锭 | 锭进 `materials/tin`；矿石进 `#forge:ores/tin`、`#c:ores/tin`，粗锡进 `raw_materials/tin`，锭进 `ingots/tin` | 矿石 / 方块；金属物品（I07） | 世界生成（未装热力时生成，2026-12-17 用户定，问题 14）；铁镐开采，掉落粗锡，时运加成同原版金矿石，精准采集保留矿石；粗锡或矿石在熔炉、高炉中烧炼成锭，经验与时间同原版金锭 | 二丁基氧化锡（87）、氯化亚锡；马口铁罐，经锭 | Sn | tin_ore、raw_tin、tin_ingot | Tin Ore、Raw Tin、Tin Ingot | 原料 | — |
+| 铝矿石、粗铝、铝锭 | 锭进 `materials/aluminum`；矿石进 `#forge:ores/aluminum`、`#c:ores/aluminum`，粗铝进 `raw_materials/aluminum`，锭进 `ingots/aluminum` | 矿石 / 方块；金属物品（I07） | 世界生成（总是生成，2026-12-17 用户定，问题 14）；铁镐开采，掉落粗铝，时运加成同原版金矿石，精准采集保留矿石；粗铝或矿石在熔炉、高炉中烧炼成锭，经验与时间同原版金锭 | 铝罐，经锭 | Al | aluminum_ore、raw_aluminum、aluminum_ingot | Aluminum Ore、Raw Aluminum、Aluminum Ingot | 原料 | — |
+| 锌矿石、粗锌、锌锭 | 锭进 `materials/zinc`；矿石进 `#forge:ores/zinc`、`#c:ores/zinc`，粗锌进 `raw_materials/zinc`，锭进 `ingots/zinc` | 矿石 / 方块；金属物品（I07） | 世界生成（总是生成，2026-12-17 用户定，问题 14）；铁镐开采，掉落粗锌，时运加成同原版金矿石，精准采集保留矿石；粗锌或矿石在熔炉、高炉中烧炼成锭，经验与时间同原版金锭 | 氯化锌、氧化锌、硫酸锌、连二亚硫酸锌等锌盐与三种香料，经锭 | Zn | zinc_ore、raw_zinc、zinc_ingot | Zinc Ore、Raw Zinc、Zinc Ingot | 原料 | — |
+| 钒矿石、粗钒、钒锭 | 锭进 `materials/vanadium`；矿石进 `#forge:ores/vanadium`、`#c:ores/vanadium`，粗钒进 `raw_materials/vanadium`，锭进 `ingots/vanadium` | 矿石 / 方块；金属物品（I07） | 世界生成（总是生成，2026-12-17 用户定，问题 14）；铁镐开采，掉落粗钒，时运加成同原版金矿石，精准采集保留矿石；粗钒或矿石在熔炉、高炉中烧炼成锭，经验与时间同原版金锭 | 五氧化二钒（接触法），经锭 | V | vanadium_ore、raw_vanadium、vanadium_ingot | Vanadium Ore、Raw Vanadium、Vanadium Ingot | 原料 | — |
+| 铑矿石、粗铑、铑锭 | 锭进 `materials/rhodium`；矿石进 `#forge:ores/rhodium`、`#c:ores/rhodium`，粗铑进 `raw_materials/rhodium`，锭进 `ingots/rhodium` | 矿石 / 方块；金属物品（I07） | 世界生成（总是生成，2026-12-17 用户定，问题 14）；铁镐开采，掉落粗铑，时运加成同原版金矿石，精准采集保留矿石；粗铑或矿石在熔炉、高炉中烧炼成锭，经验与时间同原版金锭 | 铂网、碘化铑催化剂，经锭 | Rh | rhodium_ore、raw_rhodium、rhodium_ingot | Rhodium Ore、Raw Rhodium、Rhodium Ingot | 原料 | — |
+| 钼矿石、粗钼、钼锭 | 锭进 `materials/molybdenum`；矿石进 `#forge:ores/molybdenum`、`#c:ores/molybdenum`，粗钼进 `raw_materials/molybdenum`，锭进 `ingots/molybdenum` | 矿石 / 方块；金属物品（I07） | 世界生成（总是生成，2026-12-17 用户定，问题 14）；铁镐开采，掉落粗钼，时运加成同原版金矿石，精准采集保留矿石；粗钼或矿石在熔炉、高炉中烧炼成锭，经验与时间同原版金锭 | 钼酸铋催化剂、三氧化钼，经锭 | Mo | molybdenum_ore、raw_molybdenum、molybdenum_ingot | Molybdenum Ore、Raw Molybdenum、Molybdenum Ingot | 原料 | — |
+| 铋矿石、粗铋、铋锭 | 锭进 `materials/bismuth`；矿石进 `#forge:ores/bismuth`、`#c:ores/bismuth`，粗铋进 `raw_materials/bismuth`，锭进 `ingots/bismuth` | 矿石 / 方块；金属物品（I07） | 世界生成（总是生成，2026-12-17 用户定，问题 14）；铁镐开采，掉落粗铋，时运加成同原版金矿石，精准采集保留矿石；粗铋或矿石在熔炉、高炉中烧炼成锭，经验与时间同原版金锭 | 钼酸铋催化剂，经锭 | Bi | bismuth_ore、raw_bismuth、bismuth_ingot | Bismuth Ore、Raw Bismuth、Bismuth Ingot | 原料 | — |
+| 铂矿石、粗铂、铂锭 | 锭进 `materials/platinum`；矿石进 `#forge:ores/platinum`、`#c:ores/platinum`，粗铂进 `raw_materials/platinum`，锭进 `ingots/platinum` | 矿石 / 方块；金属物品（I07） | 世界生成（总是生成，2026-12-17 用户定，问题 14）；铁镐开采，掉落粗铂，时运加成同原版金矿石，精准采集保留矿石；粗铂或矿石在熔炉、高炉中烧炼成锭，经验与时间同原版金锭 | 铂网，经锭 | Pt | platinum_ore、raw_platinum、platinum_ingot | Platinum Ore、Raw Platinum、Platinum Ingot | 原料 | — |
+| 钨矿石、粗钨、钨锭 | 锭进 `materials/tungsten`；矿石进 `#forge:ores/tungsten`、`#c:ores/tungsten`，粗钨进 `raw_materials/tungsten`，锭进 `ingots/tungsten` | 矿石 / 方块；金属物品（I07） | 世界生成（总是生成，2026-12-17 用户定，问题 14）；铁镐开采，掉落粗钨，时运加成同原版金矿石，精准采集保留矿石；粗钨或矿石在熔炉、高炉中烧炼成锭，经验与时间同原版金锭 | 钨酸钠，经锭 | W | tungsten_ore、raw_tungsten、tungsten_ingot | Tungsten Ore、Raw Tungsten、Tungsten Ingot | 原料 | — |
+| 钯矿石、粗钯、钯锭 | 锭进 `materials/palladium`；矿石进 `#forge:ores/palladium`、`#c:ores/palladium`，粗钯进 `raw_materials/palladium`，锭进 `ingots/palladium` | 矿石 / 方块；金属物品（I07） | 世界生成（总是生成，2026-12-17 晚用户定，问题 4）；铁镐开采，掉落粗钯，时运加成同原版金矿石，精准采集保留矿石；粗钯或矿石在熔炉、高炉中烧炼成锭，经验与时间同原版金锭 | 贵金属催化剂（钯碳、钯-离子交换树脂），经锭 | Pd | palladium_ore、raw_palladium、palladium_ingot | Palladium Ore、Raw Palladium、Palladium Ingot | 原料 | — |
+| 油页岩（后备） | `materials/oil_shale` | 矿石 / 方块 | 未装热力时生成（2026-12-17 用户定，问题 14）；石镐开采，掉落自身 | 原油（M07 土窑干馏：油页岩 ×4 → 原油 1,000 mB，T1，400 tick） | 油母质 | oil_shale | Oil Shale | 原料 | — |
+| 焦炭 | `materials/coke`；另进 `#forge:coal_coke`、`#forge:gems/coke`、`#c:coal_coke`、`#c:gems/coke` | 物品（I07 注册） | 煤干馏（M07 土窑 `dry_distillation`：煤 ×4 → 煤焦油、甲烷各 1,000 mB + 焦炭 ×3，2026-12-17 用户定）；熔炉燃料 3,200 tick | 5、10 还原剂 | C | coke | Coke | 原料 | — |
 | 稻谷 | `materials/paddy` | 作物 | 沼泽、河边野生（I07；不论是否装农夫乐事都生成，2026-11-12 与大米分开，原为“稻谷（后备）”、与大米同一 ID，11 问题 43） | 大米与米糠（碾米，同一配方）、21，淀粉 | 淀粉、米糠 | paddy | Paddy | 原料 | — |
-| 树皮 | `materials/tannin_source` | 物品 | 后备来源：未装农夫乐事时用斧给原木去皮掉落 | 93 | 单宁 | tree_bark | Tree Bark | 原料 | — |
+| 树皮 | `materials/tannin_source` | 物品 | 后备来源：未装农夫乐事时用斧给原木去皮掉落 | 93；384 A | 单宁 | tree_bark | Tree Bark | 原料 | — |
 | 松脂 | `resin`（流体） | 流体 | 松木原木 H15 割取（07）；导入 `thermal:resin` | 137、N298 | 萜类树脂（松香约 70%、松节油 8.7%–17.4%，得率不是纯度） | resin | Resin | 原料 | #C8902A |
 | 乳胶 | `latex`（流体） | 流体 | 橡胶树 H15 割取（07）；导入 `thermal:latex` | 136 | 顺式聚异戊二烯 | latex | Latex | 原料 | #F0F0E8 |
 | 葡萄酒 | `wine`（流体） | 流体 | 葡萄发酵；导入 `#forge:wine` | 54, 55 | 乙醇、酒石酸氢钾 | wine | Wine | 原料 | #5A1028 |
 | 酒石 | `chemicals/potassium_bitartrate` | 物品 | H14 冷置析酒石、葡萄酒桶底 | 54, 55 | C4H5KO6 | potassium_bitartrate（见 09） | — | 见 09 | — |
 | 大豆毛油 | `crude_soybean_oil`（流体） | 流体 | 大豆压榨或浸出 | 65, 69 | 甘油三酯、磷脂、生育酚 | crude_soybean_oil | Crude Soybean Oil | 原料 | #D8A030 |
 | 番茄皮渣 | `materials/tomato_pomace` | 物品 | 番茄榨汁副产 | 59 | 番茄红素 | tomato_pomace | Tomato Pomace | 原料 | — |
-| 啤酒酵母 | `materials/spent_yeast` | 物品 | 啤酒酿造副产 | 73 | 核糖核酸 | spent_yeast | Spent Brewer's Yeast | 原料 | — |
+| 啤酒酵母 | `materials/spent_yeast` | 物品 | 啤酒酿造副产 | 73；414（脱氨酶的诱导底物） | 核糖核酸 | spent_yeast | Spent Brewer's Yeast | 原料 | — |
 | 乳清 | `whey`（流体） | 流体 | 奶酪制作副产 | 32, 34 | 乳糖、乳清蛋白 | whey | Whey | 原料 | #E8E8B0 |
 | 鱼肝 | `materials/fish_liver` | 物品 | 处理鳕鱼的副产（工作台：鳕鱼 → 鱼肝，I12） | 107 | 鱼肝油（维生素 A、D） | fish_liver | Fish Liver | 原料 | — |
 | 姜黄根茎 | `materials/turmeric` | 作物 | 丛林、热带草原野生（I12，2026-11-10） | 61 | 姜黄素类、姜黄油 | turmeric_rhizome | Turmeric Rhizome | 原料 | — |
@@ -304,11 +330,10 @@
 | 湿胶片 | `materials/wet_rubber_sheet` | 物品 | 胶乳凝块用布袋压片 | 136 | 顺式聚异戊二烯、水 | wet_rubber_sheet | Wet Rubber Sheet | 原料 | — |
 | 红花干花 | `materials/safflower` | 物品 | 本模组作物，种子由村民交易或战利品 | 206 | 红花黄色素（羟基红花黄色素 A）、红花红色素 | safflower | Dried Safflower | 原料 | — |
 | 紫胶原胶 | `materials/sticklac` | 物品 | 实体掉落 | 207、271、273 | 紫胶树脂、紫胶色酸、蜡 | sticklac | Sticklac | 原料 | — |
-| 越橘 | `materials/lingonberry` | 物品 | 标签默认含原版甜浆果（游戏简化） | 208 | 花青素、有机酸 | lingonberry | Lingonberry | 原料 | — |
 | 红米 | `materials/red_rice` | 作物 | 本模组作物，种子由村民交易或战利品 | 210 | 淀粉、种皮花青素 | red_rice | Red Rice | 原料 | — |
 | 红米糠 | `materials/red_rice_bran` | 物品 | 红米经 M01 / M11 碾米，与大米同一配方（联产，2026-11-12） | 210 | 花青素、米糠油、蛋白质 | red_rice_bran | Red Rice Bran | 原料 | — |
 | 剑叶金鸡菊花序 | `materials/coreopsis` | 物品 | 野生采集方块，按群系生成 | 211 | 查耳酮、橙酮类黄酮 | coreopsis | Coreopsis Flower | 原料 | — |
-| 黑豆种皮 | `materials/black_soybean_hull` | 物品 | 黑豆（本模组新增作物，第 C 节）脱皮的副产（2026-11-18，11 问题 71，见 [../foods/19](../foods/19-batch6-produce.md) 第 1.1 节） | 212 | 花青素（矢车菊素-3-葡萄糖苷） | black_soybean_hull | Black Soybean Hull | 原料 | — |
+| 黑豆种皮 | `materials/black_soybean_hull` | 物品 | 黑豆（本模组新增作物，第 C 节）脱皮的副产（2026-11-18，11 问题 71，见 [../foods/19](../foods/19-batch6-produce.md) 第 1.1 节）；2026-12-17 用户定：挂在蒸黑豆那一步（豆豉）作副产，不另设物品 | 212 | 花青素（矢车菊素-3-葡萄糖苷） | black_soybean_hull | Black Soybean Hull | 原料 | — |
 | 高粱壳 | `materials/sorghum_husk` | 物品 | 本模组作物，种子由村民交易或战利品 | 213 | 3-脱氧花青素、黄酮 | sorghum_husk | Sorghum Husk | 原料 | — |
 | 玉米蛋白粉 | `materials/corn_gluten_meal` | 物品 | 玉米（`materials/corn`）M01 湿磨副产 | 214 | 玉米醇溶蛋白、玉米黄质、叶黄素 | corn_gluten_meal | Corn Gluten Meal | 原料 | — |
 | 红心萝卜 | `materials/red_radish` | 作物 | 本模组作物，种子由村民交易或战利品；作物模组标签未核对 | 215 | 花青素（天竺葵素酰化苷） | red_radish | Red Radish | 原料 | — |
@@ -373,7 +398,6 @@
 | 蒜头果种子 | `materials/malania_seed` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | S0637 | — | malania_seed | Malania Seed | 原料 | — |
 | 香菇（干） | `materials/shiitake` | 物品 | 野生采集方块，按群系生成 | S0683 A | — | shiitake | Shiitake | 原料 | — |
 | 芥菜籽 | `materials/mustard_seed` | 物品 | 本模组作物，种子由村民交易或战利品 | S0762 A | — | mustard_seed | Mustard Seed | 原料 | — |
-| 西瓜 | `materials/melon` | 物品 | 原版 `minecraft:melon_slice` | S0862 | — | melon | Melon | 原料 | — |
 | 宽叶薄荷桉叶 | `materials/eucalyptus_dives` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | S0955 | — | eucalyptus_dives | Eucalyptus Dives | 原料 | — |
 | 山葵根茎 | `materials/wasabi` | 物品 | 本模组作物，种子由村民交易或战利品 | S1081、S1087、S1088 | — | wasabi | Wasabi | 原料 | — |
 | 香紫苏 | `materials/clary_sage_herb` | 物品 | 本模组作物，种子由村民交易或战利品（同 N108，复用 N 组标签） | S1049（经 `sclareol`）、N108 | — | clary_sage_herb | Clary Sage Herb | 原料 | — |
@@ -390,7 +414,7 @@
 | 甜茴香籽 | `materials/sweet_fennel_seed` | 物品 | 本模组作物，种子由村民交易或战利品 | N129 | — | sweet_fennel_seed | Sweet Fennel Seed | 原料 | — |
 | 山楂 | `materials/hawthorn_fruit` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N014 | — | hawthorn_fruit | Hawthorn Fruit | 原料 | — |
 | 大蒜 | `materials/garlic` | 物品 | 本模组作物，种子由村民交易或战利品 | N015、N016 | — | garlic | Garlic | 原料 | — |
-| 葡萄酒酒脚 | `materials/wine_lees` | 物品 | 葡萄酒（`wine`）澄清的沉渣，与酒石同出（H14 冷置、M04 澄清配方补此副产） | N017 | — | wine_lees | Wine Lees | 原料 | — |
+| 葡萄酒酒脚 | `materials/wine_lees` | 物品 | 葡萄酒（`wine`）澄清的沉渣，与酒石同出：2026-12-17 用户定，H14 冷置刮酒石时一并得酒脚 ×1，不另写 M04 澄清配方 | N017 | — | wine_lees | Wine Lees | 原料 | — |
 | 云木香根 | `materials/costus_root` | 物品 | 本模组作物，种子由村民交易或战利品 | N019 | — | costus_root | Costus Root | 原料 | — |
 | 乌梅 | `materials/smoked_plum` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取（12 酸梅汤同用） | N021 | — | smoked_plum | Smoked Plum | 原料 | — |
 | 布枯叶 | `materials/buchu_leaf` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N022 | — | buchu_leaf | Buchu Leaf | 原料 | — |
@@ -412,7 +436,6 @@
 | 牡荆叶 | `materials/vitex_leaf` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N050 | — | vitex_leaf | Vitex Leaf | 原料 | — |
 | 苍术 | `materials/atractylodes_rhizome` | 物品 | 野生采集方块，按群系生成 | N052 | — | atractylodes_rhizome | Atractylodes Rhizome | 原料 | — |
 | 枣 | `materials/jujube` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N053 | — | jujube | Jujube | 原料 | — |
-| 玫瑰花 | `materials/rose_flower` | 物品 | 原版 `minecraft:rose_bush`（游戏简化；与 N2 `materials/crimson_glory_rose` 重叠，见存疑） | N054、N056（经 N056 供 N055） | — | rose_flower | Rose Flower | 原料 | — |
 | 鸢尾根 | `materials/orris_root` | 物品 | 野生采集方块，按群系生成 | N057、N058 | — | orris_root | Orris Root | 原料 | — |
 | 杭白菊 | `materials/chrysanthemum_flower` | 物品 | 本模组作物，种子由村民交易或战利品 | N059、N060 | — | chrysanthemum_flower | Chrysanthemum Flower | 原料 | — |
 | 枫糖浆 | `materials/maple_syrup` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取（作物模组槭树标签未核对） | N061、N062 | — | maple_syrup | Maple Syrup | 原料 | — |
@@ -447,7 +470,7 @@
 | 桂花 | `materials/osmanthus_flower` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N119、N120（经 N120 供 N118） | — | osmanthus_flower | Osmanthus Flower | 原料 | — |
 | 龙眼 | `materials/longan` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N121 | — | longan | Longan | 原料 | — |
 | 留兰香 | `materials/spearmint` | 物品 | 本模组作物，种子由村民交易或战利品 | N122 | — | spearmint | Spearmint | 原料 | — |
-| 青核桃皮 | `materials/walnut_hull` | 物品 | 核桃（他模组标签 `materials/walnut`，第 B 节）去青皮的副产（2026-11-18，11 问题 71，见 [../foods/19](../foods/19-batch6-produce.md) 第 1.1 节） | N123 | — | walnut_hull | Walnut Hull | 原料 | — |
+| 青核桃皮 | `materials/walnut_hull` | 物品 | 核桃（`materials/walnut`，第 B 节与 §C 核桃树）去青皮的副产（2026-11-18，11 问题 71，见 [../foods/19](../foods/19-batch6-produce.md) 第 1.1 节）；2026-12-17 用户定：挂在琥珀核桃焯水那一步作副产，不另设物品 | N123 | — | walnut_hull | Walnut Hull | 原料 | — |
 | 蚕豆花 | `materials/broad_bean_flower` | 物品 | 本模组作物，种子由村民交易或战利品 | N126 | — | broad_bean_flower | Broad Bean Flower | 原料 | — |
 | 野蔷薇花 | `materials/wild_rose_flower` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N128 | — | wild_rose_flower | Wild Rose Flower | 原料 | — |
 | 菊苣根 | `materials/chicory_root` | 物品 | 本模组作物，种子由村民交易或战利品 | N134、549、539 | — | chicory_root | Chicory Root | 原料 | — |
@@ -470,7 +493,6 @@
 | 依兰花 | `materials/ylang_ylang_flower` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N067 | — | ylang_ylang_flower | Ylang Ylang Flower | 原料 | — |
 | 月桂叶 | `materials/laurel_leaf` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N161 | — | laurel_leaf | Laurel Leaf | 原料 | — |
 | 生姜 | `materials/ginger` | 物品 | 本模组作物，种子由村民交易或战利品；食品按他模组标签接（潘马斯有生姜作物，标签名未核对，见 [../foods/14](../foods/14-batch3-bakery.md) 开头） | N162 | — | ginger | Ginger | 原料 | — |
-| 白栎木 | `materials/oak_log` | 物品 | `#minecraft:oak_logs`（原版橡木原木） | N163 | — | oak_log | Oak Log | 原料 | — |
 | 龙蒿 | `materials/tarragon` | 物品 | 本模组作物，种子由村民交易或战利品 | N164 | — | tarragon | Tarragon | 原料 | — |
 | 樟木 | `materials/camphor_wood` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | `crude_camphor_oil`（N165、N220） | — | camphor_wood | Camphor Wood | 原料 | — |
 | 肉豆蔻衣 | `materials/mace` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N166、N245 | — | mace | Mace | 原料 | — |
@@ -489,7 +511,6 @@
 | 苦扁桃仁 | `materials/bitter_almond` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N182 | — | bitter_almond | Bitter Almond | 原料 | — |
 | 阿魏 | `materials/asafoetida` | 物品 | 野生采集方块，按群系生成 | N183 | — | asafoetida | Asafoetida | 原料 | — |
 | 欧芹 | `materials/parsley` | 物品 | 本模组作物，种子由村民交易或战利品 | N185、N251 | — | parsley | Parsley | 原料 | — |
-| 冷杉针叶 | `materials/fir_needles` | 物品 | 原版云杉树叶 `minecraft:spruce_leaves`（游戏简化：香脂冷杉与云杉同为松科） | N192 | — | fir_needles | Fir Needles | 原料 | — |
 | 波罗尼花 | `materials/boronia_flower` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N187 | — | boronia_flower | Boronia Flower | 原料 | — |
 | 玫瑰木 | `materials/rosewood` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N188 | — | rosewood | Rosewood | 原料 | — |
 | 玫瑰草 | `materials/palmarosa` | 物品 | 野生采集方块，按群系生成 | N189 | — | palmarosa | Palmarosa | 原料 | — |
@@ -519,7 +540,7 @@
 | 蜡菊花 | `materials/immortelle_flower` | 物品 | 野生采集方块，按群系生成 | N218 | — | immortelle_flower | Immortelle Flower | 原料 | — |
 | 香蜂花 | `materials/lemon_balm` | 物品 | 本模组作物，种子由村民交易或战利品 | N219 | — | lemon_balm | Lemon Balm | 原料 | — |
 | 苦橙花 | `materials/bitter_orange_flower` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N221 | — | bitter_orange_flower | Bitter Orange Flower | 原料 | — |
-| 葡萄柚 | `materials/grapefruit` | 物品 | `#forge:fruits/grapefruit`（08 柑橘已列） | N222 | — | grapefruit | Grapefruit | 原料 | — |
+| 葡萄柚 | `materials/grapefruit` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取（葡萄柚树，2026-12-17 用户定；他模组的 `#forge:fruits/grapefruit` 照常可用） | N222 | — | grapefruit | Grapefruit | 原料 | — |
 | 穗薰衣草 | `materials/spike_lavender` | 物品 | 野生采集方块，按群系生成 | N223 | — | spike_lavender | Spike Lavender | 原料 | — |
 | 鹰爪豆花 | `materials/genet_flower` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N224 | — | genet_flower | Genet Flower | 原料 | — |
 | 苦橙 | `materials/bitter_orange` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N255 | — | bitter_orange | Bitter Orange | 原料 | — |
@@ -539,7 +560,7 @@
 | 金鸡纳树皮 | `materials/cinchona_bark` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N256、N258 | — | cinchona_bark | Cinchona Bark | 原料 | — |
 | 金钮扣 | `materials/jambu` | 物品 | 野生采集方块，按群系生成 | N257 | — | jambu | Jambu | 原料 | — |
 | 互叶白千层叶 | `materials/tea_tree_leaf` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N261 | — | tea_tree_leaf | Tea Tree Leaf | 原料 | — |
-| 白柠檬 | `materials/lime` | 物品 | `#forge:fruits/lime`（08 柑橘已列） | N262 | — | lime | Lime | 原料 | — |
+| 白柠檬 | `materials/lime` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取（白柠檬树，2026-12-17 用户定；他模组的 `#forge:fruits/lime` 照常可用） | N262 | — | lime | Lime | 原料 | — |
 | 白芥子 | `materials/yellow_mustard_seed` | 物品 | 本模组作物，种子由村民交易或战利品 | N265 | — | yellow_mustard_seed | Yellow Mustard Seed | 原料 | — |
 | 芥菜籽 | `materials/brown_mustard_seed` | 物品 | 本模组作物，种子由村民交易或战利品 | N266 | — | brown_mustard_seed | Brown Mustard Seed | 原料 | — |
 | 紫苏叶 | `materials/perilla_leaf` | 物品 | 本模组作物，种子由村民交易或战利品 | N268 | — | perilla_leaf | Perilla Leaf | 原料 | — |
@@ -548,7 +569,6 @@
 | 苜蓿 | `materials/alfalfa` | 物品 | 本模组作物，种子由村民交易或战利品 | N279 | — | alfalfa | Alfalfa | 原料 | — |
 | 母菊花 | `materials/german_chamomile` | 物品 | 野生采集方块，按群系生成 | N287、N309、N357 | — | german_chamomile | German Chamomile | 原料 | — |
 | 红三叶草花序 | `materials/red_clover` | 物品 | 野生采集方块，按群系生成 | N290 | — | red_clover | Red Clover | 原料 | — |
-| 蒲公英 | `materials/dandelion` | 物品 | 原版 `minecraft:dandelion`（游戏简化：花代全株） | N291、N292 | — | dandelion | Dandelion | 原料 | — |
 | 加拿大飞蓬 | `materials/canadian_fleabane` | 物品 | 野生采集方块，按群系生成 | N293 | — | canadian_fleabane | Canadian Fleabane | 原料 | — |
 | 穗花槭树皮 | `materials/mountain_maple_bark` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N294 | — | mountain_maple_bark | Mountain Maple Bark | 原料 | — |
 | 芸香 | `materials/rue` | 物品 | 野生采集方块，按群系生成 | N295 | — | rue | Rue | 原料 | — |
@@ -582,7 +602,7 @@
 | 加拿大细辛 | `materials/canadian_snakeroot` | 物品 | 野生采集方块，按群系生成 | N370 | — | canadian_snakeroot | Canadian Snakeroot | 原料 | — |
 | 黄蓍胶片 | `materials/tragacanth_lump` | 物品 | 野生采集方块，按群系生成 | N372 | — | tragacanth_lump | Tragacanth Lump | 原料 | — |
 | 摩洛哥豆蔻 | `materials/grains_of_paradise` | 物品 | 本模组作物，种子由村民交易或战利品 | N374 | — | grains_of_paradise | Grains of Paradise | 原料 | — |
-| 鲣节 | `materials/katsuobushi` | 物品 | 鱼（`materials/raw_fish`）M03 蒸煮 → M10 烟熏、烘干（需补此配方；游戏简化，省去霉化） | N379 | — | katsuobushi | Katsuobushi | 原料 | — |
+| 鲣节 | `materials/katsuobushi` | 物品 | 鱼（`materials/raw_fish`）M03 蒸煮 → M10 烟熏、烘干（配方已补，2026-12-16 I31；游戏简化，省去霉化） | N379 | — | katsuobushi | Katsuobushi | 原料 | — |
 | 药蜀葵根 | `materials/marshmallow_root` | 物品 | 野生采集方块，按群系生成 | N382 | — | marshmallow_root | Marshmallow Root | 原料 | — |
 | 白千层枝叶 | `materials/cajeput_leaf` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N384 | — | cajeput_leaf | Cajeput Leaf | 原料 | — |
 | 芦荟叶 | `materials/aloe` | 物品 | 本模组作物，种子由村民交易或战利品 | N389 | — | aloe | Aloe | 原料 | — |
@@ -604,7 +624,6 @@
 | 铬 | `materials/chromium` | 物品 | 他模组标签 `#forge:ingots/chrome`、`#forge:dusts/chrome`（GTCEu 命名，未核对）；未装时为空 | 527、528 | — | chromium | Chromium | 原料 | — |
 | 动物血 | `animal_blood`（流体） | 流体 | 原版生肉（牛肉、猪肉、羊肉、鸡肉、兔肉）在 M12 固液分离机压榨，副产动物血（游戏简化）；同时接受他模组血液标签（如 `#forge:blood`，未核对） | 485、486、493 | — | animal_blood | Animal Blood | 原料 | — |
 | 富硒大豆 | `materials/selenium_rich_soybean` | 物品 | 大豆（标签）在 M04 浸提桶用亚硒酸钠（509）稀溶液浸泡发芽富集（游戏简化：现实为富硒土壤或叶面喷施栽培） | 511 | — | selenium_rich_soybean | Selenium Rich Soybean | 原料 | — |
-| 食用菌 | `materials/mushroom` | 物品 | 原版 `minecraft:brown_mushroom`（褐色蘑菇） | 512（分离菌种） | — | mushroom | Mushroom | 原料 | — |
 | 硒矿石 | `materials/selenium_ore` | 矿石 / 方块 | 世界生成（硒矿石，见 08 世界生成表） | 509 B | — | selenium_ore | Selenium Ore | 原料 | — |
 | 铬铁矿石 | `materials/chromite` | 矿石 / 方块 | 世界生成（铬铁矿石，见 08 世界生成表）；同时导入 `#forge:ores/chromite` | `sodium_chromate`（527 B、528 B） | — | chromite | Chromite | 原料 | — |
 | 玳玳果 | `materials/daidai_fruit` | 物品 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取 | N082、N225 | — | daidai_fruit | Daidai Fruit | 原料 | — |
@@ -615,7 +634,7 @@
 
 > 食品成品新增的原料只在食品文档登记，不列入本表：作物（糯稻、绿豆、赤豆等，[../foods/13](../foods/13-batch3-grain-products.md)、[16](../foods/16-batch4-frozen-eggs.md)；第 6 批另加芥菜、黑豆、梅子、山楂，[../foods/19](../foods/19-batch6-produce.md) 第 1.1 节）；“肢解”附魔掉落的猪皮 `materials/pork_skin`、猪后腿 `materials/pork_hind_leg`、小肠 `materials/small_intestine`、鸡爪 `materials/chicken_feet`（[../foods/17](../foods/17-batch5-meat.md) 第 1.1 节）。他模组的鸭肉 `materials/duck`、虾 `materials/shrimp`、鸭蛋等标签按 foods/08 第 7 节第 3 条，标签名核对后再写入第 B 节。
 
-> I07 的方块与作物（2026-11-04 定）：作物的收获物本身可种（同胡萝卜），野外有野生植株；栀子按甜浆果丛、香荚兰按可可果的形态；橡胶木做完整木材套组（原木、木头、去皮原木、去皮木头、木板、楼梯、台阶、栅栏、栅栏门、门、活板门、压力板、按钮、树叶、树苗；告示牌、悬挂式告示牌、船列入后续）；松脂先按原料注册；松脂是多组分混合物，不带纯度（2026-11-05，10 §1.1）。后备来源只做硫矿石、磷灰石矿石（未装热力时）和稻谷、树皮（未装农夫乐事时）；镍、锡、银、铅不做后备，依赖其他模组。后备物品在各节点都注册，只在缺对应模组时生成或掉落，配置文件 `foodindustrial-common.toml` 的 `[fallbacks]` 可强制启用。
+> I07 的方块与作物（2026-11-04 定）：作物的收获物本身可种（同胡萝卜），野外有野生植株；栀子按甜浆果丛、香荚兰按可可果的形态；橡胶木做完整木材套组（原木、木头、去皮原木、去皮木头、木板、楼梯、台阶、栅栏、栅栏门、门、活板门、压力板、按钮、树叶、树苗；告示牌、悬挂式告示牌、船列入后续）；松脂先按原料注册；松脂是多组分混合物，不带纯度（2026-11-05，10 §1.1）。后备来源只做硫矿石、磷灰石矿石（未装热力时）和稻谷、树皮（未装农夫乐事时）；镍、锡、银、铅不做后备，依赖其他模组。2026-12-16 用户改定：银另做后备银矿石（未装热力时生成，掉落粗银，粗银烧炼成银锭），镍、锡、铅不变。2026-12-17 用户再定：镍、锡同银做后备矿石，油页岩（干馏得原油）也是未装热力时生成的后备；钴、铝、锌、钒、铑、钼、铋、铂、钨的矿石热力不提供，总是生成；铅不变。后备物品在各节点都注册，只在缺对应模组时生成或掉落，配置文件 `foodindustrial-common.toml` 的 `[fallbacks]` 可强制启用。
 
 #### I07 方块与作物的标签
 
@@ -641,12 +660,33 @@
 | 橡胶木原木 | `materials/rubber_log` | `foodindustrial:rubber_log`、`foodindustrial:rubber_wood`、`#forge:rubberwood_logs`、`#gtceu:rubber_logs` | `foodindustrial:rubber_log`、`foodindustrial:rubber_wood`、`#gtceu:rubber_logs` |
 | 硒矿石 | `materials/selenium_ore` | `foodindustrial:selenium_ore` | `foodindustrial:selenium_ore` |
 | 铬铁矿石 | `materials/chromite` | `foodindustrial:chromite_ore`、`#forge:ores/chromite` | `foodindustrial:chromite_ore`、`#c:ores/chromite` |
+| 银锭 | `materials/silver` | `foodindustrial:silver_ingot` | `foodindustrial:silver_ingot` |
+| 镍锭 | `materials/nickel` | `foodindustrial:nickel_ingot` | `foodindustrial:nickel_ingot` |
+| 钴锭 | `materials/cobalt` | `foodindustrial:cobalt_ingot` | `foodindustrial:cobalt_ingot` |
+| 锡锭 | `materials/tin` | `foodindustrial:tin_ingot` | `foodindustrial:tin_ingot` |
+| 铝锭 | `materials/aluminum` | `foodindustrial:aluminum_ingot`、`#forge:ingots/aluminum` | `foodindustrial:aluminum_ingot`、`#c:ingots/aluminum` |
+| 锌锭 | `materials/zinc` | `foodindustrial:zinc_ingot` | `foodindustrial:zinc_ingot` |
+| 钒锭 | `materials/vanadium` | `foodindustrial:vanadium_ingot` | `foodindustrial:vanadium_ingot` |
+| 铑锭 | `materials/rhodium` | `foodindustrial:rhodium_ingot` | `foodindustrial:rhodium_ingot` |
+| 钼锭 | `materials/molybdenum` | `foodindustrial:molybdenum_ingot` | `foodindustrial:molybdenum_ingot` |
+| 铋锭 | `materials/bismuth` | `foodindustrial:bismuth_ingot` | `foodindustrial:bismuth_ingot` |
+| 铂锭 | `materials/platinum` | `foodindustrial:platinum_ingot` | `foodindustrial:platinum_ingot` |
+| 钨锭 | `materials/tungsten` | `foodindustrial:tungsten_ingot` | `foodindustrial:tungsten_ingot` |
+| 钯锭 | `materials/palladium` | `foodindustrial:palladium_ingot` | `foodindustrial:palladium_ingot` |
+| 油页岩 | `materials/oil_shale` | `foodindustrial:oil_shale` | `foodindustrial:oil_shale` |
+| 焦炭 | `materials/coke` | `foodindustrial:coke` | `foodindustrial:coke` |
 
 > 矿石的 `ores/<名>` 按规则 3 的通用写法写入；其中只有 `ores/apatite`（热力）在核对的模组中有提供者。
+
+> 银（2026-12-16 用户定）：银锭并入 §B 的 `materials/silver`（上表一行与 §B 的标签导入合并），银催化剂因此只装本模组也做得出。银矿石、粗银、银锭照原版金属另导出到通用标签，每个节点 `forge:` 与 `c:` 都写（规则 5）：银矿石的方块与物品进 `ores/silver`，粗银进 `raw_materials/silver`，银锭进 `ingots/silver`；这是规则 2“原料不导出”的例外。银矿石另进 `minecraft:mineable/pickaxe` 与 `minecraft:needs_iron_tool`（铁镐及以上才掉落）。其他矿石不进 `ores/<名>`，也没有工具等级标签，照旧。
+
+> 2026-12-17（用户定）：镍、钴、锡、铝、锌、钒、铑、钼、铋、铂、钨照银的做法：锭并入 `materials/<名>`（铝原无此标签，本表新建，另导入 `ingots/aluminum`），矿石、粗金属、锭导出到 `ores/<名>`、`raw_materials/<名>`、`ingots/<名>`，矿石进 `minecraft:needs_iron_tool`；铝的标签名照本模组已有写法用 `aluminum`。油页岩进 `materials/oil_shale`（土窑干馏配方用）与 `minecraft:needs_stone_tool`；焦炭进 `materials/coke`，并导出到 `coal_coke`、`gems/coke`（规则 2 的例外，同银）。
 
 #### 世界生成（I07，2026-11-04 拟定；2026-11-12 用户确认，岩盐按要求调低）
 
 矿脉只替换石头（`#minecraft:stone_ore_replaceables`），不做深板岩变种，高度都在 0 以上。“每区块”是每个区块尝试的次数，“1/N”表示每 N 个区块一次。
+
+金属矿石与油页岩（2026-12-17 用户定）：标“后备”的（银、镍、锡、油页岩）只在未装热力（Thermal Foundation）时生成，配置 `[fallbacks] force_<ID>` 可强制生成；钴、铝、锌、钒、铑、钼、铋、铂、钨热力不提供，总是生成，同硒矿石、铬铁矿石。金属矿石的生成条件在代码里是 `content.world.OreMetal` 每行的一个设置（`Fallbacks` 的一项或 `null`），高度、次数、规模也在同一行；油页岩在 `ModWorldgen`。各矿石铁镐开采（油页岩石镐），属性同原版金矿石（油页岩同煤矿石），方块不给经验。
 
 | 方块 | 群系 | 方式 | 高度 | 每区块 | 规模 |
 | --- | --- | --- | --- | --- | --- |
@@ -658,6 +698,20 @@
 | 钠硝石矿 | 沙漠、恶地 | 地表矿脉，替换沙、红沙、陶瓦 | 地表 | 1/10 | 16 |
 | 磷灰石矿石（后备） | 主世界 | 矿脉 | 0–64 | 4 | 9 |
 | 硫矿石（后备） | 主世界 | 矿脉 | 0–32 | 5 | 7 |
+| 银矿石（后备，2026-12-16 用户定） | 主世界 | 矿脉 | 0–32 | 3 | 7 |
+| 镍矿石（后备）（2026-12-17 用户定生成条件，数值待审） | 主世界 | 矿脉 | 0–48 | 4 | 8 |
+| 钴矿石（2026-12-17 用户定生成条件，数值待审） | 主世界 | 矿脉 | 0–32 | 3 | 6 |
+| 锡矿石（后备）（2026-12-17 用户定生成条件，数值待审） | 主世界 | 矿脉 | 16–64 | 5 | 8 |
+| 铝矿石（2026-12-17 用户定生成条件，数值待审） | 主世界 | 矿脉 | 32–80 | 5 | 9 |
+| 锌矿石（2026-12-17 用户定生成条件，数值待审） | 主世界 | 矿脉 | 0–64 | 4 | 8 |
+| 钒矿石（2026-12-17 用户定生成条件，数值待审） | 主世界 | 矿脉 | 0–32 | 2 | 6 |
+| 铑矿石（2026-12-17 用户定生成条件，数值待审） | 主世界 | 矿脉 | 0–16 | 1 | 4 |
+| 钼矿石（2026-12-17 用户定生成条件，数值待审） | 主世界 | 矿脉 | 0–32 | 2 | 6 |
+| 铋矿石（2026-12-17 用户定生成条件，数值待审） | 主世界 | 矿脉 | 0–48 | 2 | 6 |
+| 铂矿石（2026-12-17 用户定生成条件，数值待审） | 主世界 | 矿脉 | 0–16 | 1 | 5 |
+| 钨矿石（2026-12-17 用户定生成条件，数值待审） | 主世界 | 矿脉 | 0–24 | 2 | 6 |
+| 钯矿石（2026-12-17 晚用户定生成条件，数值待审） | 主世界 | 矿脉 | 0–16 | 1 | 5 |
+| 油页岩（后备）（2026-12-17 用户定生成条件，数值待审） | 主世界 | 矿脉 | 0–64 | 3 | 12 |
 | 硒矿石 | 主世界 | 矿脉 | 0–48 | 2 | 6 |
 | 铬铁矿石 | 山地（`#minecraft:is_mountain`）、风袭丘陵 | 矿脉 | 0–64 | 3 | 8 |
 | 野生甜菊 | 平原、向日葵平原、热带草原 | 草地上成簇 | 地表 | 1/24 | 每簇 32 次，水平 ±7，垂直 ±3 |
@@ -684,9 +738,9 @@
 | 酿酒酵母 | `cultures/yeast` | 果皮表面（浆果、苹果） | 乙醇、19 | yeast | Saccharomyces Cerevisiae | 菌种 |
 | 黑曲霉 | `cultures/aspergillus_niger` | 发霉的面包 / 谷物 | 3, 13，葡萄糖氧化酶 | aspergillus_niger | Aspergillus Niger | 菌种 |
 | 红曲霉 | `cultures/monascus` | 曲盘蒸米，丛林类群系（H13） | 21 | monascus | Monascus | 菌种 |
-| 雅致放射毛霉 | `cultures/actinomucor` | 曲盘上的豆腐坯（H13） | 腐乳的毛坯（[../foods/19](../foods/19-batch6-produce.md) 第 5.12 节，2026-11-18 补） | actinomucor | Actinomucor Elegans | 菌种 |
-| 纳豆枯草芽孢杆菌 | `cultures/bacillus_natto` | 稻草上的蒸豆（H13） | 纳豆（[../foods/19](../foods/19-batch6-produce.md) 第 5.16 节，2026-11-18 补） | bacillus_natto | Bacillus Subtilis Natto | 菌种 |
-| 谷氨酸棒杆菌 | `cultures/corynebacterium` | 土壤样本（M30 筛选） | 4 | corynebacterium | Corynebacterium Glutamicum | 菌种 |
+| 雅致放射毛霉 | `cultures/actinomucor` | 不放毛霉的腐乳坯块自然长霉（H13，来源 20%，48,000 tick；用户定（2026-12-15），I52：产物两件，在 M06 曲房做，待确认） | 腐乳的毛坯（[../foods/19](../foods/19-batch6-produce.md) 第 5.12 节，2026-11-18 补） | actinomucor | Actinomucor Elegans | 菌种 |
+| 纳豆枯草芽孢杆菌 | `cultures/bacillus_natto` | 稻草上的蒸豆（H13，蒸豆 ×4 + 稻草 ×1，来源 20%，48,000 tick，只在 M06 曲房；用户定（2026-12-15），I52） | 纳豆（[../foods/19](../foods/19-batch6-produce.md) 第 5.16 节，2026-11-18 补） | bacillus_natto | Bacillus Subtilis Natto | 菌种 |
+| 谷氨酸棒杆菌 | `cultures/corynebacterium` | 土壤样本（M30 筛选） | 4；腈水合酶（110） | corynebacterium | Corynebacterium Glutamicum | 菌种 |
 | 三孢布拉霉（+） | `cultures/blakeslea_plus` | 腐烂植物样本（M30 筛选） | 20 | blakeslea_plus | Blakeslea Trispora (+) | 菌种 |
 | 三孢布拉霉（−） | `cultures/blakeslea_minus` | 腐烂植物样本（M30 筛选） | 20 | blakeslea_minus | Blakeslea Trispora (−) | 菌种 |
 | 氧化葡萄糖酸杆菌 | `cultures/gluconobacter` | 腐烂水果（M30 筛选） | 28 | gluconobacter | Gluconobacter Oxydans | 菌种 |
@@ -714,29 +768,29 @@
 | 少动鞘氨醇单胞菌 | `cultures/sphingomonas` | 水生植物（睡莲叶） | 44 | sphingomonas | Sphingomonas Paucimobilis | 菌种 |
 | 阿舒囊霉 | `cultures/ashbya` | 腐烂植物样本 | 63 | ashbya | Ashbya Gossypii | 菌种 |
 | 米根霉 | `cultures/rhizopus` | 曲盘蒸米，竹林（H13） | 57 | rhizopus | Rhizopus Oryzae | 菌种 |
-| 米曲霉 | `cultures/aspergillus_oryzae` | 曲盘蒸米或蒸麦，其他群系（H13） | 93（单宁酶），酱油 | aspergillus_oryzae | Aspergillus Oryzae | 菌种 |
+| 米曲霉 | `cultures/aspergillus_oryzae` | 曲盘蒸米或蒸麦，其他群系（H13） | 93（单宁酶），酱油；脱氨酶（414） | aspergillus_oryzae | Aspergillus Oryzae | 菌种 |
 | 裂殖壶藻 | `cultures/schizochytrium` | 红树林沼泽海水 | 121 | schizochytrium | Schizochytrium | 菌种 |
 | 丁酸梭菌 | `cultures/clostridium_butyricum` | 泥土（厌氧，M30 筛选） | 129 | clostridium_butyricum | Clostridium Butyricum | 菌种 |
 | 解脂耶氏酵母 | `cultures/yarrowia` | 腐败油脂 | 130 | yarrowia | Yarrowia Lipolytica | 菌种 |
 | 茂原链轮丝菌 | `cultures/streptoverticillium` | 土壤样本（M30 筛选） | 104 | streptoverticillium | Streptoverticillium Mobaraense | 菌种 |
 | 乳克鲁维酵母 | `cultures/kluyveromyces` | 发酵乳 | 103, 105 | kluyveromyces | Kluyveromyces Lactis | 菌种 |
 | 李氏木霉 | `cultures/trichoderma` | 腐木 | 100 | trichoderma | Trichoderma Reesei | 菌种 |
-| 枯草芽孢杆菌 | `cultures/bacillus_subtilis` | 稻草、土壤 | 94 | bacillus_subtilis | Bacillus Subtilis | 菌种 |
+| 枯草芽孢杆菌 | `cultures/bacillus_subtilis` | 稻草、土壤 | 94；嗜热菌蛋白酶（85） | bacillus_subtilis | Bacillus Subtilis | 菌种 |
 | 地衣芽孢杆菌 | `cultures/bacillus_licheniformis` | 稻草、土壤 | 94 | bacillus_licheniformis | Bacillus Licheniformis | 菌种 |
 | 嗜酸普鲁兰芽孢杆菌 | `cultures/bacillus_acidopullulyticus` | 土壤样本（M30 筛选） | 97 | bacillus_acidopullulyticus | Bacillus Acidopullulyticus | 菌种 |
 | 米黑根毛霉 | `cultures/rhizomucor` | 堆肥 | 102 | rhizomucor | Rhizomucor Miehei | 菌种 |
 | 普鲁兰酶 | `enzymes/pullulanase` | 对应菌种发酵（见 13） | 39 | pullulanase | Pullulanase | 酶 |
 | 核酸酶 | `enzymes/nuclease` | 对应菌种发酵（见 13） | 73；391（表 C.3 品种） | nuclease | Nuclease | 酶 |
-| 脱氨酶 | `enzymes/deaminase` | 对应菌种发酵（见 13） | 73；414（表 C.3 品种） | deaminase | Deaminase | 酶 |
+| 脱氨酶 | `enzymes/deaminase` | 米曲霉发酵，啤酒酵母为诱导底物（见 15 第 414 号） | 73；414（表 C.3 品种） | deaminase | Deaminase | 酶 |
 | 富马酸酶 | `enzymes/fumarase` | 对应菌种发酵（见 13） | 56 | fumarase | Fumarase | 酶 |
 | 环氧琥珀酸水解酶 | `enzymes/epoxysuccinate_hydrolase` | 对应菌种发酵（见 13） | 54 | epoxysuccinate_hydrolase | Epoxysuccinate Hydrolase | 酶 |
-| 天冬氨酸酶 | `enzymes/aspartase` | 对应菌种发酵（见 14） | 85 | aspartase | Aspartase | 酶 |
-| 腈水合酶 | `enzymes/nitrile_hydratase` | 对应菌种发酵（见 14） | 110 | nitrile_hydratase | Nitrile Hydratase | 酶 |
-| 单宁酶 | `enzymes/tannase` | 对应菌种发酵（见 14） | 93；384（表 C.3 品种） | tannase | Tannase | 酶 |
-| 嗜热菌蛋白酶 | `enzymes/thermolysin` | 对应菌种发酵（见 14） | 85 | thermolysin | Thermolysin | 酶 |
+| 天冬氨酸酶 | `enzymes/aspartase` | 大肠杆菌发酵，葡萄糖为培养基（见 14 D 节） | 85 | aspartase | Aspartase | 酶 |
+| 腈水合酶 | `enzymes/nitrile_hydratase` | 谷氨酸棒杆菌发酵，尿素为培养基（见 14 D 节） | 110 | nitrile_hydratase | Nitrile Hydratase | 酶 |
+| 单宁酶 | `enzymes/tannase` | 米曲霉发酵；或蒸麦加树皮（诱导物）在曲房固态发酵（见 14 D 节、15 第 384 号） | 93；384（表 C.3 品种） | tannase | Tannase | 酶 |
+| 嗜热菌蛋白酶 | `enzymes/thermolysin` | 枯草芽孢杆菌发酵，面筋为培养基（本模组没有嗜热脂肪地芽孢杆菌，见 14 D 节） | 85 | thermolysin | Thermolysin | 酶 |
 | 酶制剂成品（94–106；374–423 见下） | `enzymes/<名称>` | 菌种发酵或动植物提取（见 14） | 成品配方、上述工艺 | （I20） | （I20） | 酶 |
 | 达库哈假单胞菌 | `cultures/pseudomonas_dacunhae` | 土壤样本（M30 筛选） | 179 | pseudomonas_dacunhae | Pseudomonas Dacunhae | 菌种 |
-| 大肠杆菌 | `cultures/e_coli` | 生肉样本（M30 筛选，游戏设定） | 181、105 的宿主；表达载体 | e_coli | Escherichia Coli | 菌种 |
+| 大肠杆菌 | `cultures/e_coli` | 生肉样本（M30 筛选，游戏设定） | 181、105 的宿主；表达载体；天冬氨酸酶（85） | e_coli | Escherichia Coli | 菌种 |
 | 表达载体 | `cultures/expression_vector` | M30 用大肠杆菌制得（游戏抽象） | P94 每次消耗 1 个 | expression_vector | Expression Vector | 耗材 |
 | 产半胱氨酸大肠杆菌 | `cultures/e_coli_cysteine` | M30 基因重组（P94）：大肠杆菌（游戏简化） | 181 | e_coli_cysteine | Cysteine-Producing E. Coli | 菌种 |
 | 工程菌（凝乳酶） | `cultures/engineered_chymosin` | M30 基因重组（P94）：大肠杆菌 + 皱胃样本 | 105（表 C.3 第 39 项） | engineered_chymosin | Engineered Strain (Chymosin) | 菌种 |
@@ -819,7 +873,7 @@
 | L-天冬氨酸 β-脱羧酶 | `enzymes/aspartate_decarboxylase` | 达库哈假单胞菌 M29 发酵，卡拉胶包埋固定化 | 179 | aspartate_decarboxylase | Aspartate β-Decarboxylase | 酶 |
 | 大麦麦芽 | `enzymes/barley_malt` | 大麦发芽（大麦标签未核对） | 402 | barley_malt | Barley Malt | 酶 |
 | 可可毛色二孢（菌种） | `cultures/lasiodiplodia` | M30 菌种工作台培养 | S0565 | lasiodiplodia | Lasiodiplodia | 菌种 |
-| 柚苷酶（酶） | `enzymes/naringinase` | 黑曲霉（`cultures/aspergillus_niger`）M29 发酵，柑橘皮诱导（游戏简化，同 15 F 组通用酶流程） | N375、N399 | naringinase | Naringinase | 酶 |
+| 柚苷酶（酶） | `enzymes/naringinase` | 黑曲霉（`cultures/aspergillus_niger`）M29 发酵，柑橘皮诱导（配方已补，2026-12-16 I31；游戏简化，同 15 F 组通用酶流程） | N375、N399 | naringinase | Naringinase | 酶 |
 | 产苏氨酸大肠杆菌（菌种） | `cultures/e_coli_threonine` | M30 基因重组（P94）：大肠杆菌（游戏简化，同 `cultures/e_coli_cysteine`） | N359 | e_coli_threonine | Threonine-Producing E. Coli | 菌种 |
 | 丙酮丁醇梭菌 | `cultures/clostridium_acetobutylicum` | 土壤样本（M30 筛选） | 431 C | clostridium_acetobutylicum | Clostridium Acetobutylicum | 菌种 |
 | 产赖氨酸谷氨酸棒杆菌 | `cultures/corynebacterium_lysine` | M30 诱变：谷氨酸棒杆菌（`cultures/corynebacterium`） | 534、535、S0344 | corynebacterium_lysine | Corynebacterium Lysine | 菌种 |
@@ -855,7 +909,7 @@
 | 乙酸钴 | `catalysts/cobalt` | Co(C2H3O2)2·4H2O | 23、332 与香料的液相氧化 | 他模组的钴（按标签匹配，11 问题 4）+ 冰乙酸，M14 通空气溶解 → M15 结晶（2026-11-12 由笼统的“钴盐”改为具体的盐，11 问题 43） | cobalt_acetate（见 09） | — | 催化剂 | 见 09 |
 | 铑碘催化剂 | `catalysts/carbonylation` | Rh + 碘化物 | 1（羰基化） | 他模组的铑，按标签匹配（11 问题 4） | rhodium_iodide_catalyst | Rhodium Iodide Catalyst | 催化剂 | — |
 | 铂网 | `catalysts/platinum_gauze` | Pt–Rh 网 | 24（氨氧化） | 他模组的铂、铑，按标签匹配（11 问题 4） | platinum_gauze | Platinum Gauze | 催化剂 | — |
-| 五氧化二钒 | `catalysts/vanadium` | V2O5 | 接触法硫酸 | 他模组的钒，按标签匹配（11 问题 4） | vanadium_pentoxide（见 09） | — | 催化剂 | 见 09 |
+| 五氧化二钒 | `catalysts/vanadium` | V2O5 / 硅藻土 | 接触法硫酸 | 他模组的钒（按标签匹配，11 问题 4）+ 硅藻土载体，焙烧（R09）：钒 ×2 + 硅藻土 ×1 → 2（用户定（2026-12-15）：同其他金属催化剂加载体，用量照铜催化剂） | vanadium_pentoxide（见 09） | — | 催化剂 | 见 09 |
 | 金 / 钯 | `catalysts/noble_metal` | Au、Pd | 13（催化氧化，可选） | 金锭；钯由他模组提供，按标签匹配（11 问题 4） | noble_metal_catalyst | Noble Metal Catalyst | 催化剂 | — |
 | 硅藻土 | `catalysts/diatomite` | SiO2 为主 | 助滤剂、催化剂载体 | 硅藻土矿层（`diatomite_deposit`）在沼泽、红树林沼泽和河流 Y 32–64 生成，每区块尝试 2 次，矿脉大小 20。用铲挖得 1 份，精准采集保留方块。兼容 `#forge:dusts/diatomite` 和 `#c:dusts/diatomite`（2026-12-14 用户定） | diatomite | Diatomite | 催化剂 | — |
 | 活性炭 / 骨炭 | `catalysts/activated_carbon` | C | 脱色 | 木炭 / 骨头活化 | activated_carbon（见 09） | — | 催化剂 | 见 09 |
@@ -863,16 +917,16 @@
 | 大孔吸附树脂 | `catalysts/macroporous_resin` | 苯乙烯–二乙烯苯共聚物 | 36, 62 | 苏合香烯（苯乙烯，S0679）+ 甲苯（致孔剂）+ 水，M14 聚合模式悬浮聚合（P77）→ M22 汽提回收甲苯 → M12 过滤 → M17 干燥、筛分（2026-11-12 同离子交换树脂改为苯乙烯一路；致孔剂保留，二乙烯苯交联剂省略作游戏简化，11 问题 43） | macroporous_resin | Macroporous Adsorption Resin | 催化剂 | — |
 | 银催化剂 | `catalysts/silver` | Ag / 氧化铝 | 环氧乙烷（72, 120） | 银锭 | silver_catalyst | Silver Catalyst | 催化剂 | — |
 | 钒磷氧催化剂 | `catalysts/vpo` | (VO)2P2O7 | 丁烷氧化制马来酸酐（56, 57） | 五氧化二钒 + 磷酸 | vpo_catalyst | Vanadium Phosphorus Oxide Catalyst | 催化剂 | `(VO)2P2O7` |
-| 钨酸钠 | `catalysts/tungstate` | Na2WO4 | 马来酸酐环氧化（54） | 他模组的钨，按标签匹配（11 问题 4） | sodium_tungstate（见 09） | — | 催化剂 | 见 09 |
+| 钨酸钠 | `catalysts/tungstate` | Na2WO4 | 马来酸酐环氧化（54） | 他模组的钨（按标签匹配，11 问题 4）+ 氢氧化钠 ×2，M14 加热通空气溶解（配方 2026-12-16 补，同乙酸钴） | sodium_tungstate（见 09） | — | 催化剂 | 见 09 |
 | 有机锡 | `catalysts/organotin` | 二丁基氧化锡 | 蔗糖-6-乙酸酯（87） | 锡锭 | dibutyltin_oxide（见 09） | — | 催化剂 | 见 09 |
 | 钯碳 | `catalysts/palladium` | Pd / C | 还原胺化（88）、乙酸乙烯酯（134） | `catalysts/noble_metal` + 活性炭 | palladium_on_carbon | Palladium on Carbon | 催化剂 | — |
-| 三氯化铝 | `catalysts/aluminium_chloride` | AlCl3 | 异丁烯低温聚合（135） | 氧化铝 + 氯气 + 焦炭 | aluminium_chloride（见 09） | — | 催化剂 | 见 09 |
+| 三氯化铝 | `catalysts/aluminium_chloride` | AlCl3 | 异丁烯低温聚合（135） | 氧化铝 + 氯气 + 焦炭（M27 流化床模式，2026-12-16 定，11 问题 82） | aluminium_chloride（见 09） | — | 催化剂 | 见 09 |
 | 氧化铝 | `catalysts/alumina` | Al2O3 | 甲醇氢氯化（304、314、163 的氯甲烷） | 09 的 `alumina`（化学品）同时进催化剂标签 | alumina（见 09） | — | 见 09 | 见 09 |
 | 铜催化剂 | `catalysts/copper` | Cu（含锌、锡助剂） | 甲基氯硅烷直接法（163） | 铜锭 | copper_catalyst（见 09） | — | 催化剂 | 见 09 |
 | 钼酸铋催化剂 | `catalysts/bismuth_molybdate` | Bi2(MoO4)3 | 丙烯氧化制丙烯酸（310） | 钼、铋（他模组，按标签匹配） | bismuth_molybdate_catalyst（见 09） | — | 催化剂 | 见 09 |
 | 氯化锌 | `catalysts/zinc_chloride` | ZnCl2 | 己酸与间苯二酚酰化（325）；第五批 506 号作营养强化剂，物料改为化学品 K1，催化剂槽照样接受（2026-11-11） | 锌 + 盐酸 | zinc_chloride（见 09） | — | 催化剂 | 见 09 |
 | 固定化蔗糖异构酶菌体 | `catalysts/immobilized_sucrose_isomerase` | 海藻酸钙包埋的灭活菌体 | 异麦芽酮糖（350） | 红色精朊杆菌发酵 → 海藻酸钙包埋（P96） | immobilized_sucrose_isomerase（见 09） | — | 催化剂 | 见 09 |
-| 烯烃复分解催化剂 | `catalysts/metathesis` | 钌卡宾络合物（格拉布催化剂）或 Re2O7/Al2O3（加四甲基锡助剂）；工业乙烯解另用钨、钼卡宾络合物 | S0334、`diethyl_octadecenedioate` | 催化剂，按次数消耗，来源同 §C 催化剂与助剂（催化剂，按次数消耗，待定） | metathesis | Metathesis | 催化剂 | — |
+| 烯烃复分解催化剂 | `catalysts/metathesis` | 工业乙烯解的钨卡宾，按 W / Al2O3 做（原设计另写钌卡宾络合物或 Re2O7/Al2O3） | S0334、`diethyl_octadecenedioate` | 钨锭 + 氧化铝，M14 加热（2026-12-17 用户定，同银催化剂：钨 ×1 + 氧化铝 ×1 → 2），按次数消耗 | metathesis | Metathesis | 催化剂 | — |
 | 凹凸棒黏土 | `catalysts/attapulgite` | 坡缕石 (Mg,Al)2Si4O10(OH)·4H2O 为主 | 吸附、助滤（GB 2760 表 C.2） | 第五批 438 号 | attapulgite_clay（见 09） | — | 催化剂 | 见 09 |
 | 不溶性聚乙烯聚吡咯烷酮 | `catalysts/pvpp` | (C6H9NO)n | 吸附、助滤（GB 2760 表 C.2） | 第五批 439 号 | pvpp（见 09） | — | 催化剂 | 见 09 |
 | 活性白土 | `catalysts/activated_clay` | 酸活化蒙脱石，SiO2 为主，含 Al2O3 | 吸附、助滤（GB 2760 表 C.2） | 第五批 440 号 | activated_clay（见 09） | — | 催化剂 | 见 09 |

@@ -89,6 +89,12 @@ modstitch {
                     // Hand-made nutrition data of vanilla and the bundled mods' foods, input of the data run (I34).
                     systemProperty("foodindustrial.nutritionInputs", rootProject.file("tools/export/nutrition/mods").absolutePath)
                 }
+                // GameTests (D9, 2026-12-15): runGameTestServer starts a server that runs the mod's tests and exits with
+                // the number that failed (platform.dev.PlatformGameTests).
+                register("gameTestServer") {
+                    type = "gameTestServer"
+                    ideName = "Minecraft GameTest Server ($nodeName)"
+                }
                 configureEach {
                     gameDirectory = rootProject.file("run/$nodeName")
                     systemProperty("forge.logging.markers", "REGISTRIES")

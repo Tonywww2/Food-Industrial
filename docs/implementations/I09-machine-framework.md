@@ -59,4 +59,4 @@
 
 ## 待定
 
-- T2 是否兼容机械动力应力或蒸汽（[additives/11 §待定问题 3](../additives/11-roadmap.md)）
+- 无。T2 动力已定只用 FE（2026-11-18，[additives/11 §待定问题 3](../additives/11-roadmap.md)）

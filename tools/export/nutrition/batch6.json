@@ -1253,7 +1253,9 @@
     ],
     "total_g": 100
    },
-   "free_sugar_note": "两者的总糖全部为添加糖"
+   "free_sugar_note": "两者的总糖全部为添加糖",
+   "alcohol_note": "酒精取卡片的估算 2.4 g（酒心 9 g，53 proof 为 26.5% vol，02 第 4.2 节；随 I53 补）",
+   "alcohol_g": 2.4
   },
   {
    "id": "hard_candy",

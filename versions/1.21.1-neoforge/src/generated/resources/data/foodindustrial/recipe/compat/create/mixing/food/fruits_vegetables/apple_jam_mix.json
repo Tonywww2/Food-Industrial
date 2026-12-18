@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/apple_slices"
+    },
+    {
+      "tag": "foodindustrial:materials/apple_slices"
+    },
+    {
+      "tag": "foodindustrial:materials/apple_slices"
+    },
+    {
+      "tag": "foodindustrial:materials/apple_slices"
+    },
+    {
+      "tag": "foodindustrial:chemicals/sucrose"
+    },
+    {
+      "tag": "foodindustrial:chemicals/sucrose"
+    },
+    {
+      "tag": "foodindustrial:chemicals/citric_acid"
+    }
+  ],
+  "results": [
+    {
+      "components": {
+        "foodindustrial:semi_finished": "apple_jam|mix"
+      },
+      "count": 4,
+      "id": "foodindustrial:semi_finished"
+    }
+  ]
+}

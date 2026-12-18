@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:fermenting",
+  "inputs": [
+    {
+      "semi_finished": "sparkling_wine|bottle_fermenting"
+    }
+  ],
+  "outputs": [
+    {
+      "semi_finished": "sparkling_wine|on_lees"
+    }
+  ],
+  "requirements": {
+    "atmosphere": "airtight",
+    "min_tier": "t0"
+  },
+  "time": 12000
+}

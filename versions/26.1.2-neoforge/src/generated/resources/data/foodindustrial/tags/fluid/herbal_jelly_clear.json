@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:herbal_jelly_clear",
+    "foodindustrial:flowing_herbal_jelly_clear",
+    {
+      "id": "#forge:herbal_jelly_clear",
+      "required": false
+    },
+    {
+      "id": "#c:herbal_jelly_clear",
+      "required": false
+    }
+  ]
+}

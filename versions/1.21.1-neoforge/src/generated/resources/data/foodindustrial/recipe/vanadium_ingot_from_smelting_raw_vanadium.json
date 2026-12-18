@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "vanadium_ingot",
+  "ingredient": {
+    "item": "foodindustrial:raw_vanadium"
+  },
+  "result": {
+    "id": "foodindustrial:vanadium_ingot"
+  }
+}

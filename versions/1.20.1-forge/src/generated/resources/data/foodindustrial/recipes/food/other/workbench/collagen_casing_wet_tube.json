@@ -1,0 +1,22 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:collagen_slurry"
+      }
+    }
+  ],
+  "process": "forming",
+  "result": {
+    "count": 4,
+    "semi_finished": "collagen_casing|wet_tube"
+  },
+  "tools": [
+    {
+      "tag": "foodindustrial:molds/extrusion_die"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "corn_flakes|cooked_grains"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "corn_flakes|conditioned_grains"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

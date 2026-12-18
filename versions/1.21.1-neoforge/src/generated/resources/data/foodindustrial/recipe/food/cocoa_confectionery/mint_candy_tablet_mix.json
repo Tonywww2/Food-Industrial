@@ -1,0 +1,43 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:foods/icing_sugar"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/gum_arabic"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/menthol"
+      }
+    }
+  ],
+  "mode": "blending",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "mint_candy|tablet_mix"
+    }
+  ],
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "menthol"
+        ],
+        "item": "taste"
+      },
+      "state"
+    ]
+  },
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

@@ -1,0 +1,21 @@
+{
+  "type": "foodindustrial:cooking",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "corn_flakes|mix"
+    }
+  ],
+  "mode": "steaming",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "corn_flakes|cooked_grains"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t2",
+    "temperature": "heated"
+  },
+  "time": 200
+}

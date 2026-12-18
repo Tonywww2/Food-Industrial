@@ -1,0 +1,43 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "peanut_butter|peanut_paste"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:salt_position"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/glyceryl_monostearate"
+      }
+    }
+  ],
+  "mode": "blending",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "peanut_butter|finished_paste"
+    }
+  ],
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "emulsifier",
+          "stabilizer"
+        ],
+        "item": "state"
+      },
+      "taste",
+      "preservation"
+    ]
+  },
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

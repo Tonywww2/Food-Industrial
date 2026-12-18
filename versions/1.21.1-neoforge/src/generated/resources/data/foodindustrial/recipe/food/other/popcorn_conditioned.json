@@ -1,0 +1,21 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/corn"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "popcorn|conditioned_corn"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

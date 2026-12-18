@@ -9,6 +9,7 @@
       "id": "#forge:dusts/platinum",
       "required": false
     },
+    "foodindustrial:platinum_ingot",
     {
       "id": "#c:ingots/platinum",
       "required": false

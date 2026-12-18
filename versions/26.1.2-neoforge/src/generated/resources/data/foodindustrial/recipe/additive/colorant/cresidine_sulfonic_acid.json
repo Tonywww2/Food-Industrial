@@ -2,10 +2,13 @@
   "type": "foodindustrial:reacting",
   "inputs": [
     {
+      "ingredient": "#foodindustrial:chemicals/p_cresol"
+    },
+    {
       "fluid": {
         "type": "foodindustrial:fluid",
         "amount": 1000,
-        "tag": "foodindustrial:m_cresol"
+        "tag": "foodindustrial:methanol"
       }
     },
     {

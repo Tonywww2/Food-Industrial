@@ -1,0 +1,52 @@
+{
+  "category": "foodindustrial:foods",
+  "icon": "foodindustrial:dark_chocolate",
+  "name": "tag.item.foodindustrial.food_categories.cocoa_confectionery",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_cocoa_confectionery.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_cocoa_confectionery.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_cocoa_confectionery.page3"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_cocoa_confectionery.page4"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_cocoa_confectionery.page5"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_cocoa_confectionery.page6"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_cocoa_confectionery.page7"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_cocoa_confectionery.page8"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_cocoa_confectionery.page9"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_cocoa_confectionery.page10"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_cocoa_confectionery.page11"
+    }
+  ],
+  "sortnum": 6
+}

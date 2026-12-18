@@ -26,6 +26,9 @@
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "raw_tangyuan|sesame_filling"
+      },
       "count": 4,
       "id": "foodindustrial:semi_finished"
     }

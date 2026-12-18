@@ -1,6 +1,7 @@
 package com.tonywww.foodindustrial.compat.external;
 
 import com.google.gson.JsonElement;
+import com.tonywww.foodindustrial.core.purity.Purity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -29,8 +30,15 @@ public record ExternalRecipe(String recipeType, List<ItemIn> items, List<FluidIn
     public record FluidIn(@Nullable String tag, @Nullable String fluid, int amount) {
     }
 
-    /** Item output: id, count, chance per run and purity byte ({@code Purity.NONE} for none). */
-    public record ItemOut(String id, int count, double chance, int purity) {
+    /**
+     * Item output: id, count, chance per run, purity byte ({@code Purity.NONE} for none), and the item data a product
+     * needs to be itself (I54): the semi-finished key {@code product|stage} and a flavouring's dosage form ({@code ""}: none).
+     */
+    public record ItemOut(String id, int count, double chance, int purity, String semi, String form) {
+        /** Whether the stack needs item data besides its id and count. */
+        public boolean hasData() {
+            return purity != Purity.NONE || !semi.isEmpty() || !form.isEmpty();
+        }
     }
 
     /** Fluid output: id, amount in mB and purity byte ({@code Purity.NONE} for none). */

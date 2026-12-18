@@ -1,0 +1,25 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "foodindustrial:milk_tea_bucket"
+      }
+    },
+    {
+      "count": 4,
+      "semi_finished": "bubble_tea|cooked_pearls"
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:containers/paper_cup"
+      }
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "count": 4,
+    "item": "foodindustrial:bubble_tea"
+  }
+}

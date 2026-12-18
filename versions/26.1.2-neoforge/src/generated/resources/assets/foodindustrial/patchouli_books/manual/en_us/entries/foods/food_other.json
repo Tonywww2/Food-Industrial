@@ -1,0 +1,48 @@
+{
+  "category": "foodindustrial:foods",
+  "icon": "foodindustrial:fruit_jelly",
+  "name": "tag.item.foodindustrial.food_categories.other",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_other.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_other.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_other.page3"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_other.page4"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_other.page5"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_other.page6"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_other.page7"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_other.page8"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_other.page9"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_other.page10"
+    }
+  ],
+  "sortnum": 17
+}

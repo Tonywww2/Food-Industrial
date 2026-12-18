@@ -1,0 +1,5 @@
+{
+  "parent": "forge:item/bucket",
+  "fluid": "foodindustrial:probiotic_milk_drink",
+  "loader": "forge:fluid_container"
+}

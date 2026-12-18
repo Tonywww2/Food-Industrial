@@ -1,0 +1,19 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "spiced_dried_tofu|brined"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "spiced_dried_tofu|oven_dried"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

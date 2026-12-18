@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:agar_cold_jelly_gel",
+    "foodindustrial:flowing_agar_cold_jelly_gel",
+    {
+      "id": "#forge:agar_cold_jelly_gel",
+      "required": false
+    },
+    {
+      "id": "#c:agar_cold_jelly_gel",
+      "required": false
+    }
+  ]
+}

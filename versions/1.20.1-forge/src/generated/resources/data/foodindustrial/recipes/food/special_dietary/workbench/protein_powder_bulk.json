@@ -1,0 +1,25 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "protein_powder|whey_powder"
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      "taste",
+      {
+        "accepts": [
+          "emulsifier"
+        ],
+        "item": "state"
+      }
+    ]
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "protein_powder|bulk"
+  }
+}

@@ -63,7 +63,18 @@ public class ProcessingMachineBlockEntity extends MachineBlockEntity {
         if (lacking != null) {
             return MachineStatus.MISSING;
         }
-        return processor.tick(this, delta);
+        MachineStatus own = batchWithoutRecipe(delta);
+        return own != null ? own : processor.tick(this, delta);
+    }
+
+    /**
+     * A batch the machine runs by itself instead of a recipe (I56: M22 separates air when its input tanks are empty, the way
+     * the seawater pump of W03 runs without inputs), or {@code null} to run the recipe processor. Called after the
+     * structure, mode and redstone-independent checks; {@link #lacking} is clear on entry.
+     */
+    @Nullable
+    protected MachineStatus batchWithoutRecipe(int delta) {
+        return null;
     }
 
     /** Translation key of a capability the current mode needs and the machine lacks (air), or {@code null}. */

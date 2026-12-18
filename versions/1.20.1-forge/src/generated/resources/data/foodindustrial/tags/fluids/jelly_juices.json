@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:raw_berry_juice",
+    "foodindustrial:raw_citrus_juice",
+    "foodindustrial:raw_apple_juice"
+  ]
+}

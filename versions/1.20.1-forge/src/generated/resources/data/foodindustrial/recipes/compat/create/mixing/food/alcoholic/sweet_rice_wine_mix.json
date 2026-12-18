@@ -1,0 +1,37 @@
+{
+  "type": "create:mixing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/sweet_rice_mash"
+    },
+    {
+      "tag": "foodindustrial:materials/sweet_rice_mash"
+    },
+    {
+      "tag": "foodindustrial:materials/sweet_rice_mash"
+    },
+    {
+      "tag": "foodindustrial:materials/sweet_rice_mash"
+    },
+    {
+      "amount": 1000,
+      "fluidTag": "foodindustrial:water"
+    }
+  ],
+  "results": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:sweet_rice_wine"
+    }
+  ]
+}

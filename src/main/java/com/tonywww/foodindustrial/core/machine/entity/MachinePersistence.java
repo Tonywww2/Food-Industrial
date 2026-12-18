@@ -57,7 +57,7 @@ final class MachinePersistence {
             out.putByte("Redstone", (byte) settings.redstone.ordinal());
         }
         if (settings.mode != 0) {
-            out.putInt("Mode", settings.mode);
+            out.putInt("Mode", machine.definition.savedModes().save(settings.mode));
         }
         if (settings.flavorTarget >= 0) {
             out.putInt("FlavorTarget", settings.flavorTarget);
@@ -72,7 +72,8 @@ final class MachinePersistence {
         machine.sides.load(in);
         machine.sides.clampTanks(machine.tanks.inputs(), machine.tanks.outputs());
         settings.redstone = RedstoneControl.byIndex(in.getByte("Redstone", (byte) 0));
-        settings.mode = machine.definition.modes().isEmpty() ? 0 : Math.floorMod(in.getInt("Mode", 0), machine.definition.modes().size());
+        // by saved number: a retired mode reads back as the first one (I56)
+        settings.mode = machine.definition.savedModes().load(in.getInt("Mode", 0));
         int target = in.getInt("FlavorTarget", -1);
         settings.flavorTarget = machine.definition.choosesFlavor() && target >= 0 && target < FlavorType.values().length ? target : -1;
         machine.inventory.loadLocks(in);

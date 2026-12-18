@@ -32,6 +32,9 @@
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "bacon|salted"
+      },
       "count": 4,
       "id": "foodindustrial:semi_finished"
     }

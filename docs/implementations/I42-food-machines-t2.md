@@ -3,12 +3,12 @@
 | 项 | 内容 |
 | --- | --- |
 | 状态 | 进行中 |
-| 状态说明 | 其余六台机组与 1.21.1、26.1.2 的实测未做 |
+| 状态说明 | 九台机组的成形、拆件停机与复原、模块格、样例配方与 T2 速率由 GameTest 在三个节点验证（2026-12-16，D9）；结构预览随 I54 验收，AE2 随 I54，界面与贴图的游戏内查看未做 |
 | 阶段 | D 设备 |
 | 依赖 | I41 |
 | 原文档 | [machines/05 §2.1、§2.2](../machines/05-final-design.md)、[foods/05 §4.3](../foods/05-equipment.md)、[foods/07 §5](../foods/07-machine-basic-design.md)、[machines/03](../machines/03-io-layout.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `content.machine.kitchen`、`core.machine`、`core.machine.definition`、`core.machine.entity`、`platform.machine`；2026-12-02 重做后的包名 |
+| 代码位置 | `content.machine.kitchen`、`core.machine`、`core.machine.definition`、`core.machine.entity`、`platform.machine`、`dev.gametest`（GameTest）、`platform.dev`；2026-12-02 重做后的包名 |
 
 ## 目标
 
@@ -55,9 +55,9 @@
 ## 验收
 
 - [x] 三个节点 `compileJava` 通过，platform 以外的自检无结果（[CONVENTIONS §7](../../CONVENTIONS.md)）
-- [ ] 九台机组都能成形、拆一格后停机并提示缺件
+- [x] 九台机组都能成形、拆一格后停机并提示缺件：GameTest `i42/<机组>`（三个节点，2026-12-16）：外壳与各方向仓口搭好后成形；运行中拆掉一格外壳，下一批即为“未成形”、进度不再走，结构检查报出那一格与应放的食品机组外壳（结构页与状态行读的就是这两项）；放回后重新成形、接着做完。提示在界面上的样子未在游戏内看
 - [x] 两个模块装卸后模式随之开放与收回
-- [ ] 每台机组跑通一条样例配方，速率与产率符合 T2 的档次参数
+- [x] 每台机组跑通一条样例配方，速率与产率符合 T2 的档次参数：GameTest（三个节点）每台一条样例配方（见实现记录），恰在 T1 批数的一半（向上取整到整批）做完，产量与配方相同（成品类配方 ×1.0，foods/05 §4.2）；机组为 T2 标准参数、储罐 16,000 mB
 - [x] 仓口的“添加剂”方向只把物品送进 A 槽（配料段机组）
 
 ## 实现记录
@@ -92,6 +92,13 @@
   - 漏斗接在“添加剂”方向的物品仓上，琼脂与小麦都进了 A 槽，没进输入槽；仓口界面显示添加剂面板
   - 均质杀菌机组：没装超高温段时超高温灭菌模式提示缺“高温”，装上后可用，拆下后又缺
 - 没有测到的：其余六台机组的成形与样例配方（结构与 M51、M39 同法）；1.21.1、26.1.2 上的实测；AE2 自动化（随 I54）
+- GameTest（2026-12-16，用户定（2026-12-15）D9：先给 I42 与 I41 写 GameTest，在云端三个节点跑）：`dev.gametest.KitchenLineTests`，每台机组一个测试 `i42/<ID>`，`runGameTestServer` 在 1.20.1、1.21.1、26.1.2 上全部通过。每个测试在 9 × 8 × 9 的空场地里：
+  - 用食品机组外壳搭出结构，按 `portNeeds` 每个方向放一个仓口（物品进出、流体进出、能量），控制器在前排中间；等它成形，状态不是“未成形”、没有错块与缺的仓口
+  - 档次参数：机组为 T2 标准参数（速度 ×2，machines/01 §1），储罐 16,000 mB（foods/05 §4.3）
+  - 模块格（X）：只有和面成型机组、均质杀菌机组各 1 格，一次放 1 个，只收本机组的模块（另一机组的模块与铁锭放不进，按机器界面的格判）；装上后有“高温”，取下即无；均质杀菌机组的超高温灭菌模式没有超高温段时缺条件，装上后开放，取下后又缺
+  - 样例配方（逐批推进，批数按 `DeviceProfile` 计；配方 ID 省去 `foodindustrial:food/`）：和面成型机组 `cereals/egg_noodles_dough`、均质杀菌机组 `fats_oils/non_dairy_creamer_homogenized`、烘烤机组 `bakery/baguette`、蒸煮油炸机组 `aquatic/stockfish`、发酵陈酿库 `aquatic/gravlax`（12,000 tick，1,500 批）、切配机组 `aquatic/fish_fillet`（另出鱼皮）、糖果巧克力机组 `cocoa_confectionery/liqueur_chocolate_tempering`、冷冻机组 `condiments/curry_roux`、灌装灭菌机组 `cereals/egg_noodles_packaging`；原料按配方页显示的放入，都在 T1 批数的一半做完，前一批还没有产物，产量与配方相同
+  - 第二次运行中拆掉一格外壳：停机、报出那一格，24 tick 内进度不变；放回后成形并接着做完，产物累计两次
+- 没有用 GameTest 测的：界面上的缺件提示与结构页的显示、仓口自动化（漏斗进出，I41 的单方块已测）、AE2（随 I54）
 
 ## 用户确认（2026-11-19）
 

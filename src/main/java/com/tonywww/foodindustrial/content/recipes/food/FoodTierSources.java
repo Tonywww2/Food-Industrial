@@ -30,6 +30,11 @@ final class FoodTierSources {
             }
         }
         sources.add(OWN + "sulfur");
+        // The metal ores drop their raw metals (their produce above), which a vanilla furnace smelts into the ingots (silver
+        // 2026-12-16, the other metals 2026-12-17).
+        for (ModWorldBlocks.Metal metal : ModWorldBlocks.metals()) {
+            sources.add(PlatformTags.itemId(metal.ingot().get()));
+        }
         addHarvests(sources, SourceTable.get());
 
         // H15, H16 and the loader's milk from a milk bucket. W03 needs no processing machinery.
@@ -37,8 +42,11 @@ final class FoodTierSources {
             sources.add("fluid:" + OWN + fluid);
         }
         // Vanilla crafting inputs (including coal blocks and iron for the electrode), or direct harvests.
+        // The membrane module is crafted from paper, glass panes and slime; tree bark drops when an axe strips a log without
+        // Farmer's Delight (the fallback of 11 问题 14).
+        // The wine lees come off a wooden tank with the tartar of H14 (2026-12-17 user, review 2026-12 §3.6 row 12).
         for (String item : List.of("flint_knife", "fish_liver", "graphite_electrode", "zongzi_leaf", "swallowroot", "straw",
-                "paper_bag", "paper_cup", "glass_jar", "glass_bottle", "tea_bag")) {
+                "paper_bag", "paper_cup", "glass_jar", "glass_bottle", "tea_bag", "membrane_module", "tree_bark", "wine_lees")) {
             sources.add(OWN + item);
         }
         FoodTools.MOLDS.forEach(mold -> sources.add(OWN + mold.id()));
@@ -51,7 +59,7 @@ final class FoodTierSources {
         Set<String> supplied = new HashSet<>(ownSources);
         supplied.add("fluid:" + OWN + "crude_oil");
         for (String material : List.of("coke", "nickel", "silver", "cobalt", "zinc", "platinum", "rhodium",
-                "palladium", "vanadium", "molybdenum", "bismuth", "tungsten", "tin", "lead")) {
+                "palladium", "vanadium", "molybdenum", "bismuth", "tungsten", "tin", "lead", "aluminum")) {
             supplied.add("#" + OWN + "materials/" + material);
         }
         return supplied;

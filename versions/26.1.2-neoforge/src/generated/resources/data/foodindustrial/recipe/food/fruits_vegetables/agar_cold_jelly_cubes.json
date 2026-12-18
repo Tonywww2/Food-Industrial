@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:chilling",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:agar_cold_jelly_gel"
+      }
+    }
+  ],
+  "mode": "chilling",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "agar_cold_jelly|jelly_cubes"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 400
+}

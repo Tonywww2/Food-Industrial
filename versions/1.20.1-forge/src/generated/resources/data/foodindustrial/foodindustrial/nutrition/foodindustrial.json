@@ -5721,7 +5721,8 @@
       "basis": {
         "assumptions": [
           "快吸收糖：（黑巧克力 70 g × 54.5%＋利口酒 30 g × 38.3%）÷ 原料 100 g",
-          "两者的总糖全部为添加糖"
+          "两者的总糖全部为添加糖",
+          "酒精取卡片的估算 2.4 g（酒心 9 g，53 proof 为 26.5% vol，02 第 4.2 节；随 I53 补）"
         ],
         "card": "foods/20",
         "food": "酒心巧克力",
@@ -5736,7 +5737,7 @@
         "foodindustrial:liqueur_chocolate"
       ],
       "per_serving": {
-        "alcohol_g": 0,
+        "alcohol_g": 2.4,
         "caffeine_mg": 15.36,
         "calcium_mg": 6.81,
         "fast_sugar_g": 14.89,

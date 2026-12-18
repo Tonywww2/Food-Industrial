@@ -218,14 +218,20 @@ public final class MetabolismRules {
             return 0;
         }
         return switch (substance) {
-            case CAFFEINE -> new double[] {CAFFEINE_ALERT, CAFFEINE_NO_SLEEP, CAFFEINE_ENDURANCE, CAFFEINE_EXCESS}[tier - 1];
-            case ALCOHOL -> new double[] {ALCOHOL_TIPSY, ALCOHOL_DRUNK, ALCOHOL_VOMIT, ALCOHOL_UNCONSCIOUS, ALCOHOL_POISONING}[tier - 1];
+            case CAFFEINE -> CAFFEINE_BOUNDS[tier - 1];
+            case ALCOHOL -> ALCOHOL_BOUNDS[tier - 1];
             case FAST_SUGAR -> SUGAR_ENDURANCE;
-            case NITRITE -> new double[] {NITRITE_MILD, NITRITE_MODERATE, NITRITE_SEVERE, NITRITE_LETHAL}[tier - 1];
-            case IMPURITY -> new double[] {IMPURITY_FATIGUE, IMPURITY_WEAKNESS, IMPURITY_ANEMIA}[tier - 1];
+            case NITRITE -> NITRITE_BOUNDS[tier - 1];
+            case IMPURITY -> IMPURITY_BOUNDS[tier - 1];
             default -> 0;
         };
     }
+
+    // lower bounds by tier for bound(): constant tables, so the settlement's sync does not allocate (I35, 2026-12-16)
+    private static final double[] CAFFEINE_BOUNDS = {CAFFEINE_ALERT, CAFFEINE_NO_SLEEP, CAFFEINE_ENDURANCE, CAFFEINE_EXCESS};
+    private static final double[] ALCOHOL_BOUNDS = {ALCOHOL_TIPSY, ALCOHOL_DRUNK, ALCOHOL_VOMIT, ALCOHOL_UNCONSCIOUS, ALCOHOL_POISONING};
+    private static final double[] NITRITE_BOUNDS = {NITRITE_MILD, NITRITE_MODERATE, NITRITE_SEVERE, NITRITE_LETHAL};
+    private static final double[] IMPURITY_BOUNDS = {IMPURITY_FATIGUE, IMPURITY_WEAKNESS, IMPURITY_ANEMIA};
 
     /**
      * Ticks until caffeine (mg), alcohol (%), nitrite (%) or impurity (units) at {@code amount} falls out of {@code tier} into

@@ -29,6 +29,7 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
+import com.tonywww.foodindustrial.core.machine.component.ToxicGas;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -110,6 +111,10 @@ final class ProcessCategory implements IRecipeCategory<ProcessCategory.Entry> {
             added.addRichTooltipCallback((view, tooltip) -> {
                 if (slot.fluid()) {
                     JeiSupport.displayedFluid(view).ifPresent(fluid -> {
+                        ToxicGas.Tier tier = ToxicGas.tier(fluid.fluid());
+                        if (tier != null) {
+                            JeiSupport.appendToName(tooltip, tier.word());
+                        }
                         List<Component> lines = new ArrayList<>();
                         PurityText.purityLine(Purity.materialOf(fluid.fluid()), Purity.get(fluid), lines);
                         Tooltips.fluidDescription(fluid, lines, Platform.isShiftDown());

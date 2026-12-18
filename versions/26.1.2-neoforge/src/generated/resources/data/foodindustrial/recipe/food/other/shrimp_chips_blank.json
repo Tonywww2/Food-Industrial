@@ -1,0 +1,50 @@
+{
+  "type": "foodindustrial:forming",
+  "catalyst": {
+    "ingredient": "#foodindustrial:molds/extrusion_die"
+  },
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": "#foodindustrial:materials/shrimp"
+    },
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:chemicals/starch"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/sucrose"
+    },
+    {
+      "ingredient": "#foodindustrial:materials/egg"
+    },
+    {
+      "ingredient": "#foodindustrial:salt_position"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:water"
+      }
+    }
+  ],
+  "mode": "molding",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "shrimp_chips|blank"
+    }
+  ],
+  "quality": {
+    "items": [
+      "taste",
+      "color",
+      "preservation"
+    ]
+  },
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

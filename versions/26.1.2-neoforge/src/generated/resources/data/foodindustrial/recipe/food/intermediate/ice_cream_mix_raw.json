@@ -34,6 +34,9 @@
           "emulsifier",
           "thickener"
         ],
+        "also": [
+          "ice_structuring_protein"
+        ],
         "item": "state"
       }
     ]

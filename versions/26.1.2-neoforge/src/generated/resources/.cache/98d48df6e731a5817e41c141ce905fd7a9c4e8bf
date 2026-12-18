@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-08T23:02:51.1222915	Food Industrial: workshop
+// 26.1.2	2026-12-16T00:25:29.626334519	Food Industrial: workshop
 3eb2e3902aaf3f7d6a73339d645a0313af534414 assets/foodindustrial/blockstates/condenser.json
 3aefbb1a2e0223fb0719b17f524a3be906a915ab assets/foodindustrial/blockstates/drying_room_wall.json
 21c216120815b80073212dfbd5385c96a9bd61e1 assets/foodindustrial/blockstates/hand_crank.json
@@ -17,7 +17,7 @@ cc7c602feeab4b4566fb73838dc606852e9dcb67 assets/foodindustrial/models/block/cond
 86890c4078c4c3ae999cbbed436fa6633fd7822d assets/foodindustrial/models/block/hand_crank.json
 fd0ecd4dd14f8ce09b8243963d0e5ad22fa3810d assets/foodindustrial/models/block/kiln_brick.json
 cd295b3deadf7df37d578b0f79d3407f63c4086e assets/foodindustrial/models/block/koji_room_wall.json
-c06dda1966224298a590c4993a4b484ea90c7b2a assets/foodindustrial/models/block/transmission_interface.json
+7c2c06df9b3bfe6f8a4cb422b96cf3c684d5f002 assets/foodindustrial/models/block/transmission_interface.json
 818627272bbdc3131a6b71613ef42eb0ac65f8ba assets/foodindustrial/models/item/condenser.json
 c1e5720c39af783d64bbfac801c7df6f9a26462b assets/foodindustrial/models/item/drying_room_wall.json
 cdc9c36343272171137f5b56ad5b85a68535c884 assets/foodindustrial/models/item/essential_oil_separator.json

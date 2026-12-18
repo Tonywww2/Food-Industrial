@@ -34,11 +34,14 @@
     {
       "type": "neoforge:tag",
       "amount": 250,
-      "tag": "foodindustrial:vegetable_oil"
+      "tag": "foodindustrial:foods/cooking_oil"
     }
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "muffin|batter"
+      },
       "count": 4,
       "id": "foodindustrial:semi_finished"
     }

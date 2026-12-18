@@ -5,6 +5,10 @@
       "id": "#c:tools/knives",
       "required": false
     },
+    {
+      "id": "#c:tools/knife",
+      "required": false
+    },
     "foodindustrial:flint_knife"
   ]
 }

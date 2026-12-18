@@ -1,0 +1,36 @@
+{
+  "type": "foodindustrial:reacting",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:cooked_soy_milk"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/magnesium_chloride"
+      }
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "coagulating",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "brine_tofu|curd_flower"
+    },
+    {
+      "amount": 750,
+      "fluid": "foodindustrial:soy_whey"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

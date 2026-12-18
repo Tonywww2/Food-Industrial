@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:nitric_oxide",
+    "foodindustrial:sulfur_dioxide",
+    "foodindustrial:hydrogen_sulfide",
+    "foodindustrial:methylamine",
+    "foodindustrial:methyl_mercaptan",
+    "foodindustrial:ammonia",
+    "foodindustrial:ethylamine",
+    "foodindustrial:ethylene_oxide",
+    "foodindustrial:carbon_monoxide"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "marshmallow|syrup"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/gelatin"
+      }
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      "state",
+      "taste",
+      "color"
+    ]
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "marshmallow|sugar_paste"
+  }
+}

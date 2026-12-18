@@ -1,0 +1,20 @@
+{
+  "type": "foodindustrial:curing",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "salted_plum|salt_soaked"
+    }
+  ],
+  "mode": "marinating",
+  "outputs": [
+    {
+      "count": 4,
+      "item": "foodindustrial:salted_plum"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 12000
+}

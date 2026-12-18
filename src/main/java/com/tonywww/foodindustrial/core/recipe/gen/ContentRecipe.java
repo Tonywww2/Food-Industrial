@@ -1,7 +1,9 @@
 package com.tonywww.foodindustrial.core.recipe.gen;
 
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
 import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.core.recipe.ProcessType;
 import com.tonywww.foodindustrial.core.recipe.ProcessTypes;
@@ -331,25 +333,14 @@ public final class ContentRecipe {
 
     /**
      * The ingredient step of a finished product (foods/05 §2): the evaluated quality items, each a bare id
-     * ({@code color}) or {@code id:accepted,accepted} (function classes or materials), and the purity the inputs need.
+     * ({@code color}), {@code id:accepted,accepted} (function classes or materials in place of the defaults), either of
+     * them followed by {@code +material,material} (varieties taken besides, foods/04 §2), and the purity the inputs need.
      */
     public ContentRecipe quality(String minGrade, String... items) {
         JsonObject quality = new JsonObject();
         JsonArray list = new JsonArray();
         for (String item : items) {
-            int colon = item.indexOf(':');
-            if (colon < 0) {
-                list.add(item);
-                continue;
-            }
-            JsonObject slot = new JsonObject();
-            slot.addProperty("item", item.substring(0, colon));
-            JsonArray accepts = new JsonArray();
-            for (String accepted : item.substring(colon + 1).split(",")) {
-                accepts.add(accepted);
-            }
-            slot.add("accepts", accepts);
-            list.add(slot);
+            list.add(qualityItem(item));
         }
         quality.add("items", list);
         if (minGrade != null && !minGrade.equals("food")) {
@@ -357,6 +348,33 @@ public final class ContentRecipe {
         }
         body.add("quality", quality);
         return this;
+    }
+
+    /** One quality item as written for {@link #quality}: {@code id}, {@code id:accepted,…}, each optionally {@code +also,…}. */
+    static JsonElement qualityItem(String spec) {
+        int plus = spec.indexOf('+');
+        String head = plus < 0 ? spec : spec.substring(0, plus);
+        int colon = head.indexOf(':');
+        if (colon < 0 && plus < 0) {
+            return new JsonPrimitive(head);
+        }
+        JsonObject slot = new JsonObject();
+        slot.addProperty("item", colon < 0 ? head : head.substring(0, colon));
+        if (colon >= 0) {
+            slot.add("accepts", commaList(head.substring(colon + 1)));
+        }
+        if (plus >= 0) {
+            slot.add("also", commaList(spec.substring(plus + 1)));
+        }
+        return slot;
+    }
+
+    private static JsonArray commaList(String commaSeparated) {
+        JsonArray array = new JsonArray();
+        for (String entry : commaSeparated.split(",")) {
+            array.add(entry);
+        }
+        return array;
     }
 
     /** Stirs of a pot or actions of a hand tool (the T0 hand devices); machines keep the recipe's time. */

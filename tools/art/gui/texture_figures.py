@@ -39,11 +39,12 @@ IMMERSIVE_PANEL = [
 ]
 
 
-def font(size):
-    for path in ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 'C:/Windows/Fonts/arialbd.ttf'):
-        if os.path.exists(path):
-            return ImageFont.truetype(path, size)
-    return ImageFont.load_default()
+def font():
+    """Pillow's built-in bitmap font. A system TrueType font (DejaVu on Linux, Arial on Windows) or FreeType's
+    anti-aliasing would give other label pixels on another system, and fi.py check would see the figures change
+    (2026-12-15, user): the bitmap font draws the same pixels everywhere."""
+    load = getattr(ImageFont, 'load_default_imagefont', None)   # Pillow 10.1+; before that load_default() is it
+    return load() if load else ImageFont.load_default()
 
 
 def figure(texture, regions, scale, name, labels_outside=False, checker=((255, 255, 255, 255), (228, 228, 228, 255))):
@@ -60,7 +61,7 @@ def figure(texture, regions, scale, name, labels_outside=False, checker=((255, 2
                 draw.rectangle([margin + x, margin + y, margin + x + cell - 1, margin + y + cell - 1], fill=checker[1])
     big = source.resize((width * scale, height * scale), Image.NEAREST)
     image.alpha_composite(big, (margin, margin))
-    letters = font(11)
+    letters = font()
     for number, x, y, w, h in regions:
         x0 = margin + x * scale
         y0 = margin + y * scale

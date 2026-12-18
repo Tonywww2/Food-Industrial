@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:walnut_milk_slurry",
+    "foodindustrial:flowing_walnut_milk_slurry",
+    {
+      "id": "#forge:walnut_milk_slurry",
+      "required": false
+    },
+    {
+      "id": "#c:walnut_milk_slurry",
+      "required": false
+    }
+  ]
+}

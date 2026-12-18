@@ -1,0 +1,20 @@
+{
+  "type": "foodindustrial:sterilizing",
+  "inputs": [
+    {
+      "semi_finished": "carrot_puree|canned"
+    }
+  ],
+  "mode": "retorting",
+  "outputs": [
+    {
+      "item": "foodindustrial:carrot_puree"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t2",
+    "pressure": "pressurized",
+    "temperature": "heated"
+  },
+  "time": 200
+}

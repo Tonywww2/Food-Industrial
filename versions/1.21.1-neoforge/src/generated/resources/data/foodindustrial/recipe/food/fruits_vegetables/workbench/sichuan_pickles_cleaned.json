@@ -1,0 +1,31 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "foodindustrial:materials/mustard_green"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:materials/radish"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:materials/cabbage"
+      }
+    }
+  ],
+  "process": "cutting",
+  "result": {
+    "count": 4,
+    "semi_finished": "sichuan_pickles|cleaned"
+  },
+  "tools": [
+    {
+      "tag": "foodindustrial:knives"
+    }
+  ]
+}

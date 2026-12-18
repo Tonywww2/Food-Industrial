@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "preserved_plum|seasoned_fish"
+    }
+  ],
+  "outputs": [
+    {
+      "semi_finished": "preserved_plum|bulk"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

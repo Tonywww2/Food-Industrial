@@ -12,6 +12,10 @@
 - 运行 `python tools/fi.py art plants --check --gallery build/reports/foodindustrial/plant-gallery.html`，核对全部 PNG 与脚本的像素并生成离线图鉴。可按批次、中文名和 ID 筛选，切换背景和放大倍数。
 - 图鉴可勾选“只看原木”。生成时加 `--baseline <上一轮的方块贴图目录>` 可对比同名 PNG，上排为上一轮，下排为本轮。原图目录须在重绘前另存。
 
+2026-12-17：第 50 批为本轮新增的三种植物（蓖麻、葡萄柚树、白柠檬树，[审定页 3.6](review-2026-12.md) 第 1、10、11 行），现共 275 种、1,023 张：蓖麻为 `field.py` 的荚果类（掌状叶 `lobes`、成串蒴果 `grape`，4 个生长阶段），两棵柑橘树照甜橙用 `grove.py` 的 `oval` 叶形与柑橘果形（树苗、树叶、结果树叶各一张）；蓖麻籽的物品贴图在 `tools/art/ingredient_art.py`（棕色四粒，带浅色斑）。
+
+2026-12-15：蚝礁并入第 27 批（现共 272 种、1,013 张），照参考图的贝壳画法重画、不画参考图的底座；柠檬草照参考图重画（参考图 `I55_crops_bushes_trees_16x16.png` 第二行第 4 株是 I55 的作物柠檬草（lemongrass），用户定（2026-12-15）；不是 I44 的香茅 `citronella`）：一丛细长直立的黄绿色叶，根部暗、叶尖亮（`tools/art/plants/herbs.py` 的 `STANDS`）。
+
 第二轮检查覆盖全部 49 批，涉及 271 种植物。与第一轮逐像素比较，938 张有调整，74 张保留原稿。出苗时根据物种安排子叶、真叶和芽尖，花期前画花苞和青果。树冠的开花和结果状态保持同一底图，调整花果大小、位置和局部投影。绘制树叶时将候选图平铺，优先选取不易出现连续亮带的构图。
 
 39 种原木的侧面和端面均重新绘制。依据本地 Minecraft 1.21.1 客户端的橡木、云杉、白桦、丛林、金合欢、深色橡木、红树和樱花原木观察纹路与明度。侧面分为纵向沟纹、横向短纹与浅皮斑痕，端面外圈保留 1 像素树皮，14×14 木质区内画两圈方形年轮与 2×2 髓心。配色与像素排列由 `tools/art/plants/timber.py` 绘制，生成时无需读取原版贴图。
@@ -45,8 +49,8 @@
 | 手工设备 | 9 | 全部 |
 | 矿石与岩土（含 I44 矿石与矿层） | 17 | 全部 |
 | 植物 | 32 | I07 的 7 种作物与栀子丛；香荚兰（可可豆布局）、石花菜、麒麟菜未重绘 |
-| 橡胶木与燕巢 | 9 | 橡胶木门的两张未重绘（门面取出来不方正） |
-| I55 作物 | 28 | 玉米、番茄、卷心菜、菠萝、洋葱、大葱、黄瓜：成熟期取自参考图，幼苗各期由成熟期缩小、果实改绿得到；其余 9 种参考图没画 |
+| 橡胶木与燕巢 | 9 | 橡胶木门的两张取不出（门面取出来不方正），2026-12-15 改用脚本照参考图画（见下文“脚本画的方块贴图”） |
+| I55 作物 | 28 | 玉米、番茄、卷心菜、菠萝、洋葱、大葱、黄瓜：成熟期取自参考图，幼苗各期由成熟期缩小、果实改绿得到；其余 9 种参考图没画。第二行第 4 株原先没对上作物，用户定（2026-12-15）是柠檬草（lemongrass），`extras.py` 已补上（这批贴图 2026-12-11 起由植物脚本画，取样结果不写入） |
 | I55 树木 | 8 | 肉桂原木、甜橙、番木瓜、核桃的树叶（结果与不结果） |
 | I55 新原料（物品） | 30 | 全部 |
 | 合计 | 339 | |
@@ -77,6 +81,33 @@ T1 对照原版木桶、工作台、熔炉和烟熏炉。桶板用 `pixels.WOOD`
 2026-11-26 用户：这组机器的边框过粗，与参考图严重不符。改为照参考图的粗细：钢板（含萃取罐）、白漆（含培养台）的边只有一个像素，左上亮、右下暗，不再有第二圈；手摇压面机、手摇绞肉机、手摇灌装封口机的包铁（包钢）改为一个像素；蒸馏甑、海水泵的铜板包边一个像素，铆钉移到铜板上；化工机器的钢框仍两像素（参考图如此），但外圈亮、内圈灰，四角改成斜切，不再是 4×4 的方块；电解槽的铜带收在框内。螺旋压榨机的铁条参考图本来就宽，仍为两像素。
 
 2026-11-28 用户：统一所有工坊阶段之后机器的边框并柔化视觉效果使其不突兀，同时继续优化 T2/T3 机器贴图特别是纯色部分的质感。新增共用模块 `tools/art/draw/chassis.py`，为全部 28 台工坊后机器（T2 机械 9、T2 成品线 9、T3 化工 7、T4 生物与精细 3，共 142 张贴图）建立同一套 **1px 柔和工业机壳边框语法**（对称倾向的微弱左上受光 `+0.30 / -0.30` 消除立方体棱角拉链缝、四角压稳与 `(1,1)/(14,1)/(1,14)/(14,14)` 嵌入式微紧固件、柔和内过渡与和谐开孔内框）：T2 用冷哑光钢边 `T2_TRIM`（`freezing_unit` 用等明度冰钢边 `T2_FROST` 且将霜花收至内四角）、移除 `rotary_kiln` 四角黑块与 `absorption_tower` 边缘密集铆钉、内收 `dryer`/`aging_cellar` 门缝至 `2..14`；T3 用冷锻枪灰合金边 `T3_TRIM` 取代 2px 亮银厚框（`electrolyzer` 铜带在 1px 框内贯通）；T4 统一使用洁净珠光银边 `T4_TRIM`（`sterile_fermenter` 屏幕退让 1px、`culture_bench` 灯条收进顶眉）。同时重塑全部 25 台 T2/T3 纯色面的材质质感：T2 拉丝不锈钢（`STEEL_BRUSH`/`STEEL_CHILL`）增加对角金属高光晕、丝绒拉丝纹与空白面冲压微凹面板，`rotary_kiln` 侧面改为圆柱曲面明暗；T3 锻压化工青灰钢（`SLATE_FORGED`）增加斜向轧制金属光泽与空白面四螺栓压力检修板，`electrolyzer` 铜排（`COPPER_SHINY`）加斜向反光与母排接缝，`electric_arc_furnace`/`gas_phase_reactor` 耐火砖（`BRICK_REFR`）逐砖做微倒角与窑烧肌理。工坊阶段（T1）全部 18 台机器贴图保持不变。
+
+2026-12-15 用户：橡胶木门的门面不方正（参考图取样的门面歪斜）。改用脚本画（`tools/art/draw/doors.py`，随 `python tools/fi.py art machine-faces` 写入，参考图取样跳过它）：在 16×32 的整扇门上画好再切成上下两张。布局照参考图 A 视角：每个凹格 6×6，上沿一行、左沿一列落在阴影里，下沿与右沿受光（凹处在上沿和左沿下最暗），四格窗各 4×4 透空，六块凹板各 4×3；1 像素的门边左亮右暗，左缘三个合页，右侧杠杆拉手，位置同原版橡木门。木头平涂，用九级色阶，颜色取同一张参考图的活板门与木板。参考图 C 视角（门背）是一整块平板，与 A 视角不同；门的两面共用一张贴图，按 A 视角画。
+
+2026-12-16：后备银矿石（[I07](implementations/I07-worldgen-and-crops.md)）参考图里没有，用脚本画（`tools/art/draw/ores.py`，随 `python tools/fi.py art machine-faces` 写入，参考图取样跳过它），照参考图取出的矿石的样子：灰色石头底，由一两像素的短横段组成，九级灰取硫矿石、磷灰石矿石贴图里的石头灰（88–139）；五块银白斑点，左上受光、右下暗，右下边外的石头压暗一级；银色与粗银、银锭的物品图标共用 `tools/art/palette.py` 的 `SILVER`。待用户进游戏看（测试清单 Q-5）。
+
+2026-12-17：其余十一种金属矿石与油页岩（[I07](implementations/I07-worldgen-and-crops.md)）同样脚本画（`ores.py`）。金属矿石沿用银矿石的画法与五块斑点，每种金属换石头纹理的种子（1217–1227）并把斑点整体平移（贴图可平铺，越出边的斑点从另一边接回），斑点用该金属的色阶；钨的斑点压暗两级，否则暗灰斑点在石头里看不出。油页岩是整块暗褐灰岩（`OIL_SHALE` 色阶），横向层带、三道断续的浅色细纹、六个黑点。各金属的九级色阶在 `tools/art/palette.py` 的 `METAL_RAMPS`，矿石斑点、粗金属与锭共用（`METALS` 写每种用哪条；铝的矿石与粗铝用 `bauxite`，铝锭用 `aluminum`）：
+
+| 色阶 | 九级（最暗 → 最亮） |
+| --- | --- |
+| `silver` | #2b2f3a #434957 #5f6676 #7d8594 #9ba3b0 #b9c0cb #d3d8e0 #e8ebf0 #ffffff |
+| `nickel` | #2f2d22 #4a4736 #69654c #878266 #a5a083 #c0bb9e #d6d2b8 #e9e6d2 #fbfaee |
+| `cobalt` | #0c1638 #16265c #223a85 #3152ab #456dc9 #6489de #88a8ec #b3c9f6 #e3ecff |
+| `tin` | #3a3935 #5a5853 #7a7872 #999791 #b5b3ad #cbc9c3 #dddbd6 #ecebe7 #fafaf7 |
+| `bauxite` | #4a2418 #6b3726 #8c4d37 #a8664a #c07f60 #d29a7b #e0b498 #ecceb7 #f8e7d8 |
+| `aluminum` | #5a6066 #7b8288 #9ba1a7 #b8bdc2 #d0d4d8 #e0e3e6 #eceef0 #f5f6f7 #ffffff |
+| `zinc` | #1f2b2f #324348 #475d63 #5e777d #779197 #93abb0 #b0c5c9 #cfdfe1 #eef8f9 |
+| `vanadium` | #28222f #3d3448 #544863 #6c5e7e #857798 #9f92b1 #b9aec8 #d4cbde #f0ebf5 |
+| `rhodium` | #4a5563 #6c7889 #8f9cad #b0bccb #cdd7e3 #e1e8f0 #eef3f8 #f8fbfe #ffffff |
+| `molybdenum` | #121820 #1d2733 #2a3848 #3a4b5e #4c6075 #62788e #7c92a7 #9fb2c4 #cbd8e4 |
+| `bismuth` | #2e2229 #47343f #634957 #7f5f70 #9a7889 #b394a2 #c9b0bc #dfcdd5 #f6ecf0 |
+| `platinum` | #4a3e2c #6e5f45 #93825f #b4a47c #cfc19a #e2d7b6 #efe8cf #f8f3e5 #fffdf6 |
+| `tungsten` | #141414 #1f1f1f #2c2c2c #3b3b3a #4b4b49 #5e5e5b #75746f #94928c #bdbab3 |
+| `palladium` | #2a2e31 #3c4145 #50565b #666d72 #7d858a #959da2 #adb4b9 #c4cace #dbe0e3 |
+| `OIL_SHALE` | #1a1815 #221f1b #2a2621 #322d27 #3b352e #453e35 #50483e #5d5449 #6c6256 |
+| `COKE` | #0f0f10 #19191b #252528 #333337 #424247 #535359 #67676e #808088 #a5a5ad |
+
+对照图（每种金属的矿石、粗金属、锭，10 倍）由云端临时生成，不进仓库。待用户进游戏看（测试清单 Q-5）。
 
 ### 立体模型（Blockbench）
 
@@ -152,7 +183,7 @@ T1 对照原版木桶、工作台、熔炉和烟熏炉。桶板用 `pixels.WOOD`
 
 参考图不一致的地方按 A 视角处理：部分图里正面在 A、B 视角里落在不同的面上，或同一个特征同时出现在两个面上（海水泵的进水口、固液分离机的百叶、无菌发酵罐的读数条）；电弧炉和气相反应炉只有 A 视角画了钢框，统一加上框。
 
-参考图里的 I55 灌木丛画成了树叶方块，现已按游戏里的十字形重绘。蚝礁下面画了底座（游戏里同海草，只有十字形两片），用户定以后修正。参考图没有画到的界面照旧，以后按参考图的风格另画。灰度模板与全部 161 张非模板物品贴图已于 2026-11-27 按已审定 9 级光照脚本画风统一重绘完成，全部 6 套生物（3 种 × 成体/幼体）已于 2026-11-28 升级为独立定制 Blockbench `modded_entity` 实体模型与高版本 Jappa（1.21–26.1）Box-UV 贴图。
+参考图里的 I55 灌木丛画成了树叶方块，现已按游戏里的十字形重绘。蚝礁下面画了底座（游戏里同海草，只有十字形两片），用户定以后修正；2026-12-15 已照参考图的贝壳画法重画，不画底座（`tools/art/plants/special.py`）。参考图没有画到的界面照旧，以后按参考图的风格另画。灰度模板与全部 161 张非模板物品贴图已于 2026-11-27 按已审定 9 级光照脚本画风统一重绘完成，全部 6 套生物（3 种 × 成体/幼体）已于 2026-11-28 升级为独立定制 Blockbench `modded_entity` 实体模型与高版本 Jappa（1.21–26.1）Box-UV 贴图。
 
 **已确认项（2026-11-27）**
 
@@ -161,16 +192,16 @@ T1 对照原版木桶、工作台、熔炉和烟熏炉。桶板用 `pixels.WOOD`
 
 ## 总览
 
-方块贴图最多，共 1,253 张。I44 与 I55 的作物、草本与树木占近八成，其次是机器的四个面。
+方块贴图最多，共 1,266 张。I44 与 I55 的作物、草本与树木占近八成，其次是机器的四个面。
 
 | 部分 | 文件数 | 内容 |
 | --- | --- | --- |
 | 灰度模板 | 80 | 物品模板 48 种（灰度层 48 张 + 固定层 25 张）、流体模板 3 种（静止与流动各 1 张，共 6 张）、工程菌标记 1 张 |
-| 物品 | 161 | 机器模块、升级与框架 26，工具与容器 8，成品线的模具 22 与容器包装 10，作物产物 9，手工食品 2，半成品 1，橡胶木门 1，I44 与 I55 新原料 49，香精 33 |
-| 方块 | 1,253 | 机器 184，多方块部件与仓口 17，储罐 6，手工设备 9，矿石与岩土 17，植物与海底方块 39，橡胶木 10，I44 与 I55 作物与树木 970，燕巢 1 |
+| 物品 | 187 | 机器模块、升级与框架 27，工具与容器 8，成品线的模具 22 与容器包装 10，作物产物 9，手工食品 2，半成品 1，橡胶木门 1，后备银矿石的粗银与银锭 2，其余十一种金属的粗金属与锭 22、焦炭 1（2026-12-17），I44 与 I55 新原料 49，香精 33 |
+| 方块 | 1,266 | 机器 184，多方块部件与仓口 17，储罐 6，手工设备 9，矿石与岩土 30（2026-12-17 加十一种金属矿石与油页岩），植物与海底方块 39，橡胶木 10，I44 与 I55 作物与树木 970，燕巢 1 |
 | 实体 | 6 | I44 灵猫、河狸，I55 鸭（独立定制成体/幼体模型 + 高版本 Jappa Box-UV 贴图） |
 | 界面 | 21 | 机器界面 6，沉浸式展示面板 1，JEI 配方页 1，代谢图标 13 |
-| 合计 | 1,521 | |
+| 合计 | 1,556 | |
 
 ## 灰度模板
 
@@ -278,7 +309,7 @@ T1 对照原版木桶、工作台、熔炉和烟熏炉。桶板用 `pixels.WOOD`
     - `tools/art/item_art.py`：45 张（框架 3、升级 4、功能模块 17、工具与容器 8、作物产物 9、手工食品 2、`semi_finished` 1、橡胶木门 1）；
     - `tools/art/food_tool_art.py`：34 张（成品线模具 22、容器与包装 10、T2 机组模块 `extrusion_section` / `uht_section` 2），由原几何遮罩改为逐像素手绘；
     - `tools/art/flavoring_art.py`：33 张（11 种风味 × 液瓶/膏罐/粉袋），与容器体系统一；
-    - `tools/art/ingredient_art.py`：49 张 I44/I55 新原料（30 张按 Approved Textures v3 构图重画为干净 16x 像素画，消除下采样杂点；19 张原模板占位原料全部单独手绘，区分猪皮/猪后腿/小肠/鸡爪、各色豆谷块茎与叶菜）。
+    - `tools/art/ingredient_art.py`：50 张 I44/I55 新原料（2026-12-17 加蓖麻籽）（30 张按 Approved Textures v3 构图重画为干净 16x 像素画，消除下采样杂点；19 张原模板占位原料全部单独手绘，区分猪皮/猪后腿/小肠/鸡爪、各色豆谷块茎与叶菜）。
   - 统一重绘与校验入口：`python tools/fi.py art`（2026-12-02 起，原 `redraw_items.py`；依次重绘 80 个模板、生成 1,851+ 衍生贴图与 6 组动画流体、重绘全部 161 张物品贴图并审计 2,012 张物品与 80 个模板的尺寸、透明通道与 `.mcmeta`）。已在 Blockbench 5.2.2（MCP）离屏视图中抽样核对显示效果。
   - 原来的占位脚本（`tools/art/placeholders/` 的 `machines.py`、`manual.py`、`logistics.py`，`tools/models/world_assets.py`、`tools/models/source_assets.py`；`fi.py art placeholders`、`fi.py models world`、`fi.py models sources`）不带 `--force` 不会覆盖已有文件，`fi.py all` 从不带 `--force`；若带 `--force` 运行，之后 `python tools/fi.py art` 重画脚本画的贴图，参考图取样的贴图要 `python tools/fi.py art reference --pack <参考图包>` 或从 git 恢复。
 
@@ -289,16 +320,17 @@ T1 对照原版木桶、工作台、熔炉和烟熏炉。桶板用 `pixels.WOOD`
 | 批次 | 内容 | 数量 | 重绘命令 |
 | --- | --- | ---: | --- |
 | 1 | 工具与容器 | 8 | `python tools/fi.py art item-art` |
-| 2 | 机器模块、升级与框架 | 26 | `item-art` 负责 24 张，`food-tool-art` 负责挤压膨化段和超高温段 |
+| 2 | 机器模块、升级与框架 | 27 | `item-art` 负责 25 张（含 I52 的高压单元），`food-tool-art` 负责挤压膨化段和超高温段 |
 | 3 | 成品线模具 | 22 | `python tools/fi.py art food-tool-art` |
 | 4 | 容器与包装 | 10 | `python tools/fi.py art food-tool-art` |
 | 5 | 作物产物、食品、橡胶木门与半成品 | 13 | `python tools/fi.py art item-art` |
-| 6 | I44 与 I55 原料 | 49 | `python tools/fi.py art ingredient-art` |
+| 8 | 金属矿石的粗金属与锭（银 2026-12-16，其余十一种 2026-12-17）、焦炭（2026-12-17） | 25 | `python tools/fi.py art item-art` |
+| 6 | I44 与 I55 原料 | 50 | `python tools/fi.py art ingredient-art` |
 | 7 | 香精 | 33 | `python tools/fi.py art flavoring-art` |
 
 每条命令会生成所对应脚本的全部物品。可加 `--out <目录>` 先看样图。完成后执行 `python tools/fi.py art audit` 检查尺寸和透明度。
 
-### 机器模块、升级与框架（26）
+### 机器模块、升级与框架（27）
 
 | 物品 | 文件名 | 用途 | 参考外观 |
 | --- | --- | --- | --- |
@@ -320,6 +352,7 @@ T1 对照原版木桶、工作台、熔炉和烟熏炉。桶板用 `pixels.WOOD`
 | 冷冻干燥单元 | freeze_dryer | 干燥机：冷冻、真空 | 带观察窗的冷冻舱 |
 | 超临界单元 | supercritical_unit | 萃取罐：超临界、高压 | 厚壁高压容器加压力表 |
 | 铅室衬里 | lead_chamber | 吸收塔：铅室法 | 灰暗的铅板 |
+| 高压单元 | high_pressure_unit | 吸收塔：高压（跳跳糖的加压碳化，I52 待审） | 厚壁钢罐加铜箍，顶上一只压力表 |
 | 高剪切乳化头 | emulsifying_head | 调配机：乳化 | 转子–定子式乳化头 |
 | 密炼转子 | internal_mixer | 调配机：密炼 | 一对啮合的转子 |
 | 分子蒸馏组件 | molecular_distillation | 精馏塔：分子蒸馏、真空 | 短程蒸馏器 |
@@ -388,7 +421,7 @@ T1 对照原版木桶、工作台、熔炉和烟熏炉。桶板用 `pixels.WOOD`
 | PET 瓶 | pet_bottle | 透明塑料瓶，绿色瓶盖与标签 |
 | 滤纸袋 | tea_bag | 带线与标签的茶包 |
 
-### 作物产物、食品与其他（12）
+### 作物产物、食品与其他（37）
 
 | 物品 | 文件名 | 说明 |
 | --- | --- | --- |
@@ -403,7 +436,22 @@ T1 对照原版木桶、工作台、熔炉和烟熏炉。桶板用 `pixels.WOOD`
 | 香荚兰豆 | vanilla_pod | 几根深褐色细长豆荚 |
 | 苹果干 | dried_apple | 晒干的苹果片 |
 | 浆果干 | dried_berries | 晒干的浆果 |
-| 橡胶木门 | rubber_door | 物品栏里的门图标，按原版木门物品的画法 |
+| 粗银 | raw_silver | 2026-12-16（后备银矿石，[I07](implementations/I07-worldgen-and-crops.md)），脚本画（`item_art.py`）：两块带小坑的银白矿块，左上受光、右下暗；银色取 `tools/art/palette.py` 的 `SILVER`（冷灰偏蓝，九级），与银矿石的斑点共用。待用户进游戏看（测试清单 Q-5） |
+| 银锭 | silver_ingot | 同上：斜放的锭，顶面受光、正面中间色、端面在阴影里，深色轮廓 |
+| 粗镍、镍锭 | raw_nickel、nickel_ingot | 2026-12-17（镍矿石，[I07](implementations/I07-worldgen-and-crops.md)），同粗银、银锭的画法，换成 `palette.py` `METAL_RAMPS` 的 `nickel`：淡黄灰 |
+| 粗钴、钴锭 | raw_cobalt、cobalt_ingot | 2026-12-17（钴矿石，[I07](implementations/I07-worldgen-and-crops.md)），同粗银、银锭的画法，换成 `palette.py` `METAL_RAMPS` 的 `cobalt`：蓝 |
+| 粗锡、锡锭 | raw_tin、tin_ingot | 2026-12-17（锡矿石，[I07](implementations/I07-worldgen-and-crops.md)），同粗银、银锭的画法，换成 `palette.py` `METAL_RAMPS` 的 `tin`：浅灰白，略暖 |
+| 粗铝、铝锭 | raw_aluminum、aluminum_ingot | 2026-12-17（铝矿石，[I07](implementations/I07-worldgen-and-crops.md)），同粗银、银锭的画法，换成 `palette.py` `METAL_RAMPS` 的 `bauxite`（粗铝）与 `aluminum`（铝锭）：矿石与粗铝为铝土矿的淡红褐，铝锭为浅银白 |
+| 粗锌、锌锭 | raw_zinc、zinc_ingot | 2026-12-17（锌矿石，[I07](implementations/I07-worldgen-and-crops.md)），同粗银、银锭的画法，换成 `palette.py` `METAL_RAMPS` 的 `zinc`：蓝灰（偏青） |
+| 粗钒、钒锭 | raw_vanadium、vanadium_ingot | 2026-12-17（钒矿石，[I07](implementations/I07-worldgen-and-crops.md)），同粗银、银锭的画法，换成 `palette.py` `METAL_RAMPS` 的 `vanadium`：灰紫 |
+| 粗铑、铑锭 | raw_rhodium、rhodium_ingot | 2026-12-17（铑矿石，[I07](implementations/I07-worldgen-and-crops.md)），同粗银、银锭的画法，换成 `palette.py` `METAL_RAMPS` 的 `rhodium`：亮白偏冷 |
+| 粗钼、钼锭 | raw_molybdenum、molybdenum_ingot | 2026-12-17（钼矿石，[I07](implementations/I07-worldgen-and-crops.md)），同粗银、银锭的画法，换成 `palette.py` `METAL_RAMPS` 的 `molybdenum`：暗钢蓝 |
+| 粗铋、铋锭 | raw_bismuth、bismuth_ingot | 2026-12-17（铋矿石，[I07](implementations/I07-worldgen-and-crops.md)），同粗银、银锭的画法，换成 `palette.py` `METAL_RAMPS` 的 `bismuth`：粉灰 |
+| 粗铂、铂锭 | raw_platinum、platinum_ingot | 2026-12-17（铂矿石，[I07](implementations/I07-worldgen-and-crops.md)），同粗银、银锭的画法，换成 `palette.py` `METAL_RAMPS` 的 `platinum`：白偏暖（奶黄） |
+| 粗钨、钨锭 | raw_tungsten、tungsten_ingot | 2026-12-17（钨矿石，[I07](implementations/I07-worldgen-and-crops.md)），同粗银、银锭的画法，换成 `palette.py` `METAL_RAMPS` 的 `tungsten`：暗灰；矿石的斑点压暗两级，近黑 |
+| 粗钯、钯锭 | raw_palladium、palladium_ingot | 2026-12-17 晚（钯矿石，[I07](implementations/I07-worldgen-and-crops.md)），同粗银、银锭的画法，换成 `palette.py` `METAL_RAMPS` 的 `palladium`：冷灰，比铂、铑暗 |
+| 焦炭 | coke | 2026-12-17（煤干馏副产），脚本画（`item_art.py`）：一块暗灰多孔的块，坑最暗，左上受光；色阶 `palette.py` 的 `COKE` |
+| 橡胶木门 | rubber_door | 物品栏里的门图标，按原版木门物品的画法。2026-12-15 用户：照新画的方块重画，与方块同色（`tools/art/palette.py` 的 `RUBBER_WOOD`、`DOOR_IRON`，方块与物品共用）：10×14 的门，上部四格窗透空，下部四块凹板，左缘三个合页，右侧拉手 |
 
 ### 香精（33）
 
@@ -544,9 +592,9 @@ I48：11 种香精（`<类型>_flavoring`）按剂型各三张：液体剂型（
 | 熏蒸箱 | fumigation_box | 完整方块 | 木箱，缝隙冒烟 |
 | 手摇海水泵 | hand_seawater_pump | 10×10×14 的泵体 + 长 10 的摇柄 + 伸向水面的进水管 | 木桶改的泵，铁箍与铁摇柄 |
 
-### 矿石与岩土（11）
+### 矿石与岩土（24）
 
-全部六个面同一张。矿石建议以原版石头为底、嵌入矿物斑点。
+全部六个面同一张。矿石建议以原版石头为底、嵌入矿物斑点。银矿石（2026-12-16）、其余十一种金属矿石与油页岩（2026-12-17）是脚本画的，其余取自参考图。
 
 | 方块 | 文件名 | 矿物的颜色 |
 | --- | --- | --- |
@@ -557,6 +605,20 @@ I48：11 种香精（`<类型>_flavoring`）按剂型各三张：液体剂型（
 | 硫矿石 | sulfur_ore | 黄 |
 | 硒矿石 | selenium_ore | 暗红 |
 | 铬铁矿石 | chromite_ore | 黑 |
+| 银矿石（后备，2026-12-16） | silver_ore | 银白；脚本画，见“脚本画的方块贴图” |
+| 镍矿石（后备，2026-12-17） | nickel_ore | 淡黄灰；脚本画 |
+| 钴矿石（2026-12-17） | cobalt_ore | 蓝；脚本画 |
+| 锡矿石（后备，2026-12-17） | tin_ore | 浅灰白，略暖；脚本画 |
+| 铝矿石（2026-12-17） | aluminum_ore | 矿石与粗铝为铝土矿的淡红褐，铝锭为浅银白；脚本画 |
+| 锌矿石（2026-12-17） | zinc_ore | 蓝灰（偏青）；脚本画 |
+| 钒矿石（2026-12-17） | vanadium_ore | 灰紫；脚本画 |
+| 铑矿石（2026-12-17） | rhodium_ore | 亮白偏冷；脚本画 |
+| 钼矿石（2026-12-17） | molybdenum_ore | 暗钢蓝；脚本画 |
+| 铋矿石（2026-12-17） | bismuth_ore | 粉灰；脚本画 |
+| 铂矿石（2026-12-17） | platinum_ore | 白偏暖（奶黄）；脚本画 |
+| 钨矿石（2026-12-17） | tungsten_ore | 暗灰；矿石的斑点压暗两级，近黑；脚本画 |
+| 钯矿石（2026-12-17 晚） | palladium_ore | 冷灰（三种贵金属里最暗的一条，与铂的暖米白、铑的亮白分开）；脚本画 |
+| 油页岩（后备，2026-12-17） | oil_shale | 整块暗褐灰层状岩（不是石头底）：横向层带、几道浅色细纹、少量黑点；脚本画 |
 | 岩盐 | rock_salt | 整块淡粉白岩盐（不是石头底） |
 | 天然碱矿 | trona_ore | 沙黄色底、白色结晶（干湖沉积） |
 | 钠硝石矿 | nitratine | 沙黄色底、白色结晶（沙漠沉积） |
@@ -578,7 +640,7 @@ I48：11 种香精（`<类型>_flavoring`）按剂型各三张：液体剂型（
 | 石花菜 | gelidium | 1 | 原版海草的十字形，长在水下；红色细枝状海藻。物品栏也用这张 |
 | 麒麟菜 | eucheuma | 1 | 同上；黄褐色、多刺的粗枝海藻 |
 | 紫菜 | laver | 1 | 同上（I55）；紫红色、薄而皱的叶状海藻 |
-| 蚝礁 | oyster_reef | 1 | 同上的十字形（I55，不是植物，模型照海草），长在海底；成簇的灰白牡蛎壳 |
+| 蚝礁 | oyster_reef | 1 | 同上的十字形（I55，不是植物，模型照海草），长在海底；成簇的灰白牡蛎壳。2026-12-15 照参考图画：三片立在壳顶上、向两边张开的牡蛎壳，壳面一圈圈生长纹、中间浅，不画参考图的底座 |
 
 各阶段的花、果描述是按真实植物拟的建议。作物的生长阶段：年龄 0–1 用 stage0，2–3 用 stage1，4–6 用 stage2，7（成熟）用 stage3。
 
@@ -628,7 +690,7 @@ I48：11 种香精（`<类型>_flavoring`）按剂型各三张：液体剂型（
 | rubber_planks | 木板 | 浅黄白色（橡胶木木材偏浅） |
 | rubber_leaves | 树叶 | 游戏不给它染色，直接画成最终的绿色；三出复叶 |
 | rubber_sapling | 树苗 | 十字形 |
-| rubber_door_top、rubber_door_bottom | 门的上下半 | 透明像素会留空，可画窗 |
+| rubber_door_top、rubber_door_bottom | 门的上下半 | 透明像素会留空，可画窗。2026-12-15 照参考图 A 视角用脚本画：上部四格方窗（透空），下部六块凹板，左缘三个合页，右侧拉手，颜色同活板门 |
 | rubber_trapdoor | 活板门 | 同上 |
 
 ## 实体贴图与定制模型（6）

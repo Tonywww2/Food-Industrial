@@ -3,6 +3,7 @@ package com.tonywww.foodindustrial.content.food.client;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
 import com.tonywww.foodindustrial.core.text.Lang;
 import com.tonywww.foodindustrial.content.food.FoodCrafting;
+import com.tonywww.foodindustrial.core.gui.QualityPanel;
 import com.tonywww.foodindustrial.core.gui.RecipeText;
 import com.tonywww.foodindustrial.core.gui.client.recipe.RecipePage;
 import com.tonywww.foodindustrial.platform.purity.PlatformIngredients;
@@ -115,7 +116,7 @@ public final class WorkbenchPage {
         return lines;
     }
 
-    /** Lines below the result's tooltip: the process, the second product, the additive slots. */
+    /** Lines below the result's tooltip: the process, the second product, the additive slots and their quality items (I54). */
     public List<Component> resultLines() {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable(RecipeText.key("workbench_process"), Component.translatable(Lang.jeiCategory(recipe.process().id())))
@@ -127,6 +128,7 @@ public final class WorkbenchPage {
         });
         if (recipe.quality().isPresent()) {
             lines.add(Component.translatable(RecipeText.key("additives")).withStyle(ChatFormatting.GRAY));
+            lines.addAll(QualityPanel.lines(recipe.quality().get(), recipe.result()));
         }
         return lines;
     }

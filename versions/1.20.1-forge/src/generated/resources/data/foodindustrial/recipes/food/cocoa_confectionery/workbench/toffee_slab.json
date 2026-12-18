@@ -1,0 +1,14 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "toffee|candy_mass"
+    }
+  ],
+  "process": "confectionery",
+  "result": {
+    "count": 4,
+    "semi_finished": "toffee|candy_slab"
+  }
+}

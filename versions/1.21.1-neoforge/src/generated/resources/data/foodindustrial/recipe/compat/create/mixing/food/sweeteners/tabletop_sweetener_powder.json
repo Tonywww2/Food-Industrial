@@ -26,6 +26,9 @@
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "tabletop_sweetener|powder"
+      },
       "count": 4,
       "id": "foodindustrial:semi_finished"
     }

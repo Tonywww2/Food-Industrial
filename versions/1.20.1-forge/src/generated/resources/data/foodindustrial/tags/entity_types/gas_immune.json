@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#minecraft:undead",
+      "required": false
+    },
+    "minecraft:iron_golem",
+    "minecraft:snow_golem",
+    {
+      "id": "minecraft:copper_golem",
+      "required": false
+    }
+  ]
+}

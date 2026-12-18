@@ -6,6 +6,7 @@ import com.tonywww.foodindustrial.platform.client.PlatformClient;
 import com.tonywww.foodindustrial.platform.client.PlatformHud;
 import com.tonywww.foodindustrial.platform.compat.apothic_attributes.ApothicAttributesCompat;
 import com.tonywww.foodindustrial.platform.datagen.PlatformDatagen;
+import com.tonywww.foodindustrial.platform.dev.PlatformGameTests;
 import com.tonywww.foodindustrial.platform.fluid.PlatformFluids;
 import com.tonywww.foodindustrial.platform.fluid.PlatformPackagedFluids;
 import com.tonywww.foodindustrial.platform.fluid.PlatformTankItem;
@@ -60,6 +61,7 @@ public final class ModEntrypoint {
         PlatformMachineCapabilities.bind(modBus);
         PlatformNetwork.bind(modBus);
         PlatformDatagen.bind(modBus);
+        PlatformGameTests.bind(modBus);
         if (Platform.isPhysicalClient()) {
             PlatformClient.bind(modBus);
             PlatformAnimalRenderers.bind(modBus);

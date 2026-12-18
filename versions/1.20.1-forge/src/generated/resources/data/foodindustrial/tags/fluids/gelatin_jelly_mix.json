@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:gelatin_jelly_mix",
+    "foodindustrial:flowing_gelatin_jelly_mix",
+    {
+      "id": "#forge:gelatin_jelly_mix",
+      "required": false
+    },
+    {
+      "id": "#c:gelatin_jelly_mix",
+      "required": false
+    }
+  ]
+}

@@ -42,6 +42,9 @@
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "char_siu|curing_mix"
+      },
       "count": 4,
       "id": "foodindustrial:semi_finished"
     }

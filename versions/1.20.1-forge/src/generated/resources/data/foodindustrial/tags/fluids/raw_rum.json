@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:raw_rum",
+    "foodindustrial:flowing_raw_rum",
+    {
+      "id": "#forge:raw_rum",
+      "required": false
+    },
+    {
+      "id": "#c:raw_rum",
+      "required": false
+    }
+  ]
+}

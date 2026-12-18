@@ -1,0 +1,33 @@
+{
+  "type": "farmersdelight:cooking",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "farmersdelight"
+    }
+  ],
+  "cookingtime": 200,
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/oats"
+    },
+    {
+      "tag": "foodindustrial:materials/oats"
+    },
+    {
+      "tag": "foodindustrial:materials/oats"
+    },
+    {
+      "tag": "foodindustrial:materials/oats"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "foodindustrial:semi_finished",
+    "nbt": "{SemiFinished:\"oat_flakes|steamed_oats\"}"
+  }
+}

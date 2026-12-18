@@ -37,7 +37,7 @@ public final class Bakery extends FoodSteps {
     /** foods/14 §3. */
     private void breads() {
         // 3.1 white bread
-        step(FORMING, "dough_mixing").in(FLOUR, 4).fin(MILK, BOTTLE).in(SUGAR, 1).fin(OIL, BOTTLE).yeast().sout("white_bread|dough", 4)
+        step(FORMING, "dough_mixing").in(FLOUR, 4).fin(MILK, BOTTLE).in(SUGAR, 1).fin(COOKING_OIL, BOTTLE).yeast().sout("white_bread|dough", 4)
             .quality("state:emulsifier,flour_treatment,ascorbic_acid").add("white_bread_dough");
         proof().semi("white_bread|dough", 4).sout("white_bread|blank", 4).add("white_bread_blank");
         oven("white_bread|blank", "white_bread", 2);
@@ -81,7 +81,7 @@ public final class Bakery extends FoodSteps {
         step(FORMING, "dough_mixing").in(FLOUR, 4).fin(MILK, BOTTLE).in(SUGAR, 1).in(EGG, 1).yeast().sout("donut|dough", 4)
             .quality(LEAVENED).add("donut_dough");
         proof().semi("donut|dough", 4).sout("donut|blank", 4).add("donut_blank");
-        fry().semi("donut|blank", 1).fin(OIL, FRY_OIL).sout("donut|fried", 1).add("donut_fried");
+        fry().semi("donut|blank", 1).fin(COOKING_OIL, FRY_OIL).sout("donut|fried", 1).add("donut_fried");
         step(CONFECTIONERY, "panning").semi("donut|fried", 4).in(SUGAR, 1).out("donut", 4).add("donut");
     }
 
@@ -91,7 +91,7 @@ public final class Bakery extends FoodSteps {
         step(MIXING, "whipping").in(EGG, 4).in(SUGAR, 2).in(FLOUR, 2).sout("sponge_cake|batter", 4)
             .quality("state:emulsifier,leavening,sodium_acid_pyrophosphate").add("sponge_cake_batter");
         bake().semi("sponge_cake|batter", 4).cat(CAKE_MOLD, MOLD).out("sponge_cake", 4).add("sponge_cake");
-        step(MIXING, "whipping").in("materials/egg_yolk", 2).in("materials/egg_white", 2).in(SUGAR, 2).in(FLOUR, 2).fin(OIL, BOTTLE)
+        step(MIXING, "whipping").in("materials/egg_yolk", 2).in("materials/egg_white", 2).in(SUGAR, 2).in(FLOUR, 2).fin(COOKING_OIL, BOTTLE)
             .fin(MILK, BOTTLE).in(SODA, 1).sout("chiffon_cake|batter", 4).quality(LEAVENED).add("chiffon_cake_batter");
         bake().semi("chiffon_cake|batter", 4).cat(CAKE_MOLD, MOLD).out("chiffon_cake", 4).add("chiffon_cake");
         // 4.3 cheesecake: on a biscuit base, chilled
@@ -184,7 +184,7 @@ public final class Bakery extends FoodSteps {
         pie("apple_pie", "materials/apple");
         pie("berry_pie", "materials/berries");
         // 6.10 muffin
-        step(MIXING, "blending").in(FLOUR, 2).in(SUGAR, 1).in(EGG, 1).fin(MILK, BOTTLE).fin(OIL, BOTTLE).in(SODA, 1).sout("muffin|batter", 4)
+        step(MIXING, "blending").in(FLOUR, 2).in(SUGAR, 1).in(EGG, 1).fin(MILK, BOTTLE).fin(COOKING_OIL, BOTTLE).in(SODA, 1).sout("muffin|batter", 4)
             .quality(LEAVENED).add("muffin_batter");
         bake().semi("muffin|batter", 4).cat(CAKE_MOLD, MOLD).out("muffin", 4).add("muffin");
         // 6.11 scone

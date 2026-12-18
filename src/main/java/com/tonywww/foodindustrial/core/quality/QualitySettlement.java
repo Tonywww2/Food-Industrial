@@ -41,7 +41,8 @@ public final class QualitySettlement {
      */
     public static int carried(ItemStack stack, Ingredient ingredient) {
         int value = ingredientQuality(stack);
-        if (FoodStacks.isSaltPosition(ingredient) && QualityRules.isNitrite(QualityRules.material(stack))) {
+        // the material first: the salt-position test writes the ingredient out, at each completion of every recipe (I27, 2026-12-16)
+        if (QualityRules.isNitrite(QualityRules.material(stack)) && FoodStacks.isSaltPosition(ingredient)) {
             value |= FoodQuality.NITRITE_MISUSE;
         }
         return value;

@@ -1,0 +1,5 @@
+{
+  "parent": "forge:item/bucket",
+  "fluid": "foodindustrial:cola_syrup",
+  "loader": "forge:fluid_container"
+}

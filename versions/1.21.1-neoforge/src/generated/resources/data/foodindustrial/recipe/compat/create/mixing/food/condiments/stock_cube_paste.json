@@ -20,6 +20,9 @@
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "stock_cube|paste"
+      },
       "count": 2,
       "id": "foodindustrial:semi_finished"
     }

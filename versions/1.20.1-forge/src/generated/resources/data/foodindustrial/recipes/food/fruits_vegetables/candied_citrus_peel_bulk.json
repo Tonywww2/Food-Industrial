@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "candied_citrus_peel|sugar_infused_peel"
+    }
+  ],
+  "outputs": [
+    {
+      "semi_finished": "candied_citrus_peel|bulk"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

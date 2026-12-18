@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:whisky_aged",
+    "foodindustrial:flowing_whisky_aged",
+    {
+      "id": "#forge:whisky_aged",
+      "required": false
+    },
+    {
+      "id": "#c:whisky_aged",
+      "required": false
+    }
+  ]
+}

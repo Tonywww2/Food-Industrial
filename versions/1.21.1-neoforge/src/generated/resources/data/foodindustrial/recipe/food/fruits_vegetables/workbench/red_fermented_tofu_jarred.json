@@ -1,0 +1,32 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/salted_pehtze"
+      }
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:cooking_wine"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/red_yeast_rice"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:containers/glass_jar"
+      }
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "semi_finished": "red_fermented_tofu|jarred"
+  }
+}

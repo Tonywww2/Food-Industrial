@@ -1,0 +1,13 @@
+{
+  "category": "foodindustrial:t3",
+  "icon": "foodindustrial:gas_cylinder",
+  "name": "book.foodindustrial.manual.entry.toxic_venting",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "foodindustrial:gas_cylinder",
+      "text": "book.foodindustrial.manual.entry.toxic_venting.text"
+    }
+  ],
+  "sortnum": 101
+}

@@ -23,7 +23,12 @@
   "quality": {
     "items": [
       "state",
-      "preservation"
+      {
+        "also": [
+          "oxystearin"
+        ],
+        "item": "preservation"
+      }
     ]
   },
   "requirements": {

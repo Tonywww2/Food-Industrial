@@ -1,0 +1,65 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/apple_slices"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/sucrose"
+      }
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:water"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/calcium_chloride"
+      }
+    }
+  ],
+  "mode": "blending",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "candied_apple_slices|candied"
+    }
+  ],
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "calcium_chloride"
+        ],
+        "item": "state"
+      },
+      {
+        "accepts": [
+          "ascorbic_acid"
+        ],
+        "also": [
+          "polydimethylsiloxane_emulsion"
+        ],
+        "item": "color"
+      },
+      {
+        "accepts": [
+          "potassium_sorbate"
+        ],
+        "item": "preservation"
+      }
+    ]
+  },
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

@@ -1,0 +1,26 @@
+{
+  "type": "foodindustrial:packaging",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:gelatin_jelly_mix"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:containers/glass_jar"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "semi_finished": "gelatin_jelly|canned"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 40
+}

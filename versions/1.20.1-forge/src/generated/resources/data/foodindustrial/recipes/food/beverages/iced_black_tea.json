@@ -1,0 +1,22 @@
+{
+  "type": "foodindustrial:sterilizing",
+  "inputs": [
+    {
+      "semi_finished": "iced_black_tea|sealed"
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "pasteurizing",
+  "outputs": [
+    {
+      "item": "foodindustrial:iced_black_tea"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

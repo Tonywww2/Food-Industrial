@@ -1,0 +1,31 @@
+{
+  "type": "foodindustrial:absorbing",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:energy_drink_base"
+      }
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:carbon_dioxide"
+      }
+    }
+  ],
+  "mode": "carbonation",
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:energy_drink"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1",
+    "pressure": "pressurized"
+  },
+  "time": 200
+}

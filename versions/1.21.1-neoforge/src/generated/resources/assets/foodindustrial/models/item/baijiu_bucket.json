@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "foodindustrial:baijiu",
+  "loader": "neoforge:fluid_container"
+}

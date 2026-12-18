@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:curing",
+  "inputs": [
+    {
+      "semi_finished": "white_fermented_tofu|jarred"
+    }
+  ],
+  "mode": "aging",
+  "outputs": [
+    {
+      "item": "foodindustrial:white_fermented_tofu"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 12000
+}

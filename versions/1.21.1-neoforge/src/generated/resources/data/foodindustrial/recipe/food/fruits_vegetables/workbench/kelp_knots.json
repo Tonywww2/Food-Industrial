@@ -1,0 +1,21 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/kelp_strips"
+      }
+    }
+  ],
+  "process": "forming",
+  "result": {
+    "count": 8,
+    "item": "foodindustrial:kelp_knots"
+  },
+  "tools": [
+    {
+      "tag": "foodindustrial:molds/stretching_mold"
+    }
+  ]
+}

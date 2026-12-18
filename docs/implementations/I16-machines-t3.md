@@ -70,7 +70,9 @@
   - 规格中由实现方拟定的部分（[additives/06 §T3 化工：操作与实现规格（I16）](../additives/06-machines.md)）：各机器的模式、能力、相位；M22 塔板数限制馏分数；M23 加压蒸煮与水热合成不写模式；M25 再生配方写 `"mode": "regeneration"`；M27 裂解产率 ×0.7 起每段 +0.1、可装进气口；M26、M27、M28 的结构；M22 与 M28 共用化工塔壁，M26 与 M27 共用耐火砖
   - 名称与描述（Distillation Column、High-Pressure Reactor、Electrolytic Cell、Adsorption Column、Electric Arc Furnace、Gas-Phase Reactor、Spray Drying Tower、Chemical Frame、Chemical Tower Wall、Refractory Bricks、Furnace Tube、Graphite Electrode、Molecular Distillation Unit；模式词与“分子蒸馏”的英文）
   - 合成配方、占位贴图；石墨电极的物品标签 `foodindustrial:catalysts/electrode`
+- 数据核对（2026-12-16，1.20.1 数据生成的 `slot_fit.md` 与配方文件，只数成品线 `food/` 的配方）：成品线沿用的已有能力有了配方：M22 精馏塔 1 条（R10 常压蒸馏）、M28 喷雾干燥塔 61 条（R07）（[I41](I41-food-machines-t1.md)、[machines/05 §2.3](../machines/05-final-design.md)）
 
 ## 待定
 
-- 贵金属与过渡金属催化剂来源（[additives/11 §待定问题 4](../additives/11-roadmap.md)）
+- 贵金属与过渡金属催化剂来源已定由其他模组提供（2026-11-04，[additives/11 §待定问题 4](../additives/11-roadmap.md)）
+- 2026-12-16（[additives/11 问题 82、83](../additives/11-roadmap.md)，用户同日批准）：M22 精馏塔接受进气口并加深冷分离空气的配方；M27 物品输入槽 1 → 2，三氯化铝的氯化改到流化床模式。实装见 [I56](I56-legacy-decisions.md)

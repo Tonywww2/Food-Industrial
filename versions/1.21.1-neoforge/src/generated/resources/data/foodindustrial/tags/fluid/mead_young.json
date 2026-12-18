@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:mead_young",
+    "foodindustrial:flowing_mead_young",
+    {
+      "id": "#forge:mead_young",
+      "required": false
+    },
+    {
+      "id": "#c:mead_young",
+      "required": false
+    }
+  ]
+}

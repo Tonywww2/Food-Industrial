@@ -1,0 +1,36 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:raw_berry_juice"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": "#foodindustrial:chemicals/sucrose"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/pectin"
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "pectin"
+        ],
+        "item": "state"
+      },
+      "taste",
+      "color"
+    ]
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "pectin_jelly_candy|gelatin_stock"
+  }
+}

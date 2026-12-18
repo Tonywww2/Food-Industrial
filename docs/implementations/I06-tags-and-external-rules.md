@@ -56,7 +56,7 @@
 - 总标签 `foodindustrial:chemicals`（2026-11-11，用户补充，[additives/08 §标签体系](../additives/08-raw-materials.md)）：分类为化学品的物料全部加入，固体进物品标签，液体、气体、溶液（源与流动）进同名流体标签；`TagPlan.CHEMICALS`，直接列本模组的物品与流体（不含他模组导入的同类物品）
 - 菌种工作台槽位标签 `foodindustrial:culture_bench/samples|media|donors|vectors`（2026-11-11，用户补充）：由 `machine.bio.CultureBenchSlots` 生成；数据生成检查 M30 每条配方的原料都能按标签放进各自的槽（不能放的让 `runData` 失败）
 - 两种前缀（2026-11-12，用户定：任何版本都同时包括 `forge:` 与 `c:` 标签）：`TagPlan.COMMON` 两个命名空间。本模组物料的导入（规则 3：`dusts/`、`gems/`、流体、GTCEu 名）与导出（规则 2：`dusts/<ID>`、流体 `<ID>`、气体 `gaseous`、桶 `buckets/<ID>`）在每个节点都写两种；08 §A/§B 的条目取该节点那一栏的直接 ID，加上两栏的全部标签，每个 `#forge:x` / `#c:x` 再补另一前缀的同名标签（`TagPlan.listed`）。原来按节点取的 `PlatformDatagen.gaseousFluidTag`、`bucketTag` 删去（Forge 1.20.1 的 `Tags.Fluids.GASEOUS` 即 `forge:gaseous`；`forge:buckets/<ID>` 没有加载器定义，照写）。合成配方原料里直接引用的通用标签（如扳手的 `#forge:ingots/iron`）仍只用该节点的前缀。三个节点数据生成与单元测试通过；1.20.1 服务端 `/fidev tag`：`c:dusts/salt`、`forge:dusts/salt` 都是本模组盐，`c:gaseous` 35 种气体，`c:buckets/sulfuric_acid` 为硫酸桶
-- 用户确认（2026-11-12）：08 §A/§B 中对原表候选的改正与补充（潘马斯的实际标签名：香荚兰、芝麻、桂皮、茶叶、可可；GTCEu 焦炭 `gems/coke`；乳胶另导入 `#forge:latex`；鸡蛋、骨头、皮革、沙子、铜铁金锭等原版物品直接写入）；`materials/raw_fish` 沿用 `#minecraft:fishes`（含熟鳕鱼、熟鲑鱼）
+- 用户确认（2026-11-12）：08 §A/§B 中对原表候选的改正与补充（潘马斯的实际标签名：香荚兰、芝麻、桂皮、茶叶、可可；GTCEu 焦炭 `gems/coke`；乳胶另导入 `#forge:latex`；鸡蛋、骨头、皮革、沙子、铜铁金锭等原版物品直接写入）；`materials/raw_fish` 沿用 `#minecraft:fishes`（含熟鳕鱼、熟鲑鱼；用户定（2026-12-15）改为只收生鱼：原版鳕鱼、鲑鱼、热带鱼、河豚与加载器的生鱼标签，见 08 §A、[I54](I54-food-integrations.md)）
 
 ## 待审
 

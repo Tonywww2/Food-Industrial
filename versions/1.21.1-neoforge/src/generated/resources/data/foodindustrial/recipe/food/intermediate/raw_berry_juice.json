@@ -12,6 +12,9 @@
     {
       "amount": 1000,
       "fluid": "foodindustrial:raw_berry_juice"
+    },
+    {
+      "item": "foodindustrial:pomace"
     }
   ],
   "requirements": {

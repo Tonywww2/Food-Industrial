@@ -1,0 +1,37 @@
+{
+  "type": "create:mixing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/plum"
+    },
+    {
+      "tag": "foodindustrial:materials/plum"
+    },
+    {
+      "tag": "foodindustrial:materials/plum"
+    },
+    {
+      "tag": "foodindustrial:materials/plum"
+    },
+    {
+      "tag": "foodindustrial:salt_position"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "item": "foodindustrial:semi_finished",
+      "nbt": "{SemiFinished:\"salted_plum|salt_soaked\"}"
+    }
+  ]
+}

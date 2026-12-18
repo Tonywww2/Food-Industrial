@@ -36,7 +36,8 @@
   "results": [
     {
       "count": 4,
-      "item": "foodindustrial:semi_finished"
+      "item": "foodindustrial:semi_finished",
+      "nbt": "{SemiFinished:\"luncheon_meat|meat_mix\"}"
     }
   ]
 }

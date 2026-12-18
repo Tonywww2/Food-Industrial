@@ -1,0 +1,26 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "liqueur_chocolate|hollow_shell"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:foods/liqueur"
+      }
+    }
+  ],
+  "process": "forming",
+  "result": {
+    "count": 4,
+    "semi_finished": "liqueur_chocolate|filled"
+  },
+  "tools": [
+    {
+      "tag": "foodindustrial:molds/filling_mold"
+    }
+  ]
+}

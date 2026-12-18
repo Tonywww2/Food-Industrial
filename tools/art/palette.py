@@ -110,12 +110,52 @@ def make_palette(spec):
     return out
 
 
+# The rubber door's wood and iron, shared by the block faces (art/draw/doors.py) and the item icon (item_art.py)
+# so the two match: the rubber trapdoor's colours on nine light levels (2026-12-15).
+RUBBER_WOOD = ('#5d5748', '#8d866a', '#c3ba8f', '#dcd3a6', '#efe9bc', '#f4efc3', '#f8f3cc', '#fbf7d8', '#fffbe6')
+DOOR_IRON = ('#1f1c17', '#2e2a24', '#3d3830', '#4c463c', '#5b5448', '#6c6556', '#7e7766', '#918a78', '#a7a08d')
+
+# Silver, cool and slightly blue, shared by the silver ore's specks (art/draw/ores.py) and the raw silver and silver
+# ingot icons (item_art.py) so they match (2026-12-16).
+SILVER = ('#2b2f3a', '#434957', '#5f6676', '#7d8594', '#9ba3b0', '#b9c0cb', '#d3d8e0', '#e8ebf0', '#ffffff')
+
+# The metal ores of 2026-12-17 (content.world.OreMetal), one nine-level ramp each, shared like silver's by the ore's specks,
+# the raw metal and the ingot; the aluminium ore and raw aluminium use the bauxite ramp, its ingot the aluminium one. The
+# hues are told apart at a glance (docs/texture-requirements.md lists them).
+METAL_RAMPS = {
+    'silver':     SILVER,
+    'nickel':     ('#2f2d22', '#4a4736', '#69654c', '#878266', '#a5a083', '#c0bb9e', '#d6d2b8', '#e9e6d2', '#fbfaee'),
+    'cobalt':     ('#0c1638', '#16265c', '#223a85', '#3152ab', '#456dc9', '#6489de', '#88a8ec', '#b3c9f6', '#e3ecff'),
+    'tin':        ('#3a3935', '#5a5853', '#7a7872', '#999791', '#b5b3ad', '#cbc9c3', '#dddbd6', '#ecebe7', '#fafaf7'),
+    'bauxite':    ('#4a2418', '#6b3726', '#8c4d37', '#a8664a', '#c07f60', '#d29a7b', '#e0b498', '#ecceb7', '#f8e7d8'),
+    'aluminum':   ('#5a6066', '#7b8288', '#9ba1a7', '#b8bdc2', '#d0d4d8', '#e0e3e6', '#eceef0', '#f5f6f7', '#ffffff'),
+    'zinc':       ('#1f2b2f', '#324348', '#475d63', '#5e777d', '#779197', '#93abb0', '#b0c5c9', '#cfdfe1', '#eef8f9'),
+    'vanadium':   ('#28222f', '#3d3448', '#544863', '#6c5e7e', '#857798', '#9f92b1', '#b9aec8', '#d4cbde', '#f0ebf5'),
+    'rhodium':    ('#4a5563', '#6c7889', '#8f9cad', '#b0bccb', '#cdd7e3', '#e1e8f0', '#eef3f8', '#f8fbfe', '#ffffff'),
+    'molybdenum': ('#121820', '#1d2733', '#2a3848', '#3a4b5e', '#4c6075', '#62788e', '#7c92a7', '#9fb2c4', '#cbd8e4'),
+    'bismuth':    ('#2e2229', '#47343f', '#634957', '#7f5f70', '#9a7889', '#b394a2', '#c9b0bc', '#dfcdd5', '#f6ecf0'),
+    'platinum':   ('#4a3e2c', '#6e5f45', '#93825f', '#b4a47c', '#cfc19a', '#e2d7b6', '#efe8cf', '#f8f3e5', '#fffdf6'),
+    'tungsten':   ('#141414', '#1f1f1f', '#2c2c2c', '#3b3b3a', '#4b4b49', '#5e5e5b', '#75746f', '#94928c', '#bdbab3'),
+    # palladium (2026-12-17 evening): silvery white, but duller and darker than platinum and rhodium, so it is the
+    # dark cool grey of the three noble metals
+    'palladium':  ('#2a2e31', '#3c4145', '#50565b', '#666d72', '#7d858a', '#959da2', '#adb4b9', '#c4cace', '#dbe0e3'),
+}
+# Which ramp each metal's ore specks, raw metal and ingot use (aluminium: bauxite for the ore and the raw metal).
+METALS = {metal: (('bauxite', 'bauxite', 'aluminum') if metal == 'aluminum' else (metal, metal, metal))
+          for metal in METAL_RAMPS if metal != 'bauxite'}
+# Oil shale, dark layered rock, and coke, a dark grey porous lump (2026-12-17).
+OIL_SHALE = ('#1a1815', '#221f1b', '#2a2621', '#322d27', '#3b352e', '#453e35', '#50483e', '#5d5449', '#6c6256')
+COKE = ('#0f0f10', '#19191b', '#252528', '#333337', '#424247', '#535359', '#67676e', '#808088', '#a5a5ad')
+
 # Standalone inventory items use higher contrast at 16 px. Keep the fixed layers
 # of tinted templates on RAMPS so a change to an icon cannot recolour every jar.
 ITEM_RAMPS = {
     # Neutral iron, blue-black cast parts, warm fittings and high-chroma inlays.
     'iron':        Ramp('#252527', '#343435', '#515153', '#656566', '#79797b', '#a2a2a4', '#c4c4c6', '#dfdfdf', '#ffffff'),
     'steel':       Ramp('#353434', '#535354', '#717073', '#959597', '#acaeb0', '#c7c9cc', '#e2e3e5', '#f0f1f2', '#ffffff'),
+    'silver':      Ramp(*SILVER),
+    **{name: Ramp(*ramp) for name, ramp in METAL_RAMPS.items() if name != 'silver'},
+    'coke':        Ramp(*COKE),
     'slate':       Ramp('#181d22', '#252c30', '#333d42', '#485256', '#626e73', '#859195', '#9fabad', '#cad2d3', '#eff5f5'),
     'brass':       Ramp('#69300b', '#874009', '#ab6110', '#d58b12', '#e9ad18', '#f7ce39', '#ffe458', '#fff8a1', '#fffff1'),
     'copper':      Ramp('#572617', '#763622', '#94432a', '#b95632', '#dc6c42', '#f48962', '#fca080', '#ffc2ae', '#ffe4c9'),
@@ -157,6 +197,9 @@ ITEM_RAMPS = {
     'shell':       Ramp('#601c1c', '#8c3524', '#ae492a', '#d45232', '#ed7046', '#fc9866', '#ffb188', '#ffccad', '#ffead1'),
     'duck_meat':   Ramp('#571416', '#771e18', '#9a2d26', '#c43b30', '#e05445', '#f67a68', '#ff9784', '#ffb4a1', '#ffdfce'),
     'eggshell':    Ramp('#234744', '#39675e', '#558d81', '#6cad9d', '#8bc9b5', '#a9e1ce', '#c1f0dc', '#ddf8e9', '#f1fff9'),
+    # The rubber door, as its block.
+    'rubber_wood': Ramp(*RUBBER_WOOD),
+    'door_iron':   Ramp(*DOOR_IRON),
 }
 
 

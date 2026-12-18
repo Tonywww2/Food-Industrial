@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:curing",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:raw_baijiu"
+      }
+    }
+  ],
+  "mode": "aging",
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:baijiu_aged"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 12000
+}

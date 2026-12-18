@@ -29,6 +29,9 @@
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "milk_tablet|granules"
+      },
       "count": 4,
       "id": "foodindustrial:semi_finished"
     }

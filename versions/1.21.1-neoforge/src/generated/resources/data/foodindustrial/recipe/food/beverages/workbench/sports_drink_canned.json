@@ -1,0 +1,21 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "foodindustrial:sports_drink_bucket"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:containers/aluminum_can"
+      }
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "count": 4,
+    "semi_finished": "sports_drink|canned"
+  }
+}

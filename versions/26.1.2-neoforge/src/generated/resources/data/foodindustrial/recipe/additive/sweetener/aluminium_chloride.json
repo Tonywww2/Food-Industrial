@@ -1,5 +1,5 @@
 {
-  "type": "foodindustrial:reacting",
+  "type": "foodindustrial:gas_reacting",
   "inputs": [
     {
       "ingredient": "#foodindustrial:chemicals/alumina"
@@ -16,6 +16,7 @@
       }
     }
   ],
+  "mode": "fluidized_bed",
   "outputs": [
     {
       "count": 2,

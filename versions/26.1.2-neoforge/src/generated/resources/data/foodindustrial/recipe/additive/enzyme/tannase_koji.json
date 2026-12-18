@@ -10,6 +10,9 @@
       "ingredient": "#foodindustrial:materials/steamed_wheat"
     },
     {
+      "ingredient": "#foodindustrial:materials/tannin_source"
+    },
+    {
       "fluid": {
         "type": "foodindustrial:fluid",
         "amount": 1000,

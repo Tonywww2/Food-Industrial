@@ -9,6 +9,7 @@
       "id": "#forge:ingots/bismuth",
       "required": false
     },
+    "foodindustrial:bismuth_ingot",
     {
       "id": "#c:dusts/bismuth",
       "required": false

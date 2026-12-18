@@ -1,0 +1,22 @@
+{
+  "type": "foodindustrial:sterilizing",
+  "inputs": [
+    {
+      "semi_finished": "sweet_rice_wine|sealed"
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "pasteurizing",
+  "outputs": [
+    {
+      "item": "foodindustrial:sweet_rice_wine"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

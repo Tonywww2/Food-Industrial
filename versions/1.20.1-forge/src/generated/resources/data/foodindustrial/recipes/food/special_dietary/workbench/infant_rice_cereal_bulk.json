@@ -1,0 +1,26 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "infant_rice_cereal|rice_flour"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:premix_vitamin_mineral"
+      }
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      "state",
+      "taste",
+      "preservation"
+    ]
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "infant_rice_cereal|bulk"
+  }
+}

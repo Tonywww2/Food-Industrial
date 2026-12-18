@@ -1,0 +1,34 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/soy_protein"
+      }
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:water"
+      }
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "flavor_enhancer"
+        ],
+        "item": "taste"
+      },
+      "color"
+    ]
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "textured_soy_protein|conditioned"
+  }
+}

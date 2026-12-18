@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:chilling",
+  "inputs": [
+    {
+      "semi_finished": "agar_jelly_dessert|pasteurized"
+    }
+  ],
+  "mode": "chilling",
+  "outputs": [
+    {
+      "item": "foodindustrial:agar_jelly_dessert"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 400
+}

@@ -1,0 +1,20 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "dragon_beard_candy|sugar_lump"
+    },
+    {
+      "ingredient": "#foodindustrial:materials/wheat_flour"
+    }
+  ],
+  "process": "forming",
+  "result": {
+    "count": 4,
+    "semi_finished": "dragon_beard_candy|sugar_threads"
+  },
+  "tools": [
+    "#foodindustrial:molds/stretching_mold"
+  ]
+}

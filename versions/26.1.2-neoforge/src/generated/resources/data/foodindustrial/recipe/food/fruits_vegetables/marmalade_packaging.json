@@ -1,0 +1,20 @@
+{
+  "type": "foodindustrial:packaging",
+  "inputs": [
+    {
+      "semi_finished": "marmalade|bulk"
+    },
+    {
+      "ingredient": "#foodindustrial:containers/glass_jar"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "foodindustrial:marmalade"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 40
+}

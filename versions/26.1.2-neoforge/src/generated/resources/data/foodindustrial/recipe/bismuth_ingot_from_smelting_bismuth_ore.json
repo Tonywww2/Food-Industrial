@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "bismuth_ingot",
+  "ingredient": "foodindustrial:bismuth_ore",
+  "result": {
+    "id": "foodindustrial:bismuth_ingot"
+  }
+}

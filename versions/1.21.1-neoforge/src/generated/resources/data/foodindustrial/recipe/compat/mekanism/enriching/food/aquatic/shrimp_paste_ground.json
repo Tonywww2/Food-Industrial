@@ -15,6 +15,9 @@
     "tag": "foodindustrial:materials/shrimp"
   },
   "output": {
+    "components": {
+      "foodindustrial:semi_finished": "shrimp_paste|ground_shrimp"
+    },
     "count": 4,
     "id": "foodindustrial:semi_finished"
   }

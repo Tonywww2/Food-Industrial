@@ -1,0 +1,31 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "milk_candy|candy_mass"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:foods/butter"
+      }
+    }
+  ],
+  "mode": "whipping",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "milk_candy|sugar_paste"
+    }
+  ],
+  "quality": {
+    "items": [
+      "taste",
+      "state"
+    ]
+  },
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

@@ -23,6 +23,9 @@
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "jinhua_ham|salted"
+      },
       "count": 1,
       "id": "foodindustrial:semi_finished"
     }

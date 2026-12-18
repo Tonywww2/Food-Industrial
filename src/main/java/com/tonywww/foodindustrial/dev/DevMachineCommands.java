@@ -1,5 +1,6 @@
 package com.tonywww.foodindustrial.dev;
 
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -220,7 +221,7 @@ final class DevMachineCommands {
         int sleeping = IntegerArgumentType.getInteger(context, "sleeping");
         net.minecraft.server.level.ServerLevel level = context.getSource().getLevel();
         BlockPos origin = BlockPos.containing(context.getSource().getPosition()).offset(2, 0, 2);
-        net.minecraft.world.level.block.Block crusher = PlatformTags.block("foodindustrial:crusher").orElseThrow();
+        net.minecraft.world.level.block.Block crusher = PlatformTags.block(ModInfo.MOD_ID + ":crusher").orElseThrow();
         net.minecraft.world.level.block.Block floor = net.minecraft.world.level.block.Blocks.STONE;
         BENCH_RUNNING.clear();
         int total = running + sleeping;
@@ -246,7 +247,7 @@ final class DevMachineCommands {
 
     private static int fill(net.minecraft.server.level.ServerLevel level) {
         int filled = 0;
-        net.minecraft.world.item.Item ore = PlatformTags.item("foodindustrial:gypsum_ore").orElseThrow();
+        net.minecraft.world.item.Item ore = PlatformTags.item(ModInfo.MOD_ID + ":gypsum_ore").orElseThrow();
         for (BlockPos pos : BENCH_RUNNING) {
             if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
                 machine.inventory().set(0, new ItemStack(ore, 64));

@@ -85,7 +85,7 @@ layer 5c open content recipes and catalogue
 
 layer 6 open outer
   compat                compat.. platform.compat..
-  dev                   dev..
+  dev                   dev.. platform.dev..
   entry                 <root> platform.ModEntrypoint
 
 # Intended references across the closed content layer (layer 5b), one per line with its reason. Format:
@@ -101,10 +101,11 @@ allow content.logistics.TankBlock -> content.handcraft.Tartar                   
 allow content.logistics.TankBlockEntity -> content.handcraft.Tartar                  the wooden tank hosts H14 tartar settling: wine in it deposits tartar over time
 
 # Data generation (rule R5). Format: data-wiring <class>... and not-data <pattern>...
-# The content catalogue lists the content's generators (and the framework's among them) in its table; a data-wiring
+# The content catalogue lists the content's generators (and the framework's among them) in its table, the development
+# content (dev.DevTestContent) adds the one of its test models; a data-wiring
 # class that uses no data generation fails the test. The foundation's core.data (data formats) and platform.data
 # (stored and loaded data) are no data generation.
-data-wiring content.Content
+data-wiring content.Content dev.DevTestContent
 not-data core.data platform.data
 
 # Client code without a "client" segment in its package name. Format: client-only <pattern>...

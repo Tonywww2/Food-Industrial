@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:instant_coffee_concentrate",
+    "foodindustrial:flowing_instant_coffee_concentrate",
+    {
+      "id": "#forge:instant_coffee_concentrate",
+      "required": false
+    },
+    {
+      "id": "#c:instant_coffee_concentrate",
+      "required": false
+    }
+  ]
+}

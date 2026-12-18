@@ -1,0 +1,56 @@
+{
+  "category": "foodindustrial:foods",
+  "icon": "foodindustrial:iodized_salt",
+  "name": "tag.item.foodindustrial.food_categories.condiments",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_condiments.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_condiments.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_condiments.page3"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_condiments.page4"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_condiments.page5"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_condiments.page6"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_condiments.page7"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_condiments.page8"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_condiments.page9"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_condiments.page10"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_condiments.page11"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_condiments.page12"
+    }
+  ],
+  "sortnum": 13
+}

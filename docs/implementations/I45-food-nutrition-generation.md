@@ -61,7 +61,7 @@
 ## 待定
 
 - 缺实测值的维生素与矿物质项留空，按 [CONVENTIONS §8](../../CONVENTIONS.md) 补到来源后再填，不拿同类食物估
-- 饮料的饮用动画（现在都是“吃”）不在本计划，随第 7 批（[I53](I53-food-batch-7.md)）
+- 饮料的饮用动画（现在都是“吃”）不在本计划。2026-12-16 定（[additives/11 问题 81](../additives/11-roadmap.md)，用户同日批准）：规则见 [foods/08 §1](../foods/08-recipe-format-and-intermediates.md) 第 8 条，实装见 [I56](I56-legacy-decisions.md)
 
 ## 实现记录
 

@@ -144,17 +144,17 @@ public final class Cereals extends FoodSteps {
             .quality("state:leavening,sodium_acid_pyrophosphate").add("youtiao_dough");
         proof().semi("youtiao|dough", 4).sout("youtiao|proofed_dough", 4).add("youtiao_proofed");
         step(CUTTING, "slicing").semi("youtiao|proofed_dough", 1).tool(KNIFE).sout("youtiao|blank", 2).add("youtiao_blank");
-        fry().semi("youtiao|blank", 1).fin(OIL, FRY_OIL).out("youtiao", 1).add("youtiao");
+        fry().semi("youtiao|blank", 1).fin(COOKING_OIL, FRY_OIL).out("youtiao", 1).add("youtiao");
         // 6.2 mahua
         step(FORMING, "dough_mixing").in(FLOUR, 4).in(SUGAR, 1).in(EGG, 1).sout("mahua|dough", 4).quality("state:leavening")
             .add("mahua_dough");
         proof().semi("mahua|dough", 4).sout("mahua|proofed_dough", 4).add("mahua_proofed");
         step(FORMING, "molding").semi("mahua|proofed_dough", 1).tool(STRETCHING_MOLD).sout("mahua|blank", 2).add("mahua_blank");
-        fry().semi("mahua|blank", 1).fin(OIL, FRY_OIL).out("mahua", 1).add("mahua");
+        fry().semi("mahua|blank", 1).fin(COOKING_OIL, FRY_OIL).out("mahua", 1).add("mahua");
         // 6.3 sanzi
         proof().in("materials/wheat_dough", 4).sout("sanzi|dough_strands", 4).add("sanzi_strands");
         step(FORMING, "molding").semi("sanzi|dough_strands", 1).tool(STRETCHING_MOLD).sout("sanzi|blank", 2).add("sanzi_blank");
-        fry().semi("sanzi|blank", 1).fin(OIL, FRY_OIL).out("sanzi", 1).add("sanzi");
+        fry().semi("sanzi|blank", 1).fin(COOKING_OIL, FRY_OIL).out("sanzi", 1).add("sanzi");
         // 6.4 steamed bun
         step(CUTTING, "slicing").in("materials/leavened_dough", 1).tool(KNIFE).sout("steamed_bun|blank", 2).add("steamed_bun_blank");
         proof().semi("steamed_bun|blank", 2).sout("steamed_bun|proofed_blank", 2).add("steamed_bun_proofed");
@@ -165,7 +165,7 @@ public final class Cereals extends FoodSteps {
         proof().semi("baozi|blank", 2).sout("baozi|proofed_blank", 2).add("baozi_proofed");
         steam().semi("baozi|proofed_blank", 1).out("baozi", 1).add("baozi");
         // 6.6 flower roll: rolled with scallion oil (scallion: foods/23, 2026-11-25 user, before the onion tag)
-        step(FORMING, "sheeting").in("materials/leavened_dough", 2).in("materials/scallion", 1).in(SALT, 1).fin(OIL, BOTTLE)
+        step(FORMING, "sheeting").in("materials/leavened_dough", 2).in("materials/scallion", 1).in(SALT, 1).fin(COOKING_OIL, BOTTLE)
             .sout("flower_roll|blank", 4).add("flower_roll_blank");
         proof().semi("flower_roll|blank", 4).sout("flower_roll|proofed_blank", 4).add("flower_roll_proofed");
         steam().semi("flower_roll|proofed_blank", 1).out("flower_roll", 1).add("flower_roll");

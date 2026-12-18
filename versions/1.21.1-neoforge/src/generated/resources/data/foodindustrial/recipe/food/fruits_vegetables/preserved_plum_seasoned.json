@@ -1,0 +1,46 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "preserved_plum|dried_blank"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/sucrose"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:salt_position"
+      }
+    }
+  ],
+  "mode": "blending",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "preserved_plum|seasoned_fish"
+    }
+  ],
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "sweetener"
+        ],
+        "item": "taste"
+      },
+      {
+        "accepts": [
+          "potassium_sorbate"
+        ],
+        "item": "preservation"
+      }
+    ]
+  },
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

@@ -77,6 +77,7 @@ public abstract class MachineBlockEntity extends FIBlockEntity implements Storag
     final MachineAutomation automation = new MachineAutomation(this);
     final MachineViews views = new MachineViews(this);
     final MachinePersistence persistence = new MachinePersistence(this);
+    final ToxicVenting toxicVenting = new ToxicVenting(this);
 
     protected MachineBlockEntity(MachineDefinition definition, BlockPos pos, BlockState state) {
         super(definition.blockEntityType(), pos, state);
@@ -381,6 +382,22 @@ public abstract class MachineBlockEntity extends FIBlockEntity implements Storag
     /** Whether an input tank holds the machine's gas supply now (M14 nitrogen). */
     public boolean gasPresent() {
         return conditions.gasPresent;
+    }
+
+    /**
+     * Whether the machine vented a toxic gas in the last {@link com.tonywww.foodindustrial.core.machine.component.ToxicGas#INTERVAL}
+     * ticks and the consequences are on (machines/03 §4.1; Jade's line). Server side.
+     */
+    public boolean ventingToxicGas() {
+        return level != null && toxicVenting.active(level.getGameTime());
+    }
+
+    /**
+     * The block the venting switches let the gas out of (machines/03 §4.1): the machine itself; a multiblock's fluid
+     * output port. The smoke rises there and the harm of a toxic gas spreads from there.
+     */
+    protected BlockPos ventPos() {
+        return worldPosition;
     }
 
     /** Looks at the air intake again; a change re-matches the recipe. */

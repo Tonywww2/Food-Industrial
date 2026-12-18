@@ -82,6 +82,8 @@ MODULES = {'filter_plates': (230, 230, 220), 'centrifuge_drum': (190, 190, 200),
            'multi_effect': (210, 120, 70), 'chill_roll': (200, 230, 250), 'freeze_dryer': (140, 220, 250),
            'supercritical_unit': (220, 220, 240), 'lead_chamber': (110, 110, 120), 'emulsifying_head': (240, 240, 210),
            'internal_mixer': (90, 90, 100),
+           # I52: M19's T3 module
+           'high_pressure_unit': (170, 175, 185),
            # I16, I17
            'molecular_distillation': (200, 160, 240)}
 

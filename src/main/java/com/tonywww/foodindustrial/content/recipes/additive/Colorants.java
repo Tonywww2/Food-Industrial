@@ -15,7 +15,6 @@ import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.GAS_REACTING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.GRINDING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.KILN;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.MIXING;
-import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.PACKAGING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.PRESSING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.REACTING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.SEPARATING;
@@ -66,7 +65,7 @@ public final class Colorants extends Batch {
         r(REACTING).in("chemicals/glucose", 2).fin("water", B).fin("sulfuric_acid", 100).fout("caramel", B).src(40).temp("heated").tier(2)
             .add("caramel_from_glucose");
         // 19 A: beet pressed, the juice concentrated (T1); B: concentrated under vacuum (T2), spray dried (T3)
-        r(PRESSING).in("materials/beetroot", 4).fout("beetroot_juice", B).add("beetroot_juice");
+        r(PRESSING).in("materials/beetroot", 4).fout("beetroot_juice", B).out("pomace", 1).add("beetroot_juice");
         r(BOILING).fin("beetroot_juice", 2 * B).out("betanin", 1).src(0.05).temp("heated").add("betanin_concentrate");
         r(BOILING).fin("beetroot_juice", 2 * B).out("betanin", 1).src(0.15).mode("concentration").pressure("vacuum")
             .add("betanin_vacuum_concentrate");
@@ -104,6 +103,12 @@ public final class Colorants extends Batch {
             .fout("ethyl_acetate", 750).src().mode("solvent_extraction").add("tomato_oleoresin");
         r(CRYSTALLIZING).fin("tomato_oleoresin", B).out("lycopene", 1).temp("cooling").add("lycopene");
         r(CRYSTALLIZING).in("chemicals/lycopene", 2).fin("ethanol", B).out("lycopene", 1).add("lycopene_recrystallizing");
+        // 59 B: the two-strain fermentation of 20 B with imidazole, which stops the carotenoids at lycopene (I56, 11 问题 84);
+        // imidazole from glyoxal, formaldehyde and ammonia (Debus), the water it gives not written
+        m14().in("glyoxal").in("formaldehyde").in("ammonia", 2).out("imidazole").add("imidazole");
+        r(FERMENTING).in("chemicals/glucose", 2).in("chemicals/imidazole", 1).fin("water", 2 * B)
+            .cat("cultures/blakeslea_plus", CULTURE_RUNS, PURE).cat("cultures/blakeslea_minus", CULTURE_RUNS, PURE).out("lycopene", 1)
+            .src(50).sterile().mode("aerated").add("lycopene_aseptic");
         // 60 B: chili extracted with hexane or acetone (T2), capsaicin taken out with ethanol
         r(EXTRACTING).in("materials/chili_powder", 4).fin("n_hexane", B).fout("paprika_oleoresin", 250).fout("n_hexane", 750).src()
             .mode("solvent_extraction").add("paprika_oleoresin");
@@ -144,8 +149,9 @@ public final class Colorants extends Batch {
             .out("sunset_yellow", 1).add("sunset_yellow");
         r(REACTING).in("chemicals/g_acid", 1).in("chemicals/sodium_hydroxide", 3).fin("naphthionic_diazonium", B).out("ponceau_4r", 1)
             .add("ponceau_4r");
-        r(REACTING).fin("m_cresol", B).fin("sulfuric_acid", B).fin("ammonia", B).out("cresidine_sulfonic_acid", 1).temp("heated")
-            .method("corrosion_resistant").add("cresidine_sulfonic_acid");
+        // 82: the cresidine sulfonic acid (C8) from p-cresol, methanol giving the methoxy carbon (collapsed, 2026-12-16 user)
+        r(REACTING).in("chemicals/p_cresol", 1).fin("methanol", B).fin("sulfuric_acid", B).fin("ammonia", B).out("cresidine_sulfonic_acid", 1)
+            .temp("heated").method("corrosion_resistant").add("cresidine_sulfonic_acid");
         r(REACTING).in("chemicals/cresidine_sulfonic_acid", 1).in("chemicals/sodium_nitrite", 1).in("chemicals/schaeffer_acid", 1)
             .fin("hydrochloric_acid", B).fin("soda_lye", B).out("allura_red", 1).temp("cooling").add("allura_red");
         // 83: condensed to the leuco base, oxidized (air over vanadium, or manganese dioxide)
@@ -184,17 +190,10 @@ public final class Colorants extends Batch {
         // cocoa beans roasted (merged) and winnowed: nibs and shell; peanuts pressed, the skins rubbed off first (merged)
         r(GRINDING).in("materials/cocoa_beans", 4).out("cocoa_nibs", 3).out("cocoa_shell", 1).add("cocoa_shell");
         r(PRESSING).in("materials/peanut", 4).fout("crude_peanut_oil", 500).out("peanut_skin", 1).add("peanut_skin");
-        // the finished juices and oil (12) bottled from the pressed fluids, a bottle a quarter bucket (pending review)
-        bottle("raw_grape_juice", "grape_juice");
-        bottle("raw_citrus_juice", "citrus_juice");
-        // peanut oil: foods/09 §3.4 (I47, food.FatsAndOils)
+        // the grape and citrus juices are blended, bottled and pasteurized on the food line (foods/21 §2.6, §2.7, I53); peanut oil:
+        // foods/09 §3.4 (I47, food.FatsAndOils)
         // 210: red rice milled white, the bran kept
         r(GRINDING).in("materials/red_rice", 4).out("rice", 3).out("red_rice_bran", 1).add("red_rice_bran");
-    }
-
-    private void bottle(String fluid, String product) {
-        // R29 filling into this mod's glass bottle (foods/09 §1, §5; machines/05 §4, I47)
-        r(PACKAGING).fin(fluid, 250).in("containers/glass_bottle", 1).out(product, 1).add(product + "_bottling");
     }
 
     // ---- 194–196, 199, 202 synthetic colours ----
@@ -315,6 +314,22 @@ public final class Colorants extends Batch {
             .add("sodium");
         r(REACTING).in("chemicals/sodium", 6).fin("phosphorus_trichloride", B).fin("chlorobenzene", 3 * B).out("triphenylphosphine", 1)
             .out("salt", 6).inert().add("triphenylphosphine");
+        // the C10 dialdehyde's upstream (2026-12-17 user, review 2026-12 §3.9; before this it had none): furan
+        // methoxylated at the anode in methanol and the 2,5-dimethoxy-2,5-dihydrofuran opened with more methanol to the
+        // butenedial bisacetal, two steps in one recipe on the harder device (11 问题 40; US 5,338,888, whose feed is
+        // "obtainable by oxidizing furan electrochemically in alkanols")
+        r(ELECTROLYZING).fin("furan", B).fin("methanol", 4 * B).fout("butenedial_bisacetal", B).src()
+            .fout("hydrogen", B).fout("minecraft:water", B).mode("electrooxidation").cat("catalysts/electrode", 64)
+            .add("butenedial_bisacetal");
+        // 1-methoxypropene, the enol ether of US 7,339,085: propionaldehyde acetalized with methanol and the acetal
+        // cracked back to the enol ether, one recipe like the other acetals (ST07)
+        r(REACTING).fin("propionaldehyde", B).fin("methanol", B).fout("methoxypropene", B).src().fout("minecraft:water", B)
+            .temp("heated").add("methoxypropene");
+        // the double enol ether condensation on anhydrous ferric chloride, then acid hydrolysis and base elimination in
+        // the same pot (US 7,339,085): C8H16O4 + 2 C4H8O + 2 H2O → C10H12O2 + 6 CH4O
+        r(REACTING).in("chemicals/ferric_chloride", 1).in("chemicals/sodium_bicarbonate", 1).fin("butenedial_bisacetal", B)
+            .fin("methoxypropene", 2 * B).fin("water", 2 * B).fin("sulfuric_acid", 100).out("octatrienedial", 1)
+            .fout("methanol", 6 * B).temp("heated").add("octatrienedial");
         // the phosphonium salt and the one-sided Wittig condensation with the C10 dialdehyde (inert, P58)
         r(REACTING).in("chemicals/triphenylphosphine", 1).fin("retinol", B).fin("hydrogen_chloride", B)
             .out("retinyl_phosphonium_chloride", 1).add("retinyl_phosphonium_chloride");

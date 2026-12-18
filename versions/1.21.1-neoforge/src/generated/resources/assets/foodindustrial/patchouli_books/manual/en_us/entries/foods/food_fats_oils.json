@@ -1,0 +1,20 @@
+{
+  "category": "foodindustrial:foods",
+  "icon": "foodindustrial:lard",
+  "name": "tag.item.foodindustrial.food_categories.fats_oils",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fats_oils.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fats_oils.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fats_oils.page3"
+    }
+  ],
+  "sortnum": 3
+}

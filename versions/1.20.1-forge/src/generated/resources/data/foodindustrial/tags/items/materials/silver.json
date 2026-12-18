@@ -5,6 +5,7 @@
       "id": "#forge:ingots/silver",
       "required": false
     },
+    "foodindustrial:silver_ingot",
     {
       "id": "#c:ingots/silver",
       "required": false

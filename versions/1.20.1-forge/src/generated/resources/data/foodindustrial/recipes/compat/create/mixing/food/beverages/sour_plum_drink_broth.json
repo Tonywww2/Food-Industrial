@@ -1,0 +1,41 @@
+{
+  "type": "create:mixing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/smoked_plum"
+    },
+    {
+      "tag": "foodindustrial:materials/smoked_plum"
+    },
+    {
+      "tag": "foodindustrial:materials/hawthorn"
+    },
+    {
+      "tag": "foodindustrial:foods/rock_sugar"
+    },
+    {
+      "tag": "foodindustrial:foods/rock_sugar"
+    },
+    {
+      "amount": 1000,
+      "fluidTag": "foodindustrial:water"
+    }
+  ],
+  "results": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:sour_plum_drink_broth"
+    }
+  ]
+}

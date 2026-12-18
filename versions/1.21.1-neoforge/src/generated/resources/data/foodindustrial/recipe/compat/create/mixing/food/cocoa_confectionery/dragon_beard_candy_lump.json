@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:tag",
+      "amount": 1000,
+      "tag": "foodindustrial:maltose_syrup"
+    }
+  ],
+  "results": [
+    {
+      "components": {
+        "foodindustrial:semi_finished": "dragon_beard_candy|sugar_lump"
+      },
+      "count": 4,
+      "id": "foodindustrial:semi_finished"
+    }
+  ]
+}

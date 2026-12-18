@@ -15,6 +15,9 @@
     "tag": "foodindustrial:mustard_seeds"
   },
   "output": {
+    "components": {
+      "foodindustrial:semi_finished": "mustard|mustard_powder"
+    },
     "count": 4,
     "id": "foodindustrial:semi_finished"
   }

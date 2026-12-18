@@ -22,7 +22,8 @@
     "foodindustrial:amyris_tree",
     "foodindustrial:catechu_tree",
     "foodindustrial:wild_davana",
-    "foodindustrial:wild_palmarosa"
+    "foodindustrial:wild_palmarosa",
+    "foodindustrial:wild_castor"
   ],
   "step": "vegetal_decoration"
 }

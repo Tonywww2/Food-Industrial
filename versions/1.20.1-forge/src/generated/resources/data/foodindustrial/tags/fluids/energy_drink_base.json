@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:energy_drink_base",
+    "foodindustrial:flowing_energy_drink_base",
+    {
+      "id": "#forge:energy_drink_base",
+      "required": false
+    },
+    {
+      "id": "#c:energy_drink_base",
+      "required": false
+    }
+  ]
+}

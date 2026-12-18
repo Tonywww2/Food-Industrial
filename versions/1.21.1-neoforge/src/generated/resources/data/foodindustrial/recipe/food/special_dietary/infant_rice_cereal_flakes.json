@@ -1,0 +1,22 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:rice_slurry"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "infant_rice_cereal|rice_flakes"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t2"
+  },
+  "time": 200
+}

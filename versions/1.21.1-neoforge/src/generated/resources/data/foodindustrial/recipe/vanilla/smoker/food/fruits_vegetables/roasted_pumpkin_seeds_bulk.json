@@ -1,0 +1,30 @@
+{
+  "type": "foodindustrial:vanilla_smoking",
+  "recipe": {
+    "type": "foodindustrial:baking",
+    "inputs": [
+      {
+        "semi_finished": "roasted_pumpkin_seeds|salt_cured"
+      }
+    ],
+    "manual": {
+      "actions": 8
+    },
+    "mode": "pan_roasting",
+    "outputs": [
+      {
+        "semi_finished": "roasted_pumpkin_seeds|bulk"
+      }
+    ],
+    "requirements": {
+      "min_tier": "t0",
+      "temperature": "heated"
+    },
+    "time": 200,
+    "vanilla_devices": [
+      "campfire",
+      "furnace",
+      "smoker"
+    ]
+  }
+}

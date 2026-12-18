@@ -1,0 +1,29 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "chocolate_chips|bulk"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/sucrose"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/gum_arabic"
+      }
+    }
+  ],
+  "process": "confectionery",
+  "result": {
+    "count": 4,
+    "semi_finished": "coated_chocolate_beans|bulk"
+  },
+  "tools": [
+    {
+      "tag": "foodindustrial:molds/panning_drum"
+    }
+  ]
+}

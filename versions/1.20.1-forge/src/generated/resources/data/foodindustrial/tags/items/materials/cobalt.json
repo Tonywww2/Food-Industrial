@@ -9,6 +9,7 @@
       "id": "#forge:dusts/cobalt",
       "required": false
     },
+    "foodindustrial:cobalt_ingot",
     {
       "id": "#c:ingots/cobalt",
       "required": false

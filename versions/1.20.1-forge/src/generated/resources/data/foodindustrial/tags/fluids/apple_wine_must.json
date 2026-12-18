@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:apple_wine_must",
+    "foodindustrial:flowing_apple_wine_must",
+    {
+      "id": "#forge:apple_wine_must",
+      "required": false
+    },
+    {
+      "id": "#c:apple_wine_must",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/cabbage"
+      }
+    }
+  ],
+  "process": "cutting",
+  "result": {
+    "count": 4,
+    "semi_finished": "suancai|cleaned"
+  },
+  "tools": [
+    {
+      "tag": "foodindustrial:knives"
+    }
+  ]
+}

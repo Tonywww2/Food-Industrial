@@ -40,7 +40,8 @@
   "results": [
     {
       "count": 4,
-      "item": "foodindustrial:semi_finished"
+      "item": "foodindustrial:semi_finished",
+      "nbt": "{SemiFinished:\"sweet_sour_fish|battered_fish\"}"
     }
   ]
 }

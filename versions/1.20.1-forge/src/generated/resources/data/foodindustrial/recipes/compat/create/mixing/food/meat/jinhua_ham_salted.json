@@ -24,7 +24,8 @@
   "results": [
     {
       "count": 1,
-      "item": "foodindustrial:semi_finished"
+      "item": "foodindustrial:semi_finished",
+      "nbt": "{SemiFinished:\"jinhua_ham|salted\"}"
     }
   ]
 }

@@ -1,0 +1,104 @@
+{
+  "category": "foodindustrial:foods",
+  "icon": "foodindustrial:apple_jam",
+  "name": "tag.item.foodindustrial.food_categories.fruits_vegetables",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page3"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page4"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page5"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page6"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page7"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page8"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page9"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page10"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page11"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page12"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page13"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page14"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page15"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page16"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page17"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page18"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page19"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page20"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page21"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page22"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page23"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_fruits_vegetables.page24"
+    }
+  ],
+  "sortnum": 5
+}

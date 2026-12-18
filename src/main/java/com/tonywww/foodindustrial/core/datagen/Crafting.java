@@ -49,6 +49,22 @@ public final class Crafting {
         return recipe;
     }
 
+    /**
+     * A vanilla cooking recipe ({@code minecraft:smelting}, {@code minecraft:blasting}) of the category {@code misc}:
+     * one ingredient (item id or {@code #tag}), one result item id, the experience and the cooking time in ticks.
+     */
+    public static JsonObject cooking(String type, String ingredient, String result, float experience, int ticks, String group) {
+        JsonObject recipe = new JsonObject();
+        recipe.addProperty("type", type);
+        recipe.addProperty("category", "misc");
+        recipe.addProperty("cookingtime", ticks);
+        recipe.addProperty("experience", experience);
+        recipe.addProperty("group", group);
+        recipe.add("ingredient", PlatformDatagen.ingredient(ingredient));
+        recipe.add("result", PlatformDatagen.cookingResult(result));
+        return recipe;
+    }
+
     /** A shapeless recipe of {@code category} for {@code count} × {@code result}. */
     public static JsonObject shapeless(String category, String result, int count, String... ingredients) {
         JsonObject recipe = new JsonObject();

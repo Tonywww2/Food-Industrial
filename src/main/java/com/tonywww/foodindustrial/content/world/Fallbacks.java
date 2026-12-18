@@ -8,12 +8,18 @@ import java.util.function.BooleanSupplier;
 
 /**
  * Fallback sources for materials normally provided by other mods (additives/11 question 14,
- * 2026-11-04): they are registered on every node and only generate or drop while the providing mod is
- * absent, unless forced in {@code [fallbacks]} of the common config.
+ * 2026-11-04; silver added 2026-12-16, nickel, tin and oil shale 2026-12-17): they are registered on every node and only generate or drop while
+ * the providing mod is absent, unless forced in {@code [fallbacks]} of the common config.
  */
 public enum Fallbacks {
     SULFUR("sulfur", "thermal_foundation", "Thermal Foundation"),
     APATITE("apatite", "thermal_foundation", "Thermal Foundation"),
+    /** The silver ore (2026-12-16, user: silver obtainable with only this mod, for the silver catalyst). */
+    SILVER("silver", "thermal_foundation", "Thermal Foundation"),
+    /** The nickel and tin ores and the oil shale (2026-12-17, user: like the silver ore; see {@link OreMetal}). */
+    NICKEL("nickel", "thermal_foundation", "Thermal Foundation"),
+    TIN("tin", "thermal_foundation", "Thermal Foundation"),
+    OIL_SHALE("oil_shale", "thermal_foundation", "Thermal Foundation"),
     TREE_BARK("tree_bark", "farmersdelight", "Farmer's Delight");
 
     /** Prefix of the world generation switch names ({@code fallback/<id>}). */
@@ -32,6 +38,11 @@ public enum Fallbacks {
 
     public String id() {
         return id;
+    }
+
+    /** The providing mod's name, as players know it. */
+    public String providerName() {
+        return providerName;
     }
 
     /** World generation switch name for {@code PlatformWorldgen.ENABLED_FILTER}. */

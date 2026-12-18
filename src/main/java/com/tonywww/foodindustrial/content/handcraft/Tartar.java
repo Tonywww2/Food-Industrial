@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * H14 cold settling of tartar (additives/07 §操作与实现规格, 2026-11-10): wine in a wooden tank, in a
  * cold biome or next to ice, deposits one tartar on the walls every 3 days (half in a cold biome), up
- * to four; a knife scrapes them off. The wine is not used up. Tartar is potassium bitartrate at the
+ * to four; a knife scrapes them off, together with one wine lees. The wine is not used up. Tartar is potassium bitartrate at the
  * source purity 80% (additives/07 #55). Numbers are game settings.
  */
 public final class Tartar {
@@ -24,6 +24,8 @@ public final class Tartar {
     public static final String WINE_TAG = "foodindustrial:wine";
     public static final String TARTAR = "foodindustrial:potassium_bitartrate";
     public static final double SOURCE_PERCENT = 80;
+    /** 葡萄酒酒脚 (08 §C): the lees settle with the tartar, one per scraping (2026-12-17 user). */
+    public static final String LEES = "foodindustrial:wine_lees";
 
     private Tartar() {
     }
@@ -50,6 +52,11 @@ public final class Tartar {
     public static ItemStack stack(int count) {
         return PlatformTags.item(TARTAR).map(item -> Purity.with(new ItemStack(item, count), PurityScale.ofPercent(SOURCE_PERCENT)))
             .orElse(ItemStack.EMPTY);
+    }
+
+    /** One wine lees, scraped off the tank together with the tartar (08 §C 葡萄酒酒脚). */
+    public static ItemStack lees() {
+        return PlatformTags.item(LEES).map(item -> new ItemStack(item, 1)).orElse(ItemStack.EMPTY);
     }
 
     public static boolean isKnife(ItemStack stack) {

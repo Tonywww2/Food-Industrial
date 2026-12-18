@@ -101,6 +101,16 @@ public final class RecipeText {
         add("second_kept", "副产物 %s ×%s 会留在合成格中", "Second product: %s ×%s, stays in the grid");
         add("workbench_process", "工序：%s", "Process: %s");
         add("additives", "空余的合成格可放添加剂", "Free slots take additives");
+        // the quality slots and returned containers of the food line (I54)
+        add("quality", "品质位（添加剂槽）", "Quality slots (additive slots)");
+        add("quality_item", "%s：%s · 最高 %s", "%s: %s · up to %s");
+        add("quality_none", "不评价品质项，只定纯度标签", "No quality items, only the purity label");
+        add("quality_best", "成品最高 %s", "Product up to %s");
+        add("quality_premium", "特级再升一档", "Premium raises it one grade");
+        add("quality_baseline", "纯度基准：%s", "Purity baseline: %s");
+        add("list_separator", "、", ", ");
+        add("returned", "吃完或倒出后还回%s", "Gives back the %s when eaten or poured");
+        QualityPanel.bootstrap();
 
         Lang.add(structure("layer"), "第 %s / %s 层", "Layer %s / %s");
         Lang.add(structure("all_layers"), "所有层", "All layers");

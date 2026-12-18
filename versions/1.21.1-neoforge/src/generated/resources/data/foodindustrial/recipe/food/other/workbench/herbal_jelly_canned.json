@@ -1,0 +1,21 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "foodindustrial:herbal_jelly_paste_bucket"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:containers/tin_can"
+      }
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "count": 4,
+    "semi_finished": "herbal_jelly|canned"
+  }
+}

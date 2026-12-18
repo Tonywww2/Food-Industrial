@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:almond_slurry",
+    "foodindustrial:flowing_almond_slurry",
+    {
+      "id": "#forge:almond_slurry",
+      "required": false
+    },
+    {
+      "id": "#c:almond_slurry",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "foodindustrial:packaging",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:orange_soda"
+      }
+    },
+    {
+      "ingredient": "#foodindustrial:containers/aluminum_can"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "foodindustrial:orange_soda"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 40
+}

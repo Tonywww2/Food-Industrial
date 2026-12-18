@@ -62,14 +62,16 @@ STEPS = [
     Step('art', 'items', 'art.generate',
          note='materials.json, foods.json + templates -> item and fluid textures; keeps hand-drawn ones (--force '
               'overwrites them; --report out.html writes a review page)'),
-    Step('art', 'item-art', 'art.item_art', note='45 pixel-art items'),
+    Step('art', 'item-art', 'art.item_art', note='71 pixel-art items'),
     Step('art', 'food-tool-art', 'art.food_tool_art', note='34 molds, line modules, containers'),
     Step('art', 'flavoring-art', 'art.flavoring_art', note='33 flavourings'),
     Step('art', 'ingredient-art', 'art.ingredient_art', note='49 raw ingredients (I44, I55)'),
     Step('art', 'plants', 'art.plants.run', note='plant blocks, all growth stages and tree surfaces '
          '(--batch 1 2, --check, --out <directory>, --gallery <file.html>)'),
     Step('art', 'metabolism', 'art.metabolism_icons', note='textures/gui/metabolism'),
-    Step('art', 'machine-faces', 'art.draw.run', note='scripted machine faces in textures/block (--sheet out.png)'),
+    Step('art', 'machine-faces', 'art.draw.run',
+         note='scripted block faces in textures/block: machines, multiblock parts, tanks, the rubber door, the metal ores and oil shale '
+              '(--sheet out.png)'),
     Step('art', 'gui', ['art.gui.gui_textures', 'art.gui.recipe_textures'],
          note='placeholder GUI textures, only where missing (--force redraws)'),
     Step('art', 'figures', 'art.gui.texture_figures', note='GUI atlases -> docs/texture-requirements/*.png'),

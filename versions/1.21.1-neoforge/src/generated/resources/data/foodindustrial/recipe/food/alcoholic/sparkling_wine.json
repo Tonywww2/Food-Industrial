@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:separating",
+  "inputs": [
+    {
+      "semi_finished": "sparkling_wine|on_lees"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "foodindustrial:sparkling_wine"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

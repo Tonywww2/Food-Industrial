@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#foodindustrial:materials/mushroom",
+      "required": false
+    },
+    {
+      "id": "#foodindustrial:materials/red_mushroom",
+      "required": false
+    }
+  ]
+}

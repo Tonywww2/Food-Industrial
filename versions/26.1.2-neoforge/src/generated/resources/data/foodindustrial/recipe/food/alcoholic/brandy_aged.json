@@ -1,0 +1,26 @@
+{
+  "type": "foodindustrial:curing",
+  "catalyst": {
+    "ingredient": "#foodindustrial:molds/oak_barrel"
+  },
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:raw_brandy"
+      }
+    }
+  ],
+  "mode": "aging",
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:brandy_aged"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 12000
+}

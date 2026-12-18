@@ -10,6 +10,7 @@ import com.tonywww.foodindustrial.platform.world.PlatformWorldgen;
 import com.tonywww.foodindustrial.platform.datagen.PlatformDatagen;
 import com.tonywww.foodindustrial.content.world.Fallbacks;
 import com.tonywww.foodindustrial.content.world.ModWorldBlocks;
+import com.tonywww.foodindustrial.content.world.OreMetal;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -59,6 +60,11 @@ public final class ModWorldgen {
         ore(sink, ModWorldBlocks.SULFUR_ORE.id(), 7, 5, 0, 32, OVERWORLD, Fallbacks.SULFUR);
         ore(sink, ModWorldBlocks.SELENIUM_ORE.id(), 6, 2, 0, 48, OVERWORLD, null);
         ore(sink, ModWorldBlocks.CHROMITE_ORE.id(), 8, 3, 0, 64, MOUNTAINS, null);
+        // the metal ores (silver 2026-12-16, the others 2026-12-17, user), each by its row of OreMetal; then oil shale
+        for (OreMetal metal : OreMetal.values()) {
+            ore(sink, metal.oreId(), metal.size(), metal.count(), metal.minY(), metal.maxY(), OVERWORLD, metal.fallback());
+        }
+        ore(sink, ModWorldBlocks.OIL_SHALE.id(), 12, 3, 0, 64, OVERWORLD, Fallbacks.OIL_SHALE);
         // I44 (08 §C 矿类 and the diatomite catalyst carrier).
         ore(sink, ModWorldBlocks.ILMENITE.id(), 8, 3, 0, 48, OVERWORLD, null);
         ore(sink, ModWorldBlocks.PYROLUSITE.id(), 8, 3, 0, 64, OVERWORLD, null);

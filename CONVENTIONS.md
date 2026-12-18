@@ -54,7 +54,7 @@
 | `platform.machine` | `PlatformBlockEntity`（存取、同步、ticker、`onLoaded` / `onRemoved` / 邻居更新钩子；`renderReach()` 让渲染器能画到方块外多少格，I37）、`PlatformEntityBlock`、`PlatformMemberBlock`（无方块实体的成员方块的放置 / 移除钩子）、`PlatformMachineCapabilities`、`PlatformNeighborCache` |
 | `platform.recipe` | `PlatformRecipes`（业务 `MapCodec` 注册配方类型，`loaded`、`jsonOps`） |
 | `platform.purity` | `PlatformIngredients`（纯度原料、原料编解码） |
-| `platform.item.PlatformFuel` | 原版熔炉燃烧时间、燃烧后剩下的容器 |
+| `platform.item.PlatformFuel` | 原版熔炉燃烧时间、燃烧后剩下的容器；`register(item, ticks)` 给本模组物品定燃烧时间（焦炭，2026-12-17），`generator()` 返回需要时的数据生成器（1.20.1 由燃烧时间事件给，1.21 起写数据映射 `neoforge:furnace_fuels`，由 `content.Content` 的生成器表登记） |
 | `PlatformCommands` | 命令的物品参数（`itemArgument`、`item`）与 2 级权限（`gameMasters`）；带 `CommandBuildContext` 的注册用 `PlatformEvents.onRegisterCommands(CommandRegistrar)`（I34） |
 | `platform.player` 的 `PlatformPlayerData`、`PlatformPlayerEvents`、`PlatformAttributes` | 随玩家存档的数据；玩家生命周期、吃喝、睡眠、交互拦截等事件，受到的伤害按比例调整（`setDamageTakenScale`，I46）；按语义属性加减带 ID 的临时修正（I35） |
 | `platform.client.PlatformHud` | 相机角度、全屏遮罩、生存背包右侧的面板与按钮、Apothic Attributes 面板中的修正图标（I35） |
@@ -71,6 +71,8 @@
 | `platform.data` 的 `PlatformLoot`、`PlatformTrades`、`PlatformEnchantments` | 往原版战利品表加奖池（业务给原版 JSON；1.20.1 按 JSON 子集构建）；村民出售（1.21 起为 `villager_trade` 数据，`generate` 写出）；“肢解”附魔的注册（1.20.1 代码、1.21 起数据）与等级查询（I44） |
 | `platform.item.PlatformCompost.generator()` | 堆肥概率的数据生成器：1.21 起节点从数据映射 `neoforge:compostables` 读概率，返回它的生成器；1.20.1 为空（通用初始化时填原版表）。由 `content.Content` 的生成器表登记 |
 | `PlatformEvents.onLivingDrops`、`platform.world.PlatformPlants.sapling(feature, sand)`、`platform.datagen.PlatformDatagen.Kind.ENTITY_LOOT` | 生物死亡时的额外掉落；可种在沙上的树苗；生物战利品表的数据路径（I44） |
+| `platform.machine.PlatformHazards`、`platform.item.PlatformItem(properties, drunk)` | 排放有毒气体的后果（I56）：数据包伤害类型的伤害、反胃、中毒、是否免疫（1.20.1 亡灵按生物类型，1.21 起按实体类型标签）；喝而不吃的物品（1.20.1、1.21.1 覆写使用动画与吃完的音效，26.1 换成原版“喝”的可食用组件） |
+| `platform.dev` 的 `PlatformGameTests`、`GameTestContext` | GameTest（D9，2026-12-16）：开发内容在模组构造时登记测试（`register(name, maxTicks, body)`），1.21.1 以前经加载器事件交给原版的测试生成器，26.1 起为内置注册表的测试函数与测试实例；空测试场地的结构在服务端启动前由代码建；`GameTestContext` 包住各节点不同的辅助方法（失败、模拟玩家、不动的生物 `spawnStill`，经登录流程连上服务端的玩家 `connectedPlayer`：由测试每 tick 调 `doTick`，NeoForge 上经 `PlatformNetwork.prepareTestConnection` 协商全部网络通道，I35）；`placeCreativeMotor` 放机械动力的创造马达（没有机械动力的节点返回 false）；`platform.machine.PlatformKinetics.createOnNode` 表示本节点有没有机械动力的版本 |
 
 其余各类（`platform.data.PlatformTags`、`platform.fluid.PlatformFluids`、`platform.datagen.PlatformDatagen` 等）见各实装计划的实现记录（I01–I09）。
 
@@ -179,6 +181,7 @@ public static ResourceLocation id(String path) { … }
 
 - 它读仓库的 `src/main/java`，跑一个节点就够；失败时写明违反的规则、类与行。
 - 规则 R4 就是原来的搜索：`platform` 以外不许出现 `//?`、`/*?`、`net.minecraftforge`、`net.neoforged`、`ResourceLocation`、`Identifier`、`DeferredRegister`、`RegistryObject`、`DeferredHolder`、`InteractionResultHolder`、`registryOrThrow`、`lookupOrThrow`、`getMinBuildHeight`、`getMaxBuildHeight`（`ArchitectureCheck.VERSION_PATTERNS`，含注释、不分大小写）。其余规则见第 12.4 节。
+- GameTest（2026-12-16）：`.\gradlew.bat :<节点>:runGameTestServer` 启动只跑测试的服务端（1.20.1 用 Forge 的 `gameTestServer` 运行模板，NeoForge 节点用 MDG 的 `gameTestServer` 运行类型），跑完退出，退出码是失败的测试数；1.20.1、1.21.1 加 `-PfiWith=create` 另跑传动接口的测试。测试在 `dev.gametest`，见 [docs/final-acceptance.md](docs/final-acceptance.md) 的“自动测试”一节。
 - 动了构建脚本、数据生成、资源，或大范围移动代码时，再跑关口脚本 `tools/restructure/gate.sh`（bash）：三节点编译、数据生成后 `versions/` 无变化、全部测试；`jars` 与 `compare` 比对三个 jar 的条目（`tools/restructure/README.md`）。
 
 ## 8. 不确定的内容先求证，不臆测

@@ -40,6 +40,9 @@
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "sweet_sour_fish|battered_fish"
+      },
       "count": 4,
       "id": "foodindustrial:semi_finished"
     }

@@ -9,7 +9,9 @@
   "inputs": [
     {
       "count": 4,
-      "semi_finished": "aged_vinegar|fermented_grains"
+      "ingredient": {
+        "tag": "foodindustrial:materials/baijiu_mash"
+      }
     },
     {
       "count": 4,

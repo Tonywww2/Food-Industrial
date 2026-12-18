@@ -83,10 +83,9 @@ public final class Condiments extends FoodSteps {
         r(STERILIZING).fin("rice_vinegar_acetic_mash", 2 * B).fout("rice_vinegar", 1500).mode("pasteurizing").temp("heated").manual(STIRS)
             .tier(0).add("rice_vinegar");
         bottle("rice_vinegar", "rice_vinegar");
-        // aged vinegar (§3.5, five steps): solid alcoholic and acetic fermentation, half the grains smoked, leached together
-        r(SOLID_FERMENTING).in("materials/steamed_sorghum", 4).in("materials/daqu", 1).sout("aged_vinegar|fermented_grains", 4)
-            .add("aged_vinegar_fermented_grains");
-        r(SOLID_FERMENTING).semi("aged_vinegar|fermented_grains", 4).in("materials/wheat_bran", 4).cat("cultures/acetobacter", CULTURE_RUNS)
+        // aged vinegar (§3.5, five steps): solid alcoholic and acetic fermentation, half the grains smoked, leached together; the
+        // alcoholic fermentation is the baijiu mash, shared with baijiu (I53, 2026-12-15 user; Intermediates)
+        r(SOLID_FERMENTING).in("materials/baijiu_mash", 4).in("materials/wheat_bran", 4).cat("cultures/acetobacter", CULTURE_RUNS)
             .sout("aged_vinegar|vinegar_grains", 4).add("aged_vinegar_vinegar_grains");
         r(FUMIGATING).semi("aged_vinegar|vinegar_grains", 2).sout("aged_vinegar|smoked_grains", 2).temp("heated").add("aged_vinegar_smoked_grains");
         r(EXTRACTING).semi("aged_vinegar|vinegar_grains", 2).semi("aged_vinegar|smoked_grains", 2).fin("water", B).fout("aged_vinegar", B)
@@ -138,12 +137,12 @@ public final class Condiments extends FoodSteps {
             .fout("ketchup", 750).mode("blending").quality("food", "taste", "state", "preservation").add("ketchup");
         bottle("ketchup", "ketchup");
         // salad dressing (§5.2): whipped with the emulsifying merged in
-        r(MIXING).fin("vegetable_oil", 500).in("materials/egg_yolk", 2).fin("foods/vinegar", BOTTLE).in("chemicals/sucrose", 1)
+        r(MIXING).fin(COOKING_OIL, 500).in("materials/egg_yolk", 2).fin("foods/vinegar", BOTTLE).in("chemicals/sucrose", 1)
             .in("chemicals/starch", 1).fin("water", BOTTLE).fout("salad_dressing", B).mode("whipping")
             .quality("food", "taste", "state", "preservation").add("salad_dressing");
         bottle("salad_dressing", "salad_dressing", GLASS_JAR);
         // mayonnaise (§5.3)
-        r(MIXING).fin("vegetable_oil", 750).in("materials/egg_yolk", 2).fin("foods/vinegar", 50).in(SALT, 1)
+        r(MIXING).fin(COOKING_OIL, 750).in("materials/egg_yolk", 2).fin("foods/vinegar", 50).in(SALT, 1)
             .fout("mayonnaise", B).mode("whipping").quality("food", "taste", "preservation").add("mayonnaise");
         bottle("mayonnaise", "mayonnaise", GLASS_JAR);
         // mustard (§5.4)
@@ -189,11 +188,14 @@ public final class Condiments extends FoodSteps {
         bottle("master_stock", "master_stock");
         // huangjiu (foods/22 §2.2, brought forward for the cooking wine: foods/23 §6, 2026-11-25 user): wheat qu cultured like
         // the daqu; steamed glutinous rice, wheat qu and water fermented sealed on brewer's yeast; pressed, the raw wine
-        // (the bulk huangjiu) bottled and pasteurized in the bottle (煎酒)
+        // blended into the bulk huangjiu, bottled and pasteurized in the bottle (煎酒)
         r(SOLID_FERMENTING).in("materials/wheat", 4).fin("water", BOTTLE).out("wheat_qu", 4).add("wheat_qu");
         r(FERMENTING).in("materials/steamed_glutinous_rice", 4).in("materials/wheat_qu", 1).fin("water", B).cat("cultures/yeast", CULTURE_RUNS)
             .fout("huangjiu_mash", B).airtight().tier(0).add("huangjiu_mash");
-        r(SEPARATING).fin("huangjiu_mash", B).fout("huangjiu", 750).out("vinasse", 1).add("huangjiu_pressing");
+        r(SEPARATING).fin("huangjiu_mash", B).fout("huangjiu_raw", 750).out("vinasse", 1).add("huangjiu_pressing");
+        // the ingredient step for the card's quality (I53, 2026-12-15 user), before bottling and the cooking wine
+        r(MIXING).fin("huangjiu_raw", B).fout("huangjiu", B).mode("blending").quality("food", "taste", "preservation")
+            .add("huangjiu_mix");
         r(PACKAGING).fin("huangjiu", BOTTLE).in(GLASS_BOTTLE, 1).sout("huangjiu|sealed", 1).add("huangjiu_sealed");
         r(STERILIZING).semi("huangjiu|sealed", 1).out("huangjiu", 1).mode("pasteurizing").temp("heated").add("huangjiu");
         // cooking wine (§5.11): on the bulk huangjiu above

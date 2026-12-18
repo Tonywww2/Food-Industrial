@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:storage_blocks/iron"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "W": {
+      "item": "foodindustrial:chemical_tower_wall"
+    }
+  },
+  "pattern": [
+    "WPW",
+    "BRB",
+    "WPW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "foodindustrial:high_pressure_unit"
+  }
+}

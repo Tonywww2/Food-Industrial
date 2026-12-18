@@ -63,6 +63,13 @@ public final class Sweeteners extends FoodSteps {
         r(PURIFYING).fin("glucose_syrup_saccharified", B).cat("catalysts/activated_carbon", CARBON_RUNS)
             .fout("glucose_syrup_decolorized", B).tier(0).add("glucose_syrup_decolorized");
         r(BOILING).fin("glucose_syrup_decolorized", B).fout("glucose_syrup", 500).temp("heated").manual(STIRS).tier(0).add("glucose_syrup");
+        // and by acid conversion, the lower-tier route (I52 follow-up, 2026-12-15 user; draft to review): starch boiled with dilute
+        // sulfuric acid, the acid neutralized with chalk and the gypsum filtered off (merged), the liquor boiled down without carbon
+        // (Scientific American 13(48) 1858; US 269,779; the card's 酸法糖浆 DE 42). From T1: the boiling stove, the stirred reactor
+        r(REACTING).in(STARCH, 4).in("chemicals/calcium_carbonate", 1).fin("water", B).fin("sulfuric_acid", 100)
+            .fout("glucose_syrup_acid_hydrolysate", B).out("gypsum", 1).temp("heated").add("glucose_syrup_acid_hydrolysate");
+        r(BOILING).fin("glucose_syrup_acid_hydrolysate", B).fout("glucose_syrup", 500).temp("heated").manual(STIRS).tier(0)
+            .add("glucose_syrup_from_acid_hydrolysate");
         bottle("glucose_syrup", "glucose_syrup");
         // high-fructose syrup (§4.8): glucose syrup over the immobilized isomerase, decolourized, concentrated
         r(REACTING).fin("glucose_syrup", B).cat("catalysts/immobilized_glucose_isomerase", IMMOBILIZED_RUNS)

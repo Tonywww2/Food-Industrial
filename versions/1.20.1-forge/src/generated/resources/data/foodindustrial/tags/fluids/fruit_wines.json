@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:fruit_wine",
+    "foodindustrial:apple_wine",
+    "foodindustrial:berry_wine"
+  ]
+}

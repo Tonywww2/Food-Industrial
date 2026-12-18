@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "foodindustrial:probiotic_milk_drink_ferment",
+  "loader": "neoforge:fluid_container"
+}

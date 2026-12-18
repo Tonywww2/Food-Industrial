@@ -1,0 +1,44 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 750,
+        "tag": "foodindustrial:glucose_syrup"
+      }
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/starch"
+    },
+    {
+      "ingredient": "#foodindustrial:salt_position"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/citric_acid"
+    }
+  ],
+  "mode": "blending",
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:energy_gel_mix"
+    }
+  ],
+  "quality": {
+    "items": [
+      "taste",
+      {
+        "accepts": [
+          "thickener"
+        ],
+        "item": "state"
+      },
+      "preservation"
+    ]
+  },
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

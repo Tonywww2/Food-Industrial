@@ -20,6 +20,10 @@
       "purity": {
         "mode": "source"
       }
+    },
+    {
+      "count": 3,
+      "item": "foodindustrial:coke"
     }
   ],
   "requirements": {

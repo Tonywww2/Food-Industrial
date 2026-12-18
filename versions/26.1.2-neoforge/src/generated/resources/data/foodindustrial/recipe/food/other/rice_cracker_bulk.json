@@ -1,0 +1,19 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "rice_cracker|plain_cake"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "rice_cracker|bulk"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

@@ -1,0 +1,25 @@
+{
+  "type": "foodindustrial:air_separation",
+  "mode": "cryogenic_separation",
+  "outputs": [
+    {
+      "amount": 780,
+      "fluid": "foodindustrial:nitrogen",
+      "purity": {
+        "mode": "source"
+      }
+    },
+    {
+      "amount": 210,
+      "fluid": "foodindustrial:oxygen",
+      "purity": {
+        "mode": "source"
+      }
+    }
+  ],
+  "requirements": {
+    "atmosphere": "air",
+    "min_tier": "t3"
+  },
+  "time": 200
+}

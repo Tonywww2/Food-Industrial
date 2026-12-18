@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "group": "molybdenum_ingot",
+  "ingredient": {
+    "item": "foodindustrial:molybdenum_ore"
+  },
+  "result": {
+    "id": "foodindustrial:molybdenum_ingot"
+  }
+}

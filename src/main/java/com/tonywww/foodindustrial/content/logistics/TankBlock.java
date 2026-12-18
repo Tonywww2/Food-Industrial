@@ -111,6 +111,11 @@ public class TankBlock extends PlatformEntityBlock {
                 if (!player.getInventory().add(scraped)) {
                     player.drop(scraped, false);
                 }
+                // the lees settle with the tartar (08 §C 葡萄酒酒脚, 2026-12-17 user)
+                ItemStack lees = Tartar.lees();
+                if (!lees.isEmpty() && !player.getInventory().add(lees)) {
+                    player.drop(lees, false);
+                }
                 PlatformItems.damage(held, 1, player, hand);
             }
             return UseResult.SUCCESS;

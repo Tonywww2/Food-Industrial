@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:lactone_tofu_mix",
+    "foodindustrial:flowing_lactone_tofu_mix",
+    {
+      "id": "#forge:lactone_tofu_mix",
+      "required": false
+    },
+    {
+      "id": "#c:lactone_tofu_mix",
+      "required": false
+    }
+  ]
+}

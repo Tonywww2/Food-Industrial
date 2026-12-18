@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:ingots/aluminum",
+      "required": false
+    },
+    "foodindustrial:aluminum_ingot",
+    {
+      "id": "#forge:ingots/aluminum",
+      "required": false
+    }
+  ]
+}

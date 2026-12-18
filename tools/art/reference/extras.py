@@ -48,7 +48,8 @@ def ripe_crops(out_dir):
     labels, _ = ndimage.label(cubes.foreground(im, 12))
     ws, a, e = 202.0, 50.5, 4.0
     xs = [352, 578, 802, 1027]
-    rows = {243: ['corn', 'tomato', 'cabbage', 'pineapple'], 458.5: ['onion', 'scallion', 'cucumber', None]}
+    # row 2, plant 4: lemongrass (柠檬草, the I55 crop, not citronella 香茅; user 2026-12-15)
+    rows = {243: ['corn', 'tomato', 'cabbage', 'pineapple'], 458.5: ['onion', 'scallion', 'cucumber', 'lemongrass']}
     done = []
     for by, ids in rows.items():
         for bx, cid in zip(xs, ids):
@@ -117,25 +118,7 @@ def rubber_2(out_dir):
     rgba = items.icon(im, (262 - 10, 53 - 10, 262 + 181 + 10, 53 + 179 + 10), fill=31)
     plants.quantize(rgba).save(out_dir / 'rubber_sapling.png')
     done.append('rubber_sapling')
-    # door: the wide face of view A, two blocks tall
-    x0, y0, w, h = 302, 249, 101, 249
-    fg = cubes.foreground(im, 12)
-    def extent(x):
-        col = np.nonzero(fg[y0:y0 + h, int(x)])[0]
-        return y0 + col.min(), y0 + col.max() + 1
-    xa = x0 + w * (3 / 16) / (1 + 3 / 16) + 1
-    xb = x0 + w - 2
-    (ta, ba), (tb, bb) = extent(xa), extent(xb)
-    # the wide face rises to the right (seen like a right face): its corners
-    face = machines.unshade(cubes.unwarp(im, [(xa, ta), (xb, tb), (xb, bb), (xa, ba)], 2 * cubes.HIRES), machines.RIGHT)
-    face = face.reshape(2 * cubes.HIRES, 2 * cubes.HIRES, 3)[:, ::2] if False else np.asarray(Image.fromarray(np.clip(face, 0, 255).astype(np.uint8)).resize((cubes.HIRES, 2 * cubes.HIRES), Image.BILINEAR)).astype(float)
-    top, bottom = face[:cubes.HIRES], face[cubes.HIRES:]
-    for name, part in (('rubber_door_top', top), ('rubber_door_bottom', bottom)):
-        rgba = np.asarray(cubes.pixelate(part, N, 32).convert('RGBA')).copy()
-        dark = np.abs(rgba[..., :3].astype(float) - bg).sum(axis=2) < 40
-        rgba[..., 3] = np.where(dark, 0, 255)
-        Image.fromarray(rgba, 'RGBA').save(out_dir / f'{name}.png')
-        done.append(name)
+    # the door is drawn by script (tools/art/draw/doors.py; its face did not come out of the sheet square)
     # trapdoor: the top of view A, holes see through
     box = (245, 524, 215, 141)
     face = blocks_top(im, box)

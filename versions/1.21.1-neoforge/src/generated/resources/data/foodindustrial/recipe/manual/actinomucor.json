@@ -1,0 +1,24 @@
+{
+  "type": "foodindustrial:culturing",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "salted_pehtze|cubes"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "foodindustrial:actinomucor",
+      "purity": {
+        "mode": "source",
+        "value": 20
+      }
+    }
+  ],
+  "requirements": {
+    "environment": [
+      "sheltered"
+    ]
+  },
+  "time": 48000
+}

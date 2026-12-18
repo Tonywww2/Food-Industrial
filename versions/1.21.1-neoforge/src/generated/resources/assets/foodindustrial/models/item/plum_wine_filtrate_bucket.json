@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "foodindustrial:plum_wine_filtrate",
+  "loader": "neoforge:fluid_container"
+}

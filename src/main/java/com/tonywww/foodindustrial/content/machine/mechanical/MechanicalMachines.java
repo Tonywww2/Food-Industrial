@@ -76,25 +76,31 @@ public final class MechanicalMachines {
     /** One item for M14 and M15 (2026-11-05); gives both vacuum words of the vocabulary. */
     public static final MachineModule VACUUM_PUMP = module("vacuum_pump", 1000, "真空泵", "Vacuum Pump",
         "为搅拌反应罐或蒸发结晶器抽真空", "Reactor and evaporator module: vacuum", "pressure.vacuum", "method.vacuum");
-    public static final MachineModule CRYO_JACKET = module("cryo_jacket", 1000, "低温夹套", "Cryogenic Jacket",
+    public static final MachineModule CRYO_JACKET = module("cryo_jacket", Tier.T3, 1000, "低温夹套", "Cryogenic Jacket",
         "用于冷冻搅拌反应罐内的物料", "Reactor module: freezing", "temperature.freezing");
-    public static final MachineModule UV_LAMP = module("uv_lamp", 1000, "紫外灯", "UV Lamp",
+    public static final MachineModule UV_LAMP = module("uv_lamp", Tier.T4, 1000, "紫外灯", "UV Lamp",
         "为搅拌反应罐提供紫外光", "Reactor module: ultraviolet", "method.ultraviolet");
-    public static final MachineModule MULTI_EFFECT = module("multi_effect", 500, "多效蒸发器", "Multiple-Effect Evaporator",
+    public static final MachineModule MULTI_EFFECT = module("multi_effect", Tier.T3, 500, "多效蒸发器", "Multiple-Effect Evaporator",
         "装入蒸发结晶器后，机器能耗减半", "Evaporator module: half energy use");
     public static final MachineModule CHILL_ROLL = module("chill_roll", 1000, "冷却辊", "Chill Roll",
         "装入干燥机后，可将熔体迅速冷却成片", "Dryer module: cooling, flakes melts", "temperature.cooling");
-    public static final MachineModule FREEZE_DRYER = module("freeze_dryer", 1000, "冷冻干燥单元", "Freeze-Drying Unit",
+    public static final MachineModule FREEZE_DRYER = module("freeze_dryer", Tier.T4, 1000, "冷冻干燥单元", "Freeze-Drying Unit",
         "装入干燥机后，可在真空下冷冻干燥热敏物料", "Dryer module: freezing and vacuum for heat-sensitive goods",
         "temperature.freezing", "pressure.vacuum", "method.vacuum", "heat_sensitivity.sensitive", "heat_sensitivity.very_sensitive");
-    public static final MachineModule SUPERCRITICAL_UNIT = module("supercritical_unit", 1000, "超临界单元", "Supercritical Unit",
+    public static final MachineModule SUPERCRITICAL_UNIT = module("supercritical_unit", Tier.T4, 1000, "超临界单元", "Supercritical Unit",
         "使萃取罐能在高压下进行超临界萃取", "Extraction tank module: supercritical, high pressure", "method.supercritical", "pressure.high");
     public static final MachineModule LEAD_CHAMBER = module("lead_chamber", 1000, "铅室衬里", "Lead Chamber Lining",
         "装入吸收塔后可用铅室法制取硫酸", "Absorption tower module: lead chamber process", "method.lead_chamber");
     public static final MachineModule EMULSIFYING_HEAD = module("emulsifying_head", 1000, "高剪切乳化头", "High-Shear Emulsifying Head",
         "装入调配机后可乳化物料", "Mixer module: emulsifying", "method.emulsifying");
-    public static final MachineModule INTERNAL_MIXER = module("internal_mixer", 1000, "密炼转子", "Internal Mixer Rotors",
+    public static final MachineModule INTERNAL_MIXER = module("internal_mixer", Tier.T3, 1000, "密炼转子", "Internal Mixer Rotors",
         "装入调配机后可密炼物料", "Mixer module: internal mixing", "method.internal_mixing");
+    /**
+     * T3 module of M19 (I52, 2026-12-15 user): the high pressure of popping candy's carbonation (600 psi, foods/20 §4.18); the
+     * carbonation mode alone is pressurized (soft drinks, T2). Shares M19's one module slot with the lead chamber lining.
+     */
+    public static final MachineModule HIGH_PRESSURE_UNIT = module("high_pressure_unit", Tier.T3, 1000, "高压单元", "High-Pressure Unit",
+        "装入吸收塔后可在高压下碳化", "Absorption tower module: high-pressure carbonation", "pressure.high");
 
     static {
         describedBlockItem("air_intake", AIR_INTAKE, "进气口", "Air Intake",
@@ -213,10 +219,10 @@ public final class MechanicalMachines {
         .tier(Tier.T2)
         .types(ProcessTypes.ABSORBING)
         .layout(IoLayout.of(1, 1, 2, 2).withUpgrades(2).withModules(1))
-        // carbonation runs under pressure (I41: soft drinks; popping candy's 600 psi needs T3 by its recipe)
+        // carbonation runs under pressure (I41: soft drinks); popping candy's 600 psi takes the T3 high-pressure unit (I52)
         .modes(MachineMode.of("absorption", Capabilities.NONE), MachineMode.of("carbonation", Capabilities.of("pressure.pressurized")),
             MachineMode.of("combustion", Capabilities.NONE).needing(AIR))
-        .modules(LEAD_CHAMBER)
+        .modules(LEAD_CHAMBER, HIGH_PRESSURE_UNIT)
         .airIntake()
         .heightBonus(4, 250)
         .power(PowerKind.ENERGY)
@@ -246,10 +252,11 @@ public final class MechanicalMachines {
             MachineMode.of("condensation", Capabilities.NONE),
             MachineMode.of("melting", Capabilities.NONE),
             MachineMode.of("alkali_fusion", Capabilities.NONE),
-            MachineMode.of("activation", Capabilities.NONE),
-            MachineMode.of("chlorination", Capabilities.NONE),
-            // I31 (P104): oxides reduced by coke below their melting point, air kept out
-            MachineMode.of("reduction", Capabilities.NONE))
+            MachineMode.of("activation", Capabilities.NONE))
+        // chlorination went to the gas-phase reactor's fluidized bed (I56, 11 问题 82); kilns saved in it come back calcining
+        .retiredMode("chlorination")
+        // I31 (P104): oxides reduced by coke below their melting point, air kept out
+        .modes(MachineMode.of("reduction", Capabilities.NONE))
         .airIntake()
         .power(PowerKind.ENERGY)
         .phase(TickPhase.HEATING)
@@ -304,7 +311,8 @@ public final class MechanicalMachines {
     /** Ids of the module items, T2 first. */
     public static List<String> modules() {
         return List.of("filter_plates", "centrifuge_drum", "corrosion_lining", "vacuum_pump", "chill_roll", "lead_chamber",
-            "emulsifying_head", "cryo_jacket", "uv_lamp", "multi_effect", "freeze_dryer", "supercritical_unit", "internal_mixer");
+            "emulsifying_head", "cryo_jacket", "uv_lamp", "multi_effect", "freeze_dryer", "supercritical_unit", "internal_mixer",
+            "high_pressure_unit");
     }
 
     /** Casing block ids. */
@@ -356,8 +364,15 @@ public final class MechanicalMachines {
     }
 
     private static MachineModule module(String id, int energyPermille, String zh, String en, String descZh, String descEn, String... capabilities) {
+        return module(id, null, energyPermille, zh, en, descZh, descEn, capabilities);
+    }
+
+    /** A module whose item is of a higher tier than the machine it fits ({@code null}: the machine's own). */
+    private static MachineModule module(String id, Tier tier, int energyPermille, String zh, String en, String descZh, String descEn,
+                                        String... capabilities) {
         Supplier<Item> item = described(id, 1, zh, en, descZh, descEn);
-        return MachineModule.register(new MachineModule(id, capabilities.length == 0 ? Capabilities.NONE : Capabilities.of(capabilities), energyPermille), item);
+        return MachineModule.register(new MachineModule(id, capabilities.length == 0 ? Capabilities.NONE : Capabilities.of(capabilities),
+            energyPermille, tier), item);
     }
 
     private static void describedBlockItem(String id, Supplier<? extends Block> block, String zh, String en, String descZh, String descEn) {

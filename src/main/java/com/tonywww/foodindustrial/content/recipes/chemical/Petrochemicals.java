@@ -5,6 +5,7 @@ import com.tonywww.foodindustrial.core.recipe.gen.RecipeGen;
 
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.DISTILLING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.GAS_REACTING;
+import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.KILN;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.PRESSING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.REACTING;
 
@@ -48,7 +49,9 @@ public final class Petrochemicals extends Batch {
     // ---- shared: petrochemicals (P57), solvents, catalysts ----
 
     private void petrochemicals() {
-        // crude oil (from other mods) cut and cracked; ethylene also from ethanol over alumina
+        // crude oil: the mod's from oil shale dry-distilled like coal (2026-12-17, user; a mixture, no purity), or other mods';
+        // cut and cracked; ethylene also from ethanol over alumina
+        r(KILN).in("materials/oil_shale", 4).fout("crude_oil", B).mode("dry_distillation").add("oil_shale_dry_distillation");
         // I31 (11 问题 38): propane and light naphtha come off the top of the same cut (428, 432, 433)
         r(DISTILLING).fin("crude_oil", B).fout("n_hexane", 200).src(80).fout("benzene", 100).src(70).fout("toluene", 100).src(70)
             .fout("butane", 100).src().fout("propane", 100).src().fout("light_naphtha", 200).method("multi_fraction")

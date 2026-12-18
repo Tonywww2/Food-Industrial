@@ -1,0 +1,31 @@
+{
+  "type": "foodindustrial:absorbing",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:orange_soda_syrup"
+      }
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 750,
+        "tag": "foodindustrial:carbonated_water"
+      }
+    }
+  ],
+  "mode": "carbonation",
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:orange_soda"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1",
+    "pressure": "pressurized"
+  },
+  "time": 200
+}

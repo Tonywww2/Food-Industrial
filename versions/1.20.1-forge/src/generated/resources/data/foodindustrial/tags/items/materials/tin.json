@@ -5,6 +5,7 @@
       "id": "#forge:ingots/tin",
       "required": false
     },
+    "foodindustrial:tin_ingot",
     {
       "id": "#c:ingots/tin",
       "required": false

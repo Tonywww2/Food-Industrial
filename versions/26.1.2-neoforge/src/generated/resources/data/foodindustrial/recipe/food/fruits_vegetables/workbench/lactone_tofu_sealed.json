@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "ingredient": "foodindustrial:lactone_tofu_mix_bucket"
+    },
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:containers/plastic_bag"
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "count": 4,
+    "semi_finished": "lactone_tofu|sealed_box"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "type": "foodindustrial:boiling",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "foodindustrial:materials/ginger"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:foods/brown_sugar"
+      }
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:water"
+      }
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:ginger_tea"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

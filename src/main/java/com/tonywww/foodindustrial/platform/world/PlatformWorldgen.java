@@ -65,6 +65,15 @@ public final class PlatformWorldgen {
      * {@code chunkZ}) and counts the blocks of {@code namespace} in them, by block id.
      */
     public static Map<String, Integer> countBlocks(ServerLevel level, int chunkX, int chunkZ, int radius, String namespace) {
+        return countBlocks(level, chunkX, chunkZ, radius, namespace, new TreeMap<>());
+    }
+
+    /**
+     * As {@link #countBlocks(ServerLevel, int, int, int, String)}, and records the lowest and highest Y of each block id
+     * in {@code heights} ({@code {min, max}}).
+     */
+    public static Map<String, Integer> countBlocks(ServerLevel level, int chunkX, int chunkZ, int radius, String namespace,
+                                                   Map<String, int[]> heights) {
         Map<String, Integer> counts = new TreeMap<>();
         //? if >=26.1 {
         /*int minY = level.getMinY();
@@ -83,6 +92,9 @@ public final class PlatformWorldgen {
                             String block = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
                             if (block.startsWith(namespace + ":")) {
                                 counts.merge(block, 1, Integer::sum);
+                                int height = y;
+                                heights.merge(block, new int[]{height, height},
+                                    (known, found) -> new int[]{Math.min(known[0], height), Math.max(known[1], height)});
                             }
                         }
                     }

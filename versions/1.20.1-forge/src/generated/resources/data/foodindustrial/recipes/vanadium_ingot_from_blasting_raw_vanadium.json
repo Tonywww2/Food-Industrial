@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "group": "vanadium_ingot",
+  "ingredient": {
+    "item": "foodindustrial:raw_vanadium"
+  },
+  "result": "foodindustrial:vanadium_ingot"
+}

@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/apple_slices"
+    },
+    {
+      "tag": "foodindustrial:materials/apple_slices"
+    },
+    {
+      "tag": "foodindustrial:materials/apple_slices"
+    },
+    {
+      "tag": "foodindustrial:materials/apple_slices"
+    },
+    {
+      "tag": "foodindustrial:chemicals/sucrose"
+    },
+    {
+      "tag": "foodindustrial:chemicals/sucrose"
+    },
+    {
+      "tag": "foodindustrial:chemicals/calcium_chloride"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 250,
+      "tag": "foodindustrial:water"
+    }
+  ],
+  "results": [
+    {
+      "components": {
+        "foodindustrial:semi_finished": "candied_apple_slices|candied"
+      },
+      "count": 4,
+      "id": "foodindustrial:semi_finished"
+    }
+  ]
+}

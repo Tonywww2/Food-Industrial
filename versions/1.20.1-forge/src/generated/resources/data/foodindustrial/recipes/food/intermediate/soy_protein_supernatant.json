@@ -1,0 +1,28 @@
+{
+  "type": "foodindustrial:separating",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:soy_protein_extract"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:soy_protein_supernatant"
+    },
+    {
+      "item": "foodindustrial:okara"
+    }
+  ],
+  "requirements": {
+    "methods": [
+      "centrifuge"
+    ],
+    "min_tier": "t1"
+  },
+  "time": 100
+}

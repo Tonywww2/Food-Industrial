@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "marshmallow|sugar_paste"
+    }
+  ],
+  "process": "confectionery",
+  "result": {
+    "count": 4,
+    "semi_finished": "marshmallow|wet_cube"
+  },
+  "tools": [
+    "#foodindustrial:molds/starch_mogul"
+  ]
+}

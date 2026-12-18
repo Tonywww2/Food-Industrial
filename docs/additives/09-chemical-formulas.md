@@ -241,6 +241,7 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 | `molybdenum_trioxide` | 三氧化钼 | `MoO3` | 固 | — | ✓ | 第五批：529、530；钼酸铋催化剂（310）也可经此 | Molybdenum Trioxide | 化学品 | — | K1 |
 | `sodium_chromate` | 铬酸钠 | `Na2CrO4` | 固 | — | ✓ | 第五批：527 B、528 B | Sodium Chromate | 化学品 | — | K0 |
 | `sodium_dichromate` | 重铬酸钠 | `Na2Cr2O7·2H2O` | 固 | — |  | 第五批：527 B、528 B | Sodium Dichromate | 化学品 | — | K0 |
+| `chromium_oxide` | 三氧化二铬 | `Cr2O3` | 固 | — |  | 第五批：527、528（重铬酸钠经硫还原，再铝热还原出金属铬，2026-12-17） | Chromium(III) Oxide | 化学品 | — | K1 |
 | `nitrosyl_chloride` | 亚硝酰氯 | `ClNO` | 气 | — | ✓ | 第五批：S0224 B | Nitrosyl Chloride | 化学品 | — | K9 |
 | `magnesium_trisilicate` | 硅酸镁（三硅酸镁） | `Mg2Si3O8` | 固 | — | ✓ | 第五批 429 号 | Magnesium Trisilicate | 化学品 | — | K1 |
 | `magnesium_oxide` | 氧化镁 | `MgO` | 固 | — | ✓ | 第五批 430 号 | Magnesium Oxide | 化学品 | — | K1 |
@@ -308,7 +309,6 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 | `stearic_acid` | 硬脂酸 | `C18H36O2` | 固 | — | ✓ | 第四批 276 号 | Stearic Acid | 化学品 | — | K7 |
 | `sodium_stearate` | 硬脂酸钠（肥皂） | `C18H35NaO2` | 固 | — | ✓ | 皂化副产 | Sodium Stearate (Soap) | 化学品 | — | K7 |
 | `tristearin` | 硬脂酸甘油三酯 | `C57H110O6` | 固 | — | ✓ | 硬化油的代表物；动物脂见 `animal_fat`（2026-11-05）；多组分混合物，不带纯度（2026-11-05） | Glyceryl Tristearate | 化学品 | — | — |
-| `triolein` | 油酸甘油三酯 | `C57H104O6` | 液 | seed_oil（未定义组成） | ✓ | 植物油代表物；多组分混合物，不带纯度（2026-11-05） | Glyceryl Trioleate | 化学品 | #F0D870 | — |
 | `glyceryl_monostearate` | 单硬脂酸甘油酯 | `C21H42O4` | 固 | — | ✓ |  | Glyceryl Monostearate | 化学品 | — | K8 |
 | `menthol` | l-薄荷醇（薄荷脑） | `C10H20O` | 固 | — | ✓ |  | l-Menthol (Menthol Crystals) | 化学品 | — | K3 |
 | `menthone` | 薄荷酮 | `C10H18O` | 液 | — | ✓ | 薄荷素油主成分之一 | Menthone | 化学品 | #F0F0E0 | K4 |
@@ -396,7 +396,7 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 | `dimethylbutanal` | 3,3-二甲基丁醛 | `C6H12O` | 液 | — | ✓ | 纽甜中间体 | 3,3-Dimethylbutanal | 化学品 | #F0F0E8 | K4 |
 | `cyclohexylamine` | 环己胺 | `C6H13N` | 液 | — | ✓ |  | Cyclohexylamine | 化学品 | #F0F0E8 | K4 |
 | `cyclamic_acid` | 环己基氨基磺酸 | `C6H13NO3S` | 固 | — | ✓ |  | Cyclamic Acid | 化学品 | — | K3 |
-| `p_cresol` | 对甲酚 | `C7H8O` | 固 | — | ✓ |  | p-Cresol | 化学品 | — | K3 |
+| `p_cresol` | 对甲酚 | `C7H8O` | 固 | — | ✓ | 90；82 甲氧基甲苯胺磺酸 | p-Cresol | 化学品 | — | K3 |
 | `isobutylene` | 异丁烯 | `C4H8` | 气 | — | ✓ |  | Isobutylene | 化学品 | #E8E8E8 | K9 |
 | `p_methoxyphenol` | 对甲氧基苯酚 | `C7H8O2` | 固 | — | ✓ |  | p-Methoxyphenol | 化学品 | — | K3 |
 | `hydroquinone` | 对苯二酚 | `C6H6O2` | 固 | — | ✓ |  | Hydroquinone | 化学品 | — | K3 |
@@ -518,6 +518,8 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 | `triphenylphosphine` | 三苯基膦 | `C18H15P` | 固 | — |  | 第四批：204 | Triphenylphosphine | 化学品 | — | K3 |
 | `triphenylphosphine_oxide` | 三苯基氧膦 | `C18H15OP` | 固 | — |  | 第四批：204（副产） | Triphenylphosphine Oxide | 化学品 | — | K3 |
 | `retinyl_phosphonium_chloride` | 视黄基三苯基氯化鏻 | `C38H44ClP` | 固 | — |  | 第四批：204 | Retinyltriphenylphosphonium Chloride | 化学品 | — | K3 |
+| `butenedial_bisacetal` | 1,1,4,4-四甲氧基-2-丁烯 | `C8H16O4` | 液 | — |  | 第四批：204（丁烯二醛双二甲缩醛，C10 二醛上游，2026-12-17 展开） | 1,1,4,4-Tetramethoxy-2-butene | 化学品 | — | K4 |
+| `methoxypropene` | 1-甲氧基丙烯 | `C4H8O` | 液 | — |  | 第四批：204（C10 二醛上游，2026-12-17 展开） | 1-Methoxypropene | 化学品 | — | K4 |
 | `octatrienedial` | 2,7-二甲基-2,4,6-辛三烯二醛（C10 二醛） | `C10H12O2` | 固 | — |  | 第四批：204（197 合成同用） | 2,7-Dimethyl-2,4,6-octatrienedial | 化学品 | — | K3 |
 | `pheophytin_a` | 脱镁叶绿素 a | `C55H74N4O5` | 固 | — |  | 第四批：241 | Pheophytin A | 化学品 | — | K5 |
 | `geniposide` | 京尼平苷 | `C17H24O10` | 溶液 | — |  | 第四批：218 | Geniposide | 化学品 | #E8E0C4 | K0 |
@@ -733,7 +735,8 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 | `hydroxymenthofurolactone` | 羟基薄荷呋喃内酯 | `C10H14O3` | 固 | — | ✓ | 第五批：S0641 | Hydroxymenthofurolactone | 化学品 | — | K3 |
 | `pentenylcyclopentanone` | 2-[(Z)-2-戊烯基]环戊酮 | `C10H16O` | 液 | — | ✓ | 第五批：S0645 | 2-[(Z)-2-Pentenyl]cyclopentanone | 化学品 | — | K4 |
 | `hydroxypentadecanoic_acid` | 15-羟基十五酸 | `C15H30O3` | 固 | — | ✓ | 第五批：S0637 | 15-Hydroxypentadecanoic Acid | 化学品 | — | K3 |
-| `glyoxal` | 乙二醛 | `C2H2O2` | 溶液 | — | ✓ | 第五批：S0717、S0768、S0773；S1217 | Glyoxal | 化学品 | — | K4 |
+| `glyoxal` | 乙二醛 | `C2H2O2` | 溶液 | — | ✓ | 第五批：S0717、S0768、S0773；S1217；咪唑（2026-12-16） | Glyoxal | 化学品 | — | K4 |
+| `imidazole` | 咪唑 | `C3H4N2` | 固 | — | ✓ | 第二批：59 B 的环化抑制剂（2026-12-16 补，11 问题 84）；乙二醛、甲醛与氨缩合 | Imidazole | 化学品 | — | K3 |
 | `isoprene` | 异戊二烯 | `C5H8` | 液 | — | ✓ | 第五批：S0663；`tert_butyl_dimethylindane`（S1272）；572 | Isoprene | 化学品 | — | K4 |
 | `methyl_isopropenyl_ketone` | 3-甲基-3-丁烯-2-酮（甲基异丙烯基酮） | `C5H8O` | 液 | — | ✓ | 第五批：S0663、S0799 | 3-Methyl-3-buten-2-one | 化学品 | — | K4 |
 | `p_toluidine` | 对甲苯胺 | `C7H9N` | 固 | — | ✓ | 第五批：S0772 | p-Toluidine | 化学品 | — | K3 |
@@ -2438,7 +2441,7 @@ GB 2760-2024 表 B.2、B.3 中第五批设计的香料，每条一个物料（�
 | `dimethylpyridine_2_6` | 2,6-二甲基吡啶 | `C7H9N` | 液 | — | ✓ | 第五批 S0724 | 2,6-Dimethylpyridine | 香料 | — | K4 |
 | `methylthiazole_4` | 4-甲基噻唑 | `C4H5NS` | 液 | — | ✓ | 第五批 S0725 | 4-Methylthiazole | 香料 | — | K4 |
 | `alpha_methylcinnamaldehyde` | α-甲基肉桂醛 | `C10H10O` | 液 | — | ✓ | 第五批 S0726 | α-Methylcinnamaldehyde | 香料 | — | K4 |
-| `hydroxyethyl_methylthiazole` | 5-羟乙基-4-甲基噻唑 | `C6H9NOS` | 液 | — | ✓ | 第五批 S0727 | 5-Hydroxyethyl-4-methylthiazole | 香料 | — | K4 |
+| `hydroxyethyl_methylthiazole` | 5-羟乙基-4-甲基噻唑 | `C6H9NOS` | 液 | — | ✓ | 第五批 S0727；109 硫胺素的噻唑环 | 5-Hydroxyethyl-4-methylthiazole | 香料 | — | K4 |
 | `trimethylthiazole` | 2,4,5-三甲基噻唑 | `C6H9NS` | 液 | — | ✓ | 第五批 S0728 | 2,4,5-Trimethylthiazole | 香料 | — | K4 |
 | `ethyl_methylthiazole` | 2-乙基-4-甲基噻唑 | `C6H9NS` | 液 | — | ✓ | 第五批 S0729 | 2-Ethyl-4-methylthiazole | 香料 | — | K4 |
 | `methyl_vinylthiazole` | 5-乙烯基-4-甲基噻唑 | `C6H7NS` | 液 | — | ✓ | 第五批 S0730 | 4-Methyl-5-vinylthiazole | 香料 | — | K4 |

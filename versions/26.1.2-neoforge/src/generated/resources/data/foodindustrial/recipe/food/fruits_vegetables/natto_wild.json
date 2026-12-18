@@ -1,0 +1,29 @@
+{
+  "type": "foodindustrial:solid_fermenting",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:materials/steamed_soybean"
+    },
+    {
+      "ingredient": "#foodindustrial:materials/straw"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 4,
+      "item": "foodindustrial:natto"
+    },
+    {
+      "item": "foodindustrial:bacillus_natto",
+      "purity": {
+        "mode": "source",
+        "value": 20
+      }
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 48000
+}

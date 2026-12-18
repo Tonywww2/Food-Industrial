@@ -22,6 +22,16 @@ public final class RecipeTextures {
         canvas.blit(TEXTURE, x, y, (index < 0 ? 4 : index) * 10, 0, 9, 9, W, H);
     }
 
+    /** 9 × 9 icon of the quality slots of an ingredient step (I54). */
+    public static void quality(Canvas canvas, int x, int y) {
+        canvas.blit(TEXTURE, x, y, 0, 36, 9, 9, W, H);
+    }
+
+    /** 9 × 9 icon of a product that gives its container back (I54). */
+    public static void returned(Canvas canvas, int x, int y) {
+        canvas.blit(TEXTURE, x, y, 10, 36, 9, 9, W, H);
+    }
+
     /** 18 × 18 frame of a structure position that may be a port. */
     public static void port(Canvas canvas, int x, int y) {
         canvas.blit(TEXTURE, x, y, 0, 16, 18, 18, W, H);

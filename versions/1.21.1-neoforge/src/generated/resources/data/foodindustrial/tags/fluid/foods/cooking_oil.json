@@ -6,6 +6,7 @@
       "required": false
     },
     "foodindustrial:crude_peanut_oil",
-    "foodindustrial:sesame_oil"
+    "foodindustrial:sesame_oil",
+    "foodindustrial:lard_melted"
   ]
 }

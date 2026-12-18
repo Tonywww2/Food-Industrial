@@ -11,6 +11,8 @@ import com.tonywww.foodindustrial.platform.compat.external.PlatformIntegrationFo
 import com.tonywww.foodindustrial.platform.datagen.PlatformDatagen;
 import com.tonywww.foodindustrial.platform.purity.PlatformIngredients;
 import com.tonywww.foodindustrial.platform.recipe.PlatformRecipeConditions;
+import com.tonywww.foodindustrial.content.recipes.food.FoodGraph;
+import com.tonywww.foodindustrial.core.recipe.Catalyst;
 import com.tonywww.foodindustrial.core.recipe.DeviceProfile;
 import com.tonywww.foodindustrial.core.recipe.DeviceSpec;
 import com.tonywww.foodindustrial.core.recipe.OutcomeResolver;
@@ -43,7 +45,10 @@ public final class IntegrationRecipes {
 
     /** Writes the integration recipes of {@code recipes} (by path) and a report of how many each machine got. */
     public static void generate(PlatformDatagen.Sink sink, Map<String, ProcessRecipe> recipes) {
-        StringBuilder report = new StringBuilder("# 联动配方（I25）\n\n| 机器 | 配方数 |\n| --- | --- |\n");
+        StringBuilder report = new StringBuilder("# 联动配方（I25）\n\n“输入可能带品质，不生成”：他模组机器的产物不带品质，"
+            + "输入可能带品质的配方（按物品 ID 从配料段往下推，宁宽勿窄，I54 的 FoodGraph）不给他模组机器生成（用户定 2026-12-15），"
+            + "此列是因此去掉的配方数；只带河豚标记的输入去掉生河豚。\n\n"
+            + "| 机器 | 配方数 | 输入可能带品质，不生成 |\n| --- | --- | --- |\n");
         StringBuilder clashes = new StringBuilder();
         Set<String> types = new HashSet<>();
         ExternalMachine.ALL.forEach(machine -> types.add(machine.type()));
@@ -62,11 +67,13 @@ public final class IntegrationRecipes {
                 handOnly.add(path);
             }
         });
+        FoodGraph graph = FoodGraph.of(recipes);
         for (ExternalMachine machine : ExternalMachine.ALL) {
             if (!PlatformIntegrationFormats.available(machine.mod().id())) {
                 continue;
             }
             int count = 0;
+            int dropped = 0;
             for (Map.Entry<String, ProcessRecipe> entry : recipes.entrySet()) {
                 // a recipe loaded only with another mod's raw material (I49) is not copied to other machines
                 if (handOnly.contains(entry.getKey()) || RecipeGen.tagCondition(entry.getKey()) != null) {
@@ -74,12 +81,15 @@ public final class IntegrationRecipes {
                 }
                 Map<Tier, ExternalRecipe> plans = new LinkedHashMap<>();
                 for (Tier tier : TIERS) {
-                    ExternalRecipe plan = plan(entry.getValue(), machine, tier, sink.ops());
+                    ExternalRecipe plan = plan(entry.getKey(), entry.getValue(), machine, tier, sink.ops(), graph);
                     if (plan != null && PlatformIntegrationFormats.write(machine.type(), plan) != null) {
                         plans.put(tier, plan);
                     }
                 }
                 if (plans.isEmpty()) {
+                    if (TIERS.stream().anyMatch(tier -> runs(entry.getKey(), entry.getValue(), machine, tier, sink.ops()))) {
+                        dropped++;
+                    }
                     continue;
                 }
                 // the inputs the machine's own recipes take are left to those (2026-11-11, user); a recipe of
@@ -133,7 +143,7 @@ public final class IntegrationRecipes {
                     count++;
                 }
             }
-            report.append("| ").append(machine.type()).append(" | ").append(count).append(" |\n");
+            report.append("| ").append(machine.type()).append(" | ").append(count).append(" | ").append(dropped).append(" |\n");
         }
         if (!foreign.loaded()) {
             report.append("\n未读取他模组的配方，没有去掉与其自带配方重叠的输入。\n");
@@ -150,12 +160,25 @@ public final class IntegrationRecipes {
     private record Variant(ForeignRecipes.@Nullable Narrowing narrowing, Set<String> mods, boolean loaded) {
     }
 
-    /** {@code recipe} as {@code machine} at {@code tier} runs it, or {@code null} when it cannot. */
+    /**
+     * Recipe {@code path} as {@code machine} at {@code tier} runs it, or {@code null} when it cannot. A machine with a tool
+     * takes recipes whose catalysts are that tool (the knives on Farmer's Delight's cutting board, I54); no machine takes a
+     * semi-finished input (its standard ingredient cannot tell the stage). The products of other mods' machines never
+     * carry the inputs' quality, so no machine takes a recipe whose inputs can carry it ({@link FoodGraph#inputCarry},
+     * foods/05 §6, 用户定（2026-12-15）: first Farmer's Delight, then all); raw pufferfish, which brings only its flag, is
+     * left out of such an input instead. {@code graph} {@code null}: without that rule, to count what it takes away.
+     */
     @Nullable
-    static ExternalRecipe plan(ProcessRecipe recipe, ExternalMachine machine, Tier tier, DynamicOps<JsonElement> ops) {
-        if (!machine.types().contains(recipe.type()) || !recipe.catalysts().isEmpty() || recipe.plate().isPresent()
+    static ExternalRecipe plan(String path, ProcessRecipe recipe, ExternalMachine machine, Tier tier, DynamicOps<JsonElement> ops,
+                               @Nullable FoodGraph graph) {
+        if (!machine.types().contains(recipe.type()) || recipe.plate().isPresent()
             || !recipe.environmentFactors().isEmpty() || !machine.capabilities().covers(recipe.required())) {
             return null;
+        }
+        for (Catalyst catalyst : recipe.catalysts()) {
+            if (machine.tool() == null || !RecipeGen.refs(catalyst.ingredient()).equals(List.of("#" + ModInfo.MOD_ID + ":" + machine.tool()))) {
+                return null;
+            }
         }
         if (!machine.anyOf().isEmpty() && machine.anyOf().stream().noneMatch(key -> recipe.required().keys().contains(key))) {
             return null;
@@ -166,15 +189,23 @@ public final class IntegrationRecipes {
         }
         List<ExternalRecipe.ItemIn> items = new ArrayList<>();
         List<ExternalRecipe.FluidIn> fluids = new ArrayList<>();
-        for (ProcessInput input : recipe.inputs()) {
+        for (int index = 0; index < recipe.inputs().size(); index++) {
+            ProcessInput input = recipe.inputs().get(index);
+            FoodGraph.Carry carry = graph == null ? FoodGraph.Carry.NONE : graph.inputCarry(path, index);
+            if (carry == FoodGraph.Carry.QUALITY) {
+                return null;
+            }
             if (input instanceof ProcessInput.ItemInput item) {
                 boolean purity = input.threshold().isPresent();
-                if (purity && !machine.purityInputs() || item.count() > machine.maxCount()) {
+                if (item.isSemi() || purity && !machine.purityInputs() || item.count() > machine.maxCount()) {
                     return null;
                 }
                 JsonElement json = PlatformIngredients.codec().encodeStart(ops, item.ingredient()).result().orElse(null);
                 if (json == null) {
                     return null;
+                }
+                if (carry == FoodGraph.Carry.PUFFERFISH) {
+                    json = withoutPufferfish(json);
                 }
                 items.add(new ExternalRecipe.ItemIn(json, item.count(), purity));
             } else if (input instanceof ProcessInput.FluidInput fluid) {
@@ -209,7 +240,7 @@ public final class IntegrationRecipes {
                 }
                 fluidOutputs.add(new ExternalRecipe.FluidOut(output.id(), output.amount(), purity));
             } else {
-                itemOutputs.add(new ExternalRecipe.ItemOut(output.id(), output.amount(), output.chance(), purity));
+                itemOutputs.add(new ExternalRecipe.ItemOut(output.id(), output.amount(), output.chance(), purity, output.semi(), output.form()));
             }
         }
         if (itemOutputs.isEmpty() && fluidOutputs.isEmpty()
@@ -219,5 +250,24 @@ public final class IntegrationRecipes {
         int energyPerTick = recipe.energy() > 0 ? recipe.energy() : recipe.type().defaultEnergy();
         return new ExternalRecipe(recipe.type().id(), items, fluids, itemOutputs, fluidOutputs, recipe.time(), (long) energyPerTick * recipe.time(),
             recipe.required().keys().contains("temperature.heated"), recipe.required().keys().contains("temperature.cooling"));
+    }
+
+    /** Whether {@code machine} at {@code tier} could run recipe {@code path} but for the quality its inputs may carry. */
+    private static boolean runs(String path, ProcessRecipe recipe, ExternalMachine machine, Tier tier, DynamicOps<JsonElement> ops) {
+        ExternalRecipe plan = plan(path, recipe, machine, tier, ops, null);
+        return plan != null && PlatformIntegrationFormats.write(machine.type(), plan) != null;
+    }
+
+    /** {@code ingredient} without raw pufferfish (inside a purity ingredient, its base): the loader's difference ingredient. */
+    private static JsonElement withoutPufferfish(JsonElement ingredient) {
+        JsonObject pufferfish = new JsonObject();
+        pufferfish.addProperty("item", "minecraft:pufferfish");
+        if (ingredient.isJsonObject() && ingredient.getAsJsonObject().has("base")
+            && "foodindustrial:purity".equals(ingredient.getAsJsonObject().get("type").getAsString())) {
+            JsonObject copy = ingredient.getAsJsonObject().deepCopy();
+            copy.add("base", PlatformIntegrationFormats.difference(copy.get("base"), pufferfish));
+            return copy;
+        }
+        return PlatformIntegrationFormats.difference(ingredient, pufferfish);
     }
 }

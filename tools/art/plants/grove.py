@@ -15,7 +15,7 @@ LEAVES = {
     'spade': 'kola nutmeg camphor elemi balata rubber jelutong quassia benzoin',
     'pair': 'longan walnut guaiac hickory rosewood tolu peru_balsam angostura malania',
     'paddle': 'star_anise clove bay_laurel pimento west_indian_bay cinchona ceylon_cinnamon cassia sorva sapodilla',
-    'oval': 'fingered_citron pummelo lemon bergamot daidai bitter_orange mandarin tangerine tangelo yuzu orange osmanthus',
+    'oval': 'fingered_citron pummelo lemon bergamot daidai bitter_orange mandarin tangerine tangelo yuzu orange grapefruit lime osmanthus',
 }
 LEAF = {name: key for key, names in LEAVES.items() for name in names.split()}
 CROPS = {
@@ -28,6 +28,8 @@ CROPS = {
     'pimento': 'bead', 'mandarin': 'plum', 'tangerine': 'plum', 'apricot': 'plum',
     'bitter_almond': 'nut', 'tangelo': 'oval', 'yuzu': 'plum', 'walnut': 'nut',
     'orange': 'apple', 'papaya': 'drop',
+    # 2026-12-17: the grapefruit is as big and round as the pummelo, the lime small and round
+    'grapefruit': 'apple', 'lime': 'plum',
 }
 FLOWERS = {
     'clove': 'brush', 'michelia': 'lily', 'ylang_ylang': 'star', 'cananga': 'cup',

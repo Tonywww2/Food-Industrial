@@ -1,7 +1,6 @@
 package com.tonywww.foodindustrial.content.recipes.food;
 
 import com.tonywww.foodindustrial.content.food.FinishedFoods;
-import com.tonywww.foodindustrial.content.food.tool.FoodTools;
 import com.tonywww.foodindustrial.content.material.tags.ModTags;
 import com.tonywww.foodindustrial.content.material.tags.TagPlan;
 import com.tonywww.foodindustrial.content.recipes.food.FoodRoutes.Step;
@@ -9,15 +8,10 @@ import com.tonywww.foodindustrial.content.world.interaction.WorldInteractions;
 import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.core.Tier;
 import com.tonywww.foodindustrial.core.quality.FlavorType;
-import com.tonywww.foodindustrial.core.recipe.Catalyst;
 import com.tonywww.foodindustrial.core.recipe.DeviceSpec;
-import com.tonywww.foodindustrial.core.recipe.ProcessInput;
-import com.tonywww.foodindustrial.core.recipe.ProcessOutput;
 import com.tonywww.foodindustrial.core.recipe.ProcessRecipe;
 import com.tonywww.foodindustrial.core.recipe.gen.RecipeGen;
-import com.tonywww.foodindustrial.core.recipe.gen.Workbench;
 import com.tonywww.foodindustrial.core.registry.SharedTags;
-import com.tonywww.foodindustrial.platform.data.PlatformTags;
 import com.tonywww.foodindustrial.platform.datagen.PlatformDatagen;
 
 import java.util.ArrayList;
@@ -29,7 +23,10 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 
-/** Earliest finished-product tiers without optional mods (I47 onwards), written to food_tiers.md. */
+/**
+ * Earliest finished-product tiers without optional mods (I47 onwards), written to food_tiers.md. A step on a machine takes the
+ * machine's tier, or that of a higher-tier module it needs there (I52).
+ */
 public final class FoodTiers {
     public static final String PRODUCT_LINES = "food/";
     public static final String FLAVORING_BLENDS = "food/flavorings/";
@@ -43,66 +40,9 @@ public final class FoodTiers {
     }
 
     private static void report(PlatformDatagen.Sink sink, Map<String, ProcessRecipe> recipes) {
-        Map<String, List<String>> itemTags = tags(false);
-        Map<String, List<String>> fluidTags = tags(true);
-        List<Step> steps = new ArrayList<>();
-        for (FoodTools.PlasticPackaging packaging : FoodTools.PLASTIC_PACKAGING) {
-            String id = NS + ":" + packaging.container();
-            List<String> polymers = expand(List.of("#" + NS + ":" + packaging.ingredient()), itemTags, false);
-            steps.add(new Step(id, Tier.T0, List.of(polymers), List.of(id)));
-        }
-        // The tin can is a conditional crafting recipe. Iron is vanilla, tin requires an external ingot.
-        String tinCan = NS + ":tin_can";
-        steps.add(new Step(tinCan, Tier.T0, List.of(List.of("#" + NS + ":materials/tin")), List.of(tinCan)));
-        for (Workbench.Written step : Workbench.written()) {
-            List<List<String>> needs = new ArrayList<>();
-            for (List<String> need : step.needs()) {
-                if (need.size() == 1 && need.get(0).startsWith("fluid:")) {
-                    needs.add(expand(List.of(need.get(0).substring("fluid:".length())), fluidTags, true));
-                } else {
-                    needs.add(expand(need, itemTags, false));
-                }
-            }
-            steps.add(new Step(step.id(), Tier.T0, needs, step.makes()));
-        }
-        recipes.forEach((path, recipe) -> {
-            List<List<String>> needs = new ArrayList<>();
-            for (ProcessInput input : recipe.inputs()) {
-                if (input instanceof ProcessInput.ItemInput item) {
-                    needs.add(item.isSemi() ? List.of("semi:" + item.semi()) : expand(RecipeGen.refs(item.ingredient()), itemTags, false));
-                } else {
-                    var fluid = ((ProcessInput.FluidInput) input).fluid();
-                    String ref = fluid.tag().map(tag -> "#" + PlatformTags.tagId(tag))
-                        .orElseGet(() -> PlatformTags.fluidId(fluid.fluid().orElseThrow()));
-                    needs.add(expand(List.of(ref), fluidTags, true));
-                }
-            }
-            for (Catalyst catalyst : recipe.catalysts()) {
-                needs.add(expand(RecipeGen.refs(catalyst.ingredient()), itemTags, false));
-            }
-            // Some by-products appear only on the higher-tier devices that run the same recipe.
-            Set<String> produced = new HashSet<>();
-            for (DeviceSpec device : DeviceSpec.runnersOf(recipe)) {
-                if (device.id().contains(":dev_")) {
-                    continue;
-                }
-                List<String> makes = new ArrayList<>();
-                for (ProcessOutput output : recipe.outputs()) {
-                    if (output.producedAt(device.tier())) {
-                        String id = output.isSemi() ? "semi:" + output.semi() : output.isFluid() ? "fluid:" + output.id() : output.id();
-                        if (produced.add(id)) {
-                            makes.add(id);
-                        }
-                    }
-                }
-                if (!makes.isEmpty()) {
-                    steps.add(new Step(NS + ":" + path, device.tier(), needs, makes));
-                }
-            }
-        });
-
-        Set<String> sources = FoodTierSources.collect();
-        FoodRoutes routes = new FoodRoutes(steps, sources);
+        FoodGraph graph = FoodGraph.of(recipes);
+        List<Step> steps = graph.steps();
+        FoodRoutes routes = graph.routes();
         StringBuilder text = new StringBuilder("# 成品最早可做出的档次\n\n");
         text.append("按原版、加载器与本模组的来源推算，不计可选模组。工作台算 T0，每步取设备、输入和催化剂中最高的档次。")
             .append("同名流体（fluid:）和物品分开计算。缺料时列出沿各条路线查到的缺项，尚无成品配方的品种另列在末尾。")
@@ -126,12 +66,16 @@ public final class FoodTiers {
         }
         text.append("\n可做出 ").append(reachable).append(" 种，缺料 ").append(blocked)
             .append(" 种，尚无成品配方 ").append(missing.size()).append(" 种。\n");
-        FoodRoutes supplied = new FoodRoutes(steps, FoodTierSources.withIndustrialInputs(sources));
+        FoodRoutes supplied = graph.supplied();
         text.append("\n## 包装与预混料\n\n仅本节另算一列，假定外部金属、焦炭和原油可直接取得。")
             .append("实际装包时仍需相应标签有来源。缺项汇总各条可选路线。\n\n")
             .append("| 物品 | 补齐外部原料后 | 单独安装 | 单独安装时的经由或缺项 |\n| --- | --- | --- | --- |\n");
         for (String id : List.of("plastic_bag", "plastic_casing", "pet_bottle", "premix_vitamin_b", "premix_vitamin_mineral",
-                "tin_can", "luncheon_meat", "canned_fish", "fried_dace_black_bean")) {
+                "tin_can", "luncheon_meat", "canned_fish", "fried_dace_black_bean", "canned_apple", "canned_berries", "carrot_puree",
+                "canned_vegetables", "canned_mushrooms", "gum_base", "chewing_gum", "sugar_free_gum", "aluminum_can", "carrot_juice", "lemon_soda",
+                "cola", "ginger_ale", "orange_soda", "soda_water", "sparkling_water", "sports_drink", "energy_drink", "fruit_flavored_drink",
+                "canned_coffee", "vitamin_water", "iced_black_tea", "green_tea_drink", "probiotic_milk_drink", "yogurt_drink", "mint_drink",
+                "herbal_jelly")) {
             Tier possible = supplied.tier(NS + ":" + id);
             text.append("| ").append(id).append(" | ").append(possible == null ? "做不出" : possible.name());
             appendRoute(text, routes, NS + ":" + id);
@@ -219,7 +163,7 @@ public final class FoodTiers {
     }
 
     /** The mod's own tags on this node: the material plan and the shared item tags. */
-    private static Map<String, List<String>> tags(boolean fluid) {
+    static Map<String, List<String>> tags(boolean fluid) {
         Map<String, List<String>> result = new LinkedHashMap<>();
         for (Map.Entry<String, List<TagPlan.Value>> entry : ModTags.planned(fluid).entrySet()) {
             List<String> ids = new ArrayList<>();

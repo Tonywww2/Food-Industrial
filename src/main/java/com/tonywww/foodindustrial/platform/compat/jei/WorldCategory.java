@@ -17,6 +17,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
+import com.tonywww.foodindustrial.core.machine.component.ToxicGas;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -93,6 +94,10 @@ final class WorldCategory implements IRecipeCategory<WorldPage> {
     private static void fluidResult(IRecipeLayoutBuilder builder, FluidAmount fluid) {
         JeiSupport.fluids(builder, RecipeIngredientRole.OUTPUT, WorldPage.RESULT_X + 1, 1, List.of(fluid))
             .addRichTooltipCallback((view, tooltip) -> JeiSupport.displayedFluid(view).ifPresent(shown -> {
+                ToxicGas.Tier tier = ToxicGas.tier(shown.fluid());
+                if (tier != null) {
+                    JeiSupport.appendToName(tooltip, tier.word());
+                }
                 List<Component> lines = new ArrayList<>();
                 PurityText.purityLine(Purity.materialOf(shown.fluid()), Purity.get(shown), lines);
                 Tooltips.fluidDescription(shown, lines, Platform.isShiftDown());

@@ -26,5 +26,6 @@ public final class Recipes {
         FoodRecipes.bootstrap();
         MachineSlotChecks.bootstrap();
         SlotFit.bootstrap();
+        RecipeCoverage.bootstrap();
     }
 }

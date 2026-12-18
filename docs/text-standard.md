@@ -75,6 +75,7 @@
 - 化学式的颜色（2026-11-05 定）：元素符号按所在的 IUPAC 族着色，1–18 族各一色，镧系、锕系算第 3 族；氢不随第 1 族，单独为白色；下标数字、括号、结晶水的“·”、系数和不认识的符号一律浅灰 §7。Tooltip 化学式行与图标上的化学式都用这套颜色，色值见 `core.text.ElementColors`。
 - 物品图标上的化学式（2026-11-04 定）：分类为化学品、有确定化学式的物品及其桶，在界面格子（背包、快捷栏、容器、JEI）里沿图标顶部画一行化学式，颜色同上，下标数字缩小下移；最大为半号字，放不下时缩小到占满格宽。手持、掉落物与展示框上不画。
 - 不显示“按住 Shift 查看更多”之类的提示行。
+- 有毒气体（2026-12-16 定，machines/03 第 4.1 节）：储罐与 JEI 的流体提示里，剧毒、有毒两档的气体在名称后加“剧毒”“有毒”，红色 §c；英文 Highly toxic、Toxic。实装（I56）用在机器与仓口界面的储罐、储罐方块与气瓶的物品提示、JEI 配方页的流体格，与名称同一行。
 - 描述优先写用途或来源，不重复物料名称。储罐、气瓶与 JEI 中的流体共用同一条描述。
 - 中英文描述维护在 [material_descriptions.json](../src/main/resources/foodindustrial/material_descriptions.json)。未单独撰写的食品用香料由 [MaterialDescriptions](../src/main/java/com/tonywww/foodindustrial/content/material/data/MaterialDescriptions.java) 按风味表生成，注明主香适用范围或仅可作辅香。生成时检查缺失和失效的物料 ID。
 

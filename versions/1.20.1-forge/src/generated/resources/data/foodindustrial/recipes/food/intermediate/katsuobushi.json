@@ -1,0 +1,19 @@
+{
+  "type": "foodindustrial:fumigating",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "katsuobushi|cooked_meat"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "foodindustrial:katsuobushi"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1",
+    "temperature": "heated"
+  },
+  "time": 200
+}

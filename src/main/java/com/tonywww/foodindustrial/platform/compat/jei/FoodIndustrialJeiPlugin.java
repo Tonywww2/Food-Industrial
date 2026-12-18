@@ -29,6 +29,9 @@ import com.tonywww.foodindustrial.core.recipe.ProcessTypes;
 import com.tonywww.foodindustrial.content.world.interaction.BlockTransformRecipe;
 import com.tonywww.foodindustrial.content.world.interaction.HarvestRecipe;
 import com.tonywww.foodindustrial.content.world.interaction.PumpingRecipe;
+import com.tonywww.foodindustrial.content.machine.chemical.AirSeparationRecipe;
+import com.tonywww.foodindustrial.core.storage.FluidAmount;
+import com.tonywww.foodindustrial.platform.fluid.PlatformFluids;
 import com.tonywww.foodindustrial.content.world.interaction.WorldInteractions;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -167,6 +170,12 @@ public final class FoodIndustrialJeiPlugin implements IModPlugin {
                     incomplete.add(loaded.id());
                 }
             }
+            if (entry.getKey() == ProcessTypes.DISTILLING) {
+                // M22's air separation (I56): a kind of its own without inputs, shown among the distilling recipes
+                for (PlatformRecipes.Loaded<AirSeparationRecipe> loaded : PlatformRecipes.loaded(level, AirSeparationRecipe.KIND)) {
+                    recipes.add(new ProcessCategory.Entry(loaded.id(), loaded.data().page()));
+                }
+            }
             recipes.sort((a, b) -> a.id().compareTo(b.id()));
             result.put(entry.getValue().getRecipeType(), recipes);
         }
@@ -263,6 +272,9 @@ public final class FoodIndustrialJeiPlugin implements IModPlugin {
         registration.addRecipes(StructureCategory.TYPE, structures);
         for (Map.Entry<ItemStack, String> page : RecipeInfo.pages()) {
             registration.addItemStackInfo(page.getKey(), Component.translatable(page.getValue()));
+        }
+        for (Map.Entry<FluidAmount, String> page : RecipeInfo.fluidPages()) {
+            registration.addIngredientInfo(PlatformFluids.toStack(page.getKey()), JeiSupport.fluidType(), Component.translatable(page.getValue()));
         }
     }
 

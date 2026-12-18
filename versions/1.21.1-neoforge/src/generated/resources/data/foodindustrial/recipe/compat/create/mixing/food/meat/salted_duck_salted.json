@@ -20,6 +20,9 @@
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "salted_duck|salted"
+      },
       "count": 1,
       "id": "foodindustrial:semi_finished"
     }

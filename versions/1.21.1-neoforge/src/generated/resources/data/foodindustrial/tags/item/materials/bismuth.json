@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "foodindustrial:bismuth_ingot",
     {
       "id": "#forge:dusts/bismuth",
       "required": false

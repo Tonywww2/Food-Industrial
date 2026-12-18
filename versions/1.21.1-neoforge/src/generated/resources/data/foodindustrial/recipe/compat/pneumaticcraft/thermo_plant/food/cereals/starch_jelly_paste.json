@@ -21,6 +21,9 @@
   },
   "outputs": {
     "item_output": {
+      "components": {
+        "foodindustrial:semi_finished": "starch_jelly|starch_paste"
+      },
       "count": 4,
       "id": "foodindustrial:semi_finished"
     }

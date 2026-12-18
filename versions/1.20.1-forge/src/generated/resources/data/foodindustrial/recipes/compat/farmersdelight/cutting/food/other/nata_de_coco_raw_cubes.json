@@ -1,0 +1,28 @@
+{
+  "type": "farmersdelight:cutting",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "farmersdelight"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/nata_pellicle"
+    }
+  ],
+  "result": [
+    {
+      "count": 4,
+      "item": "foodindustrial:semi_finished",
+      "nbt": "{SemiFinished:\"nata_de_coco|raw_cubes\"}"
+    }
+  ],
+  "tool": {
+    "tag": "forge:tools/knives"
+  }
+}

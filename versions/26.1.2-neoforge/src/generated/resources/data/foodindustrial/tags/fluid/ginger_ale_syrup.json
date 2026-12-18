@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ginger_ale_syrup",
+    "foodindustrial:flowing_ginger_ale_syrup",
+    {
+      "id": "#forge:ginger_ale_syrup",
+      "required": false
+    },
+    {
+      "id": "#c:ginger_ale_syrup",
+      "required": false
+    }
+  ]
+}

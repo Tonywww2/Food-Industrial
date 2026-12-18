@@ -281,9 +281,18 @@ def product_of(m):
     return {'kind': 'item' if m['state'] == 'solid' else 'fluid', 'state': m['state'], 'bearer': m['bearer'], 'category': category}
 
 
+# Fluid tags of this mod that have no material of their own: routes may name them like a material, only the tag, the
+# state and the formula are used here. 油酸甘油三酯 lost its own fluid on 2026-12-17 (the user: nothing produced it; the
+# tag now holds this mod's vegetable oils and other mods' oils, review 2026-12 §3.9), while 19 S1030 still takes it.
+TAG_ONLY = [{'id': 'triolein', 'tag': 'triolein', 'state': 'liquid', 'formula': 'C57H104O6', 'bearer': False,
+             'purity': None}]
+
+
 def main():
     data = json.loads((RESOURCES / 'materials.json').read_text(encoding='utf-8'))
     materials = {m['id']: m for m in data['materials']}
+    for entry in TAG_ONLY:
+        materials.setdefault(entry['id'], entry)
     rows = []
     for name in ('18-batch-5-flavors.md', '19-batch-5-synthetic-flavors.md'):
         for _, found in tables(DOCS / name, '| 编码 |', '物料 ID'):

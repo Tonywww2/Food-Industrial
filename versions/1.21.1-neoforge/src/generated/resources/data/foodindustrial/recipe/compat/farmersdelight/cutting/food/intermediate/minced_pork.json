@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "foodindustrial:materials/raw_pork"
+      },
+      "subtracted": {
+        "item": "minecraft:porkchop"
+      }
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 1,
+        "id": "foodindustrial:minced_pork"
+      }
+    }
+  ],
+  "tool": [
+    {
+      "tag": "c:tools/knife"
+    },
+    {
+      "tag": "foodindustrial:knives"
+    }
+  ]
+}

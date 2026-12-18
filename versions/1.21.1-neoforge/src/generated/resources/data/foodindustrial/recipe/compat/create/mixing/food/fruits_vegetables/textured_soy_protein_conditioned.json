@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/soy_protein"
+    },
+    {
+      "tag": "foodindustrial:materials/soy_protein"
+    },
+    {
+      "tag": "foodindustrial:materials/soy_protein"
+    },
+    {
+      "tag": "foodindustrial:materials/soy_protein"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 250,
+      "tag": "foodindustrial:water"
+    }
+  ],
+  "results": [
+    {
+      "components": {
+        "foodindustrial:semi_finished": "textured_soy_protein|conditioned"
+      },
+      "count": 4,
+      "id": "foodindustrial:semi_finished"
+    }
+  ]
+}

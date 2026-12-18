@@ -44,11 +44,11 @@ Linux / macOS 用 `python3 tools/fi.py …`。每一步在自己的 Python 进�
 | `art templates` | `art/template_art.py` | `art/templates/` | fi.py 带 `--force`：全部重画 |
 | `art items` | `materials.json`、`foods.json`、`flavors.json`；`art/templates/`、`overrides.json`、`generated.json` | `textures/item/` 的物料与成品，`textures/block/` 的流体；`art/generated.json` | 手画过的贴图保留（`--force` 也重画）；`--report out.html` 写审阅页 |
 | `art item-art`、`food-tool-art`、`flavoring-art`、`ingredient-art` | 脚本里的像素图 | `textures/item/` | `--out <目录>` 写到别处 |
-| `art plants` | `world_sources.json`、`art/plants/` | `textures/block/` 的植物各阶段、树苗、树叶与原木 | `--batch 1 2` 只处理指定批次，`--out <目录>` 另存，`--check` 逐像素检查已有文件，`--gallery <文件.html>` 另写离线图鉴，可加 `--baseline <旧图目录>` 对照 |
+| `art plants` | `world_sources.json`、`art/plants/` | `textures/block/` 的植物各阶段、树苗、树叶与原木，海底的海藻与蚝礁 | `--batch 1 2` 只处理指定批次，`--out <目录>` 另存，`--check` 逐像素检查已有文件，`--gallery <文件.html>` 另写离线图鉴，可加 `--baseline <旧图目录>` 对照 |
 | `art metabolism` | | `textures/gui/metabolism/` | |
-| `art machine-faces` | | `textures/block/` 的机器面 | `--sheet out.png` 另写对照图 |
+| `art machine-faces` | | `textures/block/` 的机器面、多方块部件、储罐与橡胶木门 | `--sheet out.png` 另写对照图 |
 | `art gui` | | `textures/gui/` 的窗口、面板、元素、配方页 | 只补缺少的文件；`--force` 重画 |
-| `art figures` | `textures/gui/elements.png`、`immersive_panel.png` | `docs/texture-requirements/*.png` | |
+| `art figures` | `textures/gui/elements.png`、`immersive_panel.png` | `docs/texture-requirements/*.png` | 标号用 Pillow 自带的点阵字体，各系统画出的像素相同（2026-12-15） |
 | `art audit` | `textures/item/`、`art/templates/`、流体贴图 | | 尺寸与透明度，有错误时退出码 1 |
 | `art reference --pack <目录>` | 参考图包 | `textures/block/`、`textures/item/` 中已有的贴图 | 不在 `all` 里；之后自动重跑 `ingredient-art` |
 | `models world [--jar <jar>]` | Minecraft 1.21.1 客户端 jar（默认取 Gradle 缓存） | I07 世界方块的方块状态、模型；缺少的占位贴图 | 找不到 jar 时跳过 |

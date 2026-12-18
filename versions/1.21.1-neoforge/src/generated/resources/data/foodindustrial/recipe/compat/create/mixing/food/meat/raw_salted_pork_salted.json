@@ -29,6 +29,9 @@
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "raw_salted_pork|salted"
+      },
       "count": 4,
       "id": "foodindustrial:semi_finished"
     }

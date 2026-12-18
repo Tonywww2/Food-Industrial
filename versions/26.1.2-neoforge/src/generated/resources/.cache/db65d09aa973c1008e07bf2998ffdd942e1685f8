@@ -1,7 +1,7 @@
-// 26.1.2	2026-12-08T23:02:51.087291	Food Industrial: manual_book
+// 26.1.2	2026-12-16T15:49:35.671582724	Food Industrial: manual_book
 db54b5571477147647fb0d445d5c9aba7c8d083c assets/foodindustrial/items/manual.json
 d2c9091593298510a2eefa07b65f9a765b5ae185 assets/foodindustrial/models/item/manual.json
-9196303b8d5eeca44aa436980fecd1c12715360d assets/foodindustrial/patchouli_books/manual/en_us/categories/history.json
+5431811f6c11fa6dcd71d9685ad9a7729b6c6a70 assets/foodindustrial/patchouli_books/manual/en_us/categories/history.json
 f21595c2981d23ad6d761d7a4a248eddc8da0733 assets/foodindustrial/patchouli_books/manual/en_us/categories/t0.json
 1f93f21457ee1092be86e01bbc1490111da314fc assets/foodindustrial/patchouli_books/manual/en_us/categories/t1.json
 6541b260d80c7e49e76cb6f74d0e87d488297083 assets/foodindustrial/patchouli_books/manual/en_us/categories/t2.json
@@ -74,12 +74,14 @@ cdb79cc4477b7cde778a8590935005722c15e5cf assets/foodindustrial/patchouli_books/m
 dd0e1b8806f0aef93943c1ac0712e2faa00e4b5e assets/foodindustrial/patchouli_books/manual/en_us/entries/t2/solid_liquid_separator.json
 ed3865154f0d1eaa9350b6dc158ab3dd65d5fa67 assets/foodindustrial/patchouli_books/manual/en_us/entries/t2/stirred_reactor.json
 ca250896fceaf0b43d1699a46c54b248e4e4b32b assets/foodindustrial/patchouli_books/manual/en_us/entries/t3/adsorption_column.json
+d52ddb4b139d29c67e9090aaa5d90a371732917f assets/foodindustrial/patchouli_books/manual/en_us/entries/t3/air_separation.json
 b46d30275acfaf23afa7995590f418edacfe2f32 assets/foodindustrial/patchouli_books/manual/en_us/entries/t3/distillation_column.json
 0d899b13199aff3e253c38008e58393f89544bdc assets/foodindustrial/patchouli_books/manual/en_us/entries/t3/electric_arc_furnace.json
 5c96e1aa95feaa849a8d90498ab8c41211f44888 assets/foodindustrial/patchouli_books/manual/en_us/entries/t3/electrolyzer.json
 2ecd02ad644c510518a70a138eda5772ca2f9217 assets/foodindustrial/patchouli_books/manual/en_us/entries/t3/gas_phase_reactor.json
 5d1b3b407f96660e24ce675967207a0c4e00eb3c assets/foodindustrial/patchouli_books/manual/en_us/entries/t3/high_pressure_reactor.json
 5ac8d770c86b043942b8769001614dc0e9e93670 assets/foodindustrial/patchouli_books/manual/en_us/entries/t3/spray_dryer.json
+10819e7a6513070786b62df883c37ae8451af942 assets/foodindustrial/patchouli_books/manual/en_us/entries/t3/toxic_venting.json
 a9ecf774557abef119de5c359a4055a8059cc207 assets/foodindustrial/patchouli_books/manual/en_us/entries/t4/culture_bench.json
 ca37334845ff26643473b3cad34d50f172405266 assets/foodindustrial/patchouli_books/manual/en_us/entries/t4/membrane_separator.json
 3dfec8f9ddd3ee253cc82be756c864c5b7484ba0 assets/foodindustrial/patchouli_books/manual/en_us/entries/t4/sterile_fermenter.json

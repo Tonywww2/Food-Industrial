@@ -6,7 +6,8 @@ from lib import paths
 BASE = {
     'paddy': '稻谷', 'chili_pepper': '辣椒', 'stevia': '甜菊', 'turmeric_rhizome': '姜黄',
     'mint': '薄荷', 'rosemary': '迷迭香', 'indigo_plant': '蓼蓝', 'gardenia': '栀子',
-    'vanilla': '香荚兰', 'gelidium': '石花菜', 'eucheuma': '麒麟菜', 'laver': '紫菜', 'rubber': '橡胶树',
+    'vanilla': '香荚兰', 'gelidium': '石花菜', 'eucheuma': '麒麟菜', 'laver': '紫菜', 'oyster_reef': '蚝礁',
+    'rubber': '橡胶树',
 }
 
 BATCHES = [s.split() for s in (
@@ -36,7 +37,7 @@ BATCHES = [s.split() for s in (
     'sand_sagebrush davana wormwood rue damiana',
     'rabdosia conehead_thyme spanish_sage pennyroyal hyssop spike_lavender',
     'horehound sage mexican_oregano dittany_of_crete red_clover tragacanth',
-    'marshmallow vanilla gelidium eucheuma laver',
+    'marshmallow vanilla gelidium eucheuma laver oyster_reef',
     'gardenia blackcurrant sea_buckthorn cherokee_rose haskap coffee',
     'annatto tara juniper dog_rose cubeb guarana',
     'murraya cassie jasmine_grandiflorum jasmine_sambac jasmine_officinale aglaia',
@@ -59,6 +60,8 @@ BATCHES = [s.split() for s in (
     'black_cherry elemi hickory benzoin quassia cinchona',
     'mountain_maple copaiba catechu angostura ceylon_cinnamon massoia',
     'cassia balata jelutong sorva sapodilla',
+    # 2026-12-17: the round's three new plants (review 2026-12 §3.6 rows 1, 10, 11)
+    'castor grapefruit lime',
 )]
 
 
@@ -87,7 +90,7 @@ def filenames(row):
         if name == 'rubber' or row['trunk'] == 'own':
             yield name + '_log'
             yield name + '_log_top'
-    elif name in ('gelidium', 'eucheuma', 'laver'):
+    elif name in ('gelidium', 'eucheuma', 'laver', 'oyster_reef'):
         yield name
     else:
         if row['kind'] == 'crops':

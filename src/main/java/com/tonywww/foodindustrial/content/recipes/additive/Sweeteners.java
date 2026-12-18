@@ -138,9 +138,9 @@ public final class Sweeteners extends Batch {
         // 88: tert-butyl chloride + ethylene → 1-chloro-3,3-dimethylbutane → aldehyde; reductive amination of aspartame
         r(GAS_REACTING).fin("butane", B).fout("isobutylene", B).fout("hydrogen", B).mode("cracking").add("isobutylene");
         r(REACTING).fin("isobutylene", B).fin("hydrogen_chloride", B).fout("tert_butyl_chloride", B).add("tert_butyl_chloride");
-        // aluminium chloride (catalyst, 135): chlorinating alumina with coke needs a chlorine feed, the high-pressure reactor
-        r(REACTING).in("chemicals/alumina", 1).in("materials/coal", 3).fin("chlorine", 3 * B).out("aluminium_chloride", 2)
-            .fout("carbon_monoxide", 3 * B).temp("high").add("aluminium_chloride");
+        // aluminium chloride (catalyst, 135): alumina and coal chlorinated in the fluidized bed (P93; I56, 11 问题 82)
+        r(GAS_REACTING).in("chemicals/alumina", 1).in("materials/coal", 3).fin("chlorine", 3 * B).out("aluminium_chloride", 2)
+            .fout("carbon_monoxide", 3 * B).mode("fluidized_bed").temp("high").add("aluminium_chloride");
         r(REACTING).fin("tert_butyl_chloride", B).fin("ethylene", B).cat("catalysts/aluminium_chloride", 64)
             .fout("chlorodimethylbutane", B).temp("cooling").add("chlorodimethylbutane");
         r(REACTING).in("chemicals/sodium_hydroxide", 1).fin("chlorodimethylbutane", B).fin("oxygen", B).fout("dimethylbutanal", B)

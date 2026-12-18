@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:imidazole",
+    {
+      "id": "#forge:dusts/imidazole",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/imidazole",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/imidazole",
+      "required": false
+    },
+    {
+      "id": "#c:gems/imidazole",
+      "required": false
+    }
+  ]
+}

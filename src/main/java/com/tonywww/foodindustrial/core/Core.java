@@ -1,5 +1,6 @@
 package com.tonywww.foodindustrial.core;
 
+import com.tonywww.foodindustrial.core.datagen.DamageTypes;
 import com.tonywww.foodindustrial.core.datagen.Generators;
 import com.tonywww.foodindustrial.core.purity.BundledPurityRules;
 import com.tonywww.foodindustrial.core.purity.Purity;
@@ -32,11 +33,13 @@ public final class Core {
 
     /**
      * The framework's data generators ({@link Generators}), in the order of the data run: the purity data and the bundled
-     * purity rules before every content generator; the language files after all generators, when every tag is known.
+     * purity rules before every content generator; after all generators the armour tag of the damage types they wrote, and
+     * the language files, when every tag is known.
      */
     private static void generators() {
         Generators.add("purity data", PurityData::generate);
         Generators.add("purity rules", BundledPurityRules::generate);
+        Generators.addLast("damage types", DamageTypes::armorTag);
         Generators.addLast("lang", Lang::generate);
     }
 }

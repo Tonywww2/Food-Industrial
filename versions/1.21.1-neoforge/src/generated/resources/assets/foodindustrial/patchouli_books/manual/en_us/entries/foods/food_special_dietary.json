@@ -1,0 +1,16 @@
+{
+  "category": "foodindustrial:foods",
+  "icon": "foodindustrial:infant_rice_cereal",
+  "name": "tag.item.foodindustrial.food_categories.special_dietary",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_special_dietary.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_special_dietary.page2"
+    }
+  ],
+  "sortnum": 14
+}

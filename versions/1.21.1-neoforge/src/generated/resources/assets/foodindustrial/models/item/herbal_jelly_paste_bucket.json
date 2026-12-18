@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "foodindustrial:herbal_jelly_paste",
+  "loader": "neoforge:fluid_container"
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:wine_mix",
+    "foodindustrial:flowing_wine_mix",
+    {
+      "id": "#forge:wine_mix",
+      "required": false
+    },
+    {
+      "id": "#c:wine_mix",
+      "required": false
+    }
+  ]
+}

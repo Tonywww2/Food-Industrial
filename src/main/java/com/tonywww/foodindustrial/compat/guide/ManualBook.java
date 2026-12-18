@@ -92,7 +92,7 @@ public final class ManualBook {
 
     // ---- text helpers ----
 
-    private static String key(String path) {
+    static String key(String path) {
         return BOOK + "." + path;
     }
 
@@ -160,10 +160,11 @@ public final class ManualBook {
         Lang.add(key("landing"),
             "将光标移到 JEI 中的机器图标上，用 R 和 U 分别查看配方和用途。$(br2)本手册按" + stage(Tier.T0, true) + "、"
                 + stage(Tier.T1, true) + "、" + stage(Tier.T2, true) + "、" + stage(Tier.T3, true) + "和"
-                + stage(Tier.T4, true) + "五个阶段介绍工具与机器。末章介绍传统工艺的历史原型。",
+                + stage(Tier.T4, true) + "五个阶段介绍工具与机器，成品一章按食品大类列出做法。末章介绍传统工艺的历史原型。",
             "Hover over a machine in JEI and press R for recipes or U for uses.$(br2)The handbook covers five stages: "
                 + stage(Tier.T0, false) + ", " + stage(Tier.T1, false) + ", " + stage(Tier.T2, false) + ", " + stage(Tier.T3, false)
-                + " and " + stage(Tier.T4, false) + ". The final chapter explores the origins of traditional processes.");
+                + " and " + stage(Tier.T4, false) + ". The chapter on finished foods lists how each one is made, by food category."
+                + " The final chapter explores the origins of traditional processes.");
         Lang.add(key("needs_patchouli"), "阅读工艺手册需要安装 Patchouli", "Patchouli is needed to read it");
 
         chapter("t0", "minecraft:campfire", 0, STAGE_ZH[0], STAGE_EN[0],
@@ -181,7 +182,8 @@ public final class ManualBook {
         chapter("t4", NS + ":culture_bench", 4, STAGE_ZH[4], STAGE_EN[4],
             "这一阶段的设备用于菌种操作、无菌发酵和膜分离。",
             "Sterile fermentation, culture work and membranes.");
-        chapter("history", "minecraft:writable_book", 5, "历史原型", "Historical Prototypes",
+        // the food chapter (FoodChapter, I54) is the sixth, written by the data run; history stays last
+        chapter("history", "minecraft:writable_book", 6, "历史原型", "Historical Prototypes",
             "本章介绍晒盐、制碱等传统工艺的来历和游戏中的做法。",
             "Most methods in the game have real historical prototypes; this chapter tells where they come from.");
 
@@ -211,15 +213,18 @@ public final class ManualBook {
                 }
             }
         }
+        airSeparation();
+        toxicVenting();
         history();
+        FoodChapter.bootstrap();
     }
 
     /** Stage names of the chapters by tier: the handbook names stages, never tiers (2026-11-11). */
     private static final String[] STAGE_ZH = {"手工与世界", "作坊", "工业", "化工", "生物与精细"};
     private static final String[] STAGE_EN = {"By Hand", "Workshop", "Industry", "Chemistry", "Biology and Fine Chemicals"};
 
-    /** The stage of {@code tier} in the tier's colour (docs/text-standard.md §3.4). */
-    private static String stage(Tier tier, boolean chinese) {
+    /** The stage of {@code tier} in the tier's colour (docs/text-standard.md §3.4); also for the food chapter. */
+    static String stage(Tier tier, boolean chinese) {
         String name = (chinese ? STAGE_ZH : STAGE_EN)[tier.ordinal()];
         return "$(#" + String.format(Locale.ROOT, "%06x", tier.color()) + ")" + name + "$()";
     }
@@ -281,6 +286,32 @@ public final class ManualBook {
             "Set a hand seawater pump beside water in an ocean or beach biome and right-click to draw seawater; the electric pump comes later. Pour it into salt pans in the open and clear weather to get salt, with bittern left over."))));
         add("entry.seawater", "海水", "Seawater");
         ENTRIES.add(new Entry("seawater", "t0", NS + ":seawater_bucket", pages, sort));
+    }
+
+    /** Where nitrogen and oxygen come from at the chemistry stage (I56, 11 问题 83): the column separating air; after the machines. */
+    private static void airSeparation() {
+        List<Supplier<JsonObject>> pages = new ArrayList<>();
+        pages.add(constant(spotlight(NS + ":air_intake", add("entry.air_separation.text",
+            "精馏塔的塔壁可换成进气口。切换到深冷分离模式后，只要输入储罐是空的，精馏塔就从空气中分离出氮气和氧气，不消耗物料。"
+                + "$(br2)每批得到 780 mB 氮气和 210 mB 氧气。",
+            "Air intakes can replace the walls of a distillation column. In cryogenic separation with empty input tanks, the column"
+                + " separates air into nitrogen and oxygen without using any material.$(br2)Each batch gives 780 mB of nitrogen and 210 mB of oxygen."))));
+        add("entry.air_separation", "空气分离", "Air Separation");
+        ENTRIES.add(new Entry("air_separation", "t3", NS + ":air_intake", pages, 100));
+    }
+
+    /** The consequence of venting toxic gases (machines/03 §4.1, I56): one paragraph in the chemical stage. */
+    private static void toxicVenting() {
+        List<Supplier<JsonObject>> pages = new ArrayList<>();
+        pages.add(constant(spotlight(NS + ":gas_cylinder", add("entry.toxic_venting.text",
+            "排放开关排掉有毒气体时会伤及周围的生物，亡灵与傀儡除外：剧毒气体如氯气、光气，5 格内每秒 2 点伤害，不计护甲；"
+                + "有毒气体如氨、一氧化碳，使 3 格内的生物中毒。排放处正上方露天时，范围各减 2 格。尾气送进吸收塔吸收或在气相反应炉里烧掉，就没有这些后果。",
+            "Venting a toxic gas harms living things nearby, except the undead and golems: highly toxic gases such as chlorine and"
+                + " phosgene deal 2 damage a second through armor within 5 blocks; toxic gases such as ammonia and carbon monoxide"
+                + " poison within 3 blocks. Under open sky both ranges shrink by 2 blocks. Absorb the off-gas in an absorption tower"
+                + " or burn it in a gas-phase reactor instead."))));
+        add("entry.toxic_venting", "有毒气体的排放", "Venting Toxic Gases");
+        ENTRIES.add(new Entry("toxic_venting", "t3", NS + ":gas_cylinder", pages, 101));
     }
 
     /** Entry of a machine: description, recipe types, power, modes, modules and the structure. */

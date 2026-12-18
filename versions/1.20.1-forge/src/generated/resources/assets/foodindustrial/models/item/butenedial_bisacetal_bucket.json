@@ -1,0 +1,5 @@
+{
+  "parent": "forge:item/bucket",
+  "fluid": "foodindustrial:butenedial_bisacetal",
+  "loader": "forge:fluid_container"
+}

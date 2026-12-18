@@ -2,6 +2,8 @@ package com.tonywww.foodindustrial.content.world;
 
 import com.tonywww.foodindustrial.core.gui.RecipeInfo;
 
+import java.util.Locale;
+
 /**
  * Where raw materials come from, as JEI information pages (additives/10 §5 原料来源, I22): ores, crust blocks, wild
  * crops, sea plants, the rubber tree, tartar and seawater. Places follow the world generation of I07
@@ -21,6 +23,11 @@ final class WorldInfo {
         page(ModWorldBlocks.CHROMITE_ORE.id(), "分布在山地和风袭丘陵的 0–64 层", "Found in mountains and windswept hills at Y 0–64");
         page(ModWorldBlocks.APATITE_ORE.id(), "未安装 Thermal Foundation 时，主世界的 0–64 层会生成磷灰石矿石", "Found at Y 0–64 in the Overworld when Thermal Foundation is absent");
         page(ModWorldBlocks.SULFUR_ORE.id(), "未安装 Thermal Foundation 时，主世界的 0–32 层会生成硫矿石。用镐开采可获得硫（硫磺）", "Found at Y 0–32 in the Overworld when Thermal Foundation is absent; drops sulfur");
+        for (OreMetal metal : OreMetal.values()) {
+            metal(metal);
+        }
+        page(ModWorldBlocks.OIL_SHALE.id(), "未安装 Thermal Foundation 时，主世界的 0–64 层会生成油页岩。用石镐或更好的镐开采，干馏可得原油",
+            "Found at Y 0–64 in the Overworld when Thermal Foundation is absent; mine with a stone pickaxe, dry-distil for crude oil");
         // I44 (08 §C 矿类)
         page(ModWorldBlocks.ILMENITE.id(), "分布在主世界的 0–48 层", "Found all over the Overworld at Y 0–48");
         page(ModWorldBlocks.PYROLUSITE.id(), "分布在主世界的 0–64 层", "Found all over the Overworld at Y 0–64");
@@ -52,7 +59,23 @@ final class WorldInfo {
         block(ModWorldBlocks.RUBBER_LOG, "橡胶树生长在丛林中。副手拿玻璃瓶，用主手的刀右键原木采集乳胶", "Rubber trees grow in jungles. Use a knife on the log with a glass bottle in the off hand to collect latex");
         block(ModWorldBlocks.RUBBER_SAPLING, "橡胶树生长在丛林中，树叶有时会掉落树苗", "Dropped by rubber tree leaves in jungles");
         page("potassium_bitartrate", "在寒冷群系或紧贴冰块处放置木桶罐，再倒入葡萄酒。罐壁结出酒石后，用刀刮下即可", "Wine in a wooden tank kept cold or by ice deposits it; scrape it off with a knife");
+        page("wine_lees", "刮下木桶罐里的酒石时，会一并得到酒脚", "Comes off a wooden tank with the tartar");
         page("seawater_bucket", "在海洋或沙滩群系抽取海水时，海水泵至少要有一面与水相邻", "Pumped by a seawater pump beside water in an ocean or beach biome");
+    }
+
+    /** A metal ore's page (silver's text of 2026-12-16; the others in the same words, 2026-12-17). */
+    private static void metal(OreMetal metal) {
+        String raw = metal.nameEn().toLowerCase(Locale.ROOT);
+        String y = metal.minY() + "–" + metal.maxY();
+        Fallbacks fallback = metal.fallback();
+        if (fallback != null) {
+            page(metal.oreId(), "未安装 " + fallback.providerName() + " 时，主世界的 " + y + " 层会生成" + metal.nameZh() + "矿石。用铁镐或更好的镐开采可获得粗"
+                + metal.nameZh(), "Found at Y " + y + " in the Overworld when " + fallback.providerName()
+                + " is absent; mine with an iron pickaxe for raw " + raw);
+        } else {
+            page(metal.oreId(), "分布在主世界的 " + y + " 层。用铁镐或更好的镐开采可获得粗" + metal.nameZh(),
+                "Found all over the Overworld at Y " + y + "; mine with an iron pickaxe for raw " + raw);
+        }
     }
 
     private static void page(String name, String zh, String en) {

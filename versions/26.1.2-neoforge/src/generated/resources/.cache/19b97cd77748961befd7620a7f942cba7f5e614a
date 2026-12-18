@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-08T23:02:51.098291	Food Industrial: chemical
+// 26.1.2	2026-12-16T15:19:39.710700367	Food Industrial: chemical
 0d196e39d066a5944f6765a0b288dd7e6597d95e assets/foodindustrial/blockstates/chemical_tower_wall.json
 d5d9c46bb3cb9938fa42a640eac7c0c84cc97f09 assets/foodindustrial/blockstates/furnace_tube.json
 7c1f13a63cec685460fe7b369425d12a99930564 assets/foodindustrial/blockstates/refractory_bricks.json
@@ -21,6 +21,7 @@ c1c3c5f7c6cb2ceb3fb71d4f96d8cd6067eaeaa7 data/foodindustrial/loot_table/blocks/c
 33ae779702ae609ffacf60801af8de41a4a99ca8 data/foodindustrial/loot_table/blocks/furnace_tube.json
 d283d2b9804d0a524ea6cfa349d111e7075a40d5 data/foodindustrial/loot_table/blocks/refractory_bricks.json
 b5359de9e37e5e963b5bc76da92a6d26efd410cb data/foodindustrial/recipe/adsorption_column.json
+e07b33f94949b598edadfa7175b92e7d96d4846a data/foodindustrial/recipe/chemical/air_separation.json
 3da33cb347a91b508c87027a443251424107b4ae data/foodindustrial/recipe/chemical_frame.json
 e3f38a752bbdb6ed2e86f376407124ce57930e38 data/foodindustrial/recipe/chemical_tower_wall.json
 d4b2c7b98b7d1900648391b0d897e75f35513a4c data/foodindustrial/recipe/cryo_jacket.json
@@ -31,6 +32,7 @@ e30a06940d4b4cb58c47619c6b6d2e64d859c9ec data/foodindustrial/recipe/distillation
 b9238bb23b865514182e95a66de4e13614e61227 data/foodindustrial/recipe/gas_phase_reactor.json
 2ef4c68f31dd8689f338709172e056ddf2b947a3 data/foodindustrial/recipe/graphite_electrode.json
 0137be2a309c4c12d1ae12dd0708ed487bf33c9b data/foodindustrial/recipe/high_pressure_reactor.json
+dce2931f4d7e0412a9109207323b2d6925d0019a data/foodindustrial/recipe/high_pressure_unit.json
 9d7e52f15ecab1fb65b9d853542ae3fd98d8f693 data/foodindustrial/recipe/internal_mixer.json
 1b570176854cc614dee2d7f0462275dadfc22c00 data/foodindustrial/recipe/multi_effect.json
 c8ffab28c226daac3f01c521aab07e8ca8e208fc data/foodindustrial/recipe/refractory_bricks.json

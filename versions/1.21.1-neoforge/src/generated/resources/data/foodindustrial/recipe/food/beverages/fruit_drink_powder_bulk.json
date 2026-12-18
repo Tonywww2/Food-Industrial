@@ -1,0 +1,47 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "semi_finished": "fruit_drink_powder|fruit_powder"
+    },
+    {
+      "count": 3,
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/sucrose"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/citric_acid"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/ascorbic_acid"
+      }
+    }
+  ],
+  "mode": "blending",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "fruit_drink_powder|bulk"
+    }
+  ],
+  "quality": {
+    "items": [
+      "taste",
+      "color",
+      {
+        "accepts": [
+          "anticaking"
+        ],
+        "item": "state"
+      }
+    ]
+  },
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

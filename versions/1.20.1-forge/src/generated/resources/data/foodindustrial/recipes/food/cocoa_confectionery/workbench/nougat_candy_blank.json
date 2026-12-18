@@ -1,0 +1,31 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "nougat|sugar_paste"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:materials/roasted_peanut"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:foods/milk_powder"
+      }
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      "taste",
+      "state",
+      "color"
+    ]
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "nougat|candy_blank"
+  }
+}

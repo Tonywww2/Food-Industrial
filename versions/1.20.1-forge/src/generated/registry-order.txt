@@ -2,7 +2,7 @@
 # its IDs in registry order, then each creative tab of the mod in display order. Written by RegistryOrder;
 # a change to the code that is not meant to change the order must leave this file unchanged.
 
-[registry forge:fluid_type] 2127
+[registry forge:fluid_type] 2245
 foodindustrial:distilled_water
 foodindustrial:seawater
 foodindustrial:bittern
@@ -59,7 +59,6 @@ foodindustrial:lactonitrile
 foodindustrial:gluconic_acid
 foodindustrial:toluene
 foodindustrial:glycerol
-foodindustrial:triolein
 foodindustrial:menthone
 foodindustrial:m_cresol
 foodindustrial:propene
@@ -137,6 +136,8 @@ foodindustrial:naphthalene_trisulfonic_acid
 foodindustrial:nitronaphthalene_trisulfonic_acid
 foodindustrial:quinaldine
 foodindustrial:chlorobenzene
+foodindustrial:butenedial_bisacetal
+foodindustrial:methoxypropene
 foodindustrial:geniposide
 foodindustrial:potassium_norbixinate
 foodindustrial:n_hexane
@@ -2092,6 +2093,79 @@ foodindustrial:sorbet_raw
 foodindustrial:sorbet_base
 foodindustrial:egg_white_powder_desugared
 foodindustrial:fish_sauce_mash
+foodindustrial:raw_soy_milk
+foodindustrial:cooked_soy_milk
+foodindustrial:soy_whey
+foodindustrial:stinky_brine
+foodindustrial:lactone_tofu_mix
+foodindustrial:agar_cold_jelly_gel
+foodindustrial:soy_protein_extract
+foodindustrial:soy_protein_supernatant
+foodindustrial:black_tea_infusion
+foodindustrial:coffee_extract
+foodindustrial:carbonated_water
+foodindustrial:wort
+foodindustrial:hopped_wort
+foodindustrial:malt_wash
+foodindustrial:molasses_wash
+foodindustrial:red_yeast_mash
+foodindustrial:new_make_spirit
+foodindustrial:raw_baijiu
+foodindustrial:raw_rum
+foodindustrial:raw_brandy
+foodindustrial:mint_tincture
+foodindustrial:herbal_tincture
+foodindustrial:honey_must
+foodindustrial:almond_slurry
+foodindustrial:guilinggao_broth
+foodindustrial:coconut_water
+foodindustrial:collagen_slurry
+foodindustrial:glucose_syrup_acid_hydrolysate
+foodindustrial:carrot_juice_raw
+foodindustrial:lemon_soda_syrup
+foodindustrial:cola_syrup
+foodindustrial:ginger_ale_infusion
+foodindustrial:ginger_ale_syrup
+foodindustrial:orange_soda_syrup
+foodindustrial:soda_water_base
+foodindustrial:energy_drink_base
+foodindustrial:mint_drink_infusion
+foodindustrial:sour_plum_drink_broth
+foodindustrial:instant_coffee_concentrate
+foodindustrial:walnut_milk_slurry
+foodindustrial:probiotic_milk_drink_ferment
+foodindustrial:energy_gel_mix
+foodindustrial:apple_wine_must
+foodindustrial:berry_wine_must
+foodindustrial:baijiu_aged
+foodindustrial:beer_raw
+foodindustrial:wine_aged
+foodindustrial:sparkling_wine_base
+foodindustrial:mead_young
+foodindustrial:brandy_aged
+foodindustrial:whisky_aged
+foodindustrial:vodka_spirit
+foodindustrial:rum_aged
+foodindustrial:plum_wine_steep
+foodindustrial:plum_wine_aged
+foodindustrial:fruit_jelly_mix
+foodindustrial:fruit_jelly_sol
+foodindustrial:agar_jelly_dessert_mix
+foodindustrial:agar_jelly_dessert_sol
+foodindustrial:gelatin_jelly_mix
+foodindustrial:almond_tofu_mix
+foodindustrial:almond_tofu_sol
+foodindustrial:herbal_jelly_clear
+foodindustrial:herbal_jelly_mix
+foodindustrial:herbal_jelly_paste
+foodindustrial:popping_boba_mix
+foodindustrial:dry_yeast_broth
+foodindustrial:huangjiu_raw
+foodindustrial:beer_bright
+foodindustrial:wine_mix
+foodindustrial:plum_wine_filtrate
+foodindustrial:red_yeast_wine_raw
+foodindustrial:lard_melted
 foodindustrial:yogurt
 foodindustrial:flavored_yogurt
 foodindustrial:fruit_yogurt
@@ -2127,14 +2201,58 @@ foodindustrial:master_stock
 foodindustrial:cooking_wine
 foodindustrial:chili_oil
 foodindustrial:sichuan_pepper_oil
+foodindustrial:apple_juice
+foodindustrial:berry_juice
+foodindustrial:carrot_juice
+foodindustrial:beet_juice
+foodindustrial:watermelon_juice
+foodindustrial:grape_juice
+foodindustrial:citrus_juice
+foodindustrial:lemonade
+foodindustrial:lemon_soda
+foodindustrial:cola
+foodindustrial:ginger_ale
+foodindustrial:orange_soda
+foodindustrial:soda_water
+foodindustrial:sports_drink
+foodindustrial:energy_drink
+foodindustrial:vitamin_water
+foodindustrial:sour_plum_drink
+foodindustrial:herbal_tea_drink
+foodindustrial:iced_black_tea
+foodindustrial:green_tea_drink
+foodindustrial:milk_tea
+foodindustrial:canned_coffee
+foodindustrial:soy_milk
+foodindustrial:walnut_milk
+foodindustrial:probiotic_milk_drink
+foodindustrial:yogurt_drink
+foodindustrial:fruit_flavored_drink
+foodindustrial:mint_drink
+foodindustrial:honey_lemon_tea
+foodindustrial:ginger_tea
+foodindustrial:sweet_rice_wine
 foodindustrial:huangjiu
+foodindustrial:baijiu
+foodindustrial:beer
 foodindustrial:apple_wine
+foodindustrial:berry_wine
+foodindustrial:sparkling_wine
+foodindustrial:mead
+foodindustrial:brandy
+foodindustrial:whisky
+foodindustrial:rum
+foodindustrial:vodka
+foodindustrial:plum_wine
+foodindustrial:mint_liqueur
+foodindustrial:herbal_liqueur
+foodindustrial:red_yeast_wine
 foodindustrial:purity_test_fluid
 
 [registry minecraft:attribute] 1
 foodindustrial:metabolic_rate
 
-[registry minecraft:block] 2609
+[registry minecraft:block] 2747
 foodindustrial:distilled_water
 foodindustrial:seawater
 foodindustrial:bittern
@@ -2174,7 +2292,6 @@ foodindustrial:lactonitrile
 foodindustrial:gluconic_acid
 foodindustrial:toluene
 foodindustrial:glycerol
-foodindustrial:triolein
 foodindustrial:menthone
 foodindustrial:m_cresol
 foodindustrial:guaiacol
@@ -2244,6 +2361,8 @@ foodindustrial:naphthalene_trisulfonic_acid
 foodindustrial:nitronaphthalene_trisulfonic_acid
 foodindustrial:quinaldine
 foodindustrial:chlorobenzene
+foodindustrial:butenedial_bisacetal
+foodindustrial:methoxypropene
 foodindustrial:geniposide
 foodindustrial:potassium_norbixinate
 foodindustrial:n_hexane
@@ -4183,6 +4302,79 @@ foodindustrial:sorbet_raw
 foodindustrial:sorbet_base
 foodindustrial:egg_white_powder_desugared
 foodindustrial:fish_sauce_mash
+foodindustrial:raw_soy_milk
+foodindustrial:cooked_soy_milk
+foodindustrial:soy_whey
+foodindustrial:stinky_brine
+foodindustrial:lactone_tofu_mix
+foodindustrial:agar_cold_jelly_gel
+foodindustrial:soy_protein_extract
+foodindustrial:soy_protein_supernatant
+foodindustrial:black_tea_infusion
+foodindustrial:coffee_extract
+foodindustrial:carbonated_water
+foodindustrial:wort
+foodindustrial:hopped_wort
+foodindustrial:malt_wash
+foodindustrial:molasses_wash
+foodindustrial:red_yeast_mash
+foodindustrial:new_make_spirit
+foodindustrial:raw_baijiu
+foodindustrial:raw_rum
+foodindustrial:raw_brandy
+foodindustrial:mint_tincture
+foodindustrial:herbal_tincture
+foodindustrial:honey_must
+foodindustrial:almond_slurry
+foodindustrial:guilinggao_broth
+foodindustrial:coconut_water
+foodindustrial:collagen_slurry
+foodindustrial:glucose_syrup_acid_hydrolysate
+foodindustrial:carrot_juice_raw
+foodindustrial:lemon_soda_syrup
+foodindustrial:cola_syrup
+foodindustrial:ginger_ale_infusion
+foodindustrial:ginger_ale_syrup
+foodindustrial:orange_soda_syrup
+foodindustrial:soda_water_base
+foodindustrial:energy_drink_base
+foodindustrial:mint_drink_infusion
+foodindustrial:sour_plum_drink_broth
+foodindustrial:instant_coffee_concentrate
+foodindustrial:walnut_milk_slurry
+foodindustrial:probiotic_milk_drink_ferment
+foodindustrial:energy_gel_mix
+foodindustrial:apple_wine_must
+foodindustrial:berry_wine_must
+foodindustrial:baijiu_aged
+foodindustrial:beer_raw
+foodindustrial:wine_aged
+foodindustrial:sparkling_wine_base
+foodindustrial:mead_young
+foodindustrial:brandy_aged
+foodindustrial:whisky_aged
+foodindustrial:vodka_spirit
+foodindustrial:rum_aged
+foodindustrial:plum_wine_steep
+foodindustrial:plum_wine_aged
+foodindustrial:fruit_jelly_mix
+foodindustrial:fruit_jelly_sol
+foodindustrial:agar_jelly_dessert_mix
+foodindustrial:agar_jelly_dessert_sol
+foodindustrial:gelatin_jelly_mix
+foodindustrial:almond_tofu_mix
+foodindustrial:almond_tofu_sol
+foodindustrial:herbal_jelly_clear
+foodindustrial:herbal_jelly_mix
+foodindustrial:herbal_jelly_paste
+foodindustrial:popping_boba_mix
+foodindustrial:dry_yeast_broth
+foodindustrial:huangjiu_raw
+foodindustrial:beer_bright
+foodindustrial:wine_mix
+foodindustrial:plum_wine_filtrate
+foodindustrial:red_yeast_wine_raw
+foodindustrial:lard_melted
 foodindustrial:gypsum_ore
 foodindustrial:alunite_ore
 foodindustrial:magnesite_ore
@@ -4191,6 +4383,20 @@ foodindustrial:apatite_ore
 foodindustrial:sulfur_ore
 foodindustrial:selenium_ore
 foodindustrial:chromite_ore
+foodindustrial:silver_ore
+foodindustrial:nickel_ore
+foodindustrial:cobalt_ore
+foodindustrial:tin_ore
+foodindustrial:aluminum_ore
+foodindustrial:zinc_ore
+foodindustrial:vanadium_ore
+foodindustrial:rhodium_ore
+foodindustrial:molybdenum_ore
+foodindustrial:bismuth_ore
+foodindustrial:platinum_ore
+foodindustrial:tungsten_ore
+foodindustrial:palladium_ore
+foodindustrial:oil_shale
 foodindustrial:ilmenite
 foodindustrial:pyrolusite
 foodindustrial:attapulgite_deposit
@@ -4332,6 +4538,8 @@ foodindustrial:cucumber_crop
 foodindustrial:pineapple_crop
 foodindustrial:lemongrass_crop
 foodindustrial:caraway_crop
+foodindustrial:castor_crop
+foodindustrial:wild_castor
 foodindustrial:wild_coreopsis
 foodindustrial:wild_gromwell
 foodindustrial:wild_sand_sagebrush
@@ -4609,6 +4817,10 @@ foodindustrial:walnut_sapling
 foodindustrial:walnut_leaves
 foodindustrial:orange_sapling
 foodindustrial:orange_leaves
+foodindustrial:grapefruit_sapling
+foodindustrial:grapefruit_leaves
+foodindustrial:lime_sapling
+foodindustrial:lime_leaves
 foodindustrial:papaya_sapling
 foodindustrial:papaya_leaves
 foodindustrial:grape_bush
@@ -4735,8 +4947,52 @@ foodindustrial:master_stock
 foodindustrial:cooking_wine
 foodindustrial:chili_oil
 foodindustrial:sichuan_pepper_oil
+foodindustrial:apple_juice
+foodindustrial:berry_juice
+foodindustrial:carrot_juice
+foodindustrial:beet_juice
+foodindustrial:watermelon_juice
+foodindustrial:grape_juice
+foodindustrial:citrus_juice
+foodindustrial:lemonade
+foodindustrial:lemon_soda
+foodindustrial:cola
+foodindustrial:ginger_ale
+foodindustrial:orange_soda
+foodindustrial:soda_water
+foodindustrial:sports_drink
+foodindustrial:energy_drink
+foodindustrial:vitamin_water
+foodindustrial:sour_plum_drink
+foodindustrial:herbal_tea_drink
+foodindustrial:iced_black_tea
+foodindustrial:green_tea_drink
+foodindustrial:milk_tea
+foodindustrial:canned_coffee
+foodindustrial:soy_milk
+foodindustrial:walnut_milk
+foodindustrial:probiotic_milk_drink
+foodindustrial:yogurt_drink
+foodindustrial:fruit_flavored_drink
+foodindustrial:mint_drink
+foodindustrial:honey_lemon_tea
+foodindustrial:ginger_tea
+foodindustrial:sweet_rice_wine
 foodindustrial:huangjiu
+foodindustrial:baijiu
+foodindustrial:beer
 foodindustrial:apple_wine
+foodindustrial:berry_wine
+foodindustrial:sparkling_wine
+foodindustrial:mead
+foodindustrial:brandy
+foodindustrial:whisky
+foodindustrial:rum
+foodindustrial:vodka
+foodindustrial:plum_wine
+foodindustrial:mint_liqueur
+foodindustrial:herbal_liqueur
+foodindustrial:red_yeast_wine
 foodindustrial:platform_test
 foodindustrial:purity_test_fluid
 foodindustrial:dev_casing
@@ -4831,7 +5087,7 @@ foodindustrial:civet
 foodindustrial:beaver
 foodindustrial:duck
 
-[registry minecraft:fluid] 4254
+[registry minecraft:fluid] 4490
 foodindustrial:distilled_water
 foodindustrial:flowing_distilled_water
 foodindustrial:seawater
@@ -4944,8 +5200,6 @@ foodindustrial:toluene
 foodindustrial:flowing_toluene
 foodindustrial:glycerol
 foodindustrial:flowing_glycerol
-foodindustrial:triolein
-foodindustrial:flowing_triolein
 foodindustrial:menthone
 foodindustrial:flowing_menthone
 foodindustrial:m_cresol
@@ -5100,6 +5354,10 @@ foodindustrial:quinaldine
 foodindustrial:flowing_quinaldine
 foodindustrial:chlorobenzene
 foodindustrial:flowing_chlorobenzene
+foodindustrial:butenedial_bisacetal
+foodindustrial:flowing_butenedial_bisacetal
+foodindustrial:methoxypropene
+foodindustrial:flowing_methoxypropene
 foodindustrial:geniposide
 foodindustrial:flowing_geniposide
 foodindustrial:potassium_norbixinate
@@ -9010,6 +9268,152 @@ foodindustrial:egg_white_powder_desugared
 foodindustrial:flowing_egg_white_powder_desugared
 foodindustrial:fish_sauce_mash
 foodindustrial:flowing_fish_sauce_mash
+foodindustrial:raw_soy_milk
+foodindustrial:flowing_raw_soy_milk
+foodindustrial:cooked_soy_milk
+foodindustrial:flowing_cooked_soy_milk
+foodindustrial:soy_whey
+foodindustrial:flowing_soy_whey
+foodindustrial:stinky_brine
+foodindustrial:flowing_stinky_brine
+foodindustrial:lactone_tofu_mix
+foodindustrial:flowing_lactone_tofu_mix
+foodindustrial:agar_cold_jelly_gel
+foodindustrial:flowing_agar_cold_jelly_gel
+foodindustrial:soy_protein_extract
+foodindustrial:flowing_soy_protein_extract
+foodindustrial:soy_protein_supernatant
+foodindustrial:flowing_soy_protein_supernatant
+foodindustrial:black_tea_infusion
+foodindustrial:flowing_black_tea_infusion
+foodindustrial:coffee_extract
+foodindustrial:flowing_coffee_extract
+foodindustrial:carbonated_water
+foodindustrial:flowing_carbonated_water
+foodindustrial:wort
+foodindustrial:flowing_wort
+foodindustrial:hopped_wort
+foodindustrial:flowing_hopped_wort
+foodindustrial:malt_wash
+foodindustrial:flowing_malt_wash
+foodindustrial:molasses_wash
+foodindustrial:flowing_molasses_wash
+foodindustrial:red_yeast_mash
+foodindustrial:flowing_red_yeast_mash
+foodindustrial:new_make_spirit
+foodindustrial:flowing_new_make_spirit
+foodindustrial:raw_baijiu
+foodindustrial:flowing_raw_baijiu
+foodindustrial:raw_rum
+foodindustrial:flowing_raw_rum
+foodindustrial:raw_brandy
+foodindustrial:flowing_raw_brandy
+foodindustrial:mint_tincture
+foodindustrial:flowing_mint_tincture
+foodindustrial:herbal_tincture
+foodindustrial:flowing_herbal_tincture
+foodindustrial:honey_must
+foodindustrial:flowing_honey_must
+foodindustrial:almond_slurry
+foodindustrial:flowing_almond_slurry
+foodindustrial:guilinggao_broth
+foodindustrial:flowing_guilinggao_broth
+foodindustrial:coconut_water
+foodindustrial:flowing_coconut_water
+foodindustrial:collagen_slurry
+foodindustrial:flowing_collagen_slurry
+foodindustrial:glucose_syrup_acid_hydrolysate
+foodindustrial:flowing_glucose_syrup_acid_hydrolysate
+foodindustrial:carrot_juice_raw
+foodindustrial:flowing_carrot_juice_raw
+foodindustrial:lemon_soda_syrup
+foodindustrial:flowing_lemon_soda_syrup
+foodindustrial:cola_syrup
+foodindustrial:flowing_cola_syrup
+foodindustrial:ginger_ale_infusion
+foodindustrial:flowing_ginger_ale_infusion
+foodindustrial:ginger_ale_syrup
+foodindustrial:flowing_ginger_ale_syrup
+foodindustrial:orange_soda_syrup
+foodindustrial:flowing_orange_soda_syrup
+foodindustrial:soda_water_base
+foodindustrial:flowing_soda_water_base
+foodindustrial:energy_drink_base
+foodindustrial:flowing_energy_drink_base
+foodindustrial:mint_drink_infusion
+foodindustrial:flowing_mint_drink_infusion
+foodindustrial:sour_plum_drink_broth
+foodindustrial:flowing_sour_plum_drink_broth
+foodindustrial:instant_coffee_concentrate
+foodindustrial:flowing_instant_coffee_concentrate
+foodindustrial:walnut_milk_slurry
+foodindustrial:flowing_walnut_milk_slurry
+foodindustrial:probiotic_milk_drink_ferment
+foodindustrial:flowing_probiotic_milk_drink_ferment
+foodindustrial:energy_gel_mix
+foodindustrial:flowing_energy_gel_mix
+foodindustrial:apple_wine_must
+foodindustrial:flowing_apple_wine_must
+foodindustrial:berry_wine_must
+foodindustrial:flowing_berry_wine_must
+foodindustrial:baijiu_aged
+foodindustrial:flowing_baijiu_aged
+foodindustrial:beer_raw
+foodindustrial:flowing_beer_raw
+foodindustrial:wine_aged
+foodindustrial:flowing_wine_aged
+foodindustrial:sparkling_wine_base
+foodindustrial:flowing_sparkling_wine_base
+foodindustrial:mead_young
+foodindustrial:flowing_mead_young
+foodindustrial:brandy_aged
+foodindustrial:flowing_brandy_aged
+foodindustrial:whisky_aged
+foodindustrial:flowing_whisky_aged
+foodindustrial:vodka_spirit
+foodindustrial:flowing_vodka_spirit
+foodindustrial:rum_aged
+foodindustrial:flowing_rum_aged
+foodindustrial:plum_wine_steep
+foodindustrial:flowing_plum_wine_steep
+foodindustrial:plum_wine_aged
+foodindustrial:flowing_plum_wine_aged
+foodindustrial:fruit_jelly_mix
+foodindustrial:flowing_fruit_jelly_mix
+foodindustrial:fruit_jelly_sol
+foodindustrial:flowing_fruit_jelly_sol
+foodindustrial:agar_jelly_dessert_mix
+foodindustrial:flowing_agar_jelly_dessert_mix
+foodindustrial:agar_jelly_dessert_sol
+foodindustrial:flowing_agar_jelly_dessert_sol
+foodindustrial:gelatin_jelly_mix
+foodindustrial:flowing_gelatin_jelly_mix
+foodindustrial:almond_tofu_mix
+foodindustrial:flowing_almond_tofu_mix
+foodindustrial:almond_tofu_sol
+foodindustrial:flowing_almond_tofu_sol
+foodindustrial:herbal_jelly_clear
+foodindustrial:flowing_herbal_jelly_clear
+foodindustrial:herbal_jelly_mix
+foodindustrial:flowing_herbal_jelly_mix
+foodindustrial:herbal_jelly_paste
+foodindustrial:flowing_herbal_jelly_paste
+foodindustrial:popping_boba_mix
+foodindustrial:flowing_popping_boba_mix
+foodindustrial:dry_yeast_broth
+foodindustrial:flowing_dry_yeast_broth
+foodindustrial:huangjiu_raw
+foodindustrial:flowing_huangjiu_raw
+foodindustrial:beer_bright
+foodindustrial:flowing_beer_bright
+foodindustrial:wine_mix
+foodindustrial:flowing_wine_mix
+foodindustrial:plum_wine_filtrate
+foodindustrial:flowing_plum_wine_filtrate
+foodindustrial:red_yeast_wine_raw
+foodindustrial:flowing_red_yeast_wine_raw
+foodindustrial:lard_melted
+foodindustrial:flowing_lard_melted
 foodindustrial:yogurt
 foodindustrial:flowing_yogurt
 foodindustrial:flavored_yogurt
@@ -9080,14 +9484,102 @@ foodindustrial:chili_oil
 foodindustrial:flowing_chili_oil
 foodindustrial:sichuan_pepper_oil
 foodindustrial:flowing_sichuan_pepper_oil
+foodindustrial:apple_juice
+foodindustrial:flowing_apple_juice
+foodindustrial:berry_juice
+foodindustrial:flowing_berry_juice
+foodindustrial:carrot_juice
+foodindustrial:flowing_carrot_juice
+foodindustrial:beet_juice
+foodindustrial:flowing_beet_juice
+foodindustrial:watermelon_juice
+foodindustrial:flowing_watermelon_juice
+foodindustrial:grape_juice
+foodindustrial:flowing_grape_juice
+foodindustrial:citrus_juice
+foodindustrial:flowing_citrus_juice
+foodindustrial:lemonade
+foodindustrial:flowing_lemonade
+foodindustrial:lemon_soda
+foodindustrial:flowing_lemon_soda
+foodindustrial:cola
+foodindustrial:flowing_cola
+foodindustrial:ginger_ale
+foodindustrial:flowing_ginger_ale
+foodindustrial:orange_soda
+foodindustrial:flowing_orange_soda
+foodindustrial:soda_water
+foodindustrial:flowing_soda_water
+foodindustrial:sports_drink
+foodindustrial:flowing_sports_drink
+foodindustrial:energy_drink
+foodindustrial:flowing_energy_drink
+foodindustrial:vitamin_water
+foodindustrial:flowing_vitamin_water
+foodindustrial:sour_plum_drink
+foodindustrial:flowing_sour_plum_drink
+foodindustrial:herbal_tea_drink
+foodindustrial:flowing_herbal_tea_drink
+foodindustrial:iced_black_tea
+foodindustrial:flowing_iced_black_tea
+foodindustrial:green_tea_drink
+foodindustrial:flowing_green_tea_drink
+foodindustrial:milk_tea
+foodindustrial:flowing_milk_tea
+foodindustrial:canned_coffee
+foodindustrial:flowing_canned_coffee
+foodindustrial:soy_milk
+foodindustrial:flowing_soy_milk
+foodindustrial:walnut_milk
+foodindustrial:flowing_walnut_milk
+foodindustrial:probiotic_milk_drink
+foodindustrial:flowing_probiotic_milk_drink
+foodindustrial:yogurt_drink
+foodindustrial:flowing_yogurt_drink
+foodindustrial:fruit_flavored_drink
+foodindustrial:flowing_fruit_flavored_drink
+foodindustrial:mint_drink
+foodindustrial:flowing_mint_drink
+foodindustrial:honey_lemon_tea
+foodindustrial:flowing_honey_lemon_tea
+foodindustrial:ginger_tea
+foodindustrial:flowing_ginger_tea
+foodindustrial:sweet_rice_wine
+foodindustrial:flowing_sweet_rice_wine
 foodindustrial:huangjiu
 foodindustrial:flowing_huangjiu
+foodindustrial:baijiu
+foodindustrial:flowing_baijiu
+foodindustrial:beer
+foodindustrial:flowing_beer
 foodindustrial:apple_wine
 foodindustrial:flowing_apple_wine
+foodindustrial:berry_wine
+foodindustrial:flowing_berry_wine
+foodindustrial:sparkling_wine
+foodindustrial:flowing_sparkling_wine
+foodindustrial:mead
+foodindustrial:flowing_mead
+foodindustrial:brandy
+foodindustrial:flowing_brandy
+foodindustrial:whisky
+foodindustrial:flowing_whisky
+foodindustrial:rum
+foodindustrial:flowing_rum
+foodindustrial:vodka
+foodindustrial:flowing_vodka
+foodindustrial:plum_wine
+foodindustrial:flowing_plum_wine
+foodindustrial:mint_liqueur
+foodindustrial:flowing_mint_liqueur
+foodindustrial:herbal_liqueur
+foodindustrial:flowing_herbal_liqueur
+foodindustrial:red_yeast_wine
+foodindustrial:flowing_red_yeast_wine
 foodindustrial:purity_test_fluid
 foodindustrial:flowing_purity_test_fluid
 
-[registry minecraft:item] 4503
+[registry minecraft:item] 4678
 foodindustrial:distilled_water_bucket
 foodindustrial:seawater_bucket
 foodindustrial:bittern_bucket
@@ -9231,6 +9723,7 @@ foodindustrial:iron_pentacarbonyl_bucket
 foodindustrial:molybdenum_trioxide
 foodindustrial:sodium_chromate
 foodindustrial:sodium_dichromate
+foodindustrial:chromium_oxide
 foodindustrial:magnesium_trisilicate
 foodindustrial:magnesium_oxide
 foodindustrial:talc
@@ -9291,7 +9784,6 @@ foodindustrial:glycerol_bucket
 foodindustrial:stearic_acid
 foodindustrial:sodium_stearate
 foodindustrial:tristearin
-foodindustrial:triolein_bucket
 foodindustrial:glyceryl_monostearate
 foodindustrial:menthol
 foodindustrial:menthone_bucket
@@ -9493,6 +9985,8 @@ foodindustrial:chlorobenzene_bucket
 foodindustrial:triphenylphosphine
 foodindustrial:triphenylphosphine_oxide
 foodindustrial:retinyl_phosphonium_chloride
+foodindustrial:butenedial_bisacetal_bucket
+foodindustrial:methoxypropene_bucket
 foodindustrial:octatrienedial
 foodindustrial:pheophytin_a
 foodindustrial:geniposide_bucket
@@ -9705,6 +10199,7 @@ foodindustrial:hydroxymenthofurolactone
 foodindustrial:pentenylcyclopentanone_bucket
 foodindustrial:hydroxypentadecanoic_acid
 foodindustrial:glyoxal_bucket
+foodindustrial:imidazole
 foodindustrial:isoprene_bucket
 foodindustrial:methyl_isopropenyl_ketone_bucket
 foodindustrial:p_toluidine
@@ -12093,7 +12588,6 @@ foodindustrial:rubber_coagulum
 foodindustrial:wet_rubber_sheet
 foodindustrial:safflower
 foodindustrial:sticklac
-foodindustrial:lingonberry
 foodindustrial:red_rice_bran
 foodindustrial:coreopsis
 foodindustrial:black_soybean_hull
@@ -12154,7 +12648,6 @@ foodindustrial:tallow_tree_seed
 foodindustrial:malania_seed
 foodindustrial:shiitake
 foodindustrial:mustard_seed
-foodindustrial:melon
 foodindustrial:eucalyptus_dives
 foodindustrial:wasabi
 foodindustrial:clary_sage_herb
@@ -12192,7 +12685,6 @@ foodindustrial:celery_seed
 foodindustrial:vitex_leaf
 foodindustrial:atractylodes_rhizome
 foodindustrial:jujube
-foodindustrial:rose_flower
 foodindustrial:orris_root
 foodindustrial:chrysanthemum_flower
 foodindustrial:maple_syrup
@@ -12250,7 +12742,6 @@ foodindustrial:thyme
 foodindustrial:ylang_ylang_flower
 foodindustrial:laurel_leaf
 foodindustrial:ginger
-foodindustrial:oak_log
 foodindustrial:tarragon
 foodindustrial:camphor_wood
 foodindustrial:mace
@@ -12269,7 +12760,6 @@ foodindustrial:fennel_seed
 foodindustrial:bitter_almond
 foodindustrial:asafoetida
 foodindustrial:parsley
-foodindustrial:fir_needles
 foodindustrial:boronia_flower
 foodindustrial:rosewood
 foodindustrial:palmarosa
@@ -12328,7 +12818,6 @@ foodindustrial:yerba_santa
 foodindustrial:alfalfa
 foodindustrial:german_chamomile
 foodindustrial:red_clover
-foodindustrial:dandelion
 foodindustrial:canadian_fleabane
 foodindustrial:mountain_maple_bark
 foodindustrial:rue
@@ -12384,7 +12873,6 @@ foodindustrial:selenium
 foodindustrial:chromium
 foodindustrial:animal_blood_bucket
 foodindustrial:selenium_rich_soybean
-foodindustrial:mushroom
 foodindustrial:daidai_fruit
 foodindustrial:tangerine
 foodindustrial:cananga_flower
@@ -12674,6 +13162,94 @@ foodindustrial:surimi
 foodindustrial:peeled_shrimp
 foodindustrial:fish_sauce_mash_bucket
 foodindustrial:steamed_black_soybean
+foodindustrial:apple_slices
+foodindustrial:kelp_strips
+foodindustrial:salted_pehtze
+foodindustrial:salted_plum
+foodindustrial:roasted_peanut
+foodindustrial:soy_protein
+foodindustrial:raw_soy_milk_bucket
+foodindustrial:cooked_soy_milk_bucket
+foodindustrial:soy_whey_bucket
+foodindustrial:stinky_brine_bucket
+foodindustrial:lactone_tofu_mix_bucket
+foodindustrial:agar_cold_jelly_gel_bucket
+foodindustrial:soy_protein_extract_bucket
+foodindustrial:soy_protein_supernatant_bucket
+foodindustrial:pomace
+foodindustrial:residue
+foodindustrial:baijiu_mash
+foodindustrial:sweet_rice_mash
+foodindustrial:nata_pellicle
+foodindustrial:dried_shrimp_chips
+foodindustrial:corn_flake_base
+foodindustrial:rice_chip_base
+foodindustrial:fresh_yeast
+foodindustrial:black_tea_infusion_bucket
+foodindustrial:coffee_extract_bucket
+foodindustrial:carbonated_water_bucket
+foodindustrial:wort_bucket
+foodindustrial:hopped_wort_bucket
+foodindustrial:malt_wash_bucket
+foodindustrial:molasses_wash_bucket
+foodindustrial:red_yeast_mash_bucket
+foodindustrial:new_make_spirit_bucket
+foodindustrial:raw_baijiu_bucket
+foodindustrial:raw_rum_bucket
+foodindustrial:raw_brandy_bucket
+foodindustrial:mint_tincture_bucket
+foodindustrial:herbal_tincture_bucket
+foodindustrial:honey_must_bucket
+foodindustrial:almond_slurry_bucket
+foodindustrial:guilinggao_broth_bucket
+foodindustrial:coconut_water_bucket
+foodindustrial:collagen_slurry_bucket
+foodindustrial:glucose_syrup_acid_hydrolysate_bucket
+foodindustrial:carrot_juice_raw_bucket
+foodindustrial:lemon_soda_syrup_bucket
+foodindustrial:cola_syrup_bucket
+foodindustrial:ginger_ale_infusion_bucket
+foodindustrial:ginger_ale_syrup_bucket
+foodindustrial:orange_soda_syrup_bucket
+foodindustrial:soda_water_base_bucket
+foodindustrial:energy_drink_base_bucket
+foodindustrial:mint_drink_infusion_bucket
+foodindustrial:sour_plum_drink_broth_bucket
+foodindustrial:instant_coffee_concentrate_bucket
+foodindustrial:walnut_milk_slurry_bucket
+foodindustrial:probiotic_milk_drink_ferment_bucket
+foodindustrial:energy_gel_mix_bucket
+foodindustrial:apple_wine_must_bucket
+foodindustrial:berry_wine_must_bucket
+foodindustrial:baijiu_aged_bucket
+foodindustrial:beer_raw_bucket
+foodindustrial:wine_aged_bucket
+foodindustrial:sparkling_wine_base_bucket
+foodindustrial:mead_young_bucket
+foodindustrial:brandy_aged_bucket
+foodindustrial:whisky_aged_bucket
+foodindustrial:vodka_spirit_bucket
+foodindustrial:rum_aged_bucket
+foodindustrial:plum_wine_steep_bucket
+foodindustrial:plum_wine_aged_bucket
+foodindustrial:fruit_jelly_mix_bucket
+foodindustrial:fruit_jelly_sol_bucket
+foodindustrial:agar_jelly_dessert_mix_bucket
+foodindustrial:agar_jelly_dessert_sol_bucket
+foodindustrial:gelatin_jelly_mix_bucket
+foodindustrial:almond_tofu_mix_bucket
+foodindustrial:almond_tofu_sol_bucket
+foodindustrial:herbal_jelly_clear_bucket
+foodindustrial:herbal_jelly_mix_bucket
+foodindustrial:herbal_jelly_paste_bucket
+foodindustrial:popping_boba_mix_bucket
+foodindustrial:dry_yeast_broth_bucket
+foodindustrial:huangjiu_raw_bucket
+foodindustrial:beer_bright_bucket
+foodindustrial:wine_mix_bucket
+foodindustrial:plum_wine_filtrate_bucket
+foodindustrial:red_yeast_wine_raw_bucket
+foodindustrial:lard_melted_bucket
 foodindustrial:gypsum_ore
 foodindustrial:alunite_ore
 foodindustrial:magnesite_ore
@@ -12682,6 +13258,47 @@ foodindustrial:apatite_ore
 foodindustrial:sulfur_ore
 foodindustrial:selenium_ore
 foodindustrial:chromite_ore
+foodindustrial:silver_ore
+foodindustrial:raw_silver
+foodindustrial:silver_ingot
+foodindustrial:nickel_ore
+foodindustrial:raw_nickel
+foodindustrial:nickel_ingot
+foodindustrial:cobalt_ore
+foodindustrial:raw_cobalt
+foodindustrial:cobalt_ingot
+foodindustrial:tin_ore
+foodindustrial:raw_tin
+foodindustrial:tin_ingot
+foodindustrial:aluminum_ore
+foodindustrial:raw_aluminum
+foodindustrial:aluminum_ingot
+foodindustrial:zinc_ore
+foodindustrial:raw_zinc
+foodindustrial:zinc_ingot
+foodindustrial:vanadium_ore
+foodindustrial:raw_vanadium
+foodindustrial:vanadium_ingot
+foodindustrial:rhodium_ore
+foodindustrial:raw_rhodium
+foodindustrial:rhodium_ingot
+foodindustrial:molybdenum_ore
+foodindustrial:raw_molybdenum
+foodindustrial:molybdenum_ingot
+foodindustrial:bismuth_ore
+foodindustrial:raw_bismuth
+foodindustrial:bismuth_ingot
+foodindustrial:platinum_ore
+foodindustrial:raw_platinum
+foodindustrial:platinum_ingot
+foodindustrial:tungsten_ore
+foodindustrial:raw_tungsten
+foodindustrial:tungsten_ingot
+foodindustrial:palladium_ore
+foodindustrial:raw_palladium
+foodindustrial:palladium_ingot
+foodindustrial:oil_shale
+foodindustrial:coke
 foodindustrial:ilmenite
 foodindustrial:pyrolusite
 foodindustrial:attapulgite_deposit
@@ -12753,6 +13370,7 @@ foodindustrial:spinach
 foodindustrial:peanut
 foodindustrial:cucumber
 foodindustrial:pineapple
+foodindustrial:castor_bean
 foodindustrial:cassia_bark
 foodindustrial:walnut
 foodindustrial:orange
@@ -13046,6 +13664,10 @@ foodindustrial:walnut_sapling
 foodindustrial:walnut_leaves
 foodindustrial:orange_sapling
 foodindustrial:orange_leaves
+foodindustrial:grapefruit_sapling
+foodindustrial:grapefruit_leaves
+foodindustrial:lime_sapling
+foodindustrial:lime_leaves
 foodindustrial:papaya_sapling
 foodindustrial:papaya_leaves
 foodindustrial:grape_bush
@@ -13106,6 +13728,7 @@ foodindustrial:supercritical_unit
 foodindustrial:lead_chamber
 foodindustrial:emulsifying_head
 foodindustrial:internal_mixer
+foodindustrial:high_pressure_unit
 foodindustrial:air_intake
 foodindustrial:crusher
 foodindustrial:solid_liquid_separator
@@ -13534,8 +14157,52 @@ foodindustrial:master_stock_bucket
 foodindustrial:cooking_wine_bucket
 foodindustrial:chili_oil_bucket
 foodindustrial:sichuan_pepper_oil_bucket
+foodindustrial:apple_juice_bucket
+foodindustrial:berry_juice_bucket
+foodindustrial:carrot_juice_bucket
+foodindustrial:beet_juice_bucket
+foodindustrial:watermelon_juice_bucket
+foodindustrial:grape_juice_bucket
+foodindustrial:citrus_juice_bucket
+foodindustrial:lemonade_bucket
+foodindustrial:lemon_soda_bucket
+foodindustrial:cola_bucket
+foodindustrial:ginger_ale_bucket
+foodindustrial:orange_soda_bucket
+foodindustrial:soda_water_bucket
+foodindustrial:sports_drink_bucket
+foodindustrial:energy_drink_bucket
+foodindustrial:vitamin_water_bucket
+foodindustrial:sour_plum_drink_bucket
+foodindustrial:herbal_tea_drink_bucket
+foodindustrial:iced_black_tea_bucket
+foodindustrial:green_tea_drink_bucket
+foodindustrial:milk_tea_bucket
+foodindustrial:canned_coffee_bucket
+foodindustrial:soy_milk_bucket
+foodindustrial:walnut_milk_bucket
+foodindustrial:probiotic_milk_drink_bucket
+foodindustrial:yogurt_drink_bucket
+foodindustrial:fruit_flavored_drink_bucket
+foodindustrial:mint_drink_bucket
+foodindustrial:honey_lemon_tea_bucket
+foodindustrial:ginger_tea_bucket
+foodindustrial:sweet_rice_wine_bucket
 foodindustrial:huangjiu_bucket
+foodindustrial:baijiu_bucket
+foodindustrial:beer_bucket
 foodindustrial:apple_wine_bucket
+foodindustrial:berry_wine_bucket
+foodindustrial:sparkling_wine_bucket
+foodindustrial:mead_bucket
+foodindustrial:brandy_bucket
+foodindustrial:whisky_bucket
+foodindustrial:rum_bucket
+foodindustrial:vodka_bucket
+foodindustrial:plum_wine_bucket
+foodindustrial:mint_liqueur_bucket
+foodindustrial:herbal_liqueur_bucket
+foodindustrial:red_yeast_wine_bucket
 foodindustrial:granulating_screen
 foodindustrial:tablet_die
 foodindustrial:filling_mold
@@ -13596,7 +14263,7 @@ foodindustrial:dev_multiblock
 foodindustrial:machine
 foodindustrial:port
 
-[registry minecraft:recipe_serializer] 37
+[registry minecraft:recipe_serializer] 38
 foodindustrial:grinding
 foodindustrial:pressing
 foodindustrial:separating
@@ -13630,12 +14297,13 @@ foodindustrial:vanilla_campfire_cooking
 foodindustrial:vanilla_smelting
 foodindustrial:vanilla_smoking
 foodindustrial:vanilla_blasting
+foodindustrial:air_separation
 foodindustrial:food_crafting
 foodindustrial:block_transform
 foodindustrial:harvesting
 foodindustrial:pumping
 
-[registry minecraft:recipe_type] 32
+[registry minecraft:recipe_type] 33
 foodindustrial:grinding
 foodindustrial:pressing
 foodindustrial:separating
@@ -13665,6 +14333,7 @@ foodindustrial:cutting
 foodindustrial:confectionery
 foodindustrial:chilling
 foodindustrial:packaging
+foodindustrial:air_separation
 foodindustrial:block_transform
 foodindustrial:harvesting
 foodindustrial:pumping
@@ -13672,7 +14341,7 @@ foodindustrial:pumping
 [registry minecraft:worldgen/placement_modifier_type] 1
 foodindustrial:enabled
 
-[creative tab foodindustrial:chemicals] 5295
+[creative tab foodindustrial:chemicals] 5314
 foodindustrial:distilled_water_bucket
 foodindustrial:bittern_bucket
 foodindustrial:salt {Purity:17b}
@@ -14315,6 +14984,11 @@ foodindustrial:molybdenum_trioxide {Purity:43b}
 foodindustrial:molybdenum_trioxide {Purity:69b}
 foodindustrial:sodium_chromate
 foodindustrial:sodium_dichromate
+foodindustrial:chromium_oxide {Purity:17b}
+foodindustrial:chromium_oxide {Purity:25b}
+foodindustrial:chromium_oxide {Purity:33b}
+foodindustrial:chromium_oxide {Purity:43b}
+foodindustrial:chromium_oxide {Purity:69b}
 foodindustrial:magnesium_trisilicate {Purity:17b}
 foodindustrial:magnesium_trisilicate {Purity:25b}
 foodindustrial:magnesium_trisilicate {Purity:33b}
@@ -14609,7 +15283,6 @@ foodindustrial:sodium_stearate {Purity:39b}
 foodindustrial:sodium_stearate {Purity:51b}
 foodindustrial:sodium_stearate {Purity:69b}
 foodindustrial:tristearin
-foodindustrial:triolein_bucket
 foodindustrial:glyceryl_monostearate {Purity:-23b}
 foodindustrial:glyceryl_monostearate {Purity:-15b}
 foodindustrial:glyceryl_monostearate {Purity:-9b}
@@ -15563,6 +16236,16 @@ foodindustrial:retinyl_phosphonium_chloride {Purity:25b}
 foodindustrial:retinyl_phosphonium_chloride {Purity:33b}
 foodindustrial:retinyl_phosphonium_chloride {Purity:51b}
 foodindustrial:retinyl_phosphonium_chloride {Purity:69b}
+foodindustrial:butenedial_bisacetal_bucket {Purity:8b}
+foodindustrial:butenedial_bisacetal_bucket {Purity:16b}
+foodindustrial:butenedial_bisacetal_bucket {Purity:25b}
+foodindustrial:butenedial_bisacetal_bucket {Purity:33b}
+foodindustrial:butenedial_bisacetal_bucket {Purity:59b}
+foodindustrial:methoxypropene_bucket {Purity:8b}
+foodindustrial:methoxypropene_bucket {Purity:16b}
+foodindustrial:methoxypropene_bucket {Purity:25b}
+foodindustrial:methoxypropene_bucket {Purity:33b}
+foodindustrial:methoxypropene_bucket {Purity:59b}
 foodindustrial:octatrienedial {Purity:17b}
 foodindustrial:octatrienedial {Purity:25b}
 foodindustrial:octatrienedial {Purity:33b}
@@ -16603,6 +17286,11 @@ foodindustrial:glyoxal_bucket {Purity:16b}
 foodindustrial:glyoxal_bucket {Purity:25b}
 foodindustrial:glyoxal_bucket {Purity:33b}
 foodindustrial:glyoxal_bucket {Purity:59b}
+foodindustrial:imidazole {Purity:17b}
+foodindustrial:imidazole {Purity:25b}
+foodindustrial:imidazole {Purity:33b}
+foodindustrial:imidazole {Purity:51b}
+foodindustrial:imidazole {Purity:69b}
 foodindustrial:isoprene_bucket {Purity:8b}
 foodindustrial:isoprene_bucket {Purity:16b}
 foodindustrial:isoprene_bucket {Purity:25b}
@@ -18969,7 +19657,7 @@ foodindustrial:palladium_on_carbon
 foodindustrial:metathesis
 foodindustrial:palladium_resin
 
-[creative tab foodindustrial:raw_materials] 386
+[creative tab foodindustrial:raw_materials] 420
 foodindustrial:seawater_bucket
 foodindustrial:premix_vitamin_mineral
 foodindustrial:premix_vitamin_b
@@ -19014,7 +19702,6 @@ foodindustrial:rubber_coagulum
 foodindustrial:wet_rubber_sheet
 foodindustrial:safflower
 foodindustrial:sticklac
-foodindustrial:lingonberry
 foodindustrial:red_rice_bran
 foodindustrial:coreopsis
 foodindustrial:black_soybean_hull
@@ -19075,7 +19762,6 @@ foodindustrial:tallow_tree_seed
 foodindustrial:malania_seed
 foodindustrial:shiitake
 foodindustrial:mustard_seed
-foodindustrial:melon
 foodindustrial:eucalyptus_dives
 foodindustrial:wasabi
 foodindustrial:clary_sage_herb
@@ -19113,7 +19799,6 @@ foodindustrial:celery_seed
 foodindustrial:vitex_leaf
 foodindustrial:atractylodes_rhizome
 foodindustrial:jujube
-foodindustrial:rose_flower
 foodindustrial:orris_root
 foodindustrial:chrysanthemum_flower
 foodindustrial:maple_syrup
@@ -19171,7 +19856,6 @@ foodindustrial:thyme
 foodindustrial:ylang_ylang_flower
 foodindustrial:laurel_leaf
 foodindustrial:ginger
-foodindustrial:oak_log
 foodindustrial:tarragon
 foodindustrial:camphor_wood
 foodindustrial:mace
@@ -19190,7 +19874,6 @@ foodindustrial:fennel_seed
 foodindustrial:bitter_almond
 foodindustrial:asafoetida
 foodindustrial:parsley
-foodindustrial:fir_needles
 foodindustrial:boronia_flower
 foodindustrial:rosewood
 foodindustrial:palmarosa
@@ -19249,7 +19932,6 @@ foodindustrial:yerba_santa
 foodindustrial:alfalfa
 foodindustrial:german_chamomile
 foodindustrial:red_clover
-foodindustrial:dandelion
 foodindustrial:canadian_fleabane
 foodindustrial:mountain_maple_bark
 foodindustrial:rue
@@ -19305,7 +19987,6 @@ foodindustrial:selenium
 foodindustrial:chromium
 foodindustrial:animal_blood_bucket
 foodindustrial:selenium_rich_soybean
-foodindustrial:mushroom
 foodindustrial:daidai_fruit
 foodindustrial:tangerine
 foodindustrial:cananga_flower
@@ -19318,6 +19999,46 @@ foodindustrial:apatite_ore
 foodindustrial:sulfur_ore
 foodindustrial:selenium_ore
 foodindustrial:chromite_ore
+foodindustrial:silver_ore
+foodindustrial:raw_silver
+foodindustrial:silver_ingot
+foodindustrial:nickel_ore
+foodindustrial:raw_nickel
+foodindustrial:nickel_ingot
+foodindustrial:cobalt_ore
+foodindustrial:raw_cobalt
+foodindustrial:cobalt_ingot
+foodindustrial:tin_ore
+foodindustrial:raw_tin
+foodindustrial:tin_ingot
+foodindustrial:aluminum_ore
+foodindustrial:raw_aluminum
+foodindustrial:aluminum_ingot
+foodindustrial:zinc_ore
+foodindustrial:raw_zinc
+foodindustrial:zinc_ingot
+foodindustrial:vanadium_ore
+foodindustrial:raw_vanadium
+foodindustrial:vanadium_ingot
+foodindustrial:rhodium_ore
+foodindustrial:raw_rhodium
+foodindustrial:rhodium_ingot
+foodindustrial:molybdenum_ore
+foodindustrial:raw_molybdenum
+foodindustrial:molybdenum_ingot
+foodindustrial:bismuth_ore
+foodindustrial:raw_bismuth
+foodindustrial:bismuth_ingot
+foodindustrial:platinum_ore
+foodindustrial:raw_platinum
+foodindustrial:platinum_ingot
+foodindustrial:tungsten_ore
+foodindustrial:raw_tungsten
+foodindustrial:tungsten_ingot
+foodindustrial:palladium_ore
+foodindustrial:raw_palladium
+foodindustrial:palladium_ingot
+foodindustrial:oil_shale
 foodindustrial:ilmenite
 foodindustrial:pyrolusite
 foodindustrial:attapulgite_deposit
@@ -19356,8 +20077,9 @@ foodindustrial:rubber_pressure_plate
 foodindustrial:rubber_button
 foodindustrial:rubber_leaves
 foodindustrial:rubber_sapling
+foodindustrial:coke
 
-[creative tab foodindustrial:plants] 344
+[creative tab foodindustrial:plants] 349
 foodindustrial:red_rice
 foodindustrial:red_radish
 foodindustrial:red_amaranth
@@ -19391,6 +20113,7 @@ foodindustrial:spinach
 foodindustrial:peanut
 foodindustrial:cucumber
 foodindustrial:pineapple
+foodindustrial:castor_bean
 foodindustrial:cassia_bark
 foodindustrial:walnut
 foodindustrial:orange
@@ -19684,6 +20407,10 @@ foodindustrial:walnut_sapling
 foodindustrial:walnut_leaves
 foodindustrial:orange_sapling
 foodindustrial:orange_leaves
+foodindustrial:grapefruit_sapling
+foodindustrial:grapefruit_leaves
+foodindustrial:lime_sapling
+foodindustrial:lime_leaves
 foodindustrial:papaya_sapling
 foodindustrial:papaya_leaves
 foodindustrial:grape_bush
@@ -27752,7 +28479,7 @@ foodindustrial:smoky_flavoring {CustomModelData:1,flavoring:{form:"paste"}}
 foodindustrial:smoky_flavoring {CustomModelData:2,flavoring:{form:"blended_powder"}}
 foodindustrial:smoky_flavoring {CustomModelData:2,flavoring:{form:"encapsulated_powder"}}
 
-[creative tab foodindustrial:machines] 108
+[creative tab foodindustrial:machines] 109
 foodindustrial:item_port
 foodindustrial:fluid_port
 foodindustrial:energy_port
@@ -27795,6 +28522,7 @@ foodindustrial:supercritical_unit
 foodindustrial:lead_chamber
 foodindustrial:emulsifying_head
 foodindustrial:internal_mixer
+foodindustrial:high_pressure_unit
 foodindustrial:air_intake
 foodindustrial:crusher
 foodindustrial:solid_liquid_separator
@@ -27862,7 +28590,7 @@ foodindustrial:flint_knife {Damage:0}
 foodindustrial:fluid_bottle
 foodindustrial:manual
 
-[creative tab foodindustrial:products] 479
+[creative tab foodindustrial:products] 611
 foodindustrial:dried_apple
 foodindustrial:dried_berries
 foodindustrial:yogurt
@@ -28228,8 +28956,52 @@ foodindustrial:master_stock_bucket
 foodindustrial:cooking_wine_bucket
 foodindustrial:chili_oil_bucket
 foodindustrial:sichuan_pepper_oil_bucket
+foodindustrial:apple_juice_bucket
+foodindustrial:berry_juice_bucket
+foodindustrial:carrot_juice_bucket
+foodindustrial:beet_juice_bucket
+foodindustrial:watermelon_juice_bucket
+foodindustrial:grape_juice_bucket
+foodindustrial:citrus_juice_bucket
+foodindustrial:lemonade_bucket
+foodindustrial:lemon_soda_bucket
+foodindustrial:cola_bucket
+foodindustrial:ginger_ale_bucket
+foodindustrial:orange_soda_bucket
+foodindustrial:soda_water_bucket
+foodindustrial:sports_drink_bucket
+foodindustrial:energy_drink_bucket
+foodindustrial:vitamin_water_bucket
+foodindustrial:sour_plum_drink_bucket
+foodindustrial:herbal_tea_drink_bucket
+foodindustrial:iced_black_tea_bucket
+foodindustrial:green_tea_drink_bucket
+foodindustrial:milk_tea_bucket
+foodindustrial:canned_coffee_bucket
+foodindustrial:soy_milk_bucket
+foodindustrial:walnut_milk_bucket
+foodindustrial:probiotic_milk_drink_bucket
+foodindustrial:yogurt_drink_bucket
+foodindustrial:fruit_flavored_drink_bucket
+foodindustrial:mint_drink_bucket
+foodindustrial:honey_lemon_tea_bucket
+foodindustrial:ginger_tea_bucket
+foodindustrial:sweet_rice_wine_bucket
 foodindustrial:huangjiu_bucket
+foodindustrial:baijiu_bucket
+foodindustrial:beer_bucket
 foodindustrial:apple_wine_bucket
+foodindustrial:berry_wine_bucket
+foodindustrial:sparkling_wine_bucket
+foodindustrial:mead_bucket
+foodindustrial:brandy_bucket
+foodindustrial:whisky_bucket
+foodindustrial:rum_bucket
+foodindustrial:vodka_bucket
+foodindustrial:plum_wine_bucket
+foodindustrial:mint_liqueur_bucket
+foodindustrial:herbal_liqueur_bucket
+foodindustrial:red_yeast_wine_bucket
 foodindustrial:cane_juice_bucket
 foodindustrial:invert_syrup_bucket
 foodindustrial:roasted_sesame
@@ -28342,6 +29114,94 @@ foodindustrial:surimi
 foodindustrial:peeled_shrimp
 foodindustrial:fish_sauce_mash_bucket
 foodindustrial:steamed_black_soybean
+foodindustrial:apple_slices
+foodindustrial:kelp_strips
+foodindustrial:salted_pehtze
+foodindustrial:salted_plum
+foodindustrial:roasted_peanut
+foodindustrial:soy_protein
+foodindustrial:raw_soy_milk_bucket
+foodindustrial:cooked_soy_milk_bucket
+foodindustrial:soy_whey_bucket
+foodindustrial:stinky_brine_bucket
+foodindustrial:lactone_tofu_mix_bucket
+foodindustrial:agar_cold_jelly_gel_bucket
+foodindustrial:soy_protein_extract_bucket
+foodindustrial:soy_protein_supernatant_bucket
+foodindustrial:pomace
+foodindustrial:residue
+foodindustrial:baijiu_mash
+foodindustrial:sweet_rice_mash
+foodindustrial:nata_pellicle
+foodindustrial:dried_shrimp_chips
+foodindustrial:corn_flake_base
+foodindustrial:rice_chip_base
+foodindustrial:fresh_yeast
+foodindustrial:black_tea_infusion_bucket
+foodindustrial:coffee_extract_bucket
+foodindustrial:carbonated_water_bucket
+foodindustrial:wort_bucket
+foodindustrial:hopped_wort_bucket
+foodindustrial:malt_wash_bucket
+foodindustrial:molasses_wash_bucket
+foodindustrial:red_yeast_mash_bucket
+foodindustrial:new_make_spirit_bucket
+foodindustrial:raw_baijiu_bucket
+foodindustrial:raw_rum_bucket
+foodindustrial:raw_brandy_bucket
+foodindustrial:mint_tincture_bucket
+foodindustrial:herbal_tincture_bucket
+foodindustrial:honey_must_bucket
+foodindustrial:almond_slurry_bucket
+foodindustrial:guilinggao_broth_bucket
+foodindustrial:coconut_water_bucket
+foodindustrial:collagen_slurry_bucket
+foodindustrial:glucose_syrup_acid_hydrolysate_bucket
+foodindustrial:carrot_juice_raw_bucket
+foodindustrial:lemon_soda_syrup_bucket
+foodindustrial:cola_syrup_bucket
+foodindustrial:ginger_ale_infusion_bucket
+foodindustrial:ginger_ale_syrup_bucket
+foodindustrial:orange_soda_syrup_bucket
+foodindustrial:soda_water_base_bucket
+foodindustrial:energy_drink_base_bucket
+foodindustrial:mint_drink_infusion_bucket
+foodindustrial:sour_plum_drink_broth_bucket
+foodindustrial:instant_coffee_concentrate_bucket
+foodindustrial:walnut_milk_slurry_bucket
+foodindustrial:probiotic_milk_drink_ferment_bucket
+foodindustrial:energy_gel_mix_bucket
+foodindustrial:apple_wine_must_bucket
+foodindustrial:berry_wine_must_bucket
+foodindustrial:baijiu_aged_bucket
+foodindustrial:beer_raw_bucket
+foodindustrial:wine_aged_bucket
+foodindustrial:sparkling_wine_base_bucket
+foodindustrial:mead_young_bucket
+foodindustrial:brandy_aged_bucket
+foodindustrial:whisky_aged_bucket
+foodindustrial:vodka_spirit_bucket
+foodindustrial:rum_aged_bucket
+foodindustrial:plum_wine_steep_bucket
+foodindustrial:plum_wine_aged_bucket
+foodindustrial:fruit_jelly_mix_bucket
+foodindustrial:fruit_jelly_sol_bucket
+foodindustrial:agar_jelly_dessert_mix_bucket
+foodindustrial:agar_jelly_dessert_sol_bucket
+foodindustrial:gelatin_jelly_mix_bucket
+foodindustrial:almond_tofu_mix_bucket
+foodindustrial:almond_tofu_sol_bucket
+foodindustrial:herbal_jelly_clear_bucket
+foodindustrial:herbal_jelly_mix_bucket
+foodindustrial:herbal_jelly_paste_bucket
+foodindustrial:popping_boba_mix_bucket
+foodindustrial:dry_yeast_broth_bucket
+foodindustrial:huangjiu_raw_bucket
+foodindustrial:beer_bright_bucket
+foodindustrial:wine_mix_bucket
+foodindustrial:plum_wine_filtrate_bucket
+foodindustrial:red_yeast_wine_raw_bucket
+foodindustrial:lard_melted_bucket
 
 [creative tab foodindustrial:molds] 22
 foodindustrial:granulating_screen

@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "candied_apple_slices|sugar_infused"
+    }
+  ],
+  "outputs": [
+    {
+      "semi_finished": "candied_apple_slices|bulk"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:packaging",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "amber_walnuts|bulk"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:containers/plastic_bag"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": "foodindustrial:amber_walnuts"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 40
+}

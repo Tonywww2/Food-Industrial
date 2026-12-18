@@ -157,6 +157,8 @@ def main():
                 assert (alpha[:2] == 255).all() and (alpha[-2:] == 255).all(), name
                 assert (alpha[:, :2] == 255).all() and (alpha[:, -2:] == 255).all(), name
                 assert (alpha[2:14, 2:14] == 0).sum() >= 128, name
+            elif name.startswith('rubber_door_'):  # cut-out window panes
+                assert ((alpha == 0) | (alpha == 255)).all(), name
             else:
                 assert (alpha == 255).all(), name
     total = 0

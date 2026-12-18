@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the scripted block textures (machine_faces.DRAWN) into assets/foodindustrial/textures/block.
+"""Draws the scripted block textures (machine_faces.files(): machines, parts, tanks, the rubber door, the metal ores and oil shale) into assets/foodindustrial/textures/block.
 
   python tools/fi.py art machine-faces [--sheet out.png]   --sheet also writes a contact sheet, 8× enlarged
 

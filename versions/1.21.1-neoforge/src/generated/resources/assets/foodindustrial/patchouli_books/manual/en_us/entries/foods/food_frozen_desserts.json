@@ -1,0 +1,32 @@
+{
+  "category": "foodindustrial:foods",
+  "icon": "foodindustrial:vanilla_ice_cream",
+  "name": "tag.item.foodindustrial.food_categories.frozen_desserts",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_frozen_desserts.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_frozen_desserts.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_frozen_desserts.page3"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_frozen_desserts.page4"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_frozen_desserts.page5"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_frozen_desserts.page6"
+    }
+  ],
+  "sortnum": 4
+}

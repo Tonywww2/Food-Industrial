@@ -1,0 +1,26 @@
+{
+  "type": "foodindustrial:packaging",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:herbal_jelly_paste"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:containers/tin_can"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "semi_finished": "herbal_jelly|canned"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 40
+}

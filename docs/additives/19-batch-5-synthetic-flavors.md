@@ -206,10 +206,12 @@
 | S0204 | 3-羟基-2-丁酮（乙偶姻） | `acetoin` | T4 / T3 | A ST18；B ST05 | A `glucose`（`cultures/bacillus_subtilis_acetoin`）；B `diacetyl` + `hydrogen` | A：C6H12O6 + O2 → C4H8O2 + 2 CO2 + 2 H2O；B：C4H6O2 + H2 → C4H8O2 |
 | S0205 | 4-(对-甲氧基苯基)-2-丁酮 | `anisylacetone` | T3 | ST05 | `anisylidene_acetone` + `hydrogen` | C11H12O2 + H2 → C11H14O2 |
 | S0206 | 4-苯基-3-丁烯-2-酮 | `benzalacetone` | T3 | ST06 | 127 + `acetone` | C7H6O + C3H6O → C10H10O + H2O |
+| S0207 | 丁二酮（2,3-丁二酮） | `diacetyl` | T3 | ST04 | S0204 + `oxygen`（`catalysts/copper`，α-羟基酮氧化，同 S1493；2026-12-17 用户定由乙偶姻氧化） | 2 C4H8O2 + O2 → 2 C4H6O2 + 2 H2O |
 | S0208 | 2-戊酮 | `methyl_propyl_ketone` | T3 | ST05 | S0908 + `hydrogen` | C5H8O + H2 → C5H10O |
 | S0209 | 1-戊烯-3-酮 | `ethyl_vinyl_ketone` | T3 | ST06 | S0203 + `formaldehyde`（仲胺盐催化，曼尼希后消除） | C4H8O + CH2O → C5H8O + H2O |
 | S0210 | 2,3-戊二酮 | `acetylpropionyl` | T3 | ST04 | S0208 + `sodium_nitrite` + `hydrochloric_acid`（亚硝化后水解） | C5H10O + NaNO2 + HCl → C5H9NO2 + NaCl + H2O；C5H9NO2 + H2O → C5H8O2 + H3NO |
 | S0211 | 3-乙基-2-羟基-2-环戊烯-1-酮 | `ethyl_cyclopentenolone` | T3 | ST06 | `diethyl_glutarate` + `diethyl_oxalate` + `ethyl_chloride` + `sodium_methoxide` | C9H16O4 + C6H10O4 → C11H14O6 + 2 C2H6O；C11H14O6 + C2H5Cl → C13H18O6 + HCl；C13H18O6 + 2 H2O → C7H10O2 + 2 CO2 + 2 C2H6O |
+| S0212 | 甲基环戊烯醇酮 | `methyl_cyclopentenolone` | T3 | ST06 | `diethyl_glutarate` + `diethyl_oxalate` + `methyl_chloride` + `sodium_methoxide`（同 S0211 的路线，氯乙烷换氯甲烷，2026-12-17 用户定） | C9H16O4 + C6H10O4 → C11H14O6 + 2 C2H6O；C11H14O6 + CH3Cl → C12H16O6 + HCl；C12H16O6 + 2 H2O → C6H8O2 + 2 CO2 + 2 C2H6O |
 | S0213 | 4-己烯-3-酮 | `ethyl_propenyl_ketone` | T3 | ST06 | S0203 + `acetaldehyde` | C4H8O + C2H4O → C6H10O + H2O |
 | S0214 | 5-甲基-3-己烯-2-酮 | `methylhexenone` | T3 | ST06 | S0184 + `acetone` | C4H8O + C3H6O → C7H12O + H2O |
 | S0215 | 3,4-己二酮 | `dipropionyl` | T3 | ST04 | S1084 + `sodium_nitrite` + `hydrochloric_acid`（亚硝化后水解） | C6H12O + NaNO2 + HCl → C6H11NO2 + NaCl + H2O；C6H11NO2 + H2O → C6H10O2 + H3NO |
@@ -239,6 +241,7 @@
 | S0234 | α-紫罗兰酮 | `alpha_ionone` | T3 | ST06 | `pseudoionone` + `phosphoric_acid`（酸催化环化） | 环化：C13H20O → C13H20O |
 | S0235 | β-紫罗兰酮 | `beta_ionone` | T3 | ST06 | `pseudoionone` + `sulfuric_acid`（浓硫酸环化） | 环化：C13H20O → C13H20O |
 | S0236 | dl-樟脑 | `dl_camphor` | T3 | ST04 | S0864（`catalysts/copper` 气相脱氢） | C10H18O → C10H16O + H2 |
+| S0237 | 薄荷酮 | `menthone` | T2 | NT9 | `dementholized_mint_oil`（29 A 薄荷醇析出后的薄荷素油精馏切取，2026-12-17 用户定） | — |
 | S0238 | d,l-异薄荷酮 | `isomenthone` | T3 | ST14 | `menthone`（酸或碱催化差向异构达平衡，M22 分出，余料回流） | 差向异构：C10H18O → C10H18O |
 | S0239 | 4-(2-呋喃基)-3-丁烯-2-酮 | `furfurylidene_acetone` | T3 | ST06 | `furfural` + `acetone` | C5H4O2 + C3H6O → C8H8O2 + H2O |
 | S0240 | 2-乙基-4-羟基-5-甲基-3(2H)-呋喃酮 | `homofuraneol` | T2 | ST12 | `xylose` + `l_alanine`（同 131，戊糖 + 丙氨酸） | C5H10O5 + C3H7NO2 → C7H10O3 + CO2 + NH3 + 2 H2O |
@@ -250,7 +253,7 @@
 | S0246 | 2-乙酰基-5-甲基呋喃 | `acetylmethylfuran` | T3 | ST15 | S0871 + `acetic_anhydride`（磷酸催化） | C5H6O + C4H6O3 → C7H8O2 + C2H4O2 |
 | S0248 | 1-苯基-1,2-丙二酮 | `phenylpropanedione` | T3 | ST04 | `propiophenone` + `sodium_nitrite` + `hydrochloric_acid`（亚硝化后水解） | C9H10O + NaNO2 + HCl → C9H9NO2 + NaCl + H2O；C9H9NO2 + H2O → C9H8O2 + H3NO |
 | S0249 | 3,4-二甲基-1,2-环戊二酮 | `dimethylcyclopentanedione_34` | T3 | ST06 | `diethyl_methylglutarate` + `diethyl_oxalate` + `methyl_chloride` + `sodium_methoxide`（克莱森–狄克曼缩合 → 甲基化 → 水解脱羧，同 F02 组 S0211） | C10H18O4 + C6H10O4 → C12H16O6 + 2 C2H6O；C12H16O6 + CH3Cl → C13H18O6 + HCl；C13H18O6 + 2 H2O → C7H10O2 + 2 CO2 + 2 C2H6O |
-| S0250 | 3,5-二甲基-1,2-环戊二酮 | `dimethylcyclopentanedione_35` | T3 | ST06 | `diethyl_glutarate` + `diethyl_oxalate` + `methyl_chloride` + `sodium_methoxide`（同 S0249，两个活泼位各甲基化一次） | C9H16O4 + C6H10O4 → C11H14O6 + 2 C2H6O；C11H14O6 + 2 CH3Cl → C13H18O6 + 2 HCl；C13H18O6 + 2 H2O → C7H10O2 + 2 CO2 + 2 C2H6O |
+| S0250 | 3,5-二甲基-1,2-环戊二酮 | `dimethylcyclopentanedione_35` | T3 | ST06 | S0212 + `methyl_chloride` + `sodium_methoxide`（文献的甲基环戊烯醇酮再烷基化；原写与 S0212 同四种原料、只差配比，2026-12-17 补 S0212 路线后按第 1.5 节配方唯一性改为由 S0212 再甲基化） | C6H8O2 + CH3Cl → C7H10O2 + HCl |
 | S0251 | 2,3-己二酮 | `acetyl_butyryl` | T3 | ST04 | S1084 + `sodium_nitrite` + `hydrochloric_acid`（亚硝化后水解，与 S0215 同釜，M22 分出） | C6H12O + NaNO2 + HCl → C6H11NO2 + NaCl + H2O；C6H11NO2 + H2O → C6H10O2 + H3NO |
 | S0252 | 1-甲基-2,3-环己二酮 | `methylcyclohexanedione` | T3 | ST04 | `methylcyclohexanone` + `sodium_nitrite` + `hydrochloric_acid`（亚甲基一侧亚硝化后水解） | C7H12O + NaNO2 + HCl → C7H11NO2 + NaCl + H2O；C7H11NO2 + H2O → C7H10O2 + H3NO |
 | S0253 | 2,2,6-三甲基环己酮 | `trimethylcyclohexanone` | T3 | ST05 | S0254 + `hydrogen`（气相部分加氢，氧化物催化剂） | C9H12O2 + 3 H2 → C9H16O + H2O |
@@ -1785,7 +1788,7 @@
 | 原料 | 配方引用标签 | 现实来源 | 本模组来源 | 用于 |
 | --- | --- | --- | --- | --- |
 | 龙脑樟枝叶 | `materials/borneol_camphor_leaf` | 龙脑樟 Cinnamomum camphora（龙脑型化学型）枝叶；江西吉安、湖南新晃、贵州等地人工林 | 树木类（08 §来源规则） | S0028 |
-| 烯烃复分解催化剂 | `catalysts/metathesis` | 钌卡宾络合物（格拉布催化剂）或 Re2O7/Al2O3（加四甲基锡助剂）；工业乙烯解另用钨、钼卡宾络合物 | 催化剂，按次数消耗（08 §来源规则） | S0334、`diethyl_octadecenedioate` |
+| 烯烃复分解催化剂 | `catalysts/metathesis` | 工业乙烯解的钨卡宾，按 W / Al2O3 做（原设计另写钌卡宾络合物或 Re2O7/Al2O3） | 钨锭 ×1 + 氧化铝 ×1 → 2，M14 加热，按次数消耗（2026-12-17 用户定，同银催化剂；08 §催化剂与助剂）
 | 乌桕籽 | `materials/tallow_tree_seed` | 乌桕 *Triadica sebifera* (L.) Small（异名 *Sapium sebiferum*）的种子，外被白色蜡层（桕脂），种仁榨油即梓油；主产中国长江流域及以南 | 树木类（08 §来源规则） | S0482 |
 | 蒜头果种子 | `materials/malania_seed` | 蒜头果 Malania oleifera Chun et S. K. Lee 的种子，种仁油富含 15-二十四碳烯酸（神经酸）；产云南东南部、广西西部 | 树木类（08 §来源规则） | S0637 |
 | 可可毛色二孢（菌种） | `cultures/lasiodiplodia` | Lasiodiplodia theobromae（异名 Botryodiplodia theobromae），热带植物病原真菌，深层发酵分泌茉莉酸 | 菌藻类（08 §来源规则） | S0565 |
@@ -2180,7 +2183,7 @@
 - S0179 对-䓝-1-烯-9-醛：柠檬烯 8,9-位环氧后路易斯酸重排，未确认；过氧化氢优先环氧化环内双键，需分出 8,9-环氧物。
 - S0183 藏红花醛：环柠檬醛（S0715）直接“脱氢”为游戏简化，现实为烯丙位溴化–脱溴化氢，或藏红花苦苷水解。
 - S0202 12-甲基十三醛：工业路线未确认；羊毛脂异构酸切割（`methyltridecanoic_acid`）与羧酸气相选择加氢成醛均为游戏简化。
-- S0211 乙基环戊烯醇酮：戊二酸二乙酯 + 草酸二乙酯克莱森–狄克曼缩合 → 乙基化 → 水解脱羧；同一路线把 `ethyl_chloride` 换成 `methyl_chloride` 即得 S0212 甲基环戊烯醇酮（09 已有物料，项目尚无路线），建议一并补。该路线为经典实验室合成，工业资料未查到。
+- S0211 乙基环戊烯醇酮：戊二酸二乙酯 + 草酸二乙酯克莱森–狄克曼缩合 → 乙基化 → 水解脱羧；同一路线把 `ethyl_chloride` 换成 `methyl_chloride` 即得 S0212 甲基环戊烯醇酮，2026-12-17 用户定照此补上（第 1 节已写成一行）。该路线为经典实验室合成，工业资料未查到。
 - S0210、S0215 亚硝化–水解法依据是 2,3-丁二酮由甲乙酮亚硝化的经典制法，两种二酮的工业资料未查到；3-己酮亚硝化同时得 2,3-己二酮（S0251），M22 分出。
 - S0218 6-甲基-5-庚烯-2-酮：柠檬醛（125）逆羟醛裂解为游戏简化；现实大宗为乙炔–丙酮或异丁烯–甲醛–丙酮法。
 - S0200 4-羟基苯甲醛：对甲酚钴催化空气氧化未找到可核对的链接（维基写的是苯酚 + 氯仿法，有毒，未采用）。
@@ -2208,7 +2211,7 @@
 - S0228、S0268：1,4-二酮（`undecenedione`、`undecanedione`）用施泰特尔加成（维生素 B1 盐酸盐 109 作噻唑鎓催化剂），二酮碱催化环化为亨斯迪克法（有文献）；施泰特尔一步的工业应用未确认。
 - S0263 麝香酮：2,15-十六烷二酮分子内缩合 → 加氢有专利与目录依据；二酮由乙酰乙酸乙酯双烷基化制得为实验室路线，工业来源未确认，链条为蓖麻油 → 癸二酸 → 二氯癸烷 → 二酮 → 麝香酮，共 4 个中间步骤。
 - S0264 灵猫酮：油酸乙酯自身复分解得 E / Z 混合二酯，狄克曼成环需高度稀释，天然为顺式，需 M22 分离异构体；复分解催化剂 `catalysts/metathesis` 是新增催化剂，与 S0334 共用（T4）。
-- S0249、S0250、S0289 照 F02 组 S0211 的戊二酸酯–草酸酯缩合写法；S0250 用双甲基化（文献为甲基环戊烯醇酮甲醚再烷基化），`diethyl_methylglutarate` 的迈克尔加成–脱酯基路线为实验室法，均未找到工业原文。
+- S0249、S0250、S0289 照 F02 组 S0211 的戊二酸酯–草酸酯缩合写法；S0250 原写双甲基化，2026-12-17 补上 S0212 的路线后改为文献的“甲基环戊烯醇酮再烷基化”（否则与 S0212 同原料、只差配比，违反第 1.5 节）；`diethyl_methylglutarate` 的迈克尔加成–脱酯基路线为实验室法，均未找到工业原文。
 - α-二酮（S0248、S0251、S0252、S0285、S0291、S0292）沿用 F02 组写法（模板 ST04，亚硝酸钠–盐酸亚硝化后水解），亚硝化选择性按亚甲基一侧写；S0251 与 S0215 由 S1084 同釜联产。汇总时可考虑单列“亚硝化–水解”模板。
 - 酮式脱羧（S0255、S0259、S0262、`propiophenone`）借用 ST27 / ST27；交叉脱羧同时生成两种对称酮（3-戊酮、4-庚酮 S1026、5-壬酮等），配方宜写多产物。
 - 引用他组模板：ST39（S0336 与 S0136 同一配方联产）、ST46（S0328）、ST28（S0320、S0332、S0347，与 ST28 同义）、ST28（`hexadecanedione`）、ST30（S0295）、ST54（`chloropropionic_acid`）。

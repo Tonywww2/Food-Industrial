@@ -44,6 +44,18 @@ public final class PlatformKinetics {
         float speedAt(Level level, BlockPos pos);
     }
 
+    /**
+     * Whether a Create version exists for this node (1.20.1, 1.21.1; not 26.1), installed or not: there the transmission
+     * interface's assets name Create's textures.
+     */
+    public static boolean createOnNode() {
+        //? if <26.1 {
+        return true;
+        //?} else {
+        /*return false;
+        *///?}
+    }
+
     /** Called by the mod entrypoint during construction, before the content registers. */
     public static void bind(IEventBus modBus) {
         bus = modBus;

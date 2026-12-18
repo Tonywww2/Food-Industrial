@@ -37,7 +37,8 @@
   "results": [
     {
       "count": 4,
-      "item": "foodindustrial:semi_finished"
+      "item": "foodindustrial:semi_finished",
+      "nbt": "{SemiFinished:\"lap_cheong|meat_mix\"}"
     }
   ]
 }

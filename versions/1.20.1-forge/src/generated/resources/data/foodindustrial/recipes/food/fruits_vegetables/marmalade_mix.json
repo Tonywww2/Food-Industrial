@@ -1,0 +1,55 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "marmalade|peel_and_pulp"
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/sucrose"
+      }
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:water"
+      }
+    }
+  ],
+  "mode": "blending",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "marmalade|mix"
+    }
+  ],
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "pectin"
+        ],
+        "item": "state"
+      },
+      {
+        "accepts": [
+          "potassium_sorbate"
+        ],
+        "item": "preservation"
+      },
+      {
+        "accepts": [
+          "fruity_flavoring"
+        ],
+        "item": "taste"
+      }
+    ]
+  },
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

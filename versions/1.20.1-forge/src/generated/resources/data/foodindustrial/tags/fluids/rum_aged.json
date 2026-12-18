@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:rum_aged",
+    "foodindustrial:flowing_rum_aged",
+    {
+      "id": "#forge:rum_aged",
+      "required": false
+    },
+    {
+      "id": "#c:rum_aged",
+      "required": false
+    }
+  ]
+}

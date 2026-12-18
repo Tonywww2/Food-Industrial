@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-08T23:01:09.8551122	Food Industrial: machines
+// 1.20.1	2026-12-16T15:48:14.36644729	Food Industrial: machines
 4e7576ea9cbdead45875a7dc90ebb365ad8b76da assets/foodindustrial/blockstates/absorption_tower.json
 a5df925af90fa86c03ce3ec93fe43eccb2d101ca assets/foodindustrial/blockstates/adsorption_column.json
 49fdbad47a5954a6cdae936cbe201373f15d9001 assets/foodindustrial/blockstates/aging_cellar.json
@@ -194,6 +194,7 @@ a265f878890f68b66d61b10ddca58c9a9acd8f51 assets/foodindustrial/models/item/steep
 f7413aa43a0bc78c1093ace7933df63c6a25b278 assets/foodindustrial/models/item/sterile_fermenter.json
 3641ca4b5fc87fb99b23f6c42741aa3a99d61fd5 assets/foodindustrial/models/item/stirred_reactor.json
 dc4ca2323b1373af3c8dcd455fa439dd4010f6f3 assets/foodindustrial/models/item/stone_mill.json
+e8f118a4cbe6e31accd0a76c0c547a3a717987ed data/foodindustrial/damage_type/toxic_gas.json
 43f17995a3901c9ef22c5b356b56718c594f093c data/foodindustrial/loot_tables/blocks/absorption_tower.json
 21717f0d31ab5e874dc6272cc562feb946640388 data/foodindustrial/loot_tables/blocks/adsorption_column.json
 9078c3829827e0d5db9ae2c7232762d08362abd1 data/foodindustrial/loot_tables/blocks/aging_cellar.json
@@ -245,3 +246,4 @@ f8698279657846f16bb3bcf8aef285114ccec236 data/foodindustrial/loot_tables/blocks/
 738f234ec70c9de432378b16375537f6460b1072 data/foodindustrial/loot_tables/blocks/stone_mill.json
 f0f139c3d4605f43ef521547f9a8813c8372073d data/foodindustrial/recipes/device_wrench.json
 6b69d5ad14f302432ef2c6506ff03b89a20bb448 data/foodindustrial/recipes/redprint.json
+57a29240d5ac3207c31eb851798ffadec73ffea1 data/foodindustrial/tags/entity_types/gas_immune.json

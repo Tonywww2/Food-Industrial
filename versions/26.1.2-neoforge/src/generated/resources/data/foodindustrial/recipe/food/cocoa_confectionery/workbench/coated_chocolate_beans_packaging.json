@@ -1,0 +1,16 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "coated_chocolate_beans|bulk"
+    },
+    {
+      "ingredient": "#foodindustrial:containers/plastic_bag"
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "item": "foodindustrial:coated_chocolate_beans"
+  }
+}

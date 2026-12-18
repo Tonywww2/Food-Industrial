@@ -5,6 +5,7 @@ import com.tonywww.foodindustrial.core.data.DataWriter;
 import com.tonywww.foodindustrial.platform.data.PlatformData;
 import com.tonywww.foodindustrial.platform.PlatformIdentifier;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -28,6 +29,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.neoforged.neoforge.network.registration.NetworkRegistry;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 *///?}
 
@@ -122,6 +124,18 @@ public final class PlatformNetwork {
     private static <T extends Payload> Channel<T> add(Channel<T> channel) {
         CHANNELS.add(channel);
         return channel;
+    }
+
+    /**
+     * Prepares a connection made in code (a GameTest's connected player, I35) as a client with the same mods would have
+     * it after logging in. NeoForge refuses to send a payload over a connection that has not negotiated its channel, and
+     * has a helper for test connections that negotiates every registered channel ({@code configureMockConnection}). Forge
+     * sends without asking; nothing to do there.
+     */
+    public static void prepareTestConnection(Connection connection) {
+        //? if neoforge {
+        /*NetworkRegistry.configureMockConnection(connection);
+        *///?}
     }
 
     //? if forge {

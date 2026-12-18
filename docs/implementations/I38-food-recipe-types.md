@@ -61,8 +61,9 @@ R20–R29 十种配方类型在三个节点注册、序列化并能在机器上�
 - [x] 三个节点 `compileJava` 通过，platform 以外的自检无结果（[CONVENTIONS §7](../../CONVENTIONS.md)）
 - [x] 十种类型各有一条样例配方通过序列化与反序列化（JEI 类别在设备齐备后由 [I54](I54-food-integrations.md) 验）
 - [x] 两条故意写重的配方让数据生成报错并指名（单元测试 `UniquenessKeyTest`，报错沿用 I29 的检查）
-- [ ] 配料段写进的品质、标签与添加剂记录在退出存档、重进后仍在产物上（下一次实测时验）
-- [ ] 计次催化剂用满 64 次后消耗一个，JEI 的催化剂页显示次数（机制沿用 I29；在 I40 的模具与 I41 的机器上测）
+- [x] 配料段写进的品质、标签与添加剂记录在退出存档、重进后仍在产物上：[I41](I41-food-machines-t1.md) 实测（2026-11-19，1.20.1）压面机和面时放琼脂做出的面团品质码 292（状态良好、特级），重启存档后还在；品质、标签与添加剂标记同在这一个整数里（[I39](I39-food-quality.md) 实现记录）
+- [x] 计次催化剂用满 64 次后消耗一个（机制沿用 I29）：单元测试 `MachineComponentsTest.catalystWearsAfterRuns`（前 63 次不消耗，第 64 次消耗、计数归零）；I41 实测绞肉机的燧石小刀计次 1
+- [ ] JEI 的催化剂页显示次数：代码已写（`core.gui.client.recipe.RecipePage` 的催化剂格提示 `catalyst_runs`），游戏内随 [I54](I54-food-integrations.md) 的 JEI 验收看
 
 ## 实现记录
 

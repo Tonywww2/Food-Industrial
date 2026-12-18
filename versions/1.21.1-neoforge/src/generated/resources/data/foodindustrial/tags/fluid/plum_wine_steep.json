@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:plum_wine_steep",
+    "foodindustrial:flowing_plum_wine_steep",
+    {
+      "id": "#forge:plum_wine_steep",
+      "required": false
+    },
+    {
+      "id": "#c:plum_wine_steep",
+      "required": false
+    }
+  ]
+}

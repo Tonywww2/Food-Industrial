@@ -35,6 +35,9 @@
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "breakfast_cereal|mix"
+      },
       "count": 4,
       "id": "foodindustrial:semi_finished"
     }

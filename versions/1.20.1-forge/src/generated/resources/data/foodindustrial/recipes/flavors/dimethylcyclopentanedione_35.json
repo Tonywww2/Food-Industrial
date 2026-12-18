@@ -2,23 +2,14 @@
   "type": "foodindustrial:reacting",
   "inputs": [
     {
-      "fluid": {
-        "type": "foodindustrial:fluid",
-        "amount": 1000,
-        "tag": "foodindustrial:diethyl_glutarate"
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/methyl_cyclopentenolone"
       }
     },
     {
       "fluid": {
         "type": "foodindustrial:fluid",
         "amount": 1000,
-        "tag": "foodindustrial:diethyl_oxalate"
-      }
-    },
-    {
-      "fluid": {
-        "type": "foodindustrial:fluid",
-        "amount": 2000,
         "tag": "foodindustrial:methyl_chloride"
       }
     },

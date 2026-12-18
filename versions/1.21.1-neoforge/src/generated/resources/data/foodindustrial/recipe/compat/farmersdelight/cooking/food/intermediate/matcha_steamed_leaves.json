@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/tea"
+    },
+    {
+      "tag": "foodindustrial:materials/tea"
+    },
+    {
+      "tag": "foodindustrial:materials/tea"
+    },
+    {
+      "tag": "foodindustrial:materials/tea"
+    }
+  ],
+  "result": {
+    "components": {
+      "foodindustrial:semi_finished": "matcha|steamed_leaves"
+    },
+    "count": 4,
+    "id": "foodindustrial:semi_finished"
+  }
+}

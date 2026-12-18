@@ -1,0 +1,21 @@
+{
+  "type": "foodindustrial:fumigating",
+  "inputs": [
+    {
+      "ingredient": "#foodindustrial:foods/dried_tofu"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "foodindustrial:smoked_tofu"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200,
+  "vanilla_devices": [
+    "smoker"
+  ]
+}

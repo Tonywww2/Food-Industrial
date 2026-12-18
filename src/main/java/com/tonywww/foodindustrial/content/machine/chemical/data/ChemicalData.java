@@ -1,8 +1,11 @@
 package com.tonywww.foodindustrial.content.machine.chemical.data;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.core.datagen.Models;
+import com.tonywww.foodindustrial.core.recipe.ProcessTypes;
+import com.tonywww.foodindustrial.core.recipe.gen.ContentRecipe;
 import com.tonywww.foodindustrial.platform.datagen.PlatformDatagen;
 
 import java.util.List;
@@ -36,6 +39,39 @@ public final class ChemicalData {
             Models.generatedItem(sink, item);
         }
         recipes(sink);
+        airSeparation(sink);
+    }
+
+    /**
+     * M22 cryogenic separation of air (I56, 11 问题 83; additives/04 氮气 / 氧气, 15 第 373 项): with air from an intake and no
+     * material, 780 mB of nitrogen and 210 mB of oxygen per batch (dry air 78.084 : 20.946 by volume, argon not taken), two
+     * fractions, T3. Time as the distilling type's base.
+     */
+    private static void airSeparation(PlatformDatagen.Sink sink) {
+        JsonObject recipe = new JsonObject();
+        recipe.addProperty("type", NS + ":air_separation");
+        recipe.addProperty("mode", "cryogenic_separation");
+        JsonArray outputs = new JsonArray();
+        outputs.add(gas("nitrogen", 780));
+        outputs.add(gas("oxygen", 210));
+        recipe.add("outputs", outputs);
+        JsonObject requirements = new JsonObject();
+        requirements.addProperty("atmosphere", "air");
+        requirements.addProperty("min_tier", "t3");
+        recipe.add("requirements", requirements);
+        recipe.addProperty("time", ContentRecipe.BASE_TIME.get(ProcessTypes.DISTILLING));
+        sink.json(PlatformDatagen.Kind.RECIPE, NS, "chemical/air_separation", recipe);
+    }
+
+    /** A gas product at its source purity. */
+    private static JsonObject gas(String id, int amount) {
+        JsonObject output = new JsonObject();
+        output.addProperty("fluid", NS + ":" + id);
+        output.addProperty("amount", amount);
+        JsonObject purity = new JsonObject();
+        purity.addProperty("mode", "source");
+        output.add("purity", purity);
+        return output;
     }
 
     // ---- recipes (additives/06 §T3 化工：操作与实现规格, game settings, 2026-11-11) ----
@@ -74,5 +110,7 @@ public final class ChemicalData {
         shaped(sink, "cryo_jacket", 1, keys('I', iron, 'B', "minecraft:blue_ice", 'C', copper, 'R', redstone), "IBI", "CRC", "IBI");
         shaped(sink, "multi_effect", 1, keys('I', iron, 'G', "minecraft:glass", 'C', copperBlock, 'R', redstone), "IGI", "CRC", "IGI");
         shaped(sink, "internal_mixer", 1, keys('I', iron, 'P', "minecraft:piston", 'B', ironBlock, 'R', redstone), "IPI", "BRB", "IPI");
+        // M19's high-pressure unit (I52, to review): the walls of the T3 tower hold the 600 psi of popping candy's carbonation
+        shaped(sink, "high_pressure_unit", 1, keys('W', wall, 'P', "minecraft:piston", 'B', ironBlock, 'R', redstone), "WPW", "BRB", "WPW");
     }
 }

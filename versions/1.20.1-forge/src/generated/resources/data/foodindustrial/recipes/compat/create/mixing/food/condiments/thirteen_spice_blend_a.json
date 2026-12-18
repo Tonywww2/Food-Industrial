@@ -36,7 +36,8 @@
   "results": [
     {
       "count": 1,
-      "item": "foodindustrial:semi_finished"
+      "item": "foodindustrial:semi_finished",
+      "nbt": "{SemiFinished:\"thirteen_spice|spice_blend_a\"}"
     }
   ]
 }

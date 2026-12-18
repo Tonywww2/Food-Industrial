@@ -4,11 +4,15 @@
     {
       "count": 2,
       "ingredient": "#foodindustrial:materials/vanadium"
+    },
+    {
+      "ingredient": "#foodindustrial:catalysts/diatomite"
     }
   ],
   "mode": "roasting",
   "outputs": [
     {
+      "count": 2,
       "item": "foodindustrial:vanadium_pentoxide"
     }
   ],

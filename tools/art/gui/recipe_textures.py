@@ -5,6 +5,8 @@
     row 0  (y 0):  9 x 9 condition icons, 10 px apart: temperature, pressure, atmosphere, sterile,
                    method, heat_sensitivity, environment, mode
     row 16 (y 16): 18 x 18 frames: port position (blue), controller (gold), selected device (green)
+    row 36 (y 36): 9 x 9 icons, 10 px apart: quality slots of an ingredient step, product that gives its container
+                   back (I54)
 
 The coordinates are mirrored in gui/client/recipe/RecipeTextures.java. Existing files are overwritten
 only with --force.
@@ -88,6 +90,26 @@ def mode(draw, x, y):
     draw.line([x + 6, y + 3, x + 6, y + 6], fill=(255, 255, 255, 255))
 
 
+def quality(draw, x, y):
+    """Gold badge with a white five-point star (the quality slots, I54)."""
+    badge(draw, x, y, (226, 176, 52, 255))
+    white = (255, 255, 255, 255)
+    draw.point((x + 4, y + 2), fill=white)
+    draw.line([x + 2, y + 4, x + 6, y + 4], fill=white)
+    draw.line([x + 3, y + 3, x + 5, y + 3], fill=white)
+    draw.line([x + 3, y + 5, x + 5, y + 5], fill=white)
+    draw.point((x + 3, y + 6), fill=white)
+    draw.point((x + 5, y + 6), fill=white)
+
+
+def returned(draw, x, y):
+    """Glass-blue badge with a white jar (a product that gives its container back, I54)."""
+    badge(draw, x, y, (96, 170, 200, 255))
+    white = (255, 255, 255, 255)
+    draw.line([x + 3, y + 2, x + 5, y + 2], fill=white)
+    draw.rectangle([x + 2, y + 3, x + 6, y + 6], outline=white)
+
+
 def frame(draw, x, y, color):
     draw.rectangle([x, y, x + 17, y + 17], outline=color)
     draw.rectangle([x + 1, y + 1, x + 16, y + 16], outline=color[:3] + (110,))
@@ -101,6 +123,8 @@ def main():
     frame(draw, 0, 16, (63, 118, 228, 255))
     frame(draw, 18, 16, (230, 180, 40, 255))
     frame(draw, 36, 16, (80, 200, 80, 255))
+    for index, painter in enumerate([quality, returned]):
+        painter(draw, index * 10, 36)
     save(image, 'gui/recipe.png')
 
 

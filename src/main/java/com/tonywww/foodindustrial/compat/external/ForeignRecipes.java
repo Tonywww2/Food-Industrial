@@ -48,6 +48,11 @@ final class ForeignRecipes {
     }
 
     private static final Set<String> OUTPUT_WORDS = Set.of("result", "output", "product");
+    /**
+     * Keys of things a recipe needs at hand but does not take in (I54, Farmer's Delight): the cutting board's tool and the
+     * cooking pot's serving container; and what a difference ingredient leaves out. None of them is an input.
+     */
+    private static final Set<String> NOT_INPUTS = Set.of("tool", "container", "subtracted");
 
     private final Map<String, List<Foreign>> byType = new HashMap<>();
     private final Map<String, Set<String>> itemTags = new HashMap<>();
@@ -193,7 +198,7 @@ final class ForeignRecipes {
         for (Map.Entry<String, JsonElement> field : object.entrySet()) {
             String key = field.getKey().toLowerCase(Locale.ROOT);
             if (OUTPUT_WORDS.stream().anyMatch(key::contains) || key.equals("type") || key.equals("conditions")
-                || key.equals("neoforge:conditions")) {
+                || key.equals("neoforge:conditions") || NOT_INPUTS.contains(key)) {
                 continue;
             }
             // a list under a singular key ("ingredient", "input", Thermal's "value") is one ingredient that
@@ -345,7 +350,10 @@ final class ForeignRecipes {
                 }
             }
         }
-        String keptText = String.join("、", kept.stream().map(entry -> entry.startsWith("tag:") ? "#" + entry.substring(4) : entry.substring(entry.indexOf(':') + 1)).toList());
+        // the report leaves out what our input subtracts itself (raw pufferfish, I54), though it stays in the list cut below
+        Set<String> ownSubtracted = fluid ? Set.of() : subtracted(ours.items().get(0).ingredient());
+        String keptText = String.join("、", kept.stream().filter(entry -> !ownSubtracted.contains(entry))
+            .map(entry -> entry.startsWith("tag:") ? "#" + entry.substring(4) : entry.substring(entry.indexOf(':') + 1)).toList());
         if (kept.isEmpty() || !removed && !partial) {
             return new Narrowing(kept.isEmpty() ? null : ours, ids, keptText);
         }
@@ -379,6 +387,25 @@ final class ForeignRecipes {
         inputs(base(ingredient), found, new ArrayList<>());
         Set<String> keys = new LinkedHashSet<>();
         found.forEach(keys::addAll);
+        return keys;
+    }
+
+    /** The ids and tags a difference ingredient leaves out, at any depth (through a purity ingredient too). */
+    private static Set<String> subtracted(JsonElement ingredient) {
+        Set<String> keys = new LinkedHashSet<>();
+        if (ingredient.isJsonArray()) {
+            ingredient.getAsJsonArray().forEach(child -> keys.addAll(subtracted(child)));
+        } else if (ingredient.isJsonObject()) {
+            for (Map.Entry<String, JsonElement> field : ingredient.getAsJsonObject().entrySet()) {
+                if (field.getKey().equals("subtracted")) {
+                    List<Set<String>> found = new ArrayList<>();
+                    inputs(field.getValue(), found, new ArrayList<>());
+                    found.forEach(keys::addAll);
+                } else {
+                    keys.addAll(subtracted(field.getValue()));
+                }
+            }
+        }
         return keys;
     }
 

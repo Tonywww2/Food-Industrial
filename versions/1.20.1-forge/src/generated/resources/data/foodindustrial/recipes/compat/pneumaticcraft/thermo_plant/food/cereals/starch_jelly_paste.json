@@ -22,7 +22,8 @@
   },
   "item_output": {
     "count": 4,
-    "item": "foodindustrial:semi_finished"
+    "item": "foodindustrial:semi_finished",
+    "nbt": "{SemiFinished:\"starch_jelly|starch_paste\"}"
   },
   "pressure": 0.0,
   "speed": 1.0,

@@ -1,0 +1,35 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 750,
+        "tag": "foodindustrial:black_tea_infusion"
+      }
+    },
+    {
+      "ingredient": "#foodindustrial:materials/honey"
+    },
+    {
+      "ingredient": "#foodindustrial:materials/lemon"
+    }
+  ],
+  "mode": "blending",
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:honey_lemon_tea"
+    }
+  ],
+  "quality": {
+    "items": [
+      "taste",
+      "preservation"
+    ]
+  },
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

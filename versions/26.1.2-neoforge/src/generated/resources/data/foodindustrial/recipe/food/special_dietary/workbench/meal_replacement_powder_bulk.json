@@ -1,0 +1,39 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "#foodindustrial:materials/wheat_flour"
+    },
+    {
+      "ingredient": "#foodindustrial:foods/milk_powder"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/sucrose"
+    },
+    {
+      "ingredient": "#foodindustrial:premix_vitamin_mineral"
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      "taste",
+      {
+        "accepts": [
+          "emulsifier",
+          "thickener"
+        ],
+        "also": [
+          "galactomannan"
+        ],
+        "item": "state"
+      },
+      "preservation"
+    ]
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "meal_replacement_powder|bulk"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:orange_soda_syrup",
+    "foodindustrial:flowing_orange_soda_syrup",
+    {
+      "id": "#forge:orange_soda_syrup",
+      "required": false
+    },
+    {
+      "id": "#c:orange_soda_syrup",
+      "required": false
+    }
+  ]
+}

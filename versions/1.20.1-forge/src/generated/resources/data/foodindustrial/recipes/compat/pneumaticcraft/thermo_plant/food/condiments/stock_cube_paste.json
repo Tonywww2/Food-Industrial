@@ -19,7 +19,8 @@
   },
   "item_output": {
     "count": 2,
-    "item": "foodindustrial:semi_finished"
+    "item": "foodindustrial:semi_finished",
+    "nbt": "{SemiFinished:\"stock_cube|paste\"}"
   },
   "pressure": 0.0,
   "speed": 1.0,

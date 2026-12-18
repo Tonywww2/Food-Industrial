@@ -40,6 +40,7 @@ import com.tonywww.foodindustrial.core.recipe.ProcessTypes;
 import com.tonywww.foodindustrial.core.recipe.gen.RecipeGen;
 import com.tonywww.foodindustrial.platform.datagen.PlatformDatagen;
 import com.tonywww.foodindustrial.platform.item.PlatformCompost;
+import com.tonywww.foodindustrial.platform.item.PlatformFuel;
 
 /**
  * The content catalogue: the entry of every content module, one line each (the world module's in two parts, its
@@ -88,6 +89,7 @@ public final class Content {
         Generators.add("materials", MaterialData::generate);
         Generators.add("tags", TagData::generate);
         PlatformCompost.generator().ifPresent(generator -> Generators.add("compostables", generator));
+        PlatformFuel.generator().ifPresent(generator -> Generators.add("furnace fuels", generator));
         Generators.add("world blocks", ModWorldData::generate);
         Generators.add("worldgen", ModWorldgen::generate);
         Generators.add("animals", AnimalData::generate);

@@ -1,0 +1,20 @@
+{
+  "type": "foodindustrial:sterilizing",
+  "inputs": [
+    {
+      "semi_finished": "carrot_juice|canned"
+    }
+  ],
+  "mode": "retorting",
+  "outputs": [
+    {
+      "item": "foodindustrial:carrot_juice"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t2",
+    "pressure": "pressurized",
+    "temperature": "heated"
+  },
+  "time": 200
+}

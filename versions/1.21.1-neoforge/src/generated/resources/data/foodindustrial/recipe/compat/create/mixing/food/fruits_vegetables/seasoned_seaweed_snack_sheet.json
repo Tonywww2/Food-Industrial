@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/laver"
+    },
+    {
+      "tag": "foodindustrial:materials/laver"
+    },
+    {
+      "tag": "foodindustrial:materials/laver"
+    },
+    {
+      "tag": "foodindustrial:materials/laver"
+    },
+    {
+      "tag": "foodindustrial:salt_position"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 250,
+      "tag": "foodindustrial:foods/cooking_oil"
+    }
+  ],
+  "results": [
+    {
+      "components": {
+        "foodindustrial:semi_finished": "seasoned_seaweed_snack|seasoned_sheet"
+      },
+      "count": 4,
+      "id": "foodindustrial:semi_finished"
+    }
+  ]
+}

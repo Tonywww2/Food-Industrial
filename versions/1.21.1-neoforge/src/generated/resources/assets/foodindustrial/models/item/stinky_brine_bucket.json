@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "foodindustrial:stinky_brine",
+  "loader": "neoforge:fluid_container"
+}

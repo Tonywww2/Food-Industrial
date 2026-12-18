@@ -53,6 +53,7 @@ public final class MachineDefinition {
     private final IoLayout layout;
     private final DeviceProfile profile;
     private final List<MachineMode> modes;
+    private final SavedModes savedModes;
     private final List<MachineModule> modules;
     private final Capabilities capabilities;
     private final PowerKind power;
@@ -91,6 +92,7 @@ public final class MachineDefinition {
         this.layout = builder.layout;
         this.profile = builder.profile != null ? builder.profile : DeviceProfile.standard(builder.tier);
         this.modes = List.copyOf(builder.modes);
+        this.savedModes = new SavedModes(builder.modeOrder, modes.stream().map(MachineMode::id).toList());
         this.modules = List.copyOf(builder.modules);
         this.capabilities = builder.capabilities;
         this.power = builder.power;
@@ -218,6 +220,11 @@ public final class MachineDefinition {
 
     public List<MachineMode> modes() {
         return modes;
+    }
+
+    /** How the mode is saved: retired modes keep their saved numbers ({@link Builder#retiredMode}). */
+    public SavedModes savedModes() {
+        return savedModes;
     }
 
     public List<MachineModule> modules() {
@@ -393,6 +400,7 @@ public final class MachineDefinition {
         @Nullable
         private DeviceProfile profile;
         private final List<MachineMode> modes = new ArrayList<>();
+        private final List<String> modeOrder = new ArrayList<>();
         private final List<MachineModule> modules = new ArrayList<>();
         private Capabilities capabilities = Capabilities.NONE;
         private Capabilities mayHave = Capabilities.NONE;
@@ -517,6 +525,18 @@ public final class MachineDefinition {
 
         public Builder modes(MachineMode... values) {
             modes.addAll(List.of(values));
+            for (MachineMode mode : values) {
+                modeOrder.add(mode.id());
+            }
+            return this;
+        }
+
+        /**
+         * A mode taken out (I56): it keeps its place among the saved mode numbers, so that worlds saved before read the modes
+         * after it correctly and a machine saved in it comes back in the first mode. Declare it where the mode stood.
+         */
+        public Builder retiredMode(String id) {
+            modeOrder.add(id);
             return this;
         }
 

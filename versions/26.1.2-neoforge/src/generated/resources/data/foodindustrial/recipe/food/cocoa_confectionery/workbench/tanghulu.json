@@ -1,0 +1,21 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:materials/hawthorn"
+    },
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:materials/stick"
+    },
+    {
+      "semi_finished": "hard_candy|candy_mass"
+    }
+  ],
+  "process": "confectionery",
+  "result": {
+    "count": 4,
+    "item": "foodindustrial:tanghulu"
+  }
+}

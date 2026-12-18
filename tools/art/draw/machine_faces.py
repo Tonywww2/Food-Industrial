@@ -1,7 +1,7 @@
 """Machine painting entry point. Use the same aperture inventory as the model builder."""
 from functools import partial
 
-from . import cast_structures, crafts, kilns, labworks, steelworks, tanks
+from . import cast_structures, crafts, doors, kilns, labworks, ores, steelworks, tanks
 from .cast_industry import STYLES, industrial
 from .cast_workshop import workshop
 
@@ -30,8 +30,11 @@ DRAWN = {mid: faces(mid) for mid in IDS}
 
 
 def files():
-    """Return painters for all 16px faces. The model builder paints the parts atlases."""
+    """Return painters for all 16px faces (machines, multiblock parts, tanks, the rubber door, the metal ores and oil shale). The model builder
+    paints the parts atlases."""
     painted = {f'{mid}_{key}.png': draw for mid, bank in DRAWN.items() for key, draw in bank.items()}
     painted.update({name + '.png': draw for name, draw in cast_structures.FACES.items()})
     painted.update({name + '.png': draw for name, draw in tanks.FACES.items()})
+    painted.update({name + '.png': draw for name, draw in doors.FACES.items()})
+    painted.update({name + '.png': draw for name, draw in ores.FACES.items()})
     return painted

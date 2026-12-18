@@ -1,5 +1,5 @@
 """Branching and tufted herbs. Each profile chooses the whole habit, blade, inflorescence and pigments."""
-from .ink import Tile, GOLD, SNOW, RED, GREENS
+from .ink import Tile, GOLD, SNOW, RED
 from .motifs import flower, sprig, seedling
 
 # Terminal centres and branch height. Coordinates are tied to the mature blossom, not its top left.
@@ -109,11 +109,46 @@ PLANTS = {
 
 TUFTS = {
     'citronella': ('reed', 'blade', (11, 6, 8, 5, 9, 8, 12)),
-    'lemongrass': ('pea', 'quill', (8, 7, 4, 7, 5, 9, 10)),
     'vetiver': ('herb', 'blade', (10, 5, 7, 4, 5, 6, 9)),
     'aloe': ('sage', 'paddle', (12, 9, 8, 6, 10, 8, 13)),
     'candelilla': ('sage', 'needle', (8, 4, 9, 5, 6, 4, 11)),
 }
+
+
+# A dense stand of thin upright blades (lemongrass: reference sheet I55_crops_bushes_trees, row 2, plant 4, user
+# 2026-12-15). Each blade: root x, tip x, height when ripe, row of the bend (counted from the root), depth (0 behind,
+# a shade darker; 1 in front). Listed back to front; a stage shows the first STAND_COUNT blades at STAND_SCALE of
+# their height.
+STANDS = {
+    'lemongrass': ('citron', (
+        (8, 9, 15, 9, 0), (4, 3, 13, 6, 0), (11, 13, 14, 7, 0), (2, 1, 11, 5, 0),
+        (6, 5, 14, 8, 1), (9, 11, 15, 10, 1), (13, 14, 12, 6, 1), (5, 7, 12, 7, 1), (3, 4, 9, 4, 1),
+        (11, 10, 10, 5, 1), (7, 6, 10, 6, 1),
+    )),
+}
+STAND_COUNT = (4, 6, 9, 11)
+STAND_SCALE = (0.32, 0.55, 0.8, 1.0)
+
+
+def stand(name, stage):
+    """Each blade climbs straight to its bend, then leans towards its tip; dark at the root, pale towards the tip,
+    the tip itself catching the light once the stand is grown."""
+    green, rows = STANDS[name]
+    t = Tile(green)
+    for root, tip, height, bend, depth in rows[:STAND_COUNT[stage]]:
+        top = 16 - max(2, round(height * STAND_SCALE[stage]))
+        knee = 15 - round((15 - top) * bend / height)
+        path, x = [], root
+        for y in range(15, top - 1, -1):
+            aim = root if y >= knee else round(root + (tip - root) * (knee - y) / max(1, knee - top))
+            x += max(-1, min(1, aim - x))     # a pixel aside per row at most, so short blades stay joined
+            path.append((x, y))
+        for i, (x, y) in enumerate(path):
+            level = 1 + round(4.6 * i / max(1, len(path) - 1)) + 2 * depth
+            if i == len(path) - 1 and stage >= 2:
+                level += 1
+            t.im.putpixel((x, y), t.g[max(0, min(8, level))])
+    return t.im
 
 
 def blades(name, stage):
@@ -134,8 +169,6 @@ def blades(name, stage):
     if stage >= 2:
         for side in (-1, 1):
             sprig(t, 8, 15, side, 'paddle' if name == 'aloe' else 'silk', 1)
-    if stage == 3 and name == 'lemongrass':
-        t.stamp(5, 12, '65.6.675/6756565./5656544./4444333.', GREENS['lime'])
     if stage > 0:
         if name == 'candelilla':
             t.stamp(7,10-stage*2,'65/54/43/43/42/32')

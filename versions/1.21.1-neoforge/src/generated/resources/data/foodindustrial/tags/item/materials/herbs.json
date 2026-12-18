@@ -18,15 +18,7 @@
       "required": false
     },
     {
-      "id": "#foodindustrial:materials/mint",
-      "required": false
-    },
-    {
       "id": "#foodindustrial:materials/rosemary",
-      "required": false
-    },
-    {
-      "id": "#foodindustrial:materials/peppermint",
       "required": false
     },
     {

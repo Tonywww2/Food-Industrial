@@ -1,0 +1,48 @@
+{
+  "type": "farmersdelight:cutting",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "farmersdelight"
+    }
+  ],
+  "ingredients": [
+    {
+      "type": "forge:difference",
+      "base": {
+        "type": "forge:difference",
+        "base": {
+          "tag": "foodindustrial:materials/raw_fish"
+        },
+        "subtracted": {
+          "item": "minecraft:pufferfish"
+        }
+      },
+      "subtracted": [
+        {
+          "item": "minecraft:cod"
+        },
+        {
+          "item": "minecraft:salmon"
+        }
+      ]
+    }
+  ],
+  "result": [
+    {
+      "count": 1,
+      "item": "foodindustrial:fish_fillet"
+    },
+    {
+      "count": 1,
+      "item": "foodindustrial:fish_skin"
+    }
+  ],
+  "tool": {
+    "tag": "forge:tools/knives"
+  }
+}

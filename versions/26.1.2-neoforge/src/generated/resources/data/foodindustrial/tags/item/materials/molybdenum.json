@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "foodindustrial:molybdenum_ingot",
     {
       "id": "#forge:dusts/molybdenum",
       "required": false

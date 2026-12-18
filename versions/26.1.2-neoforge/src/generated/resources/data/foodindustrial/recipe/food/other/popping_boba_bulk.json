@@ -1,0 +1,30 @@
+{
+  "type": "foodindustrial:reacting",
+  "catalyst": {
+    "ingredient": "#foodindustrial:chemicals/calcium_chloride",
+    "runs": 16
+  },
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:popping_boba_mix"
+      }
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "coagulating",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "popping_boba|bulk"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

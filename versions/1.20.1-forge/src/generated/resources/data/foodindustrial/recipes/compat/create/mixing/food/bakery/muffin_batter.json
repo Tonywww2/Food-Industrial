@@ -32,13 +32,14 @@
     },
     {
       "amount": 250,
-      "fluidTag": "foodindustrial:vegetable_oil"
+      "fluidTag": "foodindustrial:foods/cooking_oil"
     }
   ],
   "results": [
     {
       "count": 4,
-      "item": "foodindustrial:semi_finished"
+      "item": "foodindustrial:semi_finished",
+      "nbt": "{SemiFinished:\"muffin|batter\"}"
     }
   ]
 }

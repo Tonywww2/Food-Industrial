@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "foodindustrial:mushroom",
     {
       "id": "minecraft:brown_mushroom",
       "required": false

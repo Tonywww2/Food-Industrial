@@ -1,0 +1,5 @@
+{
+  "parent": "forge:item/bucket",
+  "fluid": "foodindustrial:iced_black_tea",
+  "loader": "forge:fluid_container"
+}

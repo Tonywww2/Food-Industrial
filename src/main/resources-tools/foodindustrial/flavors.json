@@ -10818,6 +10818,36 @@
    ]
   },
   {
+   "code": "N343",
+   "id": "castor_oil",
+   "product": {
+    "kind": "fluid",
+    "state": "liquid",
+    "bearer": false,
+    "category": null
+   },
+   "variants": [
+    {
+     "alternatives": false,
+     "label": null,
+     "templates": [
+      "NT2"
+     ],
+     "tier": 1,
+     "inputs": [
+      {
+       "ref": "materials/castor_bean",
+       "kind": "item"
+      }
+     ],
+     "note": "蓖麻籽压榨，2026-12-17 用户定；不带纯度，同 N171",
+     "note_ids": [],
+     "coefficients": {},
+     "products": {}
+    }
+   ]
+  },
+  {
    "code": "N344",
    "id": "catechu_powder",
    "product": {
@@ -11571,6 +11601,40 @@
       }
      ],
      "note": "",
+     "note_ids": [],
+     "coefficients": {},
+     "products": {}
+    }
+   ]
+  },
+  {
+   "code": "N371",
+   "id": "tannin",
+   "product": {
+    "kind": "item",
+    "state": "solid",
+    "bearer": true,
+    "category": "K5"
+   },
+   "variants": [
+    {
+     "alternatives": false,
+     "label": null,
+     "templates": [
+      "NT7"
+     ],
+     "tier": 1,
+     "inputs": [
+      {
+       "ref": "materials/tannin_source",
+       "kind": "item"
+      },
+      {
+       "ref": "water",
+       "kind": "fluid"
+      }
+     ],
+     "note": "树皮水浸提，2026-12-17 用户定",
      "note_ids": [],
      "coefficients": {},
      "products": {}
@@ -21276,6 +21340,54 @@
    ]
   },
   {
+   "code": "S0207",
+   "id": "diacetyl",
+   "product": {
+    "kind": "fluid",
+    "state": "liquid",
+    "bearer": true,
+    "category": "K4"
+   },
+   "variants": [
+    {
+     "alternatives": false,
+     "label": null,
+     "templates": [
+      "ST04"
+     ],
+     "tier": 3,
+     "inputs": [
+      {
+       "ref": "acetoin",
+       "kind": "fluid",
+       "id": "acetoin",
+       "bearer": true
+      },
+      {
+       "ref": "oxygen",
+       "kind": "fluid",
+       "id": "oxygen",
+       "bearer": true
+      },
+      {
+       "ref": "catalysts/copper",
+       "kind": "catalyst"
+      }
+     ],
+     "note": "`catalysts/copper`，α-羟基酮氧化，同 S1493；2026-12-17 用户定由乙偶姻氧化",
+     "note_ids": [],
+     "coefficients": {
+      "acetoin": 2,
+      "oxygen": 1
+     },
+     "products": {
+      "C4H6O2": 2,
+      "H2O": 2
+     }
+    }
+   ]
+  },
+  {
    "code": "S0208",
    "id": "methyl_propyl_ketone",
    "product": {
@@ -21468,6 +21580,65 @@
       "C2H6O": 4,
       "HCl": 1,
       "C7H10O2": 1,
+      "CO2": 2
+     }
+    }
+   ]
+  },
+  {
+   "code": "S0212",
+   "id": "methyl_cyclopentenolone",
+   "product": {
+    "kind": "item",
+    "state": "solid",
+    "bearer": true,
+    "category": "K3"
+   },
+   "variants": [
+    {
+     "alternatives": false,
+     "label": null,
+     "templates": [
+      "ST06"
+     ],
+     "tier": 3,
+     "inputs": [
+      {
+       "ref": "diethyl_glutarate",
+       "kind": "fluid",
+       "id": "diethyl_glutarate",
+       "bearer": true
+      },
+      {
+       "ref": "diethyl_oxalate",
+       "kind": "fluid",
+       "id": "diethyl_oxalate",
+       "bearer": true
+      },
+      {
+       "ref": "methyl_chloride",
+       "kind": "fluid",
+       "id": "methyl_chloride",
+       "bearer": true
+      },
+      {
+       "ref": "chemicals/sodium_methoxide",
+       "kind": "item",
+       "id": "sodium_methoxide",
+       "bearer": true
+      }
+     ],
+     "note": "同 S0211 的路线，氯乙烷换氯甲烷，2026-12-17 用户定",
+     "note_ids": [],
+     "coefficients": {
+      "diethyl_glutarate": 1,
+      "diethyl_oxalate": 1,
+      "methyl_chloride": 1
+     },
+     "products": {
+      "C2H6O": 4,
+      "HCl": 1,
+      "C6H8O2": 1,
       "CO2": 2
      }
     }
@@ -22600,6 +22771,38 @@
    ]
   },
   {
+   "code": "S0237",
+   "id": "menthone",
+   "product": {
+    "kind": "fluid",
+    "state": "liquid",
+    "bearer": true,
+    "category": "K4"
+   },
+   "variants": [
+    {
+     "alternatives": false,
+     "label": null,
+     "templates": [
+      "NT9"
+     ],
+     "tier": 2,
+     "inputs": [
+      {
+       "ref": "dementholized_mint_oil",
+       "kind": "fluid",
+       "id": "dementholized_mint_oil",
+       "bearer": false
+      }
+     ],
+     "note": "29 A 薄荷醇析出后的薄荷素油精馏切取，2026-12-17 用户定",
+     "note_ids": [],
+     "coefficients": {},
+     "products": {}
+    }
+   ]
+  },
+  {
    "code": "S0238",
    "id": "isomenthone",
    "product": {
@@ -23133,15 +23336,9 @@
      "tier": 3,
      "inputs": [
       {
-       "ref": "diethyl_glutarate",
-       "kind": "fluid",
-       "id": "diethyl_glutarate",
-       "bearer": true
-      },
-      {
-       "ref": "diethyl_oxalate",
-       "kind": "fluid",
-       "id": "diethyl_oxalate",
+       "ref": "chemicals/methyl_cyclopentenolone",
+       "kind": "item",
+       "id": "methyl_cyclopentenolone",
        "bearer": true
       },
       {
@@ -23157,18 +23354,15 @@
        "bearer": true
       }
      ],
-     "note": "同 S0249，两个活泼位各甲基化一次",
+     "note": "文献的甲基环戊烯醇酮再烷基化；原写与 S0212 同四种原料、只差配比，2026-12-17 补 S0212 路线后按第 1.5 节配方唯一性改为由 S0212 再甲基化",
      "note_ids": [],
      "coefficients": {
-      "diethyl_glutarate": 1,
-      "diethyl_oxalate": 1,
-      "methyl_chloride": 2
+      "methyl_cyclopentenolone": 1,
+      "methyl_chloride": 1
      },
      "products": {
-      "C2H6O": 4,
-      "HCl": 2,
       "C7H10O2": 1,
-      "CO2": 2
+      "HCl": 1
      }
     }
    ]
@@ -83675,6 +83869,7 @@
   "materials/olibanum": 2,
   "materials/opoponax": 2,
   "materials/sesame": 2,
+  "materials/castor_bean": 1,
   "materials/civet": 1,
   "materials/clove_bud": 1,
   "materials/copaiba_balsam": 1,

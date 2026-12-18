@@ -1,0 +1,16 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "ingredient": "#foodindustrial:materials/nata_pellicle"
+    }
+  ],
+  "process": "cutting",
+  "result": {
+    "count": 4,
+    "semi_finished": "nata_de_coco|raw_cubes"
+  },
+  "tools": [
+    "#foodindustrial:knives"
+  ]
+}

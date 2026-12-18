@@ -76,4 +76,4 @@
 
 ## 待定
 
-- 成品效果与“土法食品”门槛（[additives/11 §待定问题 1](../additives/11-roadmap.md)）
+- 无。成品效果与“土法食品”门槛已定（2026-11-12，[additives/11 §待定问题 1、6](../additives/11-roadmap.md)），随成品线实装

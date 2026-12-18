@@ -1,0 +1,25 @@
+{
+  "type": "foodindustrial:confectionery",
+  "catalyst": {
+    "ingredient": {
+      "tag": "foodindustrial:molds/starch_mogul"
+    }
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "gummy_candy|thick_gel"
+    }
+  ],
+  "mode": "depositing",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "gummy_candy|wet_candy"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 200
+}

@@ -18,8 +18,9 @@ pixels to a side), one colour per texel, fully opaque or fully transparent.
   items.py     the I55 raw materials (30 items)
 
 Left out on purpose (user 2026-11-25): the I55 bushes and the oyster reef (the sheet draws them as other shapes than
-the game's models; to be fixed later). Not extractable from the pack yet: the rubber door (its face does not come out
-square), vanilla pods (cocoa layout), sea plants (drawn as crossed planes), entities (drawn as models).
+the game's models). Not extractable from the pack: vanilla pods (cocoa layout), sea plants (drawn as crossed planes),
+entities (drawn as models). Drawn by script instead and so left alone here: the plant blocks (tools/art/plants, the
+oyster reef among them) and the rubber door (tools/art/draw/doors.py; its face did not come out of the sheet square).
 
 Run: python tools/fi.py art reference --pack <unpacked pack directory>   (then fi.py runs ingredient-art again)
 Rewrites the textures it makes; it never adds a texture the mod does not have.
@@ -46,8 +47,7 @@ DRAWN = set(machine_faces.files())
 DRAWN.update(f'{name}.png' for row in species().values() for name in filenames(row))
 
 TEXTURES = paths.TEXTURES
-SKIP = {'rubber_door_top.png', 'rubber_door_bottom.png'}
-I55_RIPE = ['corn', 'tomato', 'cabbage', 'pineapple', 'onion', 'scallion', 'cucumber']
+I55_RIPE = ['corn', 'tomato', 'cabbage', 'pineapple', 'onion', 'scallion', 'cucumber', 'lemongrass']
 
 
 def main():
@@ -76,7 +76,7 @@ def main():
         written, unknown = 0, []
         for kind, d in out.items():
             for f in sorted(d.glob('*.png')):
-                if f.name in SKIP or (kind == 'block' and f.name in DRAWN):
+                if kind == 'block' and f.name in DRAWN:
                     continue
                 target = TEXTURES / kind / f.name
                 if not target.exists():

@@ -3,6 +3,7 @@ package com.tonywww.foodindustrial.compat.external;
 import com.tonywww.foodindustrial.core.recipe.Capabilities;
 import com.tonywww.foodindustrial.core.recipe.ProcessType;
 import com.tonywww.foodindustrial.core.recipe.ProcessTypes;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Set;
@@ -25,10 +26,20 @@ import java.util.Set;
  * @param chances         outputs may have a chance below 1
  * @param purityInputs    item inputs may be purity ingredients (the machine reads standard ingredients)
  * @param fluidPurity     fluid outputs can carry purity
+ * @param tool            the catalyst tag (this mod's path) the machine takes as its tool, or {@code null}: recipes with
+ *                        other catalysts are not for it (I54: Farmer's Delight's cutting board takes the knives)
  */
 public record ExternalMachine(Integrations.Mod mod, String type, Set<ProcessType> types, Capabilities capabilities, Set<String> anyOf,
                               Range items, int maxCount, Range fluids, Range itemOutputs, Range fluidOutputs,
-                              boolean chances, boolean purityInputs, boolean fluidPurity) {
+                              boolean chances, boolean purityInputs, boolean fluidPurity, @Nullable String tool) {
+    /** A machine without a tool. */
+    public ExternalMachine(Integrations.Mod mod, String type, Set<ProcessType> types, Capabilities capabilities, Set<String> anyOf,
+                           Range items, int maxCount, Range fluids, Range itemOutputs, Range fluidOutputs,
+                           boolean chances, boolean purityInputs, boolean fluidPurity) {
+        this(mod, type, types, capabilities, anyOf, items, maxCount, fluids, itemOutputs, fluidOutputs, chances, purityInputs, fluidPurity,
+            null);
+    }
+
     /** Inclusive range of a count. */
     public record Range(int min, int max) {
         public boolean contains(int value) {
@@ -42,8 +53,18 @@ public record ExternalMachine(Integrations.Mod mod, String type, Set<ProcessType
 
     private static final Range NONE = r(0, 0);
 
-    /** The machines (additives/06 table; 2026-11-11). */
+    /** The machines (additives/06 table; 2026-11-11; Farmer's Delight's cooking pot and cutting board 2026-12-15, I54). */
     public static final List<ExternalMachine> ALL = List.of(
+        // Farmer's Delight, T1 (foods/05 §6, machines/05 §2.3, 用户定（2026-12-15）): the cooking pot does R22 (up to six items,
+        // no fluids, one product); the cutting board cuts one item with a knife, R26 and R20 slitting, up to four products.
+        // Like every machine here, their products never carry the inputs' quality (IntegrationRecipes#plan). The skillet and
+        // the stove run the vanilla campfire recipes (the R07, R09, R23 bridges).
+        new ExternalMachine(Integrations.FARMERS_DELIGHT, "farmersdelight:cooking", Set.of(ProcessTypes.COOKING),
+            Capabilities.of("temperature.heated", "mode.water_boiling", "mode.steaming", "mode.braising"), Set.of(),
+            r(1, 6), 6, NONE, r(1, 1), NONE, false, true, false, null),
+        new ExternalMachine(Integrations.FARMERS_DELIGHT, "farmersdelight:cutting", Set.of(ProcessTypes.CUTTING, ProcessTypes.FORMING),
+            Capabilities.of("mode.slicing", "mode.chopping", "mode.slitting"), Set.of("mode.slicing", "mode.chopping", "mode.slitting"),
+            r(1, 1), 1, NONE, r(1, 4), NONE, true, true, false, "knives"),
         // Create, T1: millstone and crushing wheels grind; the press on a basin presses; the mixer on a
         // basin mixes, and over a heated basin concentrates (P11, P28).
         new ExternalMachine(Integrations.CREATE, "create:milling", Set.of(ProcessTypes.GRINDING), Capabilities.NONE, Set.of(),

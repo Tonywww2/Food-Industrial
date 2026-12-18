@@ -1,0 +1,19 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "pectin_jelly_candy|wet_candy"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "pectin_jelly_candy|bulk"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

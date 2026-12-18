@@ -3,12 +3,12 @@
 | 项 | 内容 |
 | --- | --- |
 | 状态 | 进行中 |
-| 状态说明 | 七台机器与现有设备的新增能力已做，ID 与合成已确认（2026-11-19）；农夫乐事设备随有配方的批次；自动化与 1.21.1、26.1.2 实测未做 |
+| 状态说明 | 七台机器与现有设备的新增能力已做，ID 与合成已确认（2026-11-19）；农夫乐事厨锅、砧板的配方与煎锅、炉灶的 JEI 催化剂 2026-12-15 做完（I54）；漏斗与侧面配置的自动化、添加剂面与传动接口驱动由 GameTest 在三个节点验证（2026-12-16，D9）；他模组管道、AE2 样板（I54）与游戏内查看未做 |
 | 阶段 | D 设备 |
 | 依赖 | I38、I40、I09、I10 |
 | 原文档 | [machines/05 §2.1–§2.3](../machines/05-final-design.md)、[foods/05 §5、§7](../foods/05-equipment.md)、[foods/07 §4–§6](../foods/07-machine-basic-design.md) |
 | 节点 | 1.20.1-forge、1.21.1-neoforge、26.1.2-neoforge |
-| 代码位置 | `content.machine.kitchen`、`core.machine.definition`、`core.machine.entity`、`core.machine.processing`、`platform.machine`；2026-12-02 重做后的包名 |
+| 代码位置 | `content.machine.kitchen`、`core.machine.definition`、`core.machine.entity`、`core.machine.processing`、`platform.machine`、`compat.external`、`platform.compat.external`、`dev.gametest`（GameTest）、`platform.dev`；2026-12-02 重做后的包名 |
 
 ## 目标
 
@@ -46,7 +46,7 @@
 
 - [x] 工作台：R20、R26、R27、R29 的 T0 做法与 R19 配料段；刀与模具不消耗；R26 一次两产物时副产留在合成格
 - [x] 营火、熔炉、烟熏炉：R23 的一进一出配方，取结果时带上输入的品质与标签（桥接照 [I13](I13-vanilla-device-bridge.md)）
-- [ ] 农夫乐事厨锅、砧板、煎锅：厨锅 R22，砧板 R20 切条与 R26 切割，煎锅 R23；带不出物品数据时只注册不带品质的配方（[I25](I25-mod-integrations.md)）（还没有这几类配方，随第一个用到它们的批次做，先按 CONVENTIONS §8 核对农夫乐事能否带出物品数据）
+- [x] 农夫乐事厨锅、砧板、煎锅：厨锅 R22，砧板 R20 切条与 R26 切割，煎锅 R23；带不出物品数据时只注册不带品质的配方（[I25](I25-mod-integrations.md)）：2026-12-15 按农夫乐事源码核对（见实现记录），厨锅、砧板的产物由配方文件写死、不随输入，只注册输入都不能带品质的配方（用户定（2026-12-15））：1.20.1、1.21.1 各 3 条厨锅、8 条砧板；煎锅（放置）跑营火配方时用 `assemble`，桥接配方原本就保留品质，煎锅与 1.21.1 的炉灶列为营火桥接配方的 JEI 催化剂；1.20.1 的炉灶与手持煎锅带不出（待确认）
 - [x] H03 锅：R21、R22、R23 干炒、R24、R11 凝固与凝乳；同一输入靠模式区分，模式切换按 [machines/05 §7](../machines/05-final-design.md) 第 1 项已定的做法（不加开关，按配方选）
 - [x] H04 陶坛：R25 与 R28 冷却（环境判定）；H07 晾晒架：R28 冷冻（寒冷群系露天，判定同 H12）
 - [x] M03 熬煮灶：新增蒸煮、油炸、焙炒、杀菌四个模式，原有配方留在熬煮模式；M04 浸提桶：R12 常压通气；M05 发酵缸：R25 醒发、腌制、陈酿；M08 蒸馏甑：R10 一次蒸馏
@@ -59,15 +59,16 @@
 | 项 | 1.20.1-forge | 1.21.1-neoforge | 26.1.2-neoforge |
 | --- | --- | --- | --- |
 | 机械动力传动接口 | 有 | 有 | 版本缺失时只留手摇柄 |
-| 农夫乐事设备 | 有 | 有 | 暂缺，相关配方不注册 |
+| 农夫乐事设备 | 有：厨锅 3 条、砧板 8 条；煎锅为营火催化剂 | 有：同左；煎锅、炉灶为营火催化剂 | 暂缺，相关配方不注册 |
 
 ## 验收
 
 - [x] 三个节点 `compileJava` 通过，platform 以外的自检无结果（[CONVENTIONS §7](../../CONVENTIONS.md)）
-- [x] 七台机器各跑通一条样例配方，手摇柄与传动接口都能驱动（传动接口未测）
+- [x] 七台机器各跑通一条样例配方，手摇柄与传动接口都能驱动：传动接口 2026-12-16 由 GameTest 测过（1.20.1、1.21.1 装机械动力，见实现记录；26.1.2 没有机械动力）
 - [x] M41 的添加剂槽按品质位归项，品质档随添加剂变化（与 [I39](I39-food-quality.md) 联测）
 - [x] 现有设备的新增模式不影响原有配方：第一批到第五批添加剂的回归测试照旧通过
-- [ ] 漏斗、管道与 AE2 样板能自动化七台机器（AE2 部分在 [I54](I54-food-integrations.md) 复测）
+- [x] 漏斗与侧面配置能自动化七台机器：GameTest `i41/<机器>/automation`、`additive_face`（三个节点，2026-12-16，见实现记录）
+- [ ] 他模组的管道与 AE2 样板能自动化七台机器（AE2 部分在 [I54](I54-food-integrations.md) 复测；管道走同一套能力接口，云端没有管道模组可测）
 
 ## 实现记录
 
@@ -103,6 +104,27 @@
   - 熬煮灶切到蒸煮模式跑 R22 样例
   - 压面机界面左侧的添加剂面板默认打开，8 格
 - 没有测到的：传动接口驱动；漏斗与侧面配置的自动化（含“添加剂”方向）；H03、H04、H07 的新增配方（还没有配方，随各批）；1.21.1、26.1.2 上的实测
+- GameTest（2026-12-16，用户定（2026-12-15）D9）：`dev.gametest.KitchenMachineTests`，`runGameTestServer` 在 1.20.1、1.21.1（两者另加 `-PfiWith=create`）、26.1.2 上全部通过：
+  - `i41/<机器>/automation`（七台）：机器朝北，左面设为物品输入，左面一个漏斗从上方木桶把样例配方的原料送进去；烧燃料的两台另送 4 个煤，煤要进燃料格；输入面送的东西不进 A 槽；手摇的五台每 tick 摇一下；产物经底面由机器下方的漏斗取进木桶（糖果台要垫石头：背面设为输出、打开自动输出，推进背后的木桶），数量与配方相同、机器里不留。样例配方（省去 `foodindustrial:food/`）：压面机 `aquatic/crab_sticks`、搅拌桶 `aquatic/salted_fish_salted`、砖烤炉 `intermediate/roasted_peanut`、绞肉机 `intermediate/minced_pork`（刀放催化剂格）、糖果台 `cocoa_confectionery/liqueur_chocolate_tempering`、冷冻桶 `condiments/curry_roux`（冰放冷媒格）、灌装封口机 `cereals/egg_noodles_packaging`
+  - `i41/<机器>/additive_face`（有 A 槽的压面机、搅拌桶）：左面输入、右面“添加剂”各接一个漏斗，小麦只进输入槽，糖只进 A 槽
+  - `i41/<机器>/transmission`（手摇的五台，只在装了机械动力时登记）：机器顶上放传动接口，再上面放机械动力的创造马达（32 RPM，向下），不摇手柄，传动接口转起来后机器做完样例配方，手摇储能始终为 0
+  - 查出并修好的错：漏斗从输入面送来的煤进了砖烤炉、糖果台的模具格（没有标签限制的催化剂格），不会烧，机器一直缺动力。自动化现在照 Shift 点击已有的规矩（I14）：没有配方用到的燃料只进燃料格（`MachineViews`）
+
+- 农夫乐事（2026-12-15，I54；用户定（2026-12-15）：厨锅、砧板只收输入都不能带品质的纯物品配方，煎锅本来就行，煎锅与炉灶作营火桥接配方的 JEI 催化剂）：
+  - 核对（1.20.1 用农夫乐事 1.2.8，Gradle 缓存 `curse.maven:farmers-delight-398521:6597298`；1.21.1 用 1.3.4，`8765184`；反编译 `CookingPotRecipe`、`CuttingBoardRecipe`、`ChanceResult`、各方块实体与 `SkilletItem`）：
+    - 厨锅：`assemble` 返回结果的副本，不读输入；最多 6 个原料（每个物品一项）、不收流体、一个产物；结果 1.2.8 由 Forge `CraftingHelper.getItemStack(json, true)` 读（`item`、`count`、`nbt`），1.3.4 为 `ItemStack.STRICT_CODEC`（`id`、`count`、`components`）
+    - 砧板：一次放 1 个物品，配方 1 个原料、1 个工具、最多 4 个产物（带概率）；产物同样写死。1.2.8 的 `ChanceResult.deserialize` 读 `nbt`，但只认字符串（SNBT），所以写成字符串时阶段键与纯度带得出，与调查时“1.20.1 丢掉全部 NBT”的说法不同（待确认中说明）；1.3.4 的 `item` 为完整物品栈（含 `components`）
+    - 工具标签：1.2.8 为 `forge:tools/knives`（本模组的燧石刀也在里面），1.3.4 的配方写 `c:tools/knife`（单数，另有 `farmersdelight:item_ability`）
+    - 煎锅：放置的煎锅跑营火配方时调 `assemble`（两个版本），桥接配方按输入算品质与纯度；手持煎锅 1.2.8 调 `assemble` 时传空容器（输入读不到），1.3.4 传真实输入。炉灶：1.2.8 取 `getResultItem`（只有基础结果），1.3.4 的 `AbstractStoveBlockEntity` 调 `assemble`
+  - 生成：`ExternalMachine` 加两台（`farmersdelight:cooking` 跑 R22 的煮、蒸、卤，`farmersdelight:cutting` 跑 R26 切割、斩拌与 R20 切条，以刀为工具），新字段 `tool`（刀以外的催化剂不收）与 `fixedProducts`（产物不随输入的机器只收输入不能带品质的配方，判定见 I54 的 `FoodGraph`）。生河豚只带标记，砧板配方的原料除去 `minecraft:pufferfish`（差集原料）而不是整条不写（待确认中说明）。农夫乐事自带配方占用的原料照 I25 交给它：鱼肉的原料除去鳕鱼、鲑鱼，肉糜除去原版生牛肉、生猪排
+  - 结果（1.20.1、1.21.1 相同）：厨锅 燕麦片（蒸麦）、抹茶（蒸青叶）、蒸豆；砧板 鱼肉（另出鱼皮）、虾仁（另出虾蟹壳）、苹果片、猪肉糜、牛肉糜、天然肠衣（刮净）、椰果（生块）、马铃薯片（生片）。括号内为半成品阶段，带阶段键。文件在 `data/foodindustrial/recipe(s)/compat/farmersdelight/`，只在装了农夫乐事且联动开着时加载
+  - JEI：`RecipeDevices.addVanillaRunner` 登记他模组的原版设备替代物，`PlatformIntegrationFormats.campfireDevices()` 按节点给出（1.20.1 煎锅；1.21.1 煎锅、炉灶；26.1.2 无），R07、R09、R23 类别多出这些催化剂
+- 农夫乐事的后续（2026-12-16，I54；用户定（2026-12-15）：1.20.1 的炉灶与手持煎锅用两个薄 mixin 补上品质与纯度，炉灶在 1.20.1 也列为催化剂；规则推广到全部他模组机器）：
+  - `platform.mixin.FarmersDelightStoveMixin`（1.20.1）：记下 `cookAndOutputItems` 里的单格容器与配方，把交给 `ItemUtils.spawnItemEntity` 的产物换成 `platform.item.PlatformCookingResults` 给的结果（地基里的登记点，mixin 不能引用上层；`PlatformVanillaCooking` 登记 `bridgeResult`：桥接配方按输入算出的结果，同原版营火）；不是桥接配方时不动
+  - `platform.mixin.FarmersDelightSkilletMixin`（1.20.1）：手持煎锅给配方的 lambda（`lambda$finishUsingItem$1`）开头记下煎锅，原来的空容器换成装着 `Cooking` 里那个物品的容器，配方的 `assemble` 读得到输入
+  - 两个 mixin 只指向农夫乐事自己的名字与构造器（`remap = false`），不经 refmap；1.21.1 为空类，26.1.2 没有农夫乐事时跳过。开发环境的 GameTest 服务端导出改写后的类（`-Dmixin.debug.export=true`），五处注入都在
+  - `campfireDevices()`：1.20.1 也列炉灶（与 1.21.1 相同）
+  - 厨锅、砧板的 `fixedProducts` 取消：输入可能带品质的配方对全部他模组机器都不生成，生河豚照样除去（I54 实现记录）
 
 ## 用户确认（2026-11-19）
 
@@ -128,3 +150,4 @@
 ## 待定
 
 - 无。[machines/05 §7](../machines/05-final-design.md) 第 1 项（锅的模式切换）已定，第 2 项（多方块外形与合成）归 [I42](I42-food-machines-t2.md)
+- 农夫乐事的四处待确认（1.20.1 炉灶与手持煎锅、生河豚除去、1.20.1 砧板带阶段键、熟鱼与农夫乐事的熟鱼配方重叠）记在 [I54](I54-food-integrations.md) 的“待定”

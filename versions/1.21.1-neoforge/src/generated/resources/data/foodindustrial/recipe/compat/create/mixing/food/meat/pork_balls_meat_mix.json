@@ -35,6 +35,9 @@
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "pork_balls|meat_mix"
+      },
       "count": 4,
       "id": "foodindustrial:semi_finished"
     }

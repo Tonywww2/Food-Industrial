@@ -43,7 +43,8 @@
   "results": [
     {
       "count": 8,
-      "item": "foodindustrial:semi_finished"
+      "item": "foodindustrial:semi_finished",
+      "nbt": "{SemiFinished:\"soft_white_sugar|wet_sugar\"}"
     }
   ]
 }

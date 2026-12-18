@@ -70,6 +70,9 @@ public final class Stabilizers extends Batch {
             .mode("electrooxidation").cat("catalysts/electrode", 64).add("gluconic_acid_electrolysis");
         r(REACTING).in("chemicals/glucose", 2).fin("oxygen", B).fin("water", B).fout("gluconic_acid", 2 * B).mode("pressure_oxidation")
             .pressure("pressurized").cat("catalysts/noble_metal", 64).add("gluconic_acid_catalytic");
+        // A: glucose oxidase with air in the stirred reactor (I56, 11 问题 86), the acid's purity as the catalytic oxidation
+        r(REACTING).in("chemicals/glucose", 2).fin("water", B).cat("enzymes/glucose_oxidase", ENZYME_RUNS).fout("gluconic_acid", 2 * B)
+            .air().add("gluconic_acid_enzymatic");
         // A: aseptic aerated fermentation (T4), freed by ion exchange
         // the pH held by chalk: calcium gluconate (113), split with sulfuric acid
         r(FERMENTING).in("chemicals/glucose", 2).in("chemicals/calcium_carbonate", 1).fin("water", 2 * B)

@@ -4,6 +4,7 @@ import com.tonywww.foodindustrial.core.data.DataReader;
 import com.tonywww.foodindustrial.core.data.DataWriter;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
 import com.tonywww.foodindustrial.core.machine.component.SideConfig;
+import com.tonywww.foodindustrial.core.machine.component.ToxicGas;
 import com.tonywww.foodindustrial.core.machine.component.SlotRole;
 import com.tonywww.foodindustrial.core.machine.definition.PowerKind;
 import com.tonywww.foodindustrial.core.machine.definition.StructurePattern;
@@ -74,6 +75,8 @@ public final class MachineView {
     public int[] tankPhases = new int[0];
     /** Venting switch of each tank ({@code VentMode} ordinal). */
     public int[] tankVents = new int[0];
+    /** Whether venting toxic gases has consequences (the server's {@code [hazards] toxic_gas_venting}, machines/03 §4.1). */
+    public boolean toxicVenting = true;
     // LOCKS
     public ItemStack[] slotLocks = new ItemStack[0];
     // CATALYST
@@ -170,6 +173,7 @@ public final class MachineView {
             view.tankLocks = new FluidAmount[size];
             view.tankPhases = new int[size];
             view.tankVents = new int[size];
+            view.toxicVenting = ToxicGas.enabled();
             for (int i = 0; i < size; i++) {
                 view.tankVents[i] = machine.tanks().vent(i).ordinal();
                 view.tanks[i] = machine.tanks().get(i);
@@ -274,7 +278,8 @@ public final class MachineView {
             case PROGRESS -> progress == o.progress && total == o.total && rate == o.rate && energyPerTick == o.energyPerTick
                 && sameStack(productItem, o.productItem) && productFluid.equals(o.productFluid) && yieldPermille == o.yieldPermille;
             case TANKS -> tankCapacity == o.tankCapacity && Arrays.equals(tanks, o.tanks) && Arrays.equals(tankLocks, o.tankLocks)
-                && Arrays.equals(tankPhases, o.tankPhases) && Arrays.equals(tankVents, o.tankVents);
+                && Arrays.equals(tankPhases, o.tankPhases) && Arrays.equals(tankVents, o.tankVents)
+                && toxicVenting == o.toxicVenting;
             case LOCKS -> sameStacks(slotLocks, o.slotLocks);
             case CATALYST -> Arrays.equals(catalystLeft, o.catalystLeft);
             case CONFIG -> Arrays.equals(sideItems, o.sideItems) && Arrays.equals(sideFluids, o.sideFluids)
@@ -339,6 +344,7 @@ public final class MachineView {
             tankLocks = o.tankLocks;
             tankPhases = o.tankPhases;
             tankVents = o.tankVents;
+            toxicVenting = o.toxicVenting;
         }
         if ((groups & LOCKS) != 0) {
             slotLocks = o.slotLocks;
@@ -423,6 +429,7 @@ public final class MachineView {
             }
             out.putIntArray("TankPhases", tankPhases);
             out.putIntArray("TankVents", tankVents);
+            out.putBoolean("ToxicVenting", toxicVenting);
         }
         if ((groups & LOCKS) != 0) {
             out.putInt("Slots", slotLocks.length);
@@ -522,6 +529,7 @@ public final class MachineView {
             }
             view.tankPhases = in.getIntArray("TankPhases");
             view.tankVents = in.getIntArray("TankVents");
+            view.toxicVenting = in.getBoolean("ToxicVenting", true);
         }
         if ((groups & LOCKS) != 0) {
             int size = Math.max(0, Math.min(256, in.getInt("Slots", 0)));

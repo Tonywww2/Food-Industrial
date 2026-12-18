@@ -148,6 +148,9 @@ public final class PlatformAttributes {
     public static final class PlayerAttribute {
         private final Supplier<Attribute> entry;
         private final double defaultValue;
+        /** The registered attribute once looked up (1.20.1, {@link #holder}). */
+        @Nullable
+        private volatile Attribute resolved;
 
         private PlayerAttribute(Supplier<Attribute> entry, double defaultValue) {
             this.entry = entry;
@@ -170,8 +173,7 @@ public final class PlatformAttributes {
 
     /** The value of one of the mod's player attributes on {@code player} (its default if the player lacks it). */
     public static double value(Player player, PlayerAttribute attribute) {
-        AttributeInstance instance = instance(player, holder(attribute));
-        return instance == null ? attribute.defaultValue : instance.getValue();
+        return value(player, holder(attribute), attribute.defaultValue);
     }
 
     private static Attribute create(String key, double defaultValue, double min, double max) {
@@ -184,7 +186,14 @@ public final class PlatformAttributes {
 
     //? if <1.21 {
     private static Object holder(PlayerAttribute attribute) {
-        return attribute.entry.get();
+        // looked up once: the registry object's get allocates its message lambda on every call (read on every
+        // metabolism settlement, I35); the registered attribute does not change
+        Attribute resolved = attribute.resolved;
+        if (resolved == null) {
+            resolved = attribute.entry.get();
+            attribute.resolved = resolved;
+        }
+        return resolved;
     }
     //?} else {
     /*@SuppressWarnings("unchecked")
@@ -283,6 +292,16 @@ public final class PlatformAttributes {
         return player.getAttribute((Attribute) attribute);
     }
 
+    /**
+     * The attribute's value, or {@code fallback} where the player has no such attribute. Read from the attribute map
+     * without {@code getAttribute}, whose lookup allocates a lambda on every call (read on every metabolism settlement,
+     * I35); the value is the same.
+     */
+    private static double value(Player player, Object attribute, double fallback) {
+        Attribute key = (Attribute) attribute;
+        return player.getAttributes().hasAttribute(key) ? player.getAttributes().getValue(key) : fallback;
+    }
+
     private static void apply(AttributeInstance instance, String id, Mode mode, double amount) {
         UUID uuid = uuid(id);
         instance.removeModifier(uuid);
@@ -314,6 +333,13 @@ public final class PlatformAttributes {
     @Nullable
     private static AttributeInstance instance(Player player, Object attribute) {
         return player.getAttribute((Holder<Attribute>) attribute);
+    }
+
+    /^* The attribute's value, or {@code fallback}: see the 1.20.1 version. ^/
+    @SuppressWarnings("unchecked")
+    private static double value(Player player, Object attribute, double fallback) {
+        Holder<Attribute> key = (Holder<Attribute>) attribute;
+        return player.getAttributes().hasAttribute(key) ? player.getAttributes().getValue(key) : fallback;
     }
 
     private static void apply(AttributeInstance instance, String id, Mode mode, double amount) {

@@ -1,5 +1,6 @@
 package com.tonywww.foodindustrial.dev;
 
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.core.Tier;
 import com.tonywww.foodindustrial.core.purity.Purity;
 import com.tonywww.foodindustrial.core.recipe.Capabilities;
@@ -8,6 +9,9 @@ import com.tonywww.foodindustrial.core.recipe.DeviceSpec;
 import com.tonywww.foodindustrial.core.recipe.ProcessType;
 import com.tonywww.foodindustrial.core.recipe.ProcessTypes;
 import com.tonywww.foodindustrial.core.purity.PurityRules;
+import com.tonywww.foodindustrial.core.datagen.Generators;
+import com.tonywww.foodindustrial.dev.data.DevData;
+import com.tonywww.foodindustrial.dev.gametest.GameTests;
 import com.tonywww.foodindustrial.platform.Platform;
 import com.tonywww.foodindustrial.platform.PlatformEvents;
 import com.tonywww.foodindustrial.platform.fluid.PlatformFluids;
@@ -60,14 +64,14 @@ public final class DevTestContent {
 
     private static void device(String name, Tier tier, boolean manual, boolean timed, DeviceSpec.Slots slots, Capabilities capabilities,
                                ProcessType... types) {
-        DeviceSpec.register(new DeviceSpec("foodindustrial:" + name, DeviceProfile.standard(tier), Set.of(types), capabilities, slots,
+        DeviceSpec.register(new DeviceSpec(ModInfo.MOD_ID + ":" + name, DeviceProfile.standard(tier), Set.of(types), capabilities, slots,
             manual, timed, null));
     }
 
     public static void bootstrap() {
         PlatformMachineCapabilities.register(PLATFORM_TEST);
-        Purity.registerItem(PURITY_TEST_ITEM, "foodindustrial:gypsum");
-        Purity.registerFluid(PURITY_TEST_FLUID.source(), "foodindustrial:sulfuric_acid");
+        Purity.registerItem(PURITY_TEST_ITEM, ModInfo.MOD_ID + ":gypsum");
+        Purity.registerFluid(PURITY_TEST_FLUID.source(), ModInfo.MOD_ID + ":sulfuric_acid");
         PlatformEvents.onRegisterCommands(DevCommands::register);
         PlatformEvents.onRegisterCommands(DevRecipeCommands::register);
         PlatformEvents.onRegisterCommands(DevMachineCommands::register);
@@ -77,6 +81,9 @@ public final class DevTestContent {
         DevMachines.bootstrap();
         RegistryOrder.bootstrap();
         registerTestDevices();
+        GameTests.bootstrap();
+        // the test content's models: the dev runs, the data run among them, register it (after the compatibility layer's book)
+        Generators.add("dev", DevData::generate);
         if (Platform.isPhysicalClient()) {
             PurityRules.onChanged(ClientPurityDump::dump);
         }

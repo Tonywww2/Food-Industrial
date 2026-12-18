@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "pickled_cucumber|vinegar_cured"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:containers/glass_jar"
+      }
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "semi_finished": "pickled_cucumber|canned"
+  }
+}

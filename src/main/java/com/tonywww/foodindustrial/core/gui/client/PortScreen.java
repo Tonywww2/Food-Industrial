@@ -12,11 +12,11 @@ import com.tonywww.foodindustrial.core.gui.MenuActions;
 import com.tonywww.foodindustrial.core.gui.PortMenu;
 import com.tonywww.foodindustrial.core.machine.component.SideConfig;
 import com.tonywww.foodindustrial.core.machine.component.SlotRole;
+import com.tonywww.foodindustrial.core.machine.component.ToxicGas;
 import com.tonywww.foodindustrial.core.machine.component.VentMode;
 import com.tonywww.foodindustrial.core.machine.definition.IoLayout;
 import com.tonywww.foodindustrial.core.machine.entity.PortBlockEntity;
 import com.tonywww.foodindustrial.platform.Platform;
-import com.tonywww.foodindustrial.platform.fluid.PlatformFluids;
 import com.tonywww.foodindustrial.platform.client.gui.Canvas;
 import com.tonywww.foodindustrial.platform.client.gui.PlatformScreen;
 import net.minecraft.ChatFormatting;
@@ -126,7 +126,8 @@ public class PortScreen extends PlatformScreen<PortMenu> {
                 GuiLayout.Box vent = layout.vent(i);
                 if (vent != null) {
                     int ventMode = i < view.tankVents.length ? view.tankVents[i] : 0;
-                    Widgets.ventButton(canvas, ventMode, vent, vent.contains(mx, my));
+                    Widgets.ventButton(canvas, ventMode, vent, vent.contains(mx, my),
+                        ToxicGas.harmful(fluid, VentMode.byIndex(ventMode), view.toxicVenting));
                 }
             }
         } else if (menu.kind() == PortBlockEntity.Kind.ITEM && layout.flame() != null) {
@@ -212,7 +213,7 @@ public class PortScreen extends PlatformScreen<PortMenu> {
                             lines.add(role);
                             lines.add(Component.translatable(GuiText.key("tank", "empty")).withStyle(ChatFormatting.GRAY));
                         } else {
-                            lines.add(PlatformFluids.displayName(fluid));
+                            lines.add(ToxicGas.name(fluid));
                             QualityText.append(fluid.quality(), Platform.isShiftDown(), lines);
                             if (Purity.bears(fluid.fluid())) {
                                 PurityText.purityLine(Purity.materialOf(fluid.fluid()), Purity.get(fluid), lines);
@@ -232,6 +233,10 @@ public class PortScreen extends PlatformScreen<PortMenu> {
                         lines.add(Component.translatable(GuiText.key("vent", "title"),
                             Component.translatable(GuiText.key("vent", VentMode.byIndex(ventMode).id()))));
                         lines.add(Component.translatable(GuiText.key("vent", "gas_only")).withStyle(ChatFormatting.GRAY));
+                        FluidAmount vented = i < view.tanks.length ? view.tanks[i] : FluidAmount.EMPTY;
+                        if (ToxicGas.harmful(vented, VentMode.byIndex(ventMode), view.toxicVenting)) {
+                            lines.add(Component.translatable(GuiText.key("vent", "harmful")).withStyle(ChatFormatting.RED));
+                        }
                     }
                 }
             } else if (menu.kind() == PortBlockEntity.Kind.ITEM) {

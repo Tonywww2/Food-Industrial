@@ -1,0 +1,19 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "gummy_candy|thick_gel"
+    }
+  ],
+  "process": "confectionery",
+  "result": {
+    "count": 4,
+    "semi_finished": "gummy_candy|wet_candy"
+  },
+  "tools": [
+    {
+      "tag": "foodindustrial:molds/starch_mogul"
+    }
+  ]
+}

@@ -17,6 +17,8 @@ def growth(row, stage):
         return field.DRAW[name](name, stage)
     if name in herbs.PLANTS:
         return herbs.herb(name, stage)
+    if name in herbs.STANDS:
+        return herbs.stand(name, stage)
     if name in herbs.TUFTS:
         return herbs.blades(name, stage)
     if name in bushes.BUSH:

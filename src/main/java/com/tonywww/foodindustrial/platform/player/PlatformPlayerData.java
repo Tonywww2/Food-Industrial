@@ -71,7 +71,14 @@ public final class PlatformPlayerData {
         /** The player's data (created on first access). Server and client players hold separate data. */
         @SuppressWarnings("unchecked")
         public T get(Player player) {
-            return (T) holder(player).values.computeIfAbsent(name, key -> factory.get());
+            // no computeIfAbsent with a lambda: read on every settlement and exhaustion, without allocating (I35)
+            Map<String, Stored> values = holder(player).values;
+            Stored value = values.get(name);
+            if (value == null) {
+                value = factory.get();
+                values.put(name, value);
+            }
+            return (T) value;
         }
 
         /** Copies the data of {@code from} into {@code to} (both server players), through save and load. */
@@ -131,7 +138,11 @@ public final class PlatformPlayerData {
     });
 
     private static Holder holder(Player player) {
-        return player.getCapability(CAPABILITY).orElseThrow(() -> new IllegalStateException("Player data missing on " + player));
+        Holder holder = player.getCapability(CAPABILITY).orElse(null);
+        if (holder == null) {
+            throw new IllegalStateException("Player data missing on " + player);
+        }
+        return holder;
     }
 
     /** Called by the mod entrypoint. */

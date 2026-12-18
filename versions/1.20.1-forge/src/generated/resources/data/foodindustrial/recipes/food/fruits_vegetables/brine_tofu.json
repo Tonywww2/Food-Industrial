@@ -1,0 +1,25 @@
+{
+  "type": "foodindustrial:forming",
+  "catalyst": {
+    "ingredient": {
+      "tag": "foodindustrial:molds/tofu_mold"
+    }
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "brine_tofu|curd_flower"
+    }
+  ],
+  "mode": "molding",
+  "outputs": [
+    {
+      "count": 4,
+      "item": "foodindustrial:brine_tofu"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

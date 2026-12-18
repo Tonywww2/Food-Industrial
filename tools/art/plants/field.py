@@ -69,6 +69,8 @@ PODS = {
     'hops': ('herb', 'b1cf50', 'saw', 'cone'),
     'pepper': ('forest', '984032', 'spade', 'grape'),
     'bird_eye_chili': ('pea', RED, 'long', 'chili'),
+    # castor (2026-12-17): palmate leaves on a stout stem, spiny capsules in a terminal cluster
+    'castor': ('forest', '8a5a3a', 'lobes', 'grape'),
 }
 
 

@@ -2,6 +2,7 @@ package com.tonywww.foodindustrial.core.machine;
 
 import com.tonywww.foodindustrial.core.text.Lang;
 import com.tonywww.foodindustrial.core.machine.block.PortBlock;
+import com.tonywww.foodindustrial.core.machine.component.ToxicGas;
 import com.tonywww.foodindustrial.core.machine.display.MachineDisplay;
 import com.tonywww.foodindustrial.core.machine.entity.PortBlockEntity;
 import com.tonywww.foodindustrial.core.machine.tool.DeviceWrenchItem;
@@ -97,6 +98,7 @@ public final class ModMachines {
         Lang.add(Lang.gui("redprint", "mismatch"), "机器类型不符，无法粘贴", "Different machine");
         Lang.add(Lang.gui("redprint", "empty"), "红图尚未记录设置", "Redprint is empty");
         Lang.add(Lang.gui("redprint", "cleared"), "红图已清空", "Redprint cleared");
+        ToxicGas.bootstrap();
     }
 
     /**

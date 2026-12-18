@@ -38,6 +38,9 @@
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "dorayaki|batter"
+      },
       "count": 4,
       "id": "foodindustrial:semi_finished"
     }

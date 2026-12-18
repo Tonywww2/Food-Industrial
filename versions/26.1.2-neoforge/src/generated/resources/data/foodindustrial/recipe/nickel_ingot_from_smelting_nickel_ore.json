@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "nickel_ingot",
+  "ingredient": "foodindustrial:nickel_ore",
+  "result": {
+    "id": "foodindustrial:nickel_ingot"
+  }
+}

@@ -58,7 +58,7 @@ final class MachineScheduler {
     private void batch(long time) {
         sleeping = false;
         machine.conditions.refreshEnvironment(time);
-        boolean vented = machine.settings.redstone.allows(machine.isPowered()) && vent(VentMode.ALL);
+        boolean vented = machine.settings.redstone.allows(machine.isPowered()) && vent(VentMode.ALL, time);
         status = machine.tickBatch(TickPhase.BATCH, time);
         if (status.running()) {
             lastRunning = time;
@@ -69,12 +69,13 @@ final class MachineScheduler {
             machine.markDirty();
         }
         if (status == MachineStatus.OUTPUT_FULL && machine.outputFluidsBlocked()) {
-            vented |= vent(VentMode.OVERFLOW);
+            vented |= vent(VentMode.OVERFLOW, time);
         }
         if (machine.heat != null && machine.heat.lit()) {
             machine.heat.burn(TickPhase.BATCH);
             machine.markUnsaved();
         }
+        machine.toxicVenting.settle(time);
         machine.automation.autoIo(time);
         updateActive(time);
         machine.flushDirty();
@@ -93,9 +94,9 @@ final class MachineScheduler {
 
     /**
      * Vents up to {@link VentMode#PER_BATCH} mB of gas from each output tank switched to {@code mode}
-     * (machines/03 §4); returns whether anything was vented.
+     * (machines/03 §4) and notes a toxic gas for its harm (§4.1); returns whether anything was vented.
      */
-    private boolean vent(VentMode mode) {
+    private boolean vent(VentMode mode, long time) {
         if (!machine.tanks.hasVents()) {
             return false;
         }
@@ -104,11 +105,12 @@ final class MachineScheduler {
             FluidAmount fluid = machine.tanks.get(tank);
             if (machine.tanks.vent(tank) == mode && !fluid.isEmpty() && PlatformFluids.isGas(fluid.fluid())) {
                 machine.tanks.drain(tank, Math.min(fluid.amount(), VentMode.PER_BATCH));
+                machine.toxicVenting.vented(fluid.fluid(), time);
                 vented = true;
             }
         }
         if (vented && machine.getLevel() instanceof ServerLevel server) {
-            BlockPos pos = machine.getBlockPos();
+            BlockPos pos = machine.ventPos();
             server.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 3, 0.2, 0.05, 0.2, 0.01);
         }
         return vented;

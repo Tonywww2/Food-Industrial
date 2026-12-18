@@ -1,0 +1,21 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "#foodindustrial:materials/carrot"
+    },
+    {
+      "count": 2,
+      "ingredient": "#foodindustrial:materials/cabbage"
+    }
+  ],
+  "process": "cutting",
+  "result": {
+    "count": 4,
+    "semi_finished": "dehydrated_vegetables|vegetable_slices"
+  },
+  "tools": [
+    "#foodindustrial:knives"
+  ]
+}

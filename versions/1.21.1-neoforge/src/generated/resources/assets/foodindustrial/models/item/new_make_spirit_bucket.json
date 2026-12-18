@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "foodindustrial:new_make_spirit",
+  "loader": "neoforge:fluid_container"
+}

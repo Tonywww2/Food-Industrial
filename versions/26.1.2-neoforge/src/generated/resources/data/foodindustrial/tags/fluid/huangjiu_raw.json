@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:huangjiu_raw",
+    "foodindustrial:flowing_huangjiu_raw",
+    {
+      "id": "#forge:huangjiu_raw",
+      "required": false
+    },
+    {
+      "id": "#c:huangjiu_raw",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "category": "foodindustrial:foods",
+  "icon": "foodindustrial:fish_balls",
+  "name": "tag.item.foodindustrial.food_categories.aquatic",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_aquatic.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_aquatic.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_aquatic.page3"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_aquatic.page4"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_aquatic.page5"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_aquatic.page6"
+    }
+  ],
+  "sortnum": 10
+}

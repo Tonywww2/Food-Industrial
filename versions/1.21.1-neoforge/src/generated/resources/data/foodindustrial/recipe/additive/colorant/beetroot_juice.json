@@ -12,6 +12,9 @@
     {
       "amount": 1000,
       "fluid": "foodindustrial:beetroot_juice"
+    },
+    {
+      "item": "foodindustrial:pomace"
     }
   ],
   "requirements": {

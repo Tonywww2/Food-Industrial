@@ -1,0 +1,5 @@
+{
+  "parent": "forge:item/bucket",
+  "fluid": "foodindustrial:raw_rum",
+  "loader": "forge:fluid_container"
+}

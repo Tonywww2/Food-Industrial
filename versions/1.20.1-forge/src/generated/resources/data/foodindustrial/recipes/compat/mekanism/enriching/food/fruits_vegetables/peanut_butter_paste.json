@@ -1,0 +1,24 @@
+{
+  "type": "mekanism:enriching",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mekanism"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "mekanism"
+    }
+  ],
+  "input": {
+    "amount": 4,
+    "ingredient": {
+      "tag": "foodindustrial:materials/roasted_peanut"
+    }
+  },
+  "output": {
+    "count": 4,
+    "item": "foodindustrial:semi_finished",
+    "nbt": "{SemiFinished:\"peanut_butter|peanut_paste\"}"
+  }
+}

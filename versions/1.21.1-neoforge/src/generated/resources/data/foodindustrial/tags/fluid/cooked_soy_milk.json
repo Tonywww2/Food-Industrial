@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:cooked_soy_milk",
+    "foodindustrial:flowing_cooked_soy_milk",
+    {
+      "id": "#forge:cooked_soy_milk",
+      "required": false
+    },
+    {
+      "id": "#c:cooked_soy_milk",
+      "required": false
+    }
+  ]
+}

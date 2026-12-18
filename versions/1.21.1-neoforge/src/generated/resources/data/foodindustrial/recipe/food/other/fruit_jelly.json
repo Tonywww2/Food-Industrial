@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:chilling",
+  "inputs": [
+    {
+      "semi_finished": "fruit_jelly|pasteurized"
+    }
+  ],
+  "mode": "chilling",
+  "outputs": [
+    {
+      "item": "foodindustrial:fruit_jelly"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 400
+}

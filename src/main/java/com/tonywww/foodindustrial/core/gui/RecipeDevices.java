@@ -8,12 +8,15 @@ import com.tonywww.foodindustrial.core.recipe.DeviceSpec;
 import com.tonywww.foodindustrial.core.recipe.ProcessRecipe;
 import com.tonywww.foodindustrial.core.recipe.ProcessType;
 import com.tonywww.foodindustrial.core.recipe.VanillaDevice;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Devices as JEI shows them (additives/10 §5): the item standing for each registered device, the
@@ -21,34 +24,69 @@ import java.util.List;
  * and devices without an item are left out.
  */
 public final class RecipeDevices {
+    /** Other mods' items that run a vanilla device's recipes, by item id (I54); shown when they exist. */
+    private static final Map<VanillaDevice, List<String>> RUNNERS = new EnumMap<>(VanillaDevice.class);
+
     private RecipeDevices() {
+    }
+
+    /**
+     * Adds item {@code id} of another mod as a device of the recipes vanilla {@code device} runs (I54: Farmer's Delight's
+     * skillet and stove run the campfire's), a catalyst wherever {@code device} is one. Call during mod construction.
+     */
+    public static void addVanillaRunner(VanillaDevice device, String id) {
+        RUNNERS.computeIfAbsent(device, key -> new ArrayList<>()).add(id);
     }
 
     /** Item standing for {@code spec}, or empty for devices JEI does not show. */
     public static ItemStack icon(DeviceSpec spec) {
+        Item item = iconItem(spec);
+        return item == null ? ItemStack.EMPTY : new ItemStack(item);
+    }
+
+    /**
+     * The catalyst items of a device: its own, and the blocks that run what a vanilla one runs (the soul campfire, and the
+     * other mods' devices added with {@link #addVanillaRunner}).
+     */
+    public static List<ItemStack> icons(DeviceSpec spec) {
+        List<ItemStack> result = new ArrayList<>();
+        for (Item item : iconItems(spec)) {
+            result.add(new ItemStack(item));
+        }
+        return result;
+    }
+
+    /** The item of {@link #icon}, or {@code null}; no stacks, so the data run can ask too (26.1 binds no components there). */
+    @Nullable
+    public static Item iconItem(DeviceSpec spec) {
         if (spec.vanilla() != null) {
-            return new ItemStack(switch (spec.vanilla()) {
+            return switch (spec.vanilla()) {
                 case CAMPFIRE -> Items.CAMPFIRE;
                 case FURNACE -> Items.FURNACE;
                 case SMOKER -> Items.SMOKER;
                 case BLAST_FURNACE -> Items.BLAST_FURNACE;
-            });
+            };
         }
         MachineDefinition machine = machine(spec);
         if (machine != null && machine.development()) {
-            return ItemStack.EMPTY;
+            return null;
         }
-        return PlatformTags.item(spec.id()).map(ItemStack::new).orElse(ItemStack.EMPTY);
+        return PlatformTags.item(spec.id()).orElse(null);
     }
 
-    /** Extra catalyst items of a device (the soul campfire runs what the campfire runs). */
-    public static List<ItemStack> icons(DeviceSpec spec) {
-        List<ItemStack> result = new ArrayList<>();
-        ItemStack icon = icon(spec);
-        if (!icon.isEmpty()) {
+    /** The items of {@link #icons}. */
+    public static List<Item> iconItems(DeviceSpec spec) {
+        List<Item> result = new ArrayList<>();
+        Item icon = iconItem(spec);
+        if (icon != null) {
             result.add(icon);
             if (spec.vanilla() == VanillaDevice.CAMPFIRE) {
-                result.add(new ItemStack(Items.SOUL_CAMPFIRE));
+                result.add(Items.SOUL_CAMPFIRE);
+            }
+            if (spec.vanilla() != null) {
+                for (String id : RUNNERS.getOrDefault(spec.vanilla(), List.of())) {
+                    PlatformTags.item(id).ifPresent(result::add);
+                }
             }
         }
         return result;
@@ -65,7 +103,7 @@ public final class RecipeDevices {
     public static List<DeviceSpec> of(ProcessType type) {
         List<DeviceSpec> result = new ArrayList<>();
         for (DeviceSpec spec : DeviceSpec.all()) {
-            if (spec.types().contains(type) && !icon(spec).isEmpty()) {
+            if (spec.types().contains(type) && iconItem(spec) != null) {
                 result.add(spec);
             }
         }
@@ -77,7 +115,7 @@ public final class RecipeDevices {
     public static List<DeviceSpec> runners(ProcessRecipe recipe) {
         List<DeviceSpec> result = new ArrayList<>();
         for (DeviceSpec spec : DeviceSpec.runnersOf(recipe)) {
-            if (!icon(spec).isEmpty()) {
+            if (iconItem(spec) != null) {
                 result.add(spec);
             }
         }

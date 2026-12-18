@@ -1,0 +1,20 @@
+{
+  "type": "foodindustrial:sterilizing",
+  "inputs": [
+    {
+      "semi_finished": "canned_vegetables|canned"
+    }
+  ],
+  "mode": "retorting",
+  "outputs": [
+    {
+      "item": "foodindustrial:canned_vegetables"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t2",
+    "pressure": "pressurized",
+    "temperature": "heated"
+  },
+  "time": 200
+}

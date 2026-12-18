@@ -36,7 +36,10 @@ public final class Flavorings extends Batch {
             .add("mint_oil");
         r(CRYSTALLIZING).fin("mint_oil", B).out("menthol", 1).src(90).temp("cooling").add("menthol_freezing");
         recrystallizing("menthol");
-        // 29 B: thymol hydrogenated (T3)
+        // 29 B (additives/04): m-cresol alkylated with propene to thymol, a Friedel-Crafts step like S0107 (ST15, aluminium chloride;
+        // one to one, 2026-12-16 reading), then thymol hydrogenated (T3)
+        r(REACTING).fin("m_cresol", B).fin("propene", B).out("thymol", 1).src().cat("catalysts/aluminium_chloride", 64).temp("heated")
+            .tier(2).add("thymol");
         // I31: the racemate cut on the column is dl-menthol (19 §2 `dl_menthol`, 联产)
         r(REACTING).in("chemicals/thymol", 2).fin("hydrogen", 6 * B).out("menthol", 1).out("dl_menthol", 1).src().mode("hydrogenation")
             .pressure("high").temp("heated").cat("catalysts/nickel", 64).add("menthol_from_thymol");
@@ -77,7 +80,7 @@ public final class Flavorings extends Batch {
         r(REACTING).fin("furfural", B).fin("ethanol", B).fin("chlorine", B).out("ethyl_maltol", 1).src(80).temp("heated").tier(3)
             .add("ethyl_maltol");
         recrystallizing("ethyl_maltol");
-        // 125, 126 A, 133 B: steam-distilled oils (T1)
+        // 125, 126 A: steam-distilled oils (T1); the peel limonene also feeds S0224 B (the former 133 B)
         r(DISTILLING).in("materials/citrus", 8).fin("water", B).fout("citral", 50).src(60).fout("limonene", 100).src(70)
             .mode("steam_distillation").method("oil_separation").add("citral");
         r(DISTILLING).in("materials/citrus_peel", 8).fin("water", B).fout("limonene", 200).src(80).mode("steam_distillation")
@@ -124,7 +127,7 @@ public final class Flavorings extends Batch {
         r(REACTING).fin("diacetyl", B).fin("propylenediamine", B).fout("trimethylpyrazine", B).fout("hydrogen", B).temp("heated")
             .add("trimethylpyrazine");
         r(DISTILLING).fin("trimethylpyrazine", B).fout("trimethylpyrazine", 900).method("multi_fraction").add("trimethylpyrazine_rectifying");
-        // 133: cut from the caraway and dill oils (the seeds steam-distilled by N216, N205 of I31); the limonene route gives
+        // 133: cut from caraway seed oil (N216) and dill herb oil (N205, the whole herb; no dill seed oil) of I31; the limonene route gives
         // l-carvone and moved to S0224 B (2026-11-11, 11 问题 32)
         r(DISTILLING).fin("caraway_seed_oil", B).fout("d_carvone", 500).src().fout("limonene", 300).src(70).add("d_carvone");
         r(DISTILLING).fin("dill_herb_oil", B).fout("d_carvone", 300).src().fout("alpha_phellandrene", 300).src()

@@ -5,16 +5,24 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.tonywww.foodindustrial.core.purity.Purity;
 import com.tonywww.foodindustrial.compat.external.ExternalRecipe;
+import com.tonywww.foodindustrial.core.quality.Flavors;
+import com.tonywww.foodindustrial.platform.item.PlatformFoodData;
 import com.tonywww.foodindustrial.platform.item.PlatformPurity;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 
 /**
  * Recipe files of other mods' machines (I25), in the format each mod reads on this node: 1.20.1 writes
  * {@code item}/{@code nbt} (purity as the SNBT string {@code {Purity:<b>b}}), 1.21.1 writes
  * {@code id}/{@code components}. The formats were read from the mods' own recipe files (Create 6.0.8 /
- * 6.0.10, Thermal Expansion 11.0, Mekanism 10.4 / 10.7, PneumaticCraft 6.0 / 8.2, NuclearCraft 1.2.37).
+ * 6.0.10, Thermal Expansion 11.0, Mekanism 10.4 / 10.7, PneumaticCraft 6.0 / 8.2, NuclearCraft 1.2.37) and, for
+ * Farmer's Delight (I54), from its recipe classes (1.2.8: the cooking pot reads its result with Forge's
+ * {@code CraftingHelper.getItemStack}, NBT included; the cutting board's {@code ChanceResult} reads {@code nbt} only as an
+ * SNBT string; 1.3.4: both read {@code id}/{@code count}/{@code components}). Besides the purity, a result carries the item
+ * data that makes it what it is: a semi-finished stage's key and a flavouring's dosage form (I54).
  */
 public final class PlatformIntegrationFormats {
     //? if forge {
@@ -66,6 +74,8 @@ public final class PlatformIntegrationFormats {
             case "pneumaticcraft:heat_frame_cooling" -> heatFrame(recipe);
             case "pneumaticcraft:refinery" -> pncRefinery(recipe);
             case "nuclearcraft:rock_crusher", "nuclearcraft:crystallizer", "nuclearcraft:electrolyzer" -> nuclearcraft(recipe);
+            case "farmersdelight:cooking" -> cookingPot(recipe);
+            case "farmersdelight:cutting" -> cuttingBoard(recipe);
             default -> null;
         };
         if (json == null) {
@@ -83,21 +93,52 @@ public final class PlatformIntegrationFormats {
         return "{" + PlatformPurity.TAG_KEY + ":" + purity + "b}";
     }
 
-    /** An item stack result: id, count and purity in the node's stack format. */
+    /** The SNBT of an item result's data: its purity, semi-finished key and dosage form. */
+    private static String snbt(ExternalRecipe.ItemOut output) {
+        List<String> entries = new ArrayList<>();
+        if (output.purity() != Purity.NONE) {
+            entries.add(PlatformPurity.TAG_KEY + ":" + output.purity() + "b");
+        }
+        if (!output.semi().isEmpty()) {
+            entries.add(PlatformFoodData.SEMI_TAG + ":" + quoted(output.semi()));
+        }
+        if (!output.form().isEmpty()) {
+            entries.add(Flavors.DATA + ":{form:" + quoted(output.form()) + "}");
+        }
+        return "{" + String.join(",", entries) + "}";
+    }
+
+    private static String quoted(String text) {
+        return "\"" + text.replace("\\", "\\\\").replace("\"", "\\\"") + "\"";
+    }
+
+    /** An item stack result: id, count and item data in the node's stack format. */
     private static JsonObject itemStack(ExternalRecipe.ItemOut output) {
         JsonObject json = new JsonObject();
         //? if forge {
         json.addProperty("item", output.id());
         json.addProperty("count", output.count());
-        if (output.purity() != Purity.NONE) {
-            json.addProperty("nbt", snbt(output.purity()));
+        if (output.hasData()) {
+            json.addProperty("nbt", snbt(output));
         }
         //?} else {
         /*json.addProperty("id", output.id());
         json.addProperty("count", output.count());
-        if (output.purity() != Purity.NONE) {
+        if (output.hasData()) {
             JsonObject components = new JsonObject();
-            components.addProperty("foodindustrial:purity", output.purity());
+            if (output.purity() != Purity.NONE) {
+                components.addProperty("foodindustrial:purity", output.purity());
+            }
+            if (!output.semi().isEmpty()) {
+                components.addProperty("foodindustrial:semi_finished", output.semi());
+            }
+            if (!output.form().isEmpty()) {
+                JsonObject form = new JsonObject();
+                form.addProperty("form", output.form());
+                JsonObject data = new JsonObject();
+                data.add(Flavors.DATA, form);
+                components.add("minecraft:custom_data", data);
+            }
             json.add("components", components);
         }
         *///?}
@@ -480,9 +521,9 @@ public final class PlatformIntegrationFormats {
             JsonArray outputs = new JsonArray();
             for (ExternalRecipe.ItemOut output : recipe.itemOutputs()) {
                 JsonObject json1 = new JsonObject();
-                if (output.purity() != Purity.NONE) {
+                if (output.hasData()) {
                     json1.addProperty("type", "forge:nbt");
-                    json1.addProperty("nbt", snbt(output.purity()));
+                    json1.addProperty("nbt", snbt(output));
                 }
                 json1.addProperty("item", output.id());
                 if (output.count() != 1) {
@@ -505,6 +546,86 @@ public final class PlatformIntegrationFormats {
         json.addProperty("powerModifier", 1.0);
         json.addProperty("radiation", 1.0);
         json.addProperty("timeModifier", 1.0);
+        return json;
+    }
+
+    // ---- Farmer's Delight (I54) ----
+
+    /**
+     * The extra devices of the vanilla campfire recipes on this node, item ids for JEI: Farmer's Delight's skillet and
+     * stove, which keep the input's quality and purity on the bridges (1.3.4 cooks with the recipe's {@code assemble};
+     * on 1.2.8 the mixins {@code FarmersDelightStoveMixin} and {@code FarmersDelightSkilletMixin} hand them the input,
+     * 用户定 2026-12-15). None without Farmer's Delight on the node.
+     */
+    public static List<String> campfireDevices() {
+        //? if <26.1 {
+        return List.of("farmersdelight:skillet", "farmersdelight:stove");
+        //?} else {
+        /*return List.of();
+        *///?}
+    }
+
+    /** The cutting board's tool: the knife tags (1.2.8 {@code forge:tools/knives}, holding this mod's flint knife too). */
+    private static JsonElement knives() {
+        //? if forge {
+        JsonObject tag = new JsonObject();
+        tag.addProperty("tag", "forge:tools/knives");
+        return tag;
+        //?} else {
+        /*JsonArray tags = new JsonArray();
+        for (String id : List.of("c:tools/knife", "foodindustrial:knives")) {
+            JsonObject tag = new JsonObject();
+            tag.addProperty("tag", id);
+            tags.add(tag);
+        }
+        return tags;
+        *///?}
+    }
+
+    /** The cooking pot: up to six ingredients, each item one entry; one result; its cooking time. */
+    @Nullable
+    private static JsonObject cookingPot(ExternalRecipe recipe) {
+        if (recipe.itemCount() > 6 || recipe.itemOutputs().size() != 1) {
+            return null;
+        }
+        JsonArray ingredients = new JsonArray();
+        for (ExternalRecipe.ItemIn input : recipe.items()) {
+            for (int i = 0; i < input.count(); i++) {
+                ingredients.add(input.ingredient().deepCopy());
+            }
+        }
+        JsonObject json = new JsonObject();
+        json.add("ingredients", ingredients);
+        json.add("result", itemStack(recipe.itemOutputs().get(0)));
+        json.addProperty("cookingtime", Math.max(recipe.time(), 20));
+        return json;
+    }
+
+    /** The cutting board: one ingredient, a knife, up to four results with their chances. */
+    @Nullable
+    private static JsonObject cuttingBoard(ExternalRecipe recipe) {
+        if (recipe.itemCount() != 1 || recipe.itemOutputs().size() > 4) {
+            return null;
+        }
+        JsonArray ingredients = new JsonArray();
+        ingredients.add(recipe.items().get(0).ingredient().deepCopy());
+        JsonArray results = new JsonArray();
+        for (ExternalRecipe.ItemOut output : recipe.itemOutputs()) {
+            //? if forge {
+            JsonObject result = itemStack(output);
+            //?} else {
+            /*JsonObject result = new JsonObject();
+            result.add("item", itemStack(output));
+            *///?}
+            if (output.chance() < 1) {
+                result.addProperty("chance", (float) output.chance());
+            }
+            results.add(result);
+        }
+        JsonObject json = new JsonObject();
+        json.add("ingredients", ingredients);
+        json.add("tool", knives());
+        json.add("result", results);
         return json;
     }
 }

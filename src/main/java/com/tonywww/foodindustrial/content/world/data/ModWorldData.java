@@ -7,6 +7,7 @@ import com.tonywww.foodindustrial.core.datagen.Crafting;
 import com.tonywww.foodindustrial.core.datagen.Loot;
 import com.tonywww.foodindustrial.core.datagen.Models;
 import com.tonywww.foodindustrial.content.material.ModMaterials;
+import com.tonywww.foodindustrial.content.material.tags.TagPlan;
 import com.tonywww.foodindustrial.platform.data.PlatformTags;
 import com.tonywww.foodindustrial.platform.datagen.PlatformDatagen;
 import com.tonywww.foodindustrial.core.registry.SharedTags;
@@ -40,8 +41,8 @@ import static com.tonywww.foodindustrial.core.datagen.Loot.tableBonus;
 
 /**
  * Data generation for the world blocks: 26.1 item definitions, loot tables (vanilla's oak, carrot,
- * cocoa, sweet berry and coal ore tables with our ids), vanilla block and item tags, and the rubber
- * wood crafting recipes. Block states and models are common resources ({@code tools/models/world_assets.py}).
+ * cocoa, sweet berry, coal ore and gold ore tables with our ids), vanilla and common block and item tags, the rubber
+ * wood crafting recipes and the smelting recipes of the metals. Block states and models are common resources ({@code tools/models/world_assets.py}).
  */
 public final class ModWorldData {
     private static final String NS = ModInfo.MOD_ID;
@@ -64,6 +65,11 @@ public final class ModWorldData {
         }
         Models.itemDefinition(sink, "gardenia_fruit");
         Models.itemDefinition(sink, "vanilla_pod");
+        for (ModWorldBlocks.Metal metal : ModWorldBlocks.metals()) {
+            Models.itemDefinition(sink, metal.metal().rawId());
+            Models.itemDefinition(sink, metal.metal().ingotId());
+        }
+        Models.itemDefinition(sink, "coke");
         tags(sink);
         recipes(sink);
     }
@@ -78,10 +84,11 @@ public final class ModWorldData {
         JsonArray pools = new JsonArray();
         switch (entry.kind()) {
             case ORE -> {
-                if (entry == ModWorldBlocks.SULFUR_ORE) {
+                if (entry == ModWorldBlocks.SULFUR_ORE || ModWorldBlocks.metal(entry) != null) {
+                    // vanilla's gold ore table: Silk Touch keeps the ore, else the drop with Fortune's ore bonus
                     JsonObject silk = item(self);
                     silk.add("conditions", array(silkTouch()));
-                    JsonObject drop = item(PlatformTags.itemId(ModMaterials.get("sulfur").item().get()));
+                    JsonObject drop = item(entry == ModWorldBlocks.SULFUR_ORE ? PlatformTags.itemId(ModMaterials.get("sulfur").item().get()) : produce);
                     drop.add("functions", array(fortune("minecraft:ore_drops"), function("minecraft:explosion_decay")));
                     pools.add(pool(array(alternatives(silk, drop)), null));
                 } else {
@@ -242,6 +249,7 @@ public final class ModWorldData {
                 add(items, vanilla, id);
             }
         }
+        metalTags(blocks, items);
         add(blocks, "minecraft:logs_that_burn", "#" + RUBBER_LOGS);
         add(items, "minecraft:logs_that_burn", "#" + RUBBER_LOGS);
         add(items, RUBBER_PLANKS, NS + ":" + ModWorldBlocks.RUBBER_PLANKS.id());
@@ -249,6 +257,32 @@ public final class ModWorldData {
         SharedTags.items().forEach((tag, values) -> values.forEach(value -> add(items, tag, value)));
         write(sink, PlatformDatagen.Kind.BLOCK_TAG, blocks);
         write(sink, PlatformDatagen.Kind.ITEM_TAG, items);
+    }
+
+    /**
+     * The metal ores and their items in the common tags of both conventions on every node (additives/08 rule 5,
+     * silver 2026-12-16, the other metals 2026-12-17): ores, raw materials and ingots, as vanilla's gold; the ores need an
+     * iron pickaxe. Oil shale needs a stone pickaxe; coke joins the common coke tags that {@code materials/coke} imports
+     * (08 §B), so other mods' recipes take it too.
+     */
+    private static void metalTags(Map<String, List<String>> blocks, Map<String, List<String>> items) {
+        for (ModWorldBlocks.Metal metal : ModWorldBlocks.metals()) {
+            String id = metal.metal().id();
+            String ore = NS + ":" + metal.ore().id();
+            add(blocks, "minecraft:needs_iron_tool", ore);
+            for (String common : TagPlan.COMMON) {
+                add(blocks, common + ":ores/" + id, ore);
+                add(items, common + ":ores/" + id, ore);
+                add(items, common + ":raw_materials/" + id, PlatformTags.itemId(metal.raw().get()));
+                add(items, common + ":ingots/" + id, PlatformTags.itemId(metal.ingot().get()));
+            }
+        }
+        add(blocks, "minecraft:needs_stone_tool", NS + ":" + ModWorldBlocks.OIL_SHALE.id());
+        String coke = PlatformTags.itemId(ModWorldBlocks.COKE.get());
+        for (String common : TagPlan.COMMON) {
+            add(items, common + ":coal_coke", coke);
+            add(items, common + ":gems/coke", coke);
+        }
     }
 
     private static void add(Map<String, List<String>> tags, String tag, String value) {
@@ -283,6 +317,23 @@ public final class ModWorldData {
         shaped(sink, "rubber_trapdoor", "redstone", "wooden_trapdoor", 2, Map.of('#', planks), "###", "###");
         shaped(sink, "rubber_pressure_plate", "redstone", "wooden_pressure_plate", 1, Map.of('#', planks), "##");
         shapeless(sink, "rubber_button", "redstone", "wooden_button", 1, planks);
+        metalSmelting(sink);
+    }
+
+    /** Each raw metal and metal ore smelts and blasts into its ingot with vanilla gold's experience and times. */
+    private static void metalSmelting(PlatformDatagen.Sink sink) {
+        for (ModWorldBlocks.Metal metal : ModWorldBlocks.metals()) {
+            String name = metal.metal().ingotId();
+            String ingot = PlatformTags.itemId(metal.ingot().get());
+            String raw = PlatformTags.itemId(metal.raw().get());
+            String ore = NS + ":" + metal.ore().id();
+            for (String[] input : new String[][]{{raw, metal.metal().rawId()}, {ore, metal.ore().id()}}) {
+                sink.json(PlatformDatagen.Kind.RECIPE, NS, name + "_from_smelting_" + input[1],
+                    Crafting.cooking("minecraft:smelting", input[0], ingot, 1.0F, 200, name));
+                sink.json(PlatformDatagen.Kind.RECIPE, NS, name + "_from_blasting_" + input[1],
+                    Crafting.cooking("minecraft:blasting", input[0], ingot, 1.0F, 100, name));
+            }
+        }
     }
 
     private static void shaped(PlatformDatagen.Sink sink, String result, String category, String group, int count,

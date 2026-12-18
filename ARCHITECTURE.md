@@ -80,6 +80,7 @@ com.tonywww.foodindustrial
 │  ├─ item/ fluid/ player/ data/ network/ datagen/ client/ mixin/    地基
 │  ├─ purity/ recipe/ machine/ gui/   core 各模块的另一半
 │  ├─ world/                          content.world 的另一半（含 client/ 里的动物模型与渲染）
+│  ├─ dev/                            dev 的另一半：各节点的 GameTest 接入
 │  └─ compat/<模组>/                  JEI、Jade、Patchouli、机械动力、他模组机器
 ├─ core/                   框架与机制，不认识具体内容
 │  ├─ ModInfo                         模组 ID 与日志，最底层
@@ -103,7 +104,7 @@ com.tonywww.foodindustrial
 │  ├─ world/                          矿石、作物、动物、世界交互（入口 World）
 │  └─ recipes/                        全部配方（入口 Recipes），按领域：chemical、additive、flavor、food、culture（入口 Chemicals、Additives、FlavorRecipes、FoodRecipes、Cultures）
 ├─ compat/                 联动里与版本无关的部分：他模组机器、手册内容；Compat 是联动目录，也列出手册的数据生成器
-└─ dev/                    开发命令与测试内容
+└─ dev/                    开发命令与测试内容；gametest/ GameTest（I41、I42），data/ 测试内容的模型
 ```
 
 ### 3.2 旧包 → 新包
@@ -273,13 +274,15 @@ Java 路径在 `src/main/java/com/tonywww/foodindustrial/` 下。
 | 纯度怎么结算 | `core/purity/`、`api/purity/`、`core/recipe/PurityRule.java` |
 | 品质怎么结算 | `core/quality/`（`QualityRules.java`；一次加工的品质结算 `QualitySettlement.java`；堆叠上的品质读写 `FoodStacks.java`，香型与剂型 `Flavors.java`） |
 | 某个 API 的版本差异 | 地基在 `platform/` 根目录（8 个类）与 `item/`、`fluid/` 等子包；某个模块的适配在同名子包（`platform/machine`、`platform/world` 等，CONVENTIONS 第 2 节第 7 条） |
-| JEI | `platform/compat/jei/FoodIndustrialJeiPlugin.java`；只属于某种内容的页面在该内容的 `client` 包（如 `content/world/client/WorldPage.java`） |
+| JEI | `platform/compat/jei/FoodIndustrialJeiPlugin.java`；与版本无关的配方页 `core/gui/client/recipe/RecipePage.java`、品质面板 `core/gui/QualityPanel.java`、信息页 `core/gui/RecipeInfo.java`；只属于某种内容的页面在该内容的 `client` 包（如 `content/world/client/WorldPage.java`）；计数核对 `compat/JeiCounts.java`（I54） |
 | Jade | `platform/compat/jade/FoodIndustrialJadePlugin.java` |
-| Patchouli 手册 | 内容 `compat/guide/ManualBook.java`；接入 `platform/compat/patchouli/PatchouliBooks.java` |
-| 他模组机器跑本模组配方 | `compat/external/`、`platform/compat/external/` |
+| Patchouli 手册 | 内容 `compat/guide/ManualBook.java`，成品章节 `compat/guide/FoodChapter.java`（I54）；接入 `platform/compat/patchouli/PatchouliBooks.java` |
+| 他模组机器跑本模组配方 | `compat/external/`、`platform/compat/external/`（农夫乐事的厨锅与砧板 I54） |
+| 成品的路线、带品质的物品、覆盖报表 | `content/recipes/food/FoodGraph.java`（数据生成的配方图）、`content/recipes/RecipeCoverage.java`（`coverage_report.md`） |
 | 一张贴图 | `src/main/resources-tools/assets/foodindustrial/textures/`；画它的脚本见第 6.2 节（`tools/art/`） |
 | 世界生成与植物 | 世界生成的数据 `content/world/data/ModWorldgen.java`、`SourceWorldgen.java`；来源表 `content/world/source/SourceTable.java`；方块类与开关在 `platform/world/`（`PlatformPlants`、`HarvestPlantBlock`、`PlatformWorldgen` 等） |
 | 开发命令 | `dev/DevCommands.java` 等 |
+| GameTest | 测试 `dev/gametest/`（`KitchenLineTests` I42、`KitchenMachineTests` I41）；各节点的接入 `platform/dev/PlatformGameTests.java`；运行 `:<节点>:runGameTestServer`（CONVENTIONS 第 7 节） |
 | 测试 | `src/test/java/com/tonywww/foodindustrial/`（按被测包分目录；架构测试在根目录） |
 | 谁可以依赖谁 | `src/test/resources/architecture/layers.txt`；规则见 CONVENTIONS 第 12 节 |
 | 旧文档里的包名、类名现在在哪 | `tools/restructure/renames.tsv`（P1–P6 的全部移动与改名）；实装计划表头的“代码位置”已是现在的包名 |

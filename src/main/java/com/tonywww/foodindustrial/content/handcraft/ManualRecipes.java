@@ -165,11 +165,10 @@ final class ManualRecipes {
         recrystallizing(out, "potassium_nitrate", "refined");
     }
 
-    // ---- sun-dried food: #25 dried fruit, #36 stevia, #60 chili, #61 turmeric; #55 cream of tartar ----
+    // ---- sun-dried food: #36 stevia, #60 chili, #61 turmeric; #55 cream of tartar. The dried apple and berries of #25 follow the
+    // cards of foods/19 §3.6–3.7 since I52 (2026-12-15 user: slices or scalded berries dried four to one, bagged) ----
 
     private static void driedFood(RecipeGen.Output out) {
-        sunDried(out, "materials/apple", 1, "dried_apple");
-        sunDried(out, "materials/berries", 4, "dried_berries");
         sunDried(out, "materials/stevia", 1, "dried_stevia");
         recipe(out, ProcessTypes.EXTRACTING).in("materials/dried_stevia", 4).inFluid("water", BUCKET)
             .out("steviol_glycosides", 1).source(1.5).heated().stirs(STIRS).add("steviol_glycosides");
@@ -266,6 +265,10 @@ final class ManualRecipes {
         inoculation(out, "steamed_rice", "rhizopus", "rhizopus", "sheltered", "bamboo_biome");
         inoculation(out, "steamed_rice", "aspergillus_oryzae", "aspergillus_oryzae_from_rice", "sheltered");
         inoculation(out, "steamed_wheat", "aspergillus_oryzae", "aspergillus_oryzae_from_wheat", "sheltered");
+        // Actinomucor elegans caught on the tofu cubes of the fermented tofu (H13, 20%), on the koji tray like the koji molds, the
+        // culture only (I52 follow-up, 2026-12-15 user: a T0 source; the koji room's wild variant stays)
+        recipe(out, ProcessTypes.CULTURING).semi("salted_pehtze|cubes", 4).out("actinomucor", 1).source(20).time(2 * DAY)
+            .environment("sheltered").add("actinomucor");
         // wild mold falls from the air: an open tray or crock, never the sterile culture bench (2026-11-11)
         recipe(out, ProcessTypes.CULTURING).in("materials/steamed_rice", 4).out("wild_mold", 1).time(2 * DAY).open().add("wild_mold_from_rice");
         recipe(out, ProcessTypes.CULTURING).in("materials/steamed_wheat", 4).out("wild_mold", 1).time(2 * DAY).open().add("wild_mold_from_wheat");
@@ -290,7 +293,6 @@ final class ManualRecipes {
         recipe(out, ProcessTypes.KILN).in("chemicals/gypsum", 1).out("plaster", 1).keep().time(VANILLA).heated()
             .vanilla(VanillaDevice.FURNACE, VanillaDevice.BLAST_FURNACE).add("plaster_kiln");
         // heated drying of what the drying rack dries in the sun (2026-11-10); the rack offers no heat
-        heatedDrying(out, "materials/apple", "dried_apple");
         heatedDrying(out, "materials/stevia", "dried_stevia");
         heatedDrying(out, "materials/chili", "dried_chili");
         heatedDrying(out, "materials/boiled_turmeric", "dried_turmeric");
@@ -366,6 +368,17 @@ final class ManualRecipes {
         Builder in(String tag, int count) {
             JsonObject input = new JsonObject();
             input.addProperty("ingredient", "#" + NS + ":" + tag);
+            if (count != 1) {
+                input.addProperty("count", count);
+            }
+            inputs.add(input);
+            return this;
+        }
+
+        /** The semi-finished item of a product's stage ({@code product|stage}, foods/08 §3). */
+        Builder semi(String key, int count) {
+            JsonObject input = new JsonObject();
+            input.addProperty("semi_finished", key);
             if (count != 1) {
                 input.addProperty("count", count);
             }

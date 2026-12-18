@@ -1,0 +1,28 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "peanut_brittle|candy_mass"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/sodium_bicarbonate"
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      "taste",
+      {
+        "accepts": [
+          "leavening"
+        ],
+        "item": "state"
+      }
+    ]
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "peanut_brittle|candy_blank"
+  }
+}

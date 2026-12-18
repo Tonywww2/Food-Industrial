@@ -361,11 +361,17 @@
    "tag": "materials/raw_fish",
    "kind": "item",
    "forge": [
-    "#minecraft:fishes",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "minecraft:pufferfish",
     "#forge:raw_fishes"
    ],
    "c": [
-    "#minecraft:fishes",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "minecraft:pufferfish",
     "#c:foods/raw_fish"
    ]
   },
@@ -608,6 +614,66 @@
    ]
   },
   {
+   "tag": "materials/melon",
+   "kind": "item",
+   "forge": [
+    "minecraft:melon_slice"
+   ],
+   "c": [
+    "minecraft:melon_slice"
+   ]
+  },
+  {
+   "tag": "materials/rose_flower",
+   "kind": "item",
+   "forge": [
+    "minecraft:rose_bush"
+   ],
+   "c": [
+    "minecraft:rose_bush"
+   ]
+  },
+  {
+   "tag": "materials/oak_log",
+   "kind": "item",
+   "forge": [
+    "#minecraft:oak_logs"
+   ],
+   "c": [
+    "#minecraft:oak_logs"
+   ]
+  },
+  {
+   "tag": "materials/fir_needles",
+   "kind": "item",
+   "forge": [
+    "minecraft:spruce_leaves"
+   ],
+   "c": [
+    "minecraft:spruce_leaves"
+   ]
+  },
+  {
+   "tag": "materials/dandelion",
+   "kind": "item",
+   "forge": [
+    "minecraft:dandelion"
+   ],
+   "c": [
+    "minecraft:dandelion"
+   ]
+  },
+  {
+   "tag": "materials/mushroom",
+   "kind": "item",
+   "forge": [
+    "minecraft:brown_mushroom"
+   ],
+   "c": [
+    "minecraft:brown_mushroom"
+   ]
+  },
+  {
    "tag": "materials/glass_bottle",
    "kind": "item",
    "forge": [
@@ -722,11 +788,13 @@
    "kind": "item",
    "forge": [
     "#forge:ingots/nickel",
-    "#forge:dusts/nickel"
+    "#forge:dusts/nickel",
+    "foodindustrial:nickel_ingot"
    ],
    "c": [
     "#c:ingots/nickel",
-    "#c:dusts/nickel"
+    "#c:dusts/nickel",
+    "foodindustrial:nickel_ingot"
    ]
   },
   {
@@ -744,11 +812,13 @@
    "kind": "item",
    "forge": [
     "#forge:coal_coke",
-    "#forge:gems/coke"
+    "#forge:gems/coke",
+    "foodindustrial:coke"
    ],
    "c": [
     "#c:coal_coke",
-    "#c:gems/coke"
+    "#c:gems/coke",
+    "foodindustrial:coke"
    ]
   },
   {
@@ -828,20 +898,24 @@
    "tag": "materials/tin",
    "kind": "item",
    "forge": [
-    "#forge:ingots/tin"
+    "#forge:ingots/tin",
+    "foodindustrial:tin_ingot"
    ],
    "c": [
-    "#c:ingots/tin"
+    "#c:ingots/tin",
+    "foodindustrial:tin_ingot"
    ]
   },
   {
    "tag": "materials/silver",
    "kind": "item",
    "forge": [
-    "#forge:ingots/silver"
+    "#forge:ingots/silver",
+    "foodindustrial:silver_ingot"
    ],
    "c": [
-    "#c:ingots/silver"
+    "#c:ingots/silver",
+    "foodindustrial:silver_ingot"
    ]
   },
   {
@@ -1134,10 +1208,24 @@
    "tag": "materials/zinc",
    "kind": "item",
    "forge": [
-    "#forge:ingots/zinc"
+    "#forge:ingots/zinc",
+    "foodindustrial:zinc_ingot"
    ],
    "c": [
-    "#c:ingots/zinc"
+    "#c:ingots/zinc",
+    "foodindustrial:zinc_ingot"
+   ]
+  },
+  {
+   "tag": "materials/aluminum",
+   "kind": "item",
+   "forge": [
+    "#forge:ingots/aluminum",
+    "foodindustrial:aluminum_ingot"
+   ],
+   "c": [
+    "#c:ingots/aluminum",
+    "foodindustrial:aluminum_ingot"
    ]
   },
   {
@@ -1145,11 +1233,13 @@
    "kind": "item",
    "forge": [
     "#forge:dusts/tungsten",
-    "#forge:ingots/tungsten"
+    "#forge:ingots/tungsten",
+    "foodindustrial:tungsten_ingot"
    ],
    "c": [
     "#c:dusts/tungsten",
-    "#c:ingots/tungsten"
+    "#c:ingots/tungsten",
+    "foodindustrial:tungsten_ingot"
    ]
   },
   {
@@ -1157,11 +1247,13 @@
    "kind": "item",
    "forge": [
     "#forge:ingots/cobalt",
-    "#forge:dusts/cobalt"
+    "#forge:dusts/cobalt",
+    "foodindustrial:cobalt_ingot"
    ],
    "c": [
     "#c:ingots/cobalt",
-    "#c:dusts/cobalt"
+    "#c:dusts/cobalt",
+    "foodindustrial:cobalt_ingot"
    ]
   },
   {
@@ -1169,11 +1261,13 @@
    "kind": "item",
    "forge": [
     "#forge:ingots/platinum",
-    "#forge:dusts/platinum"
+    "#forge:dusts/platinum",
+    "foodindustrial:platinum_ingot"
    ],
    "c": [
     "#c:ingots/platinum",
-    "#c:dusts/platinum"
+    "#c:dusts/platinum",
+    "foodindustrial:platinum_ingot"
    ]
   },
   {
@@ -1181,11 +1275,13 @@
    "kind": "item",
    "forge": [
     "#forge:ingots/rhodium",
-    "#forge:dusts/rhodium"
+    "#forge:dusts/rhodium",
+    "foodindustrial:rhodium_ingot"
    ],
    "c": [
     "#c:ingots/rhodium",
-    "#c:dusts/rhodium"
+    "#c:dusts/rhodium",
+    "foodindustrial:rhodium_ingot"
    ]
   },
   {
@@ -1193,11 +1289,13 @@
    "kind": "item",
    "forge": [
     "#forge:ingots/palladium",
-    "#forge:dusts/palladium"
+    "#forge:dusts/palladium",
+    "foodindustrial:palladium_ingot"
    ],
    "c": [
     "#c:ingots/palladium",
-    "#c:dusts/palladium"
+    "#c:dusts/palladium",
+    "foodindustrial:palladium_ingot"
    ]
   },
   {
@@ -1205,11 +1303,13 @@
    "kind": "item",
    "forge": [
     "#forge:ingots/vanadium",
-    "#forge:dusts/vanadium"
+    "#forge:dusts/vanadium",
+    "foodindustrial:vanadium_ingot"
    ],
    "c": [
     "#c:ingots/vanadium",
-    "#c:dusts/vanadium"
+    "#c:dusts/vanadium",
+    "foodindustrial:vanadium_ingot"
    ]
   },
   {
@@ -1217,18 +1317,24 @@
    "kind": "item",
    "forge": [
     "#forge:dusts/molybdenum",
-    "#forge:ingots/molybdenum"
+    "#forge:ingots/molybdenum",
+    "foodindustrial:molybdenum_ingot"
    ],
-   "c": []
+   "c": [
+    "foodindustrial:molybdenum_ingot"
+   ]
   },
   {
    "tag": "materials/bismuth",
    "kind": "item",
    "forge": [
     "#forge:dusts/bismuth",
-    "#forge:ingots/bismuth"
+    "#forge:ingots/bismuth",
+    "foodindustrial:bismuth_ingot"
    ],
-   "c": []
+   "c": [
+    "foodindustrial:bismuth_ingot"
+   ]
   },
   {
    "tag": "materials/selenium",
@@ -1415,6 +1521,16 @@
    "c": [
     "foodindustrial:chromite_ore",
     "#c:ores/chromite"
+   ]
+  },
+  {
+   "tag": "materials/oil_shale",
+   "kind": "item",
+   "forge": [
+    "foodindustrial:oil_shale"
+   ],
+   "c": [
+    "foodindustrial:oil_shale"
    ]
   },
   {

@@ -3,7 +3,18 @@ package com.tonywww.foodindustrial.content.recipes.food;
 import com.tonywww.foodindustrial.content.food.SemiFinished;
 import com.tonywww.foodindustrial.content.material.tags.ModTags;
 import com.tonywww.foodindustrial.core.ModInfo;
+import com.tonywww.foodindustrial.core.recipe.ProcessInput;
+import com.tonywww.foodindustrial.core.recipe.ProcessOutput;
+import com.tonywww.foodindustrial.core.recipe.ProcessRecipe;
+import com.tonywww.foodindustrial.core.recipe.gen.RecipeGen;
+import com.tonywww.foodindustrial.core.recipe.gen.Workbench;
 import com.tonywww.foodindustrial.core.registry.SharedTags;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 
 import static com.tonywww.foodindustrial.content.recipes.food.FoodSteps.KANSUI;
 import static com.tonywww.foodindustrial.content.recipes.food.FoodSteps.LAMIAN_ALKALI;
@@ -36,6 +47,8 @@ public final class FoodRecipes {
         dairyFrozenEggStages();
         dairyFrozenEggTags();
         meatAndFishStages();
+        produceConfectioneryStages();
+        produceConfectioneryTags();
         Intermediates.bootstrap();
         Cereals.bootstrap();
         Bakery.bootstrap();
@@ -45,8 +58,19 @@ public final class FoodRecipes {
         Meat.bootstrap();
         Aquatic.bootstrap();
         Produce.bootstrap();
+        SoyProducts.bootstrap();
+        NutsAndSeaweed.bootstrap();
         Confectionery.bootstrap();
+        beverageAlcoholStages();
+        beverageAlcoholTags();
+        Beverages.bootstrap();
+        SpecialDiets.bootstrap();
+        AlcoholicDrinks.bootstrap();
+        OtherFoods.bootstrap();
         FoodTiers.bootstrap();
+        FoodInfoPages.bootstrap();
+        FoodIngredientSteps.bootstrap();
+        RecipeGen.addSetCheck(FoodRecipes::undeclaredStages);
     }
 
     // ---- stages and tags ----
@@ -98,6 +122,15 @@ public final class FoodRecipes {
         ModTags.declare("materials/amomum");
         // foods/08 §5: the bulk form of vegetable cooking oil is the vegetable oil tag, refined soybean oil in it
         ModTags.extraFluid("vegetable_oil", NS + ":refined_soybean_oil");
+        // 09 油酸甘油三酯 is the stand-in for vegetable oil: this mod's own vegetable oils count as well, so S1030
+        // (glycerolysis) works without other mods (2026-12-17 user, review 2026-12 §3.6 row 8). The same evening the
+        // user had the mod's own triolein fluid dropped (nothing made it), so this tag is now written only here and
+        // keeps importing the other mods' oils the material's own tag used to import (review 2026-12 §3.9).
+        ModTags.extraFluid("triolein", "#" + NS + ":vegetable_oil");
+        for (String common : new String[]{"forge", "c"}) {
+            ModTags.extraFluid("triolein", "#" + common + ":triolein");
+            ModTags.extraFluid("triolein", "#" + common + ":seed_oil");
+        }
         // foods/08 §4.6 product groups, as items (packaged) and fluids (bulk)
         group("soy_sauce", "light_soy_sauce", "dark_soy_sauce", "premium_soy_sauce");
         group("vinegar", "rice_vinegar", "aged_vinegar", "apple_cider_vinegar", "white_vinegar");
@@ -105,6 +138,8 @@ public final class FoodRecipes {
         ModTags.extraFluid("foods/cooking_oil", "#" + NS + ":vegetable_oil");
         ModTags.extraFluid("foods/cooking_oil", NS + ":crude_peanut_oil");
         ModTags.extraFluid("foods/cooking_oil", NS + ":sesame_oil");
+        // the T0 liquid oil: lard melted in the pot (2026-12-16 user, pending review; FatsAndOils)
+        ModTags.extraFluid("foods/cooking_oil", NS + ":lard_melted");
         for (String id : new String[]{"light_soy_sauce", "dark_soy_sauce", "premium_soy_sauce"}) {
             ModTags.extraFluid("foods/soy_sauce", NS + ":" + id);
         }
@@ -207,6 +242,124 @@ public final class FoodRecipes {
         for (String[] stage : stages) {
             SemiFinished.stage(stage[0], stage[1], stage[2]);
         }
+    }
+
+    /** foods/19, foods/20: the stages batch 6 adds (mix, bulk, sealed can, brined, seasoned, gel and wet cube are earlier batches'). */
+    private static void produceConfectioneryStages() {
+        String[][] stages = {
+            {"peel_and_pulp", "果肉与皮丝", "Pulp and Peel"}, {"scalded_berries", "烫过的浆果", "Scalded Berries"},
+            {"candied", "糖渍", "Candied"}, {"sugar_infused", "渗糖果片", "Sugar-infused Slices"}, {"debittered", "脱苦皮", "Debittered Peel"},
+            {"sugar_infused_peel", "渗糖皮", "Sugar-infused Peel"}, {"desalted", "脱盐坯", "Desalted"}, {"dried_blank", "干坯", "Dried Blank"},
+            {"cleaned", "净菜", "Trimmed Vegetables"}, {"salt_cured", "盐坯", "Salt-cured"}, {"pickled", "泡菜", "Pickled"},
+            {"air_dried_head", "风干菜头", "Air-dried Stems"}, {"pressed", "榨坯", "Pressed"}, {"seasoned_mash", "料坯", "Spiced"},
+            {"vinegar_cured", "醋坯", "Vinegar-cured"}, {"cooked_beet", "熟甜菜", "Cooked Beetroot"}, {"carrot_sticks", "胡萝卜条", "Carrot Sticks"},
+            {"cooked_carrot", "熟胡萝卜", "Cooked Carrots"}, {"vegetable_pulp", "菜浆", "Vegetable Pulp"},
+            {"vegetable_chunks", "菜块", "Vegetable Chunks"}, {"cooked_vegetables", "熟菜", "Cooked Vegetables"},
+            {"vegetable_slices", "菜片", "Vegetable Slices"}, {"blanched_slices", "烫漂菜片", "Blanched Slices"},
+            {"curd_flower", "豆腐花", "Curds"}, {"sealed_box", "封盒", "Sealed Pack"}, {"white_blank", "白坯", "Pressed Blank"},
+            {"oven_dried", "烘坯", "Oven-dried"}, {"wet_film", "湿膜", "Wet Film"}, {"jarred", "装坛", "Jarred"},
+            {"stinky_blank", "臭坯", "Brine-soaked"}, {"conditioned", "调质料", "Conditioned Mix"}, {"extruded", "挤出条", "Extrudate"},
+            {"cooked_kelp", "熟海带", "Cooked Kelp"}, {"cubes", "坯块", "Cubes"}, {"moldy", "毛坯", "Mold-grown Cubes"},
+            {"salt_soaked", "盐渍", "Salt-soaked"}, {"protein_curd", "蛋白沉淀", "Protein Precipitate"},
+            {"jelly_cubes", "凉粉块", "Jelly Cubes"}, {"seasoned_sheet", "调味片", "Seasoned Sheets"},
+            {"cooked_mushroom", "熟蘑菇", "Cooked Mushrooms"}, {"deastringed", "去涩核桃", "Blanched Walnuts"},
+            {"sugar_coated", "糖衣核桃", "Sugar-coated Walnuts"}, {"peanut_paste", "花生浆", "Ground Peanuts"},
+            {"finished_paste", "成酱", "Finished Paste"}, {"candy_mass", "糖膏", "Candy Syrup"},
+            {"flavored_mass", "调味糖膏", "Flavoured Candy Syrup"}, {"tablet_mix", "压片料", "Tablet Mix"},
+            {"lozenge_mix", "含片料", "Lozenge Mix"}, {"thick_gel", "浓胶液", "Thickened Gel"}, {"wet_candy", "湿糖坯", "Wet Candy"},
+            {"oiled", "上油糖", "Oiled"}, {"sugar_rolled", "裹糖糖", "Sugar-rolled"}, {"syrup", "糖浆", "Syrup"},
+            {"sugar_paste", "糖胶", "Aerated Syrup"}, {"candy_blank", "糖坯", "Candy Base"}, {"candy_slab", "糖板", "Candy Slab"},
+            {"gum_mix", "胶料", "Gum Mix"}, {"gum_strips", "胶条", "Gum Strips"}, {"sugar_lump", "糖坨", "Sugar Lump"},
+            {"sugar_threads", "糖丝", "Sugar Threads"}, {"carbonated", "含气糖块", "Carbonated Candy"}, {"cooled", "冷糖块", "Cooled Candy"}};
+        for (String[] stage : stages) {
+            SemiFinished.stage(stage[0], stage[1], stage[2]);
+        }
+    }
+
+    /** foods/19, foods/20 (I52, names to review): the tofu group and the raw-material tags batch 6 adds. */
+    private static void produceConfectioneryTags() {
+        // foods/08 §4.6: brine and gypsum tofu (frozen tofu, dried tofu, fermented and stinky tofu)
+        group("tofu", "brine_tofu", "gypsum_tofu");
+        // foods/19 §1.1: vanilla pumpkin seeds and the common seed tags
+        ModTags.extra("materials/pumpkin_seeds", "minecraft:pumpkin_seeds");
+        ModTags.extraCommon("materials/pumpkin_seeds", "seeds/pumpkin");
+        // foods/19 §6.6: 蘑菇（棕色或红色）; materials/mushroom is the brown one
+        ModTags.extra("materials/red_mushroom", "minecraft:red_mushroom");
+        ModTags.extra(FoodSteps.PICKLING_MUSHROOMS, "#" + NS + ":materials/mushroom");
+        ModTags.extra(FoodSteps.PICKLING_MUSHROOMS, "#" + NS + ":materials/red_mushroom");
+        // foods/19 §5.4 (2026-12-15 user): douhua is set with gypsum or plaster of Paris
+        ModTags.extra(FoodSteps.GYPSUM_COAGULANTS, "#" + NS + ":chemicals/gypsum");
+        ModTags.extra(FoodSteps.GYPSUM_COAGULANTS, "#" + NS + ":chemicals/plaster");
+    }
+
+    /**
+     * foods/21, foods/22, foods/20 §3.6 (I53, names to review): the stages batch 7 adds (sealed, sealed can, bulk, mix, shaped,
+     * dried flakes, wet flakes, dried blank and tempered chocolate are earlier batches').
+     */
+    private static void beverageAlcoholStages() {
+        String[][] stages = {
+            {"fruit_powder", "果粉", "Fruit Powder"}, {"cooked_pearls", "熟粉圆", "Cooked Pearls"}, {"rice_flakes", "米片", "Rice Flakes"},
+            {"rice_flour", "米粉", "Rice Flour"}, {"whey_powder", "乳清粉", "Whey Powder"},
+            {"bottle_fermenting", "瓶内发酵", "Bottle-fermenting"}, {"on_lees", "带酒脚", "On the Lees"},
+            {"pasteurized", "杀菌后", "Pasteurized"}, {"cooked_blank", "熟坯", "Cooked Blank"}, {"hardened", "硬坯", "Hardened Blank"},
+            {"raw_cubes", "生块", "Raw Cubes"}, {"candied_cubes", "糖渍块", "Candied Cubes"}, {"raw_slices", "生片", "Raw Slices"},
+            {"scalded_slices", "烫片", "Scalded Slices"}, {"soaked_slices", "浸片", "Soaked Slices"}, {"fried_slices", "炸片", "Fried Slices"},
+            {"cooked_grains", "熟粒", "Cooked Grains"}, {"conditioned_grains", "调湿粒", "Conditioned Grains"},
+            {"conditioned_corn", "调湿玉米", "Conditioned Corn"}, {"plain_puffed", "素坯", "Unseasoned"},
+            {"plain_cake", "素饼", "Unseasoned Cake"}, {"tea_blend", "拼配茶", "Tea Blend"}, {"acid_hide", "酸皮", "Acid-treated Hide"},
+            {"wet_tube", "湿管", "Wet Tube"}, {"set_tube", "定形管", "Set Tube"}, {"hollow_shell", "空壳", "Hollow Shell"},
+            {"filled", "灌心", "Filled Shell"}};
+        for (String[] stage : stages) {
+            SemiFinished.stage(stage[0], stage[1], stage[2]);
+        }
+    }
+
+    /**
+     * foods/21, foods/22 (I53, names to review): the liqueur group of the liqueur chocolate (2026-12-15 user), the fruit wines
+     * the distillation takes (foods/08 §5), the juices of the fruit jelly, dry yeast as brewer's yeast and barley malt as malt
+     * (2026-12-15 user).
+     */
+    private static void beverageAlcoholTags() {
+        group("liqueur", "mint_liqueur", "herbal_liqueur");
+        ModTags.extraFluid("foods/liqueur", NS + ":mint_liqueur");
+        ModTags.extraFluid("foods/liqueur", NS + ":herbal_liqueur");
+        for (String wine : new String[]{"fruit_wine", "apple_wine", "berry_wine"}) {
+            ModTags.extraFluid("fruit_wines", NS + ":" + wine);
+        }
+        for (String juice : new String[]{"raw_berry_juice", "raw_citrus_juice", "raw_apple_juice"}) {
+            ModTags.extraFluid(OtherFoods.JELLY_JUICES, NS + ":" + juice);
+        }
+        ModTags.extra("cultures/yeast", NS + ":dry_yeast");
+        ModTags.extra("enzymes/malt", "#" + NS + ":enzymes/barley_malt");
+    }
+
+    /** Every semi-finished stage the product lines make or use has a name (foods/08 §3; I52 check). */
+    private static List<String> undeclaredStages(Map<String, ProcessRecipe> recipes) {
+        Set<String> keys = new TreeSet<>();
+        recipes.values().forEach(recipe -> {
+            for (ProcessInput input : recipe.inputs()) {
+                if (input instanceof ProcessInput.ItemInput item && item.isSemi()) {
+                    keys.add(item.semi());
+                }
+            }
+            for (ProcessOutput output : recipe.outputs()) {
+                if (output.isSemi()) {
+                    keys.add(output.semi());
+                }
+            }
+        });
+        for (Workbench.Written step : Workbench.written()) {
+            step.needs().forEach(need -> need.stream().filter(ref -> ref.startsWith("semi:")).forEach(ref -> keys.add(ref.substring(5))));
+            step.makes().stream().filter(ref -> ref.startsWith("semi:")).forEach(ref -> keys.add(ref.substring(5)));
+        }
+        List<String> problems = new ArrayList<>();
+        for (String key : keys) {
+            int bar = key.indexOf('|');
+            if (bar <= 0 || !SemiFinished.stages().containsKey(key.substring(bar + 1))) {
+                problems.add("semi-finished " + key + " has no declared stage name (SemiFinished.stage)");
+            }
+        }
+        return problems;
     }
 
     private static void group(String group, String... products) {

@@ -9,6 +9,7 @@
       "id": "#c:dusts/vanadium",
       "required": false
     },
+    "foodindustrial:vanadium_ingot",
     {
       "id": "#forge:ingots/vanadium",
       "required": false

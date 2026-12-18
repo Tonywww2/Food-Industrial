@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "mekanism"
+    }
+  ],
+  "type": "mekanism:crushing",
+  "input": {
+    "count": 4,
+    "tag": "foodindustrial:materials/roasted_peanut"
+  },
+  "output": {
+    "components": {
+      "foodindustrial:semi_finished": "peanut_butter|peanut_paste"
+    },
+    "count": 4,
+    "id": "foodindustrial:semi_finished"
+  }
+}

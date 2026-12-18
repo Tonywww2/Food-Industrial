@@ -1,0 +1,28 @@
+{
+  "type": "foodindustrial:curing",
+  "catalyst": {
+    "ingredient": {
+      "tag": "foodindustrial:molds/oak_barrel"
+    }
+  },
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:new_make_spirit"
+      }
+    }
+  ],
+  "mode": "aging",
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:whisky_aged"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 12000
+}

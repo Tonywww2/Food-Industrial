@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:agar_jelly_dessert_mix",
+    "foodindustrial:flowing_agar_jelly_dessert_mix",
+    {
+      "id": "#forge:agar_jelly_dessert_mix",
+      "required": false
+    },
+    {
+      "id": "#c:agar_jelly_dessert_mix",
+      "required": false
+    }
+  ]
+}

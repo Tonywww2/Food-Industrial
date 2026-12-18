@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "canned_mushrooms|cooked_mushroom"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:containers/tin_can"
+      }
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "semi_finished": "canned_mushrooms|canned"
+  }
+}

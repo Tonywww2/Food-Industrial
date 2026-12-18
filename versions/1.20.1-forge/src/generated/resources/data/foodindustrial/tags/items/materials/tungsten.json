@@ -9,6 +9,7 @@
       "id": "#forge:ingots/tungsten",
       "required": false
     },
+    "foodindustrial:tungsten_ingot",
     {
       "id": "#c:dusts/tungsten",
       "required": false

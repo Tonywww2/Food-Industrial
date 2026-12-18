@@ -35,6 +35,9 @@
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "red_braised_pork|browned"
+      },
       "count": 4,
       "id": "foodindustrial:semi_finished"
     }

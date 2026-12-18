@@ -1,0 +1,5 @@
+{
+  "parent": "forge:item/bucket",
+  "fluid": "foodindustrial:malt_wash",
+  "loader": "forge:fluid_container"
+}

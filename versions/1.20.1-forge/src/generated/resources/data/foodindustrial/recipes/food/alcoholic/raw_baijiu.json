@@ -1,0 +1,25 @@
+{
+  "type": "foodindustrial:distilling",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/baijiu_mash"
+      }
+    }
+  ],
+  "mode": "distillation",
+  "outputs": [
+    {
+      "amount": 500,
+      "fluid": "foodindustrial:raw_baijiu"
+    },
+    {
+      "item": "foodindustrial:vinasse"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 200
+}

@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "foodindustrial:soy_protein_supernatant",
+  "loader": "neoforge:fluid_container"
+}

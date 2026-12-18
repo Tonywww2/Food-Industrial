@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:chilling",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:foods/tofu"
+      }
+    }
+  ],
+  "mode": "quick_freezing",
+  "outputs": [
+    {
+      "count": 4,
+      "item": "foodindustrial:frozen_tofu"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "freezing"
+  },
+  "time": 400
+}

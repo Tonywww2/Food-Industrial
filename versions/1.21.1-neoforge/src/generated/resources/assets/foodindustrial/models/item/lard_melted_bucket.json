@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "foodindustrial:lard_melted",
+  "loader": "neoforge:fluid_container"
+}

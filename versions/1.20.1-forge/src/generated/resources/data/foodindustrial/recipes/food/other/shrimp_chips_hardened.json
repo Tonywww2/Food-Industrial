@@ -1,0 +1,21 @@
+{
+  "type": "foodindustrial:chilling",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "shrimp_chips|cooked_blank"
+    }
+  ],
+  "mode": "chilling",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "shrimp_chips|hardened"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "cooling"
+  },
+  "time": 400
+}

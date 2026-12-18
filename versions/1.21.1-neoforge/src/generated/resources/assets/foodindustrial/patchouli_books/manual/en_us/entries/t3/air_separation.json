@@ -1,0 +1,13 @@
+{
+  "category": "foodindustrial:t3",
+  "icon": "foodindustrial:air_intake",
+  "name": "book.foodindustrial.manual.entry.air_separation",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "foodindustrial:air_intake",
+      "text": "book.foodindustrial.manual.entry.air_separation.text"
+    }
+  ],
+  "sortnum": 100
+}

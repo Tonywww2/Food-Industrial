@@ -51,10 +51,11 @@ public final class FinishedFoods {
     /**
      * One row of the table. {@code stack} is the stack size of the product's form (foods/01 §3.2: loose fresh foods and
      * soups 16, packaged 64); {@code container} the packaging path ({@code glass_jar}, I40). The batches fill both
-     * in; rows without them stack to 64 and have no container.
+     * in; rows without them stack to 64 and have no container. {@code drink}: drunk, not eaten (foods/08 §1 rule 8, I56;
+     * the export marks beverages and alcoholic drinks in a bottle, can, cup or jar).
      */
     public record Food(String id, String zh, String en, String category, int stack, String container, @Nullable BulkFluid fluid,
-                       @Nullable String pours) {
+                       @Nullable String pours, boolean drink) {
     }
 
     /** The bulk fluid of a liquid product: tint and texture kind ({@code liquid} or {@code viscous}). */
@@ -76,7 +77,7 @@ public final class FinishedFoods {
             if (REGISTERED_ELSEWHERE.contains(food.id())) {
                 continue;
             }
-            Supplier<? extends Item> item = PlatformRegistry.item(food.id(), properties -> new FoodLine.FoodItem(properties, food.container()),
+            Supplier<? extends Item> item = PlatformRegistry.item(food.id(), properties -> new FoodLine.FoodItem(properties, food.container(), drunk(food)),
                 properties(food));
             Lang.add(Lang.item(food.id()), food.zh(), food.en());
             ITEMS.add(item);
@@ -146,6 +147,11 @@ public final class FinishedFoods {
     private FinishedFoods() {
     }
 
+    /** Whether the product is drunk: marked so and food at all (a product without food values is not consumed). */
+    public static boolean drunk(Food food) {
+        return food.drink() && FoodNutrition.all().containsKey(food.id());
+    }
+
     /** Food values from the nutrition (I45), and the stack size of the product's form. */
     private static Item.Properties properties(Food food) {
         return FoodNutrition.properties(food.id()).stacksTo(food.stack());
@@ -185,8 +191,9 @@ public final class FinishedFoods {
                             bulk.get("texture").getAsString());
                     }
                     String pours = json.has("pours") ? json.get("pours").getAsString() : null;
+                    boolean drink = json.has("drink") && json.get("drink").getAsBoolean();
                     result.add(new Food(json.get("id").getAsString(), name.get("zh").getAsString(), name.get("en").getAsString(),
-                        json.get("category").getAsString(), stack, container, fluid, pours));
+                        json.get("category").getAsString(), stack, container, fluid, pours, drink));
                 }
                 return result;
             }

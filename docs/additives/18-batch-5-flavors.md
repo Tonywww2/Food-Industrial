@@ -1,6 +1,6 @@
 # 18 第五批：食品用香料（模板与天然香料）
 
-GB 2760-2024 附录 B 的食品用香料共 1,892 条：表 B.2 天然香料 388 条（N001–N404）、表 B.3 合成香料 1,504 条（S0001–S1506）。前四批与物料表已有 47 条（★15、○31、近似 1，见 [16](16-batch-5-backlog.md) 第 1 节），本批设计其余 **1,845 条**：天然 385 条（本文第 2 节）、合成 1,460 条（[19](19-batch-5-synthetic-flavors.md)）。非香料部分（424–584）见 [17](17-batch-5.md)。
+GB 2760-2024 附录 B 的食品用香料共 1,892 条：表 B.2 天然香料 388 条（N001–N404）、表 B.3 合成香料 1,504 条（S0001–S1506）。前四批与物料表已有 42 条（★15、○31、近似 1，其中 5 条 2026-12-17 补了路线，见 [16](16-batch-5-backlog.md) 第 1 节），本批设计其余 **1,850 条**：天然 387 条（本文第 2 节）、合成 1,463 条（[19](19-batch-5-synthetic-flavors.md)）。非香料部分（424–584）见 [17](17-batch-5.md)。
 
 - **编号**：香料不另编号，用国标编码作编号（N###、S####）。与加工助剂、营养强化剂、胶基名单重叠的 7 条只设计一次，香料行写“见 4xx”（ST26）；本批另有 35 条经核对其实已有物料，同样写 ST26。
 - **物料**：每条一个物料，ID、化学式、英文名、状态、纯度类别并入 [09](09-chemical-formulas.md) 第 E 节，“分类”记为**香料**（单独的创造模式标签页）。单一化合物固体 K3、液体 K4；精油、浸膏、净油、酊、油树脂、香脂、馏分、反应香精等多组分天然混合物不带纯度（10 第 1.1 节）；按主成分含量计价的纯化提取物为 K5。
@@ -112,7 +112,7 @@ GB 2760-2024 附录 B 的食品用香料共 1,892 条：表 B.2 天然香料 388
 | ST60 | 烯烃复分解 | 两种烯烃（或环烯烃开环）→ M14 惰性气氛（`catalysts/metathesis`，T4 催化剂）→ 放出乙烯 → 蒸馏 | T4 | — |
 | ST61 | 科尔贝–施密特羧化 | 酚钠 + 二氧化碳 → M23 加压加热 → 水杨酸类钠盐 → 酸化结晶（M15） | T3 | — |
 
-各模板的使用次数（路线表与中间体合计）：NT1 126、NT2 14、NT3 33、NT4 46、NT5 30、NT6 28、NT7 56、NT8 8、NT9 22、NT10 5、NT11 3、NT12 8、NT13 2、NT14 7、NT15 1、NT16 1、NT17 1、NT18 1、ST01 348、ST02 82、ST03 37、ST04 103、ST05 180、ST06 170、ST07 49、ST08 21、ST09 72、ST10 144、ST11 62、ST12 5、ST13 61、ST14 30、ST15 46、ST16 46、ST17 6、ST18 23、ST19 18、ST20 32、ST21 14、ST22 1、ST23 59、ST24 34、ST25 62、ST26 48、ST27 12、ST28 14、ST29 5、ST30 28、ST31 11、ST32 26、ST33 16、ST34 7、ST35 9、ST36 2、ST37 5、ST38 2、ST39 7、ST40 6、ST41 4、ST42 3、ST43 2、ST44 3、ST45 2、ST46 3、ST47 2、ST48 2、ST49 1、ST50 1、ST51 6、ST52 2、ST53 13、ST54 9、ST55 1、ST56 1、ST57 2、ST58 1、ST59 2、ST60 2、ST61 1。
+各模板的使用次数（路线表与中间体合计）：NT1 126、NT2 14、NT3 33、NT4 46、NT5 30、NT6 28、NT7 57、NT8 8、NT9 22、NT10 5、NT11 3、NT12 8、NT13 2、NT14 7、NT15 1、NT16 1、NT17 1、NT18 1、ST01 348、ST02 82、ST03 37、ST04 103、ST05 180、ST06 170、ST07 49、ST08 21、ST09 72、ST10 144、ST11 62、ST12 5、ST13 61、ST14 30、ST15 46、ST16 46、ST17 6、ST18 23、ST19 18、ST20 32、ST21 14、ST22 1、ST23 59、ST24 34、ST25 62、ST26 48、ST27 12、ST28 14、ST29 5、ST30 28、ST31 11、ST32 26、ST33 16、ST34 7、ST35 9、ST36 2、ST37 5、ST38 2、ST39 7、ST40 6、ST41 4、ST42 3、ST43 2、ST44 3、ST45 2、ST46 3、ST47 2、ST48 2、ST49 1、ST50 1、ST51 6、ST52 2、ST53 13、ST54 9、ST55 1、ST56 1、ST57 2、ST58 1、ST59 2、ST60 2、ST61 1。
 
 ### 1.4 实装方式（2026-11-11，11 问题 40）
 
@@ -140,7 +140,7 @@ GB 2760-2024 附录 B 的食品用香料共 1,892 条：表 B.2 天然香料 388
 | 8 | 0.1%–1%：鲜叶与全草、柑橘全果、多数根与树皮、芫荽籽 | `abies_needles`、`ambrette_seed`、`angelica_root`、`basil`、`bergamot`、`bitter_almond`、`bitter_orange`、`bitter_orange_leaf`、`blackcurrant_bud`、`canadian_fleabane`、`carrot_seed`、`celery_flower`、`ceylon_cinnamon_bark`、`chrysanthemum_flower`、`citronella_grass`、`clary_sage_herb`、`conehead_thyme`、`coriander_seed`、`costus_root`、`cyperus_rhizome`、`daidai_fruit`、`davana_herb`、`dill`、`dwarf_pine_needles`、`fingered_citron`、`fir_needles`、`garlic`、`german_chamomile`、`grapefruit`、`horseradish_root`、`hyssop`、`lavender`、`lemon`、`lemon_leaf`、`lemongrass`、`lime`、`lovage_root`、`mandarin`、`mandarin_leaf`、`maple_syrup`、`marigold`、`marjoram`、`massoia_bark`、`michelia_alba_flower`、`michelia_alba_leaf`、`oakmoss`、`orange`、`palmarosa`、`parsley`、`peach_leaf`、`pennyroyal`、`peppermint`、`perilla_leaf`、`pine_needles`、`pummelo`、`rabdosia_herb`、`rockrose_twig`、`roman_chamomile`、`rose_geranium_leaf`、`rosemary`、`rosewood`、`rue`、`sage`、`scotch_spearmint`、`sophora_flower`、`spanish_sage`、`spearmint`、`spike_lavender`、`stevia`、`summer_savory`、`tangelo`、`tangerine`、`tarragon`、`thuja_leaf`、`thyme`、`torreya_shell`、`tree_moss`、`valerian_root`、`vitex_leaf`、`winter_savory`、`wintergreen_leaf`、`wormwood`、`yuzu` |
 | 4 | 1%–5%：籽与干香辛料、木材、干叶、根茎 | `foods/douchi`、`allspice`、`amyris_wood`、`angelica_seed`、`anise_seed`、`atractylodes_rhizome`、`bird_eye_chili`、`black_pepper`、`buchu_leaf`、`cajeput_leaf`、`canadian_snakeroot`、`cananga_flower`、`caraway`、`carob_pod`、`cascarilla_bark`、`cedarwood`、`celery_seed`、`ceylon_cinnamon_leaf`、`chicory_root`、`cinnamon`、`clove_leaf`、`cumin_seed`、`dried_turmeric`、`eucalyptus_leaf`、`fennel_seed`、`fenugreek_seed`、`ginger`、`grains_of_paradise`、`guaiac_wood`、`hemicellulose`、`hops`、`jambu`、`jujube`、`juniper_berry`、`katsuobushi`、`laurel_leaf`、`lavandin`、`litsea`、`mexican_oregano`、`nardostachys_root`、`patchouli_leaf`、`peruvian_pepper_berry`、`pimento_leaf`、`sandalwood`、`sichuan_pepper`、`star_anise`、`styrax`、`sweet_fennel_seed`、`tea_tree_leaf`、`vetiver_root`、`west_indian_bay_leaf`、`white_pepper`、`yellow_mustard_seed`、`ylang_ylang_flower` |
 | 2 | 5%–15%：小豆蔻、肉豆蔻、树脂类、香荚兰、种仁 | `apricot_kernel`、`asafoetida`、`cardamom`、`clove_stem`、`cubeb`、`cured_vanilla_bean`、`galbanum`、`mace`、`myrrh`、`nutmeg`、`olibanum`、`opoponax`、`sesame` |
-| 1 | 15% 以上：丁香花蕾、香脂、灵猫香 | `civet`、`clove_bud`、`copaiba_balsam`、`elemi` |
+| 1 | 15% 以上：丁香花蕾、香脂、灵猫香、蓖麻籽 | `castor_bean`、`civet`、`clove_bud`、`copaiba_balsam`、`elemi` |
 
 | 模板 | 核心配方（类型、设备） | 可选精制 | 并入的工序 |
 | --- | --- | --- | --- |
@@ -348,7 +348,7 @@ I31 的数据生成检查（按配方类型、模式、催化剂、输入物料�
 | 枯草芽孢杆菌诱变平板 | `cultures/bacillus_subtilis` + 培养基 | 产核糖（S0077）、产乙偶姻（S0204 A） | R18 诱变模式 |
 | 带供体样本的工程菌（第四批 12 种酶、冰结构蛋白、凝乳酶、母乳低聚糖三种） | 宿主菌种 + 各自的供体样本 + `cultures/expression_vector` | 目标工程菌（权重 1）、宿主菌种（失败，权重 1） | 输入本来就不同，不冲突；按问题 41 同样带概率 |
 
-## 2 表 B.2 天然香料（385 条）
+## 2 表 B.2 天然香料（387 条）
 
 按国标序号分三段。化学式、英文名见 09 第 E.1 节。
 
@@ -621,7 +621,7 @@ I31 的数据生成检查（按配方类型、模式、催化剂、输入物料�
 | N265 | 黄芥末提取物/黄芥末油树脂 | `yellow_mustard_oleoresin` | T2 | NT6 / NT7 | `materials/yellow_mustard_seed` + `ethanol` |
 | N266 | 棕芥末提取物 | `brown_mustard_extract` | T1 | NT7 | `materials/brown_mustard_seed` + `water` |
 
-### 2.3 序号 261–388（N267–N404，126 条）
+### 2.3 序号 261–388（N267–N404，128 条）
 
 | 编码 | 名称 | 物料 ID | 阶段 | 模板 | 原料 |
 | --- | --- | --- | --- | --- | --- |
@@ -696,6 +696,7 @@ I31 的数据生成检查（按配方类型、模式、催化剂、输入物料�
 | N340 | 薰衣草净油 | `lavender_absolute` | T2（`lavender_concrete` 为 T4） | NT5 | `lavender_concrete` + `ethanol` |
 | N341 | 没药树脂提取物 | `opoponax_resinoid` | T2 | NT4 | `materials/opoponax` + `ethanol` |
 | N342 | 花椒提取物 | `prickly_ash_extract` | T2 | NT6 | `materials/sichuan_pepper` + `acetone` |
+| N343 | 蓖麻油 | `castor_oil` | T1 | NT2 | `materials/castor_bean`（蓖麻籽压榨，2026-12-17 用户定；不带纯度，同 N171） |
 | N344 | 儿茶粉 | `catechu_powder` | T2 | NT7 | `materials/catechu_heartwood` + `water` |
 | N345 | 苦艾 | `wormwood_powder` | T1 | NT14 | `materials/wormwood` |
 | N346 | 苦橙花油 | `daidai_flower_oil` | — | ST26 | 见 N080（FEMA 同为 2771，与 N080 共用物料 `daidai_flower_oil`） |
@@ -722,6 +723,7 @@ I31 的数据生成检查（按配方类型、模式、催化剂、输入物料�
 | N368 | 玫瑰果籽提取物 | `rose_hip_extract` | T1 | NT7 | `materials/rose_hip` + `water` |
 | N369 | 夏香草油 | `summer_savory_oil` | T1 | NT1 | `materials/summer_savory` |
 | N370 | 加拿大细辛油 | `canadian_snakeroot_oil` | T1 | NT1 | `materials/canadian_snakeroot` |
+| N371 | 单宁酸 | `tannin` | T1 | NT7 | `materials/tannin_source` + `water`（树皮水浸提，2026-12-17 用户定） |
 | N372 | 黄蓍胶 | `tragacanth_gum` | T1 | NT8 | `materials/tragacanth_lump` |
 | N373 | 甘牛至油树脂/提取物 | `marjoram_oleoresin` | T2 | NT6 | `materials/marjoram` + `acetone` |
 | N374 | 摩洛哥豆蔻提取物 | `grains_of_paradise_extract` | T2 | NT6 | `materials/grains_of_paradise` + `acetone` |
@@ -771,8 +773,6 @@ I31 的数据生成检查（按配方类型、模式、催化剂、输入物料�
 | S1133 | d-香芹酮 | 133 号 |
 | S1162 | 乙基麦芽酚 | 124 号 |
 | S1171 | 乙基香兰素 | 122 号 |
-| N343 | 蓖麻油 | `castor_oil` |
-| N371 | 单宁酸 | `tannin` |
 | S0001 | 丙二醇 | 78 号 |
 | S0002 | 甘油（丙三醇） | 78 号 |
 | S0008 | 异戊醇 | `isoamyl_alcohol` |
@@ -785,9 +785,6 @@ I31 的数据生成检查（按配方类型、模式、催化剂、输入物料�
 | S0104 | 愈疮木酚 | `guaiacol` |
 | S0115 | 乙醛 | `acetaldehyde` |
 | S0180 | 糠醛 | `furfural` |
-| S0207 | 丁二酮2,3-丁二酮 | `diacetyl` |
-| S0212 | 甲基环戊烯醇酮 | `methyl_cyclopentenolone` |
-| S0237 | 薄荷酮 | `menthone` |
 | S0247 | 丙酮 | `acetone` |
 | S0293 | 乙酸 | 1 号 |
 | S0294 | 丙酸 | `propionic_acid` |
@@ -879,6 +876,7 @@ I31 的数据生成检查（按配方类型、模式、催化剂、输入物料�
 | 龙眼 | `materials/longan` | 龙眼 Dimocarpus longan（原表作 Euphoria longana）果实（桂圆干）；福建、广东、广西 | 树木类（08 §来源规则） | N121 |
 | 留兰香 | `materials/spearmint` | 留兰香 Mentha spicata 全草；江苏、美国 | 作物类（08 §来源规则） | N122 |
 | 青核桃皮 | `materials/walnut_hull` | 胡桃 Juglans regia、黑胡桃 J. nigra 的青果皮；云南、新疆、美国 | 核桃去青皮的副产（08 §C） | N123 |
+| 蓖麻籽 | `materials/castor_bean` | 蓖麻 Ricinus communis 种子（含油 45%–55%）；内蒙古、印度、巴西 | 作物类（08 §来源规则，2026-12-17 用户定） | N343 |
 | 蚕豆花 | `materials/broad_bean_flower` | 蚕豆 Vicia faba 花；云南、四川 | 作物类（08 §来源规则） | N126 |
 | 野蔷薇花 | `materials/wild_rose_flower` | 野蔷薇 Rosa multiflora 花；华东、华中 | 树木类（08 §来源规则） | N128 |
 | 菊苣根 | `materials/chicory_root` | Cichorium intybus 的根（烘焙后用），比利时、法国、中国新疆 | 作物类（08 §来源规则） | N134 |
@@ -1014,14 +1012,14 @@ I31 的数据生成检查（按配方类型、模式、催化剂、输入物料�
 | 加拿大细辛 | `materials/canadian_snakeroot` | Asarum canadense 根茎与根，北美东部 | 野生植物类（08 §来源规则） | N370 |
 | 黄蓍胶片 | `materials/tragacanth_lump` | Astragalus gummifer 等茎干割伤渗出物（带状、片状），伊朗、土耳其 | 野生植物类（08 §来源规则） | N372 |
 | 摩洛哥豆蔻 | `materials/grains_of_paradise` | Aframomum melegueta 种子，加纳、尼日利亚 | 作物类（08 §来源规则） | N374 |
-| 鲣节 | `materials/katsuobushi` | 鲣鱼 Katsuwonus pelamis 鱼柳经蒸煮、烟熏焙干、接种霉菌陈化，日本鹿儿岛枕崎、静冈烧津 | 鱼（`materials/raw_fish`）M03 蒸煮 → M10 烟熏、烘干（需补此配方；游戏简化，省去霉化） | N379 |
+| 鲣节 | `materials/katsuobushi` | 鲣鱼 Katsuwonus pelamis 鱼柳经蒸煮、烟熏焙干、接种霉菌陈化，日本鹿儿岛枕崎、静冈烧津 | 鱼（`materials/raw_fish`）M03 蒸煮 → M10 烟熏、烘干（配方已补，2026-12-16 I31；游戏简化，省去霉化） | N379 |
 | 药蜀葵根 | `materials/marshmallow_root` | Althaea officinalis 根，欧洲、西亚 | 野生植物类（08 §来源规则） | N382 |
 | 白千层枝叶 | `materials/cajeput_leaf` | Melaleuca cajuputi 叶与嫩枝，印度尼西亚、越南 | 树木类（08 §来源规则） | N384 |
 | 芦荟叶 | `materials/aloe` | Aloe ferox、A. vera 叶（取汁），南非、加勒比 | 作物类（08 §来源规则） | N389 |
 | 龙涎香 | `materials/ambergris` | 抹香鲸 Physeter macrocephalus 肠道分泌物，海上漂浮或冲上海岸的陈化块 | 动物与虫类（08 §来源规则） | N390 |
 | 燕根 | `materials/swallowroot` | Decalepis hamiltonii 根，印度南部 | 动物与虫类（08 §来源规则） | N392 |
 | 香厚壳桂皮 | `materials/massoia_bark` | Cryptocarya massoy 树皮，新几内亚 | 树木类（08 §来源规则） | N397 |
-| 柚苷酶（酶） | `enzymes/naringinase` | α-L-鼠李糖苷酶与 β-葡萄糖苷酶复合酶，黑曲霉、青霉发酵生产 | 黑曲霉（`cultures/aspergillus_niger`）M29 发酵，柑橘皮诱导（游戏简化，同 15 F 组通用酶流程） | N375、N399 |
+| 柚苷酶（酶） | `enzymes/naringinase` | α-L-鼠李糖苷酶与 β-葡萄糖苷酶复合酶，黑曲霉、青霉发酵生产 | 黑曲霉（`cultures/aspergillus_niger`）M29 发酵，柑橘皮诱导（配方已补，2026-12-16 I31；游戏简化，同 15 F 组通用酶流程） | N375、N399 |
 | 产苏氨酸大肠杆菌（菌种） | `cultures/e_coli_threonine` | 解除反馈抑制的苏氨酸生产菌（大肠杆菌） | M30 基因重组（P94）：大肠杆菌（游戏简化，同 `cultures/e_coli_cysteine`） | N359 |
 | 玳玳果 | `materials/daidai_fruit` | 玳玳 Citrus aurantium ‘Daidai’ 果实；浙江金华 | 树木类（08 §来源规则） | N082、N225 |
 | 红橘 | `materials/tangerine` | 红橘 Citrus reticulata ‘Tangerine’ 果皮；四川、重庆 | 树木类（08 §来源规则） | N169 |
@@ -1068,7 +1066,7 @@ I31 的数据生成检查（按配方类型、模式、催化剂、输入物料�
 - N027 甘草流浸膏即 352 前段的热水浸提浓缩液，建议 352 改为以 N027 为起点。
 - N077 姜黄油树脂即 61 B 浸提浓缩的中间物（16 §1.4）；61 B 以姜黄粉（205）为原料，本组用 `materials/dried_turmeric`，两者是否统一待定。
 - N045 豆豉酊以 12 的成品豆豉为原料，标签 `foods/douchi` 尚未生成；N3 组 N381 豆豉油树脂宜同用。
-- N017 天然康酿克油的原料葡萄酒酒脚需在葡萄酒澄清配方（H14、M04）补副产输出；N023 可可碎粒、N064 焙炒咖啡豆、N041 红茶同样需补加工配方。
+- N017 天然康酿克油的原料葡萄酒酒脚需在葡萄酒澄清配方（H14、M04）补副产输出（2026-12-16 仍无，见 [I31](../implementations/I31-content-batch-5.md) 的无来源物料一节）；N023 可可碎粒、N064 焙炒咖啡豆、N041 红茶的加工配方已补（可可豆破碎、咖啡豆焙炒、茶叶发酵烘干），鲣节的配方 2026-12-16 补。
 - N052 苍术脂常温为固体（挥发油中茅术醇、β-桉叶醇析晶），状态记固；未找到描述析晶的链接。
 - N034 白柠檬油：商品青柠油以整果破碎蒸馏的蒸馏油为主，本组按冷榨（NT2）设计；蒸馏油可作 B 路线（NT1）。
 - 新原料写这一批时多数没有来源（2026-11-18 按 [08 §来源规则](08-raw-materials.md) 分到六类）；当时能直接取得的只有玫瑰（原版玫瑰丛）、桦木（原版桦木原木）、青柠与葡萄柚（08 柑橘已列的 `#forge:fruits/lime`、`#forge:fruits/grapefruit`），以及由已有原料加工得到的可可碎粒、焙炒咖啡豆、红茶、发酵香荚兰豆、葡萄酒酒脚。

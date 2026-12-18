@@ -125,4 +125,42 @@ class FoodQualityTest {
         QualitySpec.Slot plainTaste = new QualitySpec.Slot(QualityItem.TASTE, List.of(), 1);
         assertTrue(plainTaste.accepts("smoky_flavoring"));
     }
+
+    /** foods/04 §2: a recipe adds a D.23 variety to an item without giving up the item's defaults or its own list. */
+    @Test
+    void addedVarietiesComeOnTopOfTheList() {
+        QualitySpec.Slot keeping = new QualitySpec.Slot(QualityItem.PRESERVATION, List.of(), 1, List.of("oxystearin"));
+        assertTrue(keeping.accepts("oxystearin"));
+        assertTrue(keeping.accepts("tbhq"));
+        assertTrue(keeping.accepts("citric_acid"), "the synergy partners stay");
+        assertFalse(new QualitySpec.Slot(QualityItem.PRESERVATION, List.of(), 1).accepts("oxystearin"), "D.23 improves nothing by default");
+        QualitySpec.Slot state = new QualitySpec.Slot(QualityItem.STATE, List.of("thickener"), 1, List.of("ice_structuring_protein"));
+        assertTrue(state.accepts("ice_structuring_protein"));
+        assertTrue(state.accepts("xanthan_gum"));
+        assertFalse(state.accepts("glyceryl_monostearate"));
+    }
+
+    @Test
+    void theRecipePageNamesTheBestGradeEachItemReaches() {
+        // I54 (foods/05 §3): a slot reaches excellent when it takes both halves of a synergy row of its item, or on taste a
+        // flavouring the product may take; anything else it takes makes it good
+        QualitySpec.Slot state = new QualitySpec.Slot(QualityItem.STATE, List.of(), 1);
+        assertEquals(FoodQuality.EXCELLENT, QualityRules.bestGrade(state, "foodindustrial:pudding"), "default classes hold rows 1 and 2");
+        QualitySpec.Slot thickeners = new QualitySpec.Slot(QualityItem.STATE, List.of("thickener"), 1);
+        assertEquals(FoodQuality.EXCELLENT, QualityRules.bestGrade(thickeners, "foodindustrial:pudding"), "xanthan gum and locust bean gum");
+        QualitySpec.Slot colorants = new QualitySpec.Slot(QualityItem.COLOR, List.of("colorant"), 1);
+        assertEquals(FoodQuality.GOOD, QualityRules.bestGrade(colorants, "foodindustrial:pudding"), "row 6 needs a nitrite and an ascorbate");
+        QualitySpec.Slot curing = new QualitySpec.Slot(QualityItem.COLOR, List.of("color_retention", "antioxidant"), 1);
+        assertEquals(FoodQuality.EXCELLENT, QualityRules.bestGrade(curing, "foodindustrial:ham"));
+        QualitySpec.Slot savory = new QualitySpec.Slot(QualityItem.TASTE, List.of("savory_flavoring"), 1);
+        assertEquals(FoodQuality.EXCELLENT, QualityRules.bestGrade(savory, "foodindustrial:ham"));
+        assertEquals(FoodQuality.GOOD, QualityRules.bestGrade(savory, "foodindustrial:lard"), "table B.1 takes no flavouring");
+        // the product: the items' best grades averaged (colour good, state excellent: 1.5)
+        QualitySpec spec = new QualitySpec(List.of(colorants, state), PurityGrade.FOOD);
+        assertEquals(FoodQuality.EXCELLENT, QualityRules.bestGrade(spec, "foodindustrial:pudding"));
+        QualitySpec two = new QualitySpec(List.of(colorants, new QualitySpec.Slot(QualityItem.PRESERVATION, List.of("preservative"), 1)),
+            PurityGrade.FOOD);
+        assertEquals(FoodQuality.GOOD, QualityRules.bestGrade(two, "foodindustrial:pudding"));
+        assertEquals(FoodQuality.ORDINARY, QualityRules.bestGrade(new QualitySpec(List.of(), PurityGrade.FOOD), "foodindustrial:pudding"));
+    }
 }

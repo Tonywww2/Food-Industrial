@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:cola_syrup",
+    "foodindustrial:flowing_cola_syrup",
+    {
+      "id": "#forge:cola_syrup",
+      "required": false
+    },
+    {
+      "id": "#c:cola_syrup",
+      "required": false
+    }
+  ]
+}

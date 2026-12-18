@@ -132,7 +132,7 @@ public final class PlatformConfig {
                 List<String> initial = (List<String>) option.defaultValue;
                 ForgeConfigSpec.ConfigValue<List<? extends String>> value = builder.defineListAllowEmpty(option.name, initial,
                     entry -> entry instanceof String text && allowed.contains(text));
-                option.reader = () -> List.copyOf(value.get());
+                option.reader = new ListReader(value::get);
             } else if (option.allowed != null) {
                 ForgeConfigSpec.ConfigValue<String> value = builder.defineInList(option.name, (String) option.defaultValue, new ArrayList<>(option.allowed));
                 option.reader = value::get;
@@ -176,7 +176,7 @@ public final class PlatformConfig {
                 List<String> initial = (List<String>) option.defaultValue;
                 ModConfigSpec.ConfigValue<List<? extends String>> value = builder.defineListAllowEmpty(option.name, initial,
                     () -> allowed.get(0), entry -> entry instanceof String text && allowed.contains(text));
-                option.reader = () -> List.copyOf(value.get());
+                option.reader = new ListReader(value::get);
             } else if (option.allowed != null) {
                 ModConfigSpec.ConfigValue<String> value = builder.defineInList(option.name, (String) option.defaultValue, new ArrayList<>(option.allowed));
                 option.reader = value::get;
@@ -194,6 +194,34 @@ public final class PlatformConfig {
         return builder.build();
     }
     *///?}
+
+    /**
+     * Reads a list option as an immutable copy, made again only when the loader's config value hands out another list
+     * (it keeps the same list until the file is loaded again or the value is set), so that reading the option on a hot
+     * path, such as every metabolism settlement, allocates nothing (I35, 2026-12-16).
+     */
+    private static final class ListReader implements Supplier<List<String>> {
+        private final Supplier<? extends List<? extends String>> value;
+        private volatile ListCopy last;
+
+        private ListReader(Supplier<? extends List<? extends String>> value) {
+            this.value = value;
+        }
+
+        @Override
+        public List<String> get() {
+            List<? extends String> source = value.get();
+            ListCopy copy = last;
+            if (copy == null || copy.source() != source) {
+                copy = new ListCopy(source, List.copyOf(source));
+                last = copy;
+            }
+            return copy.list();
+        }
+    }
+
+    private record ListCopy(Object source, List<String> list) {
+    }
 
     private static final class Option<T> {
         /** In the client file. */

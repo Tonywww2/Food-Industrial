@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/apple"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 2,
+        "id": "foodindustrial:apple_slices"
+      }
+    }
+  ],
+  "tool": [
+    {
+      "tag": "c:tools/knife"
+    },
+    {
+      "tag": "foodindustrial:knives"
+    }
+  ]
+}

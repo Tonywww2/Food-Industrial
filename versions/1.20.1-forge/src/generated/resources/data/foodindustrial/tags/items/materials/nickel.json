@@ -9,6 +9,7 @@
       "id": "#forge:dusts/nickel",
       "required": false
     },
+    "foodindustrial:nickel_ingot",
     {
       "id": "#c:ingots/nickel",
       "required": false

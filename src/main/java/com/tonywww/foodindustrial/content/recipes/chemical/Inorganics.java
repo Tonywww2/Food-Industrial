@@ -99,10 +99,12 @@ public final class Inorganics extends Batch {
             .cat("catalysts/copper", 64).add("methanol_synthesis");
         r(REACTING).fin("nitrogen", B).fin("hydrogen", 3 * B).fout("ammonia", 2 * B).mode("ammonia_synthesis").pressure("high")
             .temp("high").cat("catalysts/iron", 64).add("ammonia_synthesis");
-        // methane: anaerobic digestion (M05) or coal coking; hydrogen cyanide by the Andrussow process (optional route)
+        // methane: anaerobic digestion (M05) or coal coking, which leaves coke (2026-12-17, user; the earthen kiln's three item
+        // outputs take it); hydrogen cyanide by the Andrussow process (optional route)
         r(FERMENTING).in("chemicals/glucose", 1).fin("water", B).fout("methane", 3 * B).src().fout("carbon_dioxide", 3 * B).src()
             .mode("anaerobic").add("biogas");
-        r(KILN).in("materials/coal", 4).fout("coal_tar", B).fout("methane", B).src().mode("dry_distillation").add("coal_coking");
+        r(KILN).in("materials/coal", 4).fout("coal_tar", B).fout("methane", B).src().out("coke", 3)
+            .mode("dry_distillation").add("coal_coking");
         r(GAS_REACTING).fin("methane", 2 * B).fin("ammonia", 2 * B).fout("hydrogen_cyanide", 2 * B).mode("gas_catalysis").air()
             .cat("catalysts/platinum_gauze", 64).add("andrussow_process");
     }

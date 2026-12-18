@@ -1,0 +1,30 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "hard_candy|candy_mass"
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/citric_acid"
+      }
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      "taste",
+      {
+        "accepts": [
+          "colorant"
+        ],
+        "item": "color"
+      }
+    ]
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "hard_candy|flavored_mass"
+  }
+}

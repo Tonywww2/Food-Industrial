@@ -18,8 +18,10 @@
   ],
   "output": [
     {
+      "type": "forge:nbt",
       "count": 4,
-      "item": "foodindustrial:semi_finished"
+      "item": "foodindustrial:semi_finished",
+      "nbt": "{SemiFinished:\"mustard|mustard_powder\"}"
     }
   ],
   "powerModifier": 1.0,

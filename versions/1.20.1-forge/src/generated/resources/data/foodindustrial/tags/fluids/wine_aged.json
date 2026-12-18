@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:wine_aged",
+    "foodindustrial:flowing_wine_aged",
+    {
+      "id": "#forge:wine_aged",
+      "required": false
+    },
+    {
+      "id": "#c:wine_aged",
+      "required": false
+    }
+  ]
+}

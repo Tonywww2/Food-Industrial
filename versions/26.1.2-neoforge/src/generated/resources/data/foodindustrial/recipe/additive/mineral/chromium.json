@@ -1,0 +1,30 @@
+{
+  "type": "foodindustrial:kiln",
+  "inputs": [
+    {
+      "ingredient": "#foodindustrial:chemicals/chromium_oxide"
+    },
+    {
+      "count": 2,
+      "ingredient": "#foodindustrial:materials/aluminum"
+    }
+  ],
+  "mode": "reduction",
+  "outputs": [
+    {
+      "count": 2,
+      "item": "foodindustrial:chromium"
+    },
+    {
+      "item": "foodindustrial:alumina",
+      "purity": {
+        "mode": "source"
+      }
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1",
+    "temperature": "high"
+  },
+  "time": 400
+}

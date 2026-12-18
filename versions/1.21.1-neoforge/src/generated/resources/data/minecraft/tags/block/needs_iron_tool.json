@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:silver_ore",
+    "foodindustrial:nickel_ore",
+    "foodindustrial:cobalt_ore",
+    "foodindustrial:tin_ore",
+    "foodindustrial:aluminum_ore",
+    "foodindustrial:zinc_ore",
+    "foodindustrial:vanadium_ore",
+    "foodindustrial:rhodium_ore",
+    "foodindustrial:molybdenum_ore",
+    "foodindustrial:bismuth_ore",
+    "foodindustrial:platinum_ore",
+    "foodindustrial:tungsten_ore",
+    "foodindustrial:palladium_ore"
+  ]
+}

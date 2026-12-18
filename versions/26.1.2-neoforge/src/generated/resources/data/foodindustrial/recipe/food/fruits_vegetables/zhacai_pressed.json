@@ -1,0 +1,22 @@
+{
+  "type": "foodindustrial:pressing",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "zhacai|salt_cured"
+    }
+  ],
+  "manual": {
+    "actions": 4
+  },
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "zhacai|pressed"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 100
+}

@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "foodindustrial:foods/icing_sugar"
+    },
+    {
+      "tag": "foodindustrial:foods/icing_sugar"
+    },
+    {
+      "tag": "foodindustrial:foods/icing_sugar"
+    },
+    {
+      "tag": "foodindustrial:foods/icing_sugar"
+    },
+    {
+      "tag": "foodindustrial:chemicals/gum_arabic"
+    },
+    {
+      "tag": "foodindustrial:chemicals/menthol"
+    }
+  ],
+  "results": [
+    {
+      "components": {
+        "foodindustrial:semi_finished": "mint_candy|tablet_mix"
+      },
+      "count": 4,
+      "id": "foodindustrial:semi_finished"
+    }
+  ]
+}

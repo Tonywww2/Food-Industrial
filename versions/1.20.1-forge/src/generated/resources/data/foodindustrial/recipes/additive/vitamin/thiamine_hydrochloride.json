@@ -7,8 +7,10 @@
       }
     },
     {
-      "ingredient": {
-        "tag": "foodindustrial:chemicals/sulfur"
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:hydroxyethyl_methylthiazole"
       }
     },
     {

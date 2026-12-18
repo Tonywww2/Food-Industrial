@@ -69,10 +69,13 @@
 | 物品 | `foods/cheese` | 奶酪 | Cheeses | 马苏里拉奶酪、切达奶酪 |
 | 物品 | `foods/chocolate` | 巧克力 | Chocolates | 黑巧克力、牛奶巧克力、白巧克力 |
 | 物品 | `foods/cooking_oil` | 烹调油 | Cooking Oils | 食用植物油、花生油、芝麻油 |
-| 流体 | `foods/cooking_oil` | 烹调油 | Cooking Oils | 同上 |
+| 流体 | `foods/cooking_oil` | 烹调油 | Cooking Oils | 同上，另含猪油（熔化）（T0，2026-12-16 补，待审） |
 | 物品 | `foods/ice_cream` | 冰淇淋 | Ice Creams | 五种冰淇淋 |
 | 物品 | `foods/jam` | 果酱 | Jams | 苹果酱、浆果果酱、发光浆果果酱、柑橘果酱、低糖果酱 |
+| 物品 | `foods/liqueur` | 利口酒 | Liqueurs | 薄荷利口酒、草本药酒（酒心巧克力的灌心；I53 待审） |
+| 流体 | `foods/liqueur` | 利口酒 | Liqueurs | 同上 |
 | 物品 | `foods/soy_sauce` | 酱油 | Soy Sauces | 生抽、老抽、鲜味酱油 |
+| 物品 | `foods/tofu` | 豆腐 | Tofu | 北豆腐、南豆腐（冻豆腐、豆干、腐乳、臭豆腐；I52 待审） |
 | 流体 | `foods/soy_sauce` | 酱油 | Soy Sauces | 同上 |
 | 物品 | `foods/vinegar` | 食醋 | Vinegars | 米醋、陈醋、苹果醋、白醋 |
 | 流体 | `foods/vinegar` | 食醋 | Vinegars | 同上 |
@@ -81,6 +84,12 @@
 | 物品 | `food_emulsifiers` | 食品乳化剂 | Food Emulsifiers | 单硬脂酸甘油酯、卵磷脂 |
 | 物品 | `stock_meats` | 熬汤用肉 | Stock Meats | 熬肉汤的生肉 |
 | 物品 | `poultry_eggs` | 禽蛋 | Poultry Eggs | 鸭蛋、鸡蛋（皮蛋、生咸蛋、糟蛋） |
+| 流体 | `fruit_wines` | 果酒类 | Fruit Wines | 果酒、苹果酒、浆果酒（蒸馏出乙醇；I53 待审） |
+| 流体 | `jelly_juices` | 果冻用果汁 | Juices for Jelly | 浆果原汁、柑橘原汁、苹果原汁（水果果冻；I53 待审） |
+| 物品 | `cultures/yeast` | 酿酒酵母 | Brewer's Yeast | 酿酒酵母与干酵母（I53，用户定（2026-12-15）） |
+| 物品 | `enzymes/malt` | 麦芽 | Malt | 麦芽与大麦麦芽（I53，用户定（2026-12-15）） |
+| 物品 | `pickling_mushrooms` | 腌渍用蘑菇 | Mushrooms for Pickling | 棕色蘑菇、红色蘑菇（腌蘑菇；I52 待审） |
+| 物品 | `gypsum_coagulants` | 石膏凝固剂 | Gypsum Coagulants | 石膏、熟石膏（豆花；I52 待审） |
 | 物品 | `salt_position` | 盐位 | Salt Slot | 盐、亚硝酸钠、亚硝酸钾 |
 | 物品 | `lamian_alkali` | 拉面蓬灰 | Lamian Alkali | 草木灰、碳酸钾 |
 | 物品 | `mustard_seeds` | 芥菜籽 | Mustard Seeds | 黄芥籽、黑芥籽 |
@@ -93,12 +102,15 @@
 | 物品 | `culture_bench/donors` | 供体样本 | Donor Samples | M30 第 3 槽 |
 | 物品 | `culture_bench/vectors` | 表达载体 | Expression Vectors | M30 第 4 槽 |
 | 流体 | `edible_oils` | 浸提用食用油 | Edible Oils for Extraction | 08 §A 食用油（浸提用） |
+| 流体 | `triolein` | 油酸甘油三酯 | Glyceryl Trioleate | 09 植物油代表物；本模组的植物油也在其中（2026-12-17） |
 | 流体 | `molasses` | 糖蜜 | Molasses | 甘蔗糖蜜、甜菜糖蜜 |
 | 流体 | `kansui` | 枧水 | Kansui | 碱液、钾碱液 |
 | 流体 | `honey` | 蜂蜜 | Honey | 他模组的蜂蜜流体 |
 | 流体 | `milk` | 牛奶 | Milk | 加载器与他模组的牛奶流体 |
 | 流体 | `water` | 水 | Water | 原版水 |
 | 流体 | `heat_sources` | 热源流体 | Heat Source Fluids | 熔岩 |
+| 流体 | `highly_toxic_gases` | 剧毒气体 | Highly Toxic Gases | 排放会伤及周围生物的剧毒一档（machines/03 第 4.1 节，I56） |
+| 流体 | `toxic_gases` | 有毒气体 | Toxic Gases | 排放会伤及周围生物的有毒一档（同上） |
 | 物品 | `samples/soil` | 土壤样本 | Soil Samples | M30 平板分离 |
 | 物品 | `samples/decaying_plant` | 腐烂植物样本 | Decaying Plant Samples | M30 平板分离 |
 | 物品 | `samples/fruit` | 水果样本 | Fruit Samples | M30 平板分离 |
@@ -141,11 +153,13 @@
 | 物品 | `materials/corn` | 玉米 | Corn |  |
 | 物品 | `materials/cowhide` | 牛皮 | Cowhide |  |
 | 物品 | `materials/cucumber` | 黄瓜 | Cucumber |  |
+| 物品 | `materials/dandelion` | 蒲公英 | Dandelion | 原版蒲公英；本模组 2026-12-17 起不再注册同名物品 |
 | 物品 | `materials/dried_kelp` | 干海带 | Dried Kelp |  |
 | 物品 | `materials/duck` | 生鸭肉 | Raw Duck |  |
 | 物品 | `materials/duck_egg` | 鸭蛋 | Duck Egg |  |
 | 物品 | `materials/egg` | 鸡蛋 | Egg |  |
 | 物品 | `materials/feather` | 羽毛 | Feather |  |
+| 物品 | `materials/fir_needles` | 冷杉针叶 | Fir Needles | 原版云杉树叶；同上 |
 | 物品 | `materials/glass_bottle` | 玻璃瓶 | Glass Bottle |  |
 | 物品 | `materials/gold` | 金 | Gold |  |
 | 物品 | `materials/grape` | 葡萄 | Grape |  |
@@ -165,11 +179,15 @@
 | 物品 | `materials/leaves` | 树叶 | Leaves |  |
 | 物品 | `materials/lemon` | 柠檬 | Lemon |  |
 | 物品 | `materials/limestone` | 方解石与滴水石块 | Calcite and Dripstone |  |
+| 物品 | `materials/lingonberry` | 越橘 | Lingonberry | 原版甜浆果；同上 |
 | 物品 | `materials/logs` | 原木 | Logs |  |
+| 物品 | `materials/melon` | 西瓜 | Melon | 原版西瓜片；同上 |
 | 物品 | `materials/milk` | 牛奶 | Milk |  |
 | 物品 | `materials/molybdenum` | 钼 | Molybdenum |  |
+| 物品 | `materials/mushroom` | 食用菌 | Mushroom | 原版褐色蘑菇；同上 |
 | 物品 | `materials/nickel` | 镍 | Nickel |  |
 | 物品 | `materials/nuts` | 坚果 | Nuts |  |
+| 物品 | `materials/oak_log` | 白栎木 | Oak Log | 原版橡木原木；同上 |
 | 物品 | `materials/oats` | 燕麦 | Oats |  |
 | 物品 | `materials/onion` | 洋葱 | Onion |  |
 | 物品 | `materials/orange` | 橙 | Orange |  |
@@ -192,6 +210,9 @@
 | 物品 | `materials/raw_salmon` | 生鲑鱼 | Raw Salmon |  |
 | 物品 | `materials/raw_rabbit` | 生兔肉 | Raw Rabbit |  |
 | 物品 | `materials/rhodium` | 铑 | Rhodium |  |
+| 物品 | `materials/pumpkin_seeds` | 南瓜种子 | Pumpkin Seeds | 原版南瓜种子与他模组的南瓜籽（炒南瓜子；I52 待审） |
+| 物品 | `materials/red_mushroom` | 红色蘑菇 | Red Mushroom | 原版红色蘑菇（腌蘑菇；I52 待审） |
+| 物品 | `materials/rose_flower` | 玫瑰花 | Rose Flower | 原版玫瑰丛；同上 |
 | 物品 | `materials/rubber_log` | 橡胶木原木 | Rubber Log |  |
 | 物品 | `materials/saltbush` | 枯萎的灌木 | Dead Bush |  |
 | 物品 | `materials/sand` | 沙子 | Sand |  |

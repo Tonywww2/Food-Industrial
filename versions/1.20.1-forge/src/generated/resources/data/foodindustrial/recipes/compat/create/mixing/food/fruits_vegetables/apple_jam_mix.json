@@ -1,0 +1,43 @@
+{
+  "type": "create:mixing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/apple_slices"
+    },
+    {
+      "tag": "foodindustrial:materials/apple_slices"
+    },
+    {
+      "tag": "foodindustrial:materials/apple_slices"
+    },
+    {
+      "tag": "foodindustrial:materials/apple_slices"
+    },
+    {
+      "tag": "foodindustrial:chemicals/sucrose"
+    },
+    {
+      "tag": "foodindustrial:chemicals/sucrose"
+    },
+    {
+      "tag": "foodindustrial:chemicals/citric_acid"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "item": "foodindustrial:semi_finished",
+      "nbt": "{SemiFinished:\"apple_jam|mix\"}"
+    }
+  ]
+}

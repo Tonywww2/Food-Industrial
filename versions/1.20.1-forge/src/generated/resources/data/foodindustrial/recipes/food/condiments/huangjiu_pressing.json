@@ -12,7 +12,7 @@
   "outputs": [
     {
       "amount": 750,
-      "fluid": "foodindustrial:huangjiu"
+      "fluid": "foodindustrial:huangjiu_raw"
     },
     {
       "item": "foodindustrial:vinasse"

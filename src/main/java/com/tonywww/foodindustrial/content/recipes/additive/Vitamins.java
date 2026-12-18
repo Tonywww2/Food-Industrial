@@ -53,8 +53,9 @@ public final class Vitamins extends Batch {
         r(REACTING).in("chemicals/dehydrocholesterol", 1).fin("ethanol", B).out("cholecalciferol", 1).fout("ethanol", 900).src()
             .method("ultraviolet").add("cholecalciferol");
         recrystallizing("cholecalciferol");
-        // 109: the pyrimidine and thiazole halves built and joined (collapsed, T3 reactor)
-        r(REACTING).in("chemicals/urea", 1).in("chemicals/sulfur", 1).fin("acetaldehyde", B).fin("ammonia", B).fin("hydrochloric_acid", B)
+        // 109: the pyrimidine half built and joined to the thiazole half (S0727; collapsed, T3 reactor, 2026-12-16 user)
+        r(REACTING).in("chemicals/urea", 1).fin("hydroxyethyl_methylthiazole", B).fin("acetaldehyde", B).fin("ammonia", B)
+            .fin("hydrochloric_acid", B)
             .out("thiamine_hydrochloride", 1).src(80).temp("heated").tier(3).add("thiamine_hydrochloride");
         recrystallizing("thiamine_hydrochloride");
         // 110: 3-picoline from acetaldehyde and ammonia, ammoxidized, nitrile hydratase or alkaline hydrolysis

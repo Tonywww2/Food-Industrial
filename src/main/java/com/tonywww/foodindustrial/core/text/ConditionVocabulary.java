@@ -128,7 +128,6 @@ public final class ConditionVocabulary {
             "melting", "熔融", "Melting",
             "alkali_fusion", "碱熔", "Alkali fusion",
             "activation", "活化", "Activation",
-            "chlorination", "氯化", "Chlorination",
             "reduction", "还原", "Reduction",
             "blending", "配料", "Blending",
             "homogenizing", "均质", "Homogenizing",

@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "dried_berries|scalded_berries"
+    }
+  ],
+  "outputs": [
+    {
+      "semi_finished": "dried_berries|bulk"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

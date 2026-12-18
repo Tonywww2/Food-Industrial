@@ -165,13 +165,16 @@ public final class WorkshopMachines {
         .shaped()
         .register();
 
-    /** M06 (I 2, O 2, FI 1 water, C 1 culture, F 1 brazier; optional fuel; phase 3; multiblock). */
+    /**
+     * M06 (I 2, O 2, FI 1 water, C 2 — a culture and a second catalyst —, F 1 brazier; optional fuel; phase 3; multiblock); the
+     * second catalyst slot from I53 (2026-12-15 user: the sweet rice mash takes rice mould and brewer's yeast).
+     */
     public static final MachineDefinition KOJI_ROOM = MachineDefinition.builder("koji_room")
         .name("曲房", "Koji Room")
         .description("固态发酵或制曲时，可用燃料和水调节温湿度", "Solid fermentation; fuel and water set the climate")
         .tier(Tier.T1)
         .types(ProcessTypes.SOLID_FERMENTING)
-        .layout(IoLayout.of(2, 2, 1, 0).withCatalyst(1).withFuel(1))
+        .layout(IoLayout.of(2, 2, 1, 0).withCatalyst(2).withFuel(1))
         .slotNames(SlotRole.CATALYST, "culture")
         .modes(MachineMode.of("koji_tray", Capabilities.NONE), MachineMode.of("shallow_tray", Capabilities.NONE))
         .climate(new Climate(10, 40))

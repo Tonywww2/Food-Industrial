@@ -1,0 +1,42 @@
+{
+  "type": "foodindustrial:solid_fermenting",
+  "catalyst": [
+    {
+      "ingredient": {
+        "tag": "foodindustrial:cultures/rhizopus"
+      },
+      "runs": 8
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:cultures/yeast"
+      },
+      "runs": 8
+    }
+  ],
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/steamed_glutinous_rice"
+      }
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:water"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "count": 4,
+      "item": "foodindustrial:sweet_rice_mash"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 24000
+}

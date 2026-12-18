@@ -13,6 +13,7 @@ public final class Compat {
     public static void bootstrap() {
         ManualBook.bootstrap();
         Integrations.bootstrap();
+        JeiCounts.bootstrap();
         generators();
     }
 

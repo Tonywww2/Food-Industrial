@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "molybdenum_ingot",
+  "ingredient": {
+    "item": "foodindustrial:raw_molybdenum"
+  },
+  "result": "foodindustrial:molybdenum_ingot"
+}

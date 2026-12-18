@@ -9,6 +9,7 @@ import com.tonywww.foodindustrial.core.gui.MachineView;
 import com.tonywww.foodindustrial.core.gui.MenuActions;
 import com.tonywww.foodindustrial.core.machine.ModMachines;
 import com.tonywww.foodindustrial.core.machine.component.SlotRole;
+import com.tonywww.foodindustrial.core.machine.component.ToxicGas;
 import com.tonywww.foodindustrial.core.machine.component.VentMode;
 import com.tonywww.foodindustrial.core.machine.definition.IoLayout;
 import com.tonywww.foodindustrial.core.machine.definition.MachineDefinition;
@@ -358,7 +359,7 @@ public class MachineScreen extends PlatformScreen<MachineMenu> {
             GuiLayout.Box vent = layout.vent(i);
             if (vent != null) {
                 int mode = i < view.tankVents.length ? view.tankVents[i] : 0;
-                Widgets.ventButton(canvas, mode, vent, vent.contains(mx, my));
+                Widgets.ventButton(canvas, mode, vent, vent.contains(mx, my), ToxicGas.harmful(fluid, VentMode.byIndex(mode), view.toxicVenting));
             }
         }
         if (processingWidget != null) {

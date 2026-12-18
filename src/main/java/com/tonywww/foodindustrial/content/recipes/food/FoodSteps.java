@@ -11,6 +11,7 @@ import com.tonywww.foodindustrial.core.recipe.gen.Workbench;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.ABSORBING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.BAKING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.BOILING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.CHILLING;
@@ -20,6 +21,7 @@ import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.DRYING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.FERMENTING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.FRYING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.FUMIGATING;
+import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.MIXING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.PACKAGING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.REACTING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.STERILIZING;
@@ -99,9 +101,36 @@ abstract class FoodSteps extends Batch {
     static final String PAPER_CUP = "containers/paper_cup";
     /** One stick to a popsicle or ice cream bar, an ordinary input (machines/05 §7 #6): vanilla sticks, other mods' wooden rods. */
     static final String STICK = "materials/stick";
+    /** Batch 6's molds (foods/19 §1.3, foods/20 §1; registered by I40). */
+    static final String TOFU_MOLD = "molds/tofu_mold";
+    static final String CHOCOLATE_MOLD = "molds/chocolate_mold";
+    static final String HARD_CANDY_MOLD = "molds/hard_candy_mold";
+    static final String LOLLIPOP_MOLD = "molds/lollipop_mold";
+    static final String STARCH_MOGUL = "molds/starch_mogul";
+    static final String PANNING_DRUM = "molds/panning_drum";
+    /** 蘑菇（棕色或红色）, foods/19 §6.6: the brown mushroom tag and vanilla red mushrooms (I52). */
+    static final String PICKLING_MUSHROOMS = "pickling_mushrooms";
+    /** The gypsum of douhua: gypsum or plaster of Paris (foods/19 §5.4, 2026-12-15 user). */
+    static final String GYPSUM_COAGULANTS = "gypsum_coagulants";
+    static final String VINEGAR = "foods/vinegar";
+    /** 玉米糖浆 is the glucose syrup of batch 1 (foods/09 §4.7). */
+    static final String CORN_SYRUP = "glucose_syrup";
+    /** 乳酸菌: the lactic culture (老卤) of the T0 chains (foods/19 §4.1). */
+    static final String LACTIC_CULTURE = "cultures/lactobacillus";
     /** The cards' quality items (foods/04 §2): the classes each card names, so that no other step's input passes as an additive. */
     static final String LEAVENED = "state:leavening,sodium_acid_pyrophosphate";
     static final String FRUITY = "taste:fruity_flavoring";
+    /** Batch 7's containers and mold (foods/21 §1.2, foods/22 §1.2; registered by I40). */
+    static final String ALUMINUM_CAN = "containers/aluminum_can";
+    static final String PET_BOTTLE = "containers/pet_bottle";
+    static final String TEA_BAG = "containers/tea_bag";
+    static final String OAK_BARREL = "molds/oak_barrel";
+    /** The one pomace and the one residue of the batch-7 by-products (2026-12-15 user, I53; names to review). */
+    static final String POMACE = "pomace";
+    static final String RESIDUE = "residue";
+    /** The semi-finished stage of a bottle sealed before it is sterilized, and of a can or jar. */
+    static final String SEALED = "sealed";
+    static final String CANNED = "canned";
 
     /** The crafting-table steps of this class, written beside its machine steps. */
     final Workbench bench;
@@ -134,6 +163,39 @@ abstract class FoodSteps extends Batch {
     void fill(String product, String container) {
         bottle(product, product, container);
         bench.of(PACKAGING).in(NS + ":" + product + "_bucket", 1).in(container, 4).out(product, 4).add(product + "_packaging");
+    }
+
+    /**
+     * R29 of a liquid product sterilized after filling: {@link #BOTTLE} mB of the bulk fluid into a container, sealed as
+     * {@code product|stage}, in a machine; a bucket into four on the crafting table, the bucket coming back.
+     */
+    void seal(String product, String container, String stage) {
+        r(PACKAGING).fin(product, BOTTLE).in(container, 1).sout(product + "|" + stage, 1).add(product + "_" + stage);
+        bench.of(PACKAGING).in(NS + ":" + product + "_bucket", 1).in(container, 4).sout(product + "|" + stage, 4)
+            .add(product + "_" + stage);
+    }
+
+    /** R29 and R21: a liquid product bottled or canned, then pasteurized (the pots from T0). */
+    void sealAndPasteurize(String product, String container) {
+        String stage = container.equals(GLASS_BOTTLE) || container.equals(PET_BOTTLE) ? SEALED : CANNED;
+        seal(product, container, stage);
+        pasteurize().semi(product + "|" + stage, 1).out(product, 1).add(product);
+    }
+
+    /** R29 and R21: a low-acid liquid product canned or jarred, then retorted under pressure (M53, T2). */
+    void sealAndRetort(String product, String container) {
+        seal(product, container, CANNED);
+        retort(product);
+    }
+
+    /** R19 blending into a fluid: the hand-cranked churn and the mixer (machines only; the crafting table gives no fluids). */
+    ContentRecipe blendFluid() {
+        return r(MIXING).mode("blending");
+    }
+
+    /** R12 carbonation under pressure: the absorption tower (T2; no atmospheric carbonation in the steeping vat, 2026-12-15 user). */
+    ContentRecipe carbonate() {
+        return r(ABSORBING).mode("carbonation").pressure("pressurized");
     }
 
     /** R29: a solid product packed from its last semi-finished stage. */
@@ -198,6 +260,26 @@ abstract class FoodSteps extends Batch {
     /** R11 curdling over heat: the pots with stirs from T0, the boiling stove, the stirred reactor. */
     ContentRecipe curdle() {
         return r(REACTING).mode("curdling").temp("heated").manual(STIRS).tier(0);
+    }
+
+    /** R11 coagulating over heat (tofu, foods/19 §5): the pots with stirs from T0, the boiling stove, the stirred reactor. */
+    ContentRecipe coagulate() {
+        return r(REACTING).mode("coagulating").temp("heated").manual(STIRS).tier(0);
+    }
+
+    /** R21 boiling-water bath of a sealed high-acid can or jar ({@code product|canned}): the pots from T0 (foods/19 opening). */
+    void waterBath(String product) {
+        r(STERILIZING).mode("retorting").temp("heated").manual(STIRS).tier(0).semi(product + "|canned", 1).out(product, 1).add(product);
+    }
+
+    /** R23 pan roasting: the iron pot with stirs from T0, the boiling stove, the ovens. */
+    ContentRecipe panRoast() {
+        return r(BAKING).mode("pan_roasting").temp("heated").manual(STIRS).tier(0);
+    }
+
+    /** R25 aging: the crock from T0, the fermentation vat, the aging cellar. */
+    ContentRecipe age() {
+        return r(CURING).mode("aging").tier(0);
     }
 
     /** R05 boiling down: the pots with stirs from T0, the boiling stove, the evaporating crystallizer. */

@@ -148,7 +148,7 @@ PAIRS = {
     'wasabi':'co2', 'purple_sweet_potato':'cb1', 'peanut':'bc2', 'jerusalem_artichoke':'lg2',
     'ginger':'nm', 'turmeric_rhizome':'if2', 'galangal':'mi1', 'amomum':'nj1',
     'cardamom':'je', 'grains_of_paradise':'me2', 'cucumber':'og3', 'monk_fruit':'go2',
-    'hops':'hl3', 'pepper':'bi2', 'bird_eye_chili':'mg1',
+    'hops':'hl3', 'pepper':'bi2', 'bird_eye_chili':'mg1', 'castor':'cl2',
     'soybean':'ob3', 'mung_bean':'gc1', 'adzuki_bean':'oj2', 'black_soybean':'cg3',
     'broad_bean':'oo1', 'guar':'bl2', 'sesbania':'he2', 'sicklepod':'bg3',
     'fenugreek':'ch1', 'alfalfa':'ac', 'sesame':'bj1', 'flax':'ek',

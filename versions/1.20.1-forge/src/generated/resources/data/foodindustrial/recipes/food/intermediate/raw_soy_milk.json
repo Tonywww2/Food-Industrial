@@ -1,0 +1,32 @@
+{
+  "type": "foodindustrial:grinding",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/soaked_soybean"
+      }
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:water"
+      }
+    }
+  ],
+  "mode": "wet_grinding",
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:raw_soy_milk"
+    },
+    {
+      "item": "foodindustrial:okara"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

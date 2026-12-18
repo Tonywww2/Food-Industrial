@@ -100,9 +100,13 @@ public final class WorkshopData {
         JsonObject model = new JsonObject();
         model.addProperty("parent", "minecraft:block/block");
         JsonObject textures = new JsonObject();
-        textures.addProperty("side", "create:block/andesite_casing");
-        textures.addProperty("top", "create:block/gearbox_top");
-        textures.addProperty("particle", "create:block/andesite_casing");
+        // a node without Create (26.1) never registers the block, but loads its model: vanilla andesite instead of Create's
+        // missing textures there (2026-12-16)
+        boolean create = PlatformKinetics.createOnNode();
+        String side = create ? "create:block/andesite_casing" : "minecraft:block/polished_andesite";
+        textures.addProperty("side", side);
+        textures.addProperty("top", create ? "create:block/gearbox_top" : "minecraft:block/polished_andesite");
+        textures.addProperty("particle", side);
         model.add("textures", textures);
         model.add("elements", elements);
         sink.json(PlatformDatagen.Kind.MODEL, NS, "block/" + id, model);

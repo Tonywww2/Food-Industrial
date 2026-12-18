@@ -369,6 +369,17 @@ public class MultiblockControllerBlockEntity extends ProcessingMachineBlockEntit
         return false;
     }
 
+    /** The first fluid port set to output (machines/03 §4.1: a multiblock vents through its fluid port), else the controller. */
+    @Override
+    protected BlockPos ventPos() {
+        for (BlockPos pos : ports) {
+            if (level.getBlockEntity(pos) instanceof PortBlockEntity port && port.kind() == PortBlockEntity.Kind.FLUID && port.mode().outputs()) {
+                return pos;
+            }
+        }
+        return worldPosition;
+    }
+
     @Override
     protected boolean autoOutputsItems() {
         return anyAutoPort(PortBlockEntity.Kind.ITEM);

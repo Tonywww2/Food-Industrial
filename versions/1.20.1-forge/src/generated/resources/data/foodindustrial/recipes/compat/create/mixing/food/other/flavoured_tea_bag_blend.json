@@ -1,0 +1,31 @@
+{
+  "type": "create:mixing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/black_tea"
+    },
+    {
+      "tag": "foodindustrial:materials/black_tea"
+    },
+    {
+      "tag": "foodindustrial:materials/mint"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "item": "foodindustrial:semi_finished",
+      "nbt": "{SemiFinished:\"flavoured_tea_bag|tea_blend\"}"
+    }
+  ]
+}

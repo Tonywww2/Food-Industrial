@@ -1,0 +1,24 @@
+{
+  "type": "thermal:pyrolyzer",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "thermal_expansion"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "thermal"
+    }
+  ],
+  "energy": 16000,
+  "ingredient": {
+    "count": 4,
+    "tag": "foodindustrial:materials/oil_shale"
+  },
+  "result": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:crude_oil"
+    }
+  ]
+}

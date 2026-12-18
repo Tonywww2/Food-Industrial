@@ -1,0 +1,25 @@
+{
+  "type": "foodindustrial:confectionery",
+  "catalyst": {
+    "ingredient": {
+      "tag": "foodindustrial:molds/starch_mogul"
+    }
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "marshmallow|sugar_paste"
+    }
+  ],
+  "mode": "depositing",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "marshmallow|wet_cube"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 200
+}

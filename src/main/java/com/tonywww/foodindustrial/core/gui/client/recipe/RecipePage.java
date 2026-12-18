@@ -10,6 +10,7 @@ import com.tonywww.foodindustrial.core.text.ConditionVocabulary;
 import com.tonywww.foodindustrial.core.text.Lang;
 import com.tonywww.foodindustrial.core.text.TierText;
 import com.tonywww.foodindustrial.core.purity.PurityText;
+import com.tonywww.foodindustrial.core.gui.QualityPanel;
 import com.tonywww.foodindustrial.core.gui.RecipeDevices;
 import com.tonywww.foodindustrial.core.gui.RecipeText;
 import com.tonywww.foodindustrial.core.gui.client.Widgets;
@@ -17,6 +18,7 @@ import com.tonywww.foodindustrial.platform.data.PlatformTags;
 import com.tonywww.foodindustrial.platform.client.gui.Canvas;
 import com.tonywww.foodindustrial.platform.item.PlatformPurity;
 import com.tonywww.foodindustrial.platform.purity.PlatformIngredients;
+import com.tonywww.foodindustrial.platform.recipe.PlatformCrafting;
 import com.tonywww.foodindustrial.core.recipe.Catalyst;
 import com.tonywww.foodindustrial.core.recipe.DeviceSpec;
 import com.tonywww.foodindustrial.core.recipe.OutcomeResolver;
@@ -86,6 +88,11 @@ public final class RecipePage {
     private final Tier base;
     private final List<Slot> slots = new ArrayList<>();
     private final List<Condition> conditions = new ArrayList<>();
+    /** The container each output gives back when eaten or poured (empty for none; I54, machines/05 §4). */
+    private final List<ItemStack> returned = new ArrayList<>();
+    /** Left of the quality icon of an ingredient step and of the returned-container icon in the condition row, or -1. */
+    private int qualityX = -1;
+    private int returnX = -1;
     private int selected;
 
     private RecipePage(String id, ProcessRecipe recipe) {
@@ -150,6 +157,17 @@ public final class RecipePage {
             String mode = recipe.mode().get();
             Optional<ConditionVocabulary.Word> word = ConditionVocabulary.find("mode", mode);
             conditions.add(new Condition("mode", word.<Component>map(w -> Component.translatable(w.translationKey())).orElse(Component.literal(mode)), x));
+            x += ICON + 2;
+        }
+        if (recipe.quality().isPresent() && !outputs.isEmpty()) {
+            qualityX = x;
+            x += ICON + 2;
+        }
+        for (ProcessOutput output : outputs) {
+            returned.add(output.isFluid() ? ItemStack.EMPTY : PlatformCrafting.remainder(output.stack(1)));
+        }
+        if (returned.stream().anyMatch(stack -> !stack.isEmpty())) {
+            returnX = x;
         }
     }
 
@@ -262,6 +280,12 @@ public final class RecipePage {
         for (Condition condition : conditions) {
             RecipeTextures.condition(canvas, condition.category, condition.x, CONDITIONS_Y);
         }
+        if (qualityX >= 0) {
+            RecipeTextures.quality(canvas, qualityX, CONDITIONS_Y);
+        }
+        if (returnX >= 0) {
+            RecipeTextures.returned(canvas, returnX, CONDITIONS_Y);
+        }
         if (device != null) {
             Widgets.fitText(canvas, deviceSummary(device), 0, TEXT_Y, WIDTH, TEXT, false);
         }
@@ -317,6 +341,16 @@ public final class RecipePage {
             for (Condition condition : conditions) {
                 if (mouseX >= condition.x && mouseX < condition.x + ICON) {
                     lines.add(condition.word);
+                }
+            }
+            if (qualityX >= 0 && mouseX >= qualityX && mouseX < qualityX + ICON) {
+                lines.addAll(QualityPanel.lines(recipe.quality().get(), recipe.outputs().get(0)));
+            }
+            if (returnX >= 0 && mouseX >= returnX && mouseX < returnX + ICON) {
+                for (ItemStack stack : returned) {
+                    if (!stack.isEmpty()) {
+                        lines.add(returnedLine(stack));
+                    }
                 }
             }
         }
@@ -397,6 +431,9 @@ public final class RecipePage {
         if (output.isChanced()) {
             lines.add(Component.translatable(RecipeText.key("chance"), percent(output.chance() * 100)).withStyle(ChatFormatting.GRAY));
         }
+        if (!returned.get(index).isEmpty()) {
+            lines.add(returnedLine(returned.get(index)));
+        }
         if (recipe.plate().isPresent()) {
             lines.add(Component.translatable(RecipeText.key("plate")).withStyle(ChatFormatting.GRAY));
             if (recipe.plate().get().byPurity()) {
@@ -421,6 +458,11 @@ public final class RecipePage {
             return;
         }
         lines.add(ruleLine(recipe.ruleOf(index), PurityData.current().material(output.material())));
+    }
+
+    /** {@code 吃完或倒出后还回玻璃罐}: the container a product gives back (I54, machines/05 §4). */
+    private static Component returnedLine(ItemStack container) {
+        return Component.translatable(RecipeText.key("returned"), container.getHoverName()).withStyle(ChatFormatting.GRAY);
     }
 
     /** {@code 来源 83%}, {@code 除杂 50%}, {@code 保持}, {@code 劣化 10%}, with the caps. */

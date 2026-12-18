@@ -57,7 +57,8 @@ public final class Organics extends Batch {
             .fout("carbon_dioxide", 2 * B).src().airtight().add("ethanol_from_glucose");
         r(FERMENTING).in("chemicals/sucrose", 1).fin("water", B).cat("cultures/yeast", CULTURE_RUNS).fout("ethanol", 4 * B).src(8)
             .fout("carbon_dioxide", 4 * B).src().airtight().add("ethanol_from_sucrose");
-        r(DISTILLING).fin("fruit_wine", B).fout("ethanol", 250).src(40).add("ethanol_from_fruit_wine");
+        // any fruit wine: the generic one, apple and berry wine (foods/08 §5, foods/22 §2.5, I53)
+        r(DISTILLING).fin("fruit_wines", B).fout("ethanol", 250).src(40).add("ethanol_from_fruit_wine");
         r(DISTILLING).fin("wine", B).fout("ethanol", 250).src(40).add("ethanol_from_wine");
         // the pot still in its distillation mode; the column cuts fusel oil from the same wash (11 问题 41)
         r(DISTILLING).fin("ethanol", 2 * B).fout("ethanol", B).mode("distillation").add("ethanol_redistilling");

@@ -35,6 +35,9 @@
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "thirteen_spice|spice_blend_a"
+      },
       "count": 1,
       "id": "foodindustrial:semi_finished"
     }

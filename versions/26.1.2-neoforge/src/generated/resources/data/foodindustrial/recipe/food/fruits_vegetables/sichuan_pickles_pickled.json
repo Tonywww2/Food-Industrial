@@ -1,0 +1,34 @@
+{
+  "type": "foodindustrial:fermenting",
+  "catalyst": {
+    "ingredient": "#foodindustrial:cultures/lactobacillus",
+    "runs": 8
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "sichuan_pickles|salt_cured"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 500,
+        "tag": "foodindustrial:water"
+      }
+    },
+    {
+      "ingredient": "#foodindustrial:materials/ginger"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "sichuan_pickles|pickled"
+    }
+  ],
+  "requirements": {
+    "atmosphere": "airtight",
+    "min_tier": "t0"
+  },
+  "time": 12000
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:malt_wash",
+    "foodindustrial:flowing_malt_wash",
+    {
+      "id": "#forge:malt_wash",
+      "required": false
+    },
+    {
+      "id": "#c:malt_wash",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "foodindustrial:soy_whey",
+  "loader": "neoforge:fluid_container"
+}

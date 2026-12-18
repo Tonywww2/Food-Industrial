@@ -18,6 +18,12 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+//? if >=26.1 {
+/*import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.world.clock.WorldClock;
+import net.minecraft.world.clock.WorldClocks;
+*///?}
 
 /** Player helpers whose vanilla signatures differ between versions. */
 public final class PlatformPlayers {
@@ -87,16 +93,36 @@ public final class PlatformPlayers {
     public static long overworldDayTime(ServerPlayer player) {
         ServerLevel overworld = ((ServerLevel) player.level()).getServer().overworld();
         //? if >=26.1 {
-        /*return overworld.getOverworldClockTime();
+        /*// what getOverworldClockTime returns, with the clock looked up once per registry access: that method looks it
+        // up on every call and allocates (an optional, a lambda, a boxed long), and this is read on every metabolism
+        // settlement (I35, 2026-12-16)
+        RegistryAccess access = overworld.registryAccess();
+        OverworldClock clock = overworldClock;
+        if (clock == null || clock.access() != access) {
+            clock = new OverworldClock(access, access.get(WorldClocks.OVERWORLD).orElse(null));
+            overworldClock = clock;
+        }
+        return clock.clock() == null ? 0L : overworld.clockManager().getTotalTicks(clock.clock());
         *///?} else {
         return overworld.getDayTime();
         //?}
     }
 
+    //? if >=26.1 {
+    /*/^* The overworld clock of one registry access (26.1, {@link #overworldDayTime}). ^/
+    private record OverworldClock(RegistryAccess access, @org.jetbrains.annotations.Nullable Holder<WorldClock> clock) {
+    }
+
+    private static volatile OverworldClock overworldClock;
+    *///?}
+
     /** Ticks the world has run (the game time), which no command or sleeping changes. */
     public static long gameTime(ServerPlayer player) {
         return ((ServerLevel) player.level()).getServer().overworld().getGameTime();
     }
+
+    /** The head position of {@link #inDirectSunlight}, one per thread. */
+    private static final ThreadLocal<BlockPos.MutableBlockPos> HEAD = ThreadLocal.withInitial(BlockPos.MutableBlockPos::new);
 
     /**
      * Whether the player stands in direct sunlight: daytime in a dimension with a sky, nothing above the block
@@ -104,7 +130,8 @@ public final class PlatformPlayers {
      */
     public static boolean inDirectSunlight(Player player) {
         Level level = player.level();
-        BlockPos head = BlockPos.containing(player.getX(), player.getEyeY(), player.getZ());
+        // a position per thread, set again on each call: checked on every metabolism settlement, without allocating (I35)
+        BlockPos head = HEAD.get().set(player.getX(), player.getEyeY(), player.getZ());
         //? if >=26.1 {
         /*boolean day = level.isBrightOutside();
         *///?} else {

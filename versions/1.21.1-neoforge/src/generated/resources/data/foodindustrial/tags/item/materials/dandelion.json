@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "foodindustrial:dandelion",
     {
       "id": "minecraft:dandelion",
       "required": false

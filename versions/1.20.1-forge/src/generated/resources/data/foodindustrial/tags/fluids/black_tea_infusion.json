@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:black_tea_infusion",
+    "foodindustrial:flowing_black_tea_infusion",
+    {
+      "id": "#forge:black_tea_infusion",
+      "required": false
+    },
+    {
+      "id": "#c:black_tea_infusion",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "foodindustrial:hopped_wort",
+  "loader": "neoforge:fluid_container"
+}

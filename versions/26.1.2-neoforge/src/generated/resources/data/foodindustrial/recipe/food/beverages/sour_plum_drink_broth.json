@@ -1,0 +1,37 @@
+{
+  "type": "foodindustrial:boiling",
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": "#foodindustrial:materials/smoked_plum"
+    },
+    {
+      "ingredient": "#foodindustrial:materials/hawthorn"
+    },
+    {
+      "count": 2,
+      "ingredient": "#foodindustrial:foods/rock_sugar"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:water"
+      }
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:sour_plum_drink_broth"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

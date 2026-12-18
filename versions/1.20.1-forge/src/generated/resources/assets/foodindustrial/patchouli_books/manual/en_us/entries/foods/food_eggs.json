@@ -1,0 +1,20 @@
+{
+  "category": "foodindustrial:foods",
+  "icon": "foodindustrial:century_egg",
+  "name": "tag.item.foodindustrial.food_categories.eggs",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_eggs.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_eggs.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_eggs.page3"
+    }
+  ],
+  "sortnum": 11
+}

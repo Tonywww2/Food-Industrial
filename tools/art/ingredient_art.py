@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hand-crafted 16x16 pixel-art textures for ALL 49 I44 & I55 raw ingredients (world_sources.json items):
+"""Hand-crafted 16x16 pixel-art textures for ALL 50 I44 & I55 raw ingredients (world_sources.json items):
 
 Uses the shared nine-level material ramps for the fresh and processed ingredients.
 
@@ -960,6 +960,26 @@ sprite('chicken_feet', ('gold_grain',), """
 .....1..........
 """)
 
+
+# castor beans (2026-12-17, review 2026-12 §3.6 row 1): glossy mottled seeds, pressed into castor oil
+sprite('castor_bean', ('brown', 'cream'), """
+................
+...1111.........
+..146651........
+..1456g1..1111..
+..134551.146651.
+...1111..1456g1.
+.........134551.
+..........1111..
+..1111..........
+.146651..1111...
+.1456g1.146651..
+.134551.1456g1..
+..1111..134551..
+.........1111...
+................
+................
+""")
 
 def main():
     out = ITEMS

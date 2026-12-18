@@ -223,6 +223,19 @@ public final class PlatformDatagen {
         *///?}
     }
 
+    /**
+     * Knife tags that mods of this node use besides {@code <common>:tools/knives}: Farmer's Delight 1.3 tags its knives
+     * {@code c:tools/knife} on 1.21.1 (I54, 用户定 2026-12-15); none on 1.20.1 ({@code forge:tools/knives} for all) and
+     * 26.1.2 (no knife tag there).
+     */
+    public static List<String> otherKnifeTags() {
+        //? if >=1.21 && <26.1 {
+        /*return List.of("c:tools/knife");
+        *///?} else {
+        return List.of();
+        //?}
+    }
+
     /** A uniform int provider ({@code minecraft:uniform}); 1.20.1 nests the bounds under {@code value}. */
     public static JsonObject uniformInt(int min, int max) {
         JsonObject bounds = new JsonObject();
@@ -295,6 +308,17 @@ public final class PlatformDatagen {
         *///?}
         result.addProperty("count", count);
         return result;
+    }
+
+    /** A cooking recipe's result (furnace, blast furnace): the item id on 1.20.1, {@code {"id": ...}} from 1.20.5 on. */
+    public static JsonElement cookingResult(String item) {
+        //? if forge {
+        return new JsonPrimitive(item);
+        //?} else {
+        /*JsonObject result = new JsonObject();
+        result.addProperty("id", item);
+        return result;
+        *///?}
     }
 
     /** {@code match_tool} predicate: the tool has Silk Touch. */

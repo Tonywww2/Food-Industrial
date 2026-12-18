@@ -136,6 +136,9 @@ final class MachineViews {
             return switch (role) {
                 case INPUT -> machine.inventory.allowedByLock(slot, stack) && (!machine.inventory.lock(slot).isEmpty() || !machine.fuelOnly(stack));
                 case FUEL -> machine.definition.fuelAccepts(machine.getLevel(), slot - machine.definition.layout().start(role), stack);
+                // fuel that no recipe uses goes only to the fuel slots, as with shift-click (I14); a catalyst slot without a
+                // filter took the coal a hopper brought, which then never burned (GameTest of I41, 2026-12-16)
+                case CATALYST -> !machine.fuelOnly(stack);
                 default -> true;
             };
         }

@@ -1,0 +1,22 @@
+{
+  "type": "foodindustrial:pressing",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "carrot_puree|cooked_carrot"
+    }
+  ],
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:carrot_juice_raw"
+    },
+    {
+      "item": "foodindustrial:pomace"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

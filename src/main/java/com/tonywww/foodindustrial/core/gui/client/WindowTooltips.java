@@ -4,6 +4,7 @@ import com.tonywww.foodindustrial.core.gui.GuiLayout;
 import com.tonywww.foodindustrial.core.gui.GuiText;
 import com.tonywww.foodindustrial.core.gui.MachineView;
 import com.tonywww.foodindustrial.core.machine.component.SlotRole;
+import com.tonywww.foodindustrial.core.machine.component.ToxicGas;
 import com.tonywww.foodindustrial.core.machine.component.VentMode;
 import com.tonywww.foodindustrial.core.machine.definition.IoLayout;
 import com.tonywww.foodindustrial.core.machine.definition.MachineDefinition;
@@ -112,6 +113,10 @@ final class WindowTooltips {
                 lines.add(Component.translatable(GuiText.key("vent", "title"),
                     Component.translatable(GuiText.key("vent", VentMode.byIndex(mode).id()))));
                 lines.add(Component.translatable(GuiText.key("vent", "gas_only")).withStyle(ChatFormatting.GRAY));
+                FluidAmount vented = i < view.tanks.length ? view.tanks[i] : FluidAmount.EMPTY;
+                if (ToxicGas.harmful(vented, VentMode.byIndex(mode), view.toxicVenting)) {
+                    lines.add(Component.translatable(GuiText.key("vent", "harmful")).withStyle(ChatFormatting.RED));
+                }
                 return;
             }
         }
@@ -144,7 +149,7 @@ final class WindowTooltips {
             lines.add(role);
             lines.add(Component.translatable(GuiText.key("tank", "empty")).withStyle(ChatFormatting.GRAY));
         } else {
-            lines.add(PlatformFluids.displayName(fluid));
+            lines.add(ToxicGas.name(fluid));
             lines.addAll(QualityText.lines(fluid.quality(), Platform.isShiftDown()));
             if (Purity.bears(fluid.fluid())) {
                 PurityText.purityLine(Purity.materialOf(fluid.fluid()), Purity.get(fluid), lines);

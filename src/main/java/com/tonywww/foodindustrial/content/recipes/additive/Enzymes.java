@@ -60,11 +60,11 @@ public final class Enzymes extends Batch {
         enzyme("aspartase", "e_coli", "chemicals/glucose", 2);
         enzyme("nitrile_hydratase", "corynebacterium", "chemicals/urea", 1);
         enzyme("nuclease", "aspergillus_oryzae", "chemicals/starch", 2);
-        enzyme("deaminase", "aspergillus_oryzae", "chemicals/gluten", 2);
+        enzyme("deaminase", "aspergillus_oryzae", "materials/spent_yeast", 2);  // 414: brewer's yeast as the inducer (2026-12-16 user)
         enzyme("fumarase", "yeast", "chemicals/fumaric_acid", 1);
         enzyme("epoxysuccinate_hydrolase", "bacillus_megaterium", "chemicals/glucose", 2);
-        // tannase also in the koji room (T2 route of 93)
-        r(SOLID_FERMENTING).in("materials/steamed_wheat", 4).fin("water", B).cat("cultures/aspergillus_oryzae", CULTURE_RUNS)
+        // 384 A: tannase also in the koji room, tree bark (tannin) as the inducer, the extraction merged (T1 route of 93)
+        r(SOLID_FERMENTING).in("materials/steamed_wheat", 4).in("materials/tannin_source", 1).fin("water", B).cat("cultures/aspergillus_oryzae", CULTURE_RUNS)
             .out("tannase", 2).mode("koji_tray").add("tannase_koji");
         // 96: barley malt steeped (T1); 101: papaya and pineapple pressed (T1); 105: calf abomasum in brine (T1); 106: yeast autolysed (T2)
         // 96: the malt extract (402, α- and β-amylase) fractionated by salting out with ammonium sulfate (2026-11-12, 11 问题 41)
@@ -163,6 +163,8 @@ public final class Enzymes extends Batch {
         enzyme("sucrose_fructosyltransferase", "aspergillus_oryzae", "chemicals/sucrose", 2);
         enzyme("phytase", "aspergillus_niger", "materials/corn", 2);
         enzyme("transglucosidase", "aspergillus_niger", "chemicals/maltose", 2);
+        // N375, N399: naringinase by Aspergillus niger on citrus peel as the inducer (additives/08 §C, the generic flow of 15 §F)
+        enzyme("naringinase", "aspergillus_niger", "materials/citrus_peel", 2);
         // 179: Pseudomonas dacunhae cells grown on aspartic acid (the decarboxylase induced)
         enzyme("aspartate_decarboxylase", "pseudomonas_dacunhae", "chemicals/l_aspartic_acid", 1);
         // 218: β-glucosidase also from Aspergillus niger on steamed wheat in the koji room (T2 route)

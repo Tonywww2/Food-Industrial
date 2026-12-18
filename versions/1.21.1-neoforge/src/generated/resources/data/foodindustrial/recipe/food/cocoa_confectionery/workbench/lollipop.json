@@ -1,0 +1,25 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "hard_candy|flavored_mass"
+    },
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/stick"
+      }
+    }
+  ],
+  "process": "confectionery",
+  "result": {
+    "count": 4,
+    "item": "foodindustrial:lollipop"
+  },
+  "tools": [
+    {
+      "tag": "foodindustrial:molds/lollipop_mold"
+    }
+  ]
+}

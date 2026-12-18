@@ -87,7 +87,9 @@ class TagPlanTest {
         assertTrue(c.dropped().contains("foodindustrial:materials/straw <- farmersdelight:straw"));
         assertEquals(List.of("foodindustrial:rice", "#c:crops/rice", "#c:grain/rice", "#forge:crops/rice", "#forge:grain/rice"),
                 ids(c.items().get("foodindustrial:materials/rice")));
-        assertTrue(c.externalOnly().contains("foodindustrial:materials/nickel"));
+        // lead stays with other mods only (nickel has the mod's nickel ingot since 2026-12-17)
+        assertTrue(c.externalOnly().contains("foodindustrial:materials/lead"));
+        assertFalse(c.externalOnly().contains("foodindustrial:materials/nickel"));
         assertTrue(c.externalOnly().contains("foodindustrial:materials/lemon"));
         assertFalse(c.externalOnly().contains("foodindustrial:materials/kelp"));
         assertThrows(IllegalStateException.class, () -> build(C, Set.of("minecraft:kelp")));

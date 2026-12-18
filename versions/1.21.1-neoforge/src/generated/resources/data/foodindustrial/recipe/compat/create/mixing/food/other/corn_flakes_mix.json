@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/corn"
+    },
+    {
+      "tag": "foodindustrial:materials/corn"
+    },
+    {
+      "tag": "foodindustrial:materials/corn"
+    },
+    {
+      "tag": "foodindustrial:materials/corn"
+    },
+    {
+      "tag": "foodindustrial:chemicals/sucrose"
+    },
+    {
+      "tag": "foodindustrial:salt_position"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 125,
+      "tag": "foodindustrial:maltose_syrup"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 250,
+      "tag": "foodindustrial:water"
+    }
+  ],
+  "results": [
+    {
+      "components": {
+        "foodindustrial:semi_finished": "corn_flakes|mix"
+      },
+      "count": 4,
+      "id": "foodindustrial:semi_finished"
+    }
+  ]
+}

@@ -29,7 +29,7 @@
       "fluid": {
         "type": "foodindustrial:fluid",
         "amount": 250,
-        "tag": "foodindustrial:vegetable_oil"
+        "tag": "foodindustrial:foods/cooking_oil"
       }
     },
     {

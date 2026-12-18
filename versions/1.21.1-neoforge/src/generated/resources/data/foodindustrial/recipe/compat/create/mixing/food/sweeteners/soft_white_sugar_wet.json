@@ -43,6 +43,9 @@
   ],
   "results": [
     {
+      "components": {
+        "foodindustrial:semi_finished": "soft_white_sugar|wet_sugar"
+      },
       "count": 8,
       "id": "foodindustrial:semi_finished"
     }

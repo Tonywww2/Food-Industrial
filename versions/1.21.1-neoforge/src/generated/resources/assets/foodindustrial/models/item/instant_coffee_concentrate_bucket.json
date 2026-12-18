@@ -1,0 +1,5 @@
+{
+  "parent": "neoforge:item/bucket",
+  "fluid": "foodindustrial:instant_coffee_concentrate",
+  "loader": "neoforge:fluid_container"
+}

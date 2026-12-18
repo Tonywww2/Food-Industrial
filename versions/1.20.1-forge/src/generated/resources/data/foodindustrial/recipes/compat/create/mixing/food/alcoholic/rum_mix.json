@@ -1,0 +1,29 @@
+{
+  "type": "create:mixing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "ingredients": [
+    {
+      "amount": 500,
+      "fluidTag": "foodindustrial:rum_aged"
+    },
+    {
+      "amount": 250,
+      "fluidTag": "foodindustrial:water"
+    }
+  ],
+  "results": [
+    {
+      "amount": 750,
+      "fluid": "foodindustrial:rum"
+    }
+  ]
+}

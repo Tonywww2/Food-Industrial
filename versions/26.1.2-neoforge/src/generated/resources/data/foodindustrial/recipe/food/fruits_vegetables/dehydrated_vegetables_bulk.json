@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "dehydrated_vegetables|blanched_slices"
+    }
+  ],
+  "outputs": [
+    {
+      "semi_finished": "dehydrated_vegetables|bulk"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

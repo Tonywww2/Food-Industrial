@@ -1,0 +1,16 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "semi_finished": "flavoured_tea_bag|tea_blend"
+    },
+    {
+      "ingredient": "#foodindustrial:containers/tea_bag"
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "count": 4,
+    "item": "foodindustrial:flavoured_tea_bag"
+  }
+}

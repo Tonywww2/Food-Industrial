@@ -5,8 +5,10 @@ Every table row with an ID becomes one product: its Chinese name, the English na
 category (the "## NN" heading, GB 2760 appendix E). Rows whose ID cell is not a plain ID (sucrose, salt,
 baking powder: registered as chemicals) are skipped.
 
-tools/export/inputs/forms.json adds each product's container, the stack size of loose fresh foods (I49) and, for liquid products,
-the bulk fluid with the product's ID (I47). The food intermediates (tools/export/inputs/intermediates.json, category "food", foods/08 §1
+tools/export/inputs/forms.json adds each product's container, the stack size of loose fresh foods (I49) or of a packaged product whose
+card sets one (I53) and, for liquid products,
+the bulk fluid with the product's ID (I47). Beverages and alcoholic drinks in a bottle, can, cup or jar are marked "drink"
+(foods/08 §1 rule 8, I56): they are drunk, not eaten. The food intermediates (tools/export/inputs/intermediates.json, category "food", foods/08 §1
 rules 3-4) are part of the material table: tools/export/materials.py writes them into materials.json (I47, 2026-11-25,
 user); run this script first, it writes the product ids that one checks against.
 
@@ -28,6 +30,10 @@ COLOUR = re.compile(r'^#[0-9A-F]{6}$')
 CATEGORIES = ['dairy', 'fats_oils', 'frozen_desserts', 'fruits_vegetables', 'cocoa_confectionery', 'cereals', 'bakery', 'meat',
               'aquatic', 'eggs', 'sweeteners', 'condiments', 'special_dietary', 'beverages', 'alcoholic', 'other']
 ID = re.compile(r'^[a-z][a-z0-9_]*$')
+# Drunk, not eaten (foods/08 §1 rule 8, I56, 2026-12-16): beverages and alcoholic drinks in a bottle, can, cup or jar; the
+# paper-bagged powders and the filter-paper tea bag stay eaten.
+DRINK_CATEGORIES = {'beverages', 'alcoholic'}
+DRINK_CONTAINERS = {'glass_bottle', 'aluminum_can', 'pet_bottle', 'paper_cup', 'glass_jar'}
 
 
 def main():
@@ -55,8 +61,11 @@ def main():
     if duplicates:
         raise SystemExit(f'duplicate ids: {duplicates}')
     forms(foods)
+    for food in foods:
+        if food['category'] in DRINK_CATEGORIES and food.get('container') in DRINK_CONTAINERS:
+            food['drink'] = True
     OUT.write_text(json.dumps({'foods': foods}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(f'{len(foods)} foods -> {OUT.relative_to(ROOT)}')
+    print(f'{len(foods)} foods ({sum(1 for f in foods if f.get("drink"))} drunk) -> {OUT.relative_to(ROOT)}')
 
 
 def forms(foods):
@@ -79,8 +88,10 @@ def forms(foods):
         if 'pours' in form:
             food['pours'] = form['pours']
         if 'stack' in form:
-            if form['stack'] not in (16, 64) or 'container' in form:
-                raise SystemExit(f'forms.json: {pid}: stack 16 is for loose foods without a container')
+            # 16 for loose fresh foods (I49); a packaged product only where its card sets 16 (I53, 2026-12-15 user: the
+            # plastic-bagged snacks of foods/22; the loose fresh drinks in paper cups)
+            if form['stack'] not in (16, 64):
+                raise SystemExit(f'forms.json: {pid}: stack is 16 or 64')
             food['stack'] = form['stack']
     print(f'{len(table)} product forms ({sum(1 for f in table.values() if "fluid" in f)} bulk fluids)')
 

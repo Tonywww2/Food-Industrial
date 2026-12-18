@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:brandy_aged",
+    "foodindustrial:flowing_brandy_aged",
+    {
+      "id": "#forge:brandy_aged",
+      "required": false
+    },
+    {
+      "id": "#c:brandy_aged",
+      "required": false
+    }
+  ]
+}

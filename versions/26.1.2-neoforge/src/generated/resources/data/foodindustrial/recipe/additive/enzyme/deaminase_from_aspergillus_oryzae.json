@@ -11,7 +11,7 @@
   "inputs": [
     {
       "count": 2,
-      "ingredient": "#foodindustrial:chemicals/gluten"
+      "ingredient": "#foodindustrial:materials/spent_yeast"
     },
     {
       "fluid": {

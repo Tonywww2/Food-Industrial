@@ -1,0 +1,40 @@
+{
+  "type": "create:mixing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "create"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "foodindustrial:foods/icing_sugar"
+    },
+    {
+      "tag": "foodindustrial:foods/icing_sugar"
+    },
+    {
+      "tag": "foodindustrial:foods/icing_sugar"
+    },
+    {
+      "tag": "foodindustrial:foods/icing_sugar"
+    },
+    {
+      "tag": "foodindustrial:chemicals/gum_arabic"
+    },
+    {
+      "tag": "foodindustrial:chemicals/menthol"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "item": "foodindustrial:semi_finished",
+      "nbt": "{SemiFinished:\"mint_candy|tablet_mix\"}"
+    }
+  ]
+}

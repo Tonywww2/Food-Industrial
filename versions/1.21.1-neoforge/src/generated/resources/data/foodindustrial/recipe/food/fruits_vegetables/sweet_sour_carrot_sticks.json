@@ -1,0 +1,27 @@
+{
+  "type": "foodindustrial:cutting",
+  "catalyst": {
+    "ingredient": {
+      "tag": "foodindustrial:knives"
+    }
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/carrot"
+      }
+    }
+  ],
+  "mode": "slicing",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "sweet_sour_carrot|carrot_sticks"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

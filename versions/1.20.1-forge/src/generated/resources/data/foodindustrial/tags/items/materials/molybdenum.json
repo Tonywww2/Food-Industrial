@@ -9,6 +9,7 @@
       "id": "#forge:ingots/molybdenum",
       "required": false
     },
+    "foodindustrial:molybdenum_ingot",
     {
       "id": "#c:dusts/molybdenum",
       "required": false

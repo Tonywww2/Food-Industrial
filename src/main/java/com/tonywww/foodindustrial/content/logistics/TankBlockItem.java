@@ -1,6 +1,7 @@
 package com.tonywww.foodindustrial.content.logistics;
 
 import com.tonywww.foodindustrial.core.purity.Purity;
+import com.tonywww.foodindustrial.core.machine.component.ToxicGas;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
 import com.tonywww.foodindustrial.core.storage.FluidHoldingItem;
 import com.tonywww.foodindustrial.core.text.Lang;
@@ -9,7 +10,6 @@ import com.tonywww.foodindustrial.core.purity.PurityText;
 import com.tonywww.foodindustrial.core.quality.QualityText;
 import com.tonywww.foodindustrial.core.gui.GuiText;
 import com.tonywww.foodindustrial.platform.item.PlatformBlockItem;
-import com.tonywww.foodindustrial.platform.fluid.PlatformFluids;
 import com.tonywww.foodindustrial.platform.item.PlatformItemData;
 import com.tonywww.foodindustrial.platform.player.PlatformPlayers;
 import com.tonywww.foodindustrial.platform.data.PlatformTags;
@@ -226,7 +226,7 @@ public class TankBlockItem extends PlatformBlockItem implements FluidHoldingItem
     protected void appendTooltip(ItemStack stack, List<Component> lines, boolean shiftDown) {
         FluidAmount contents = fluid(stack);
         if (!contents.isEmpty()) {
-            lines.add(PlatformFluids.displayName(contents).copy().append(" ").append(Component.translatable(GuiText.key("tank", "amount"),
+            lines.add(ToxicGas.name(contents).copy().append(" ").append(Component.translatable(GuiText.key("tank", "amount"),
                 String.valueOf(contents.amount()), String.valueOf(kind.capacity()))).withStyle(ChatFormatting.GRAY));
             QualityText.append(contents.quality(), shiftDown, lines);
             if (Purity.bears(contents.fluid())) {

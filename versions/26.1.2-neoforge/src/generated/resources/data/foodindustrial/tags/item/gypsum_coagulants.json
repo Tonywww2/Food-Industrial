@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#foodindustrial:chemicals/gypsum",
+      "required": false
+    },
+    {
+      "id": "#foodindustrial:chemicals/plaster",
+      "required": false
+    }
+  ]
+}

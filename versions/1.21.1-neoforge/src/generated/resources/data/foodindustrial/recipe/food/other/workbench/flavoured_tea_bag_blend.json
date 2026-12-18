@@ -1,0 +1,26 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": {
+        "tag": "foodindustrial:materials/black_tea"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:materials/mint"
+      }
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      "taste"
+    ]
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "flavoured_tea_bag|tea_blend"
+  }
+}

@@ -1,5 +1,6 @@
 package com.tonywww.foodindustrial.dev;
 
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -33,7 +34,9 @@ import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Map;
 import java.util.OptionalInt;
+import java.util.TreeMap;
 
 /**
  * Development-only commands ({@code /fidev ...}) to inspect platform and core behaviour from the
@@ -95,12 +98,16 @@ final class DevCommands {
         return placed ? 1 : 0;
     }
 
-    /** Generates the chunks around a position and counts the mod's blocks in them. */
+    /** Generates the chunks around a position and counts the mod's blocks in them, with the lowest and highest Y of each. */
     private static int scan(CommandContext<CommandSourceStack> context) {
         BlockPos pos = BlockPosArgument.getBlockPos(context, "pos");
         int radius = IntegerArgumentType.getInteger(context, "radius");
-        var counts = PlatformWorldgen.countBlocks(context.getSource().getLevel(), pos.getX() >> 4, pos.getZ() >> 4, radius, "foodindustrial");
-        reply(context, "scan " + pos.toShortString() + " r" + radius + ": " + counts);
+        Map<String, int[]> heights = new TreeMap<>();
+        var counts = PlatformWorldgen.countBlocks(context.getSource().getLevel(), pos.getX() >> 4, pos.getZ() >> 4, radius, ModInfo.MOD_ID, heights);
+        StringBuilder ranges = new StringBuilder();
+        heights.forEach((block, range) -> ranges.append(ranges.length() == 0 ? "" : ", ").append(block).append(" y")
+            .append(range[0]).append("..").append(range[1]));
+        reply(context, "scan " + pos.toShortString() + " r" + radius + ": " + counts + " heights {" + ranges + "}");
         return counts.size();
     }
 

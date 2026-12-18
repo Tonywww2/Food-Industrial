@@ -6,7 +6,10 @@ import com.tonywww.foodindustrial.platform.Platform;
 import com.tonywww.foodindustrial.platform.machine.PlatformKinetics;
 import com.tonywww.foodindustrial.platform.PlatformRegistry;
 import com.tonywww.foodindustrial.core.registry.ModCreativeTabs;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -14,6 +17,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import java.util.function.Supplier;
 //? if forge {
@@ -87,6 +91,14 @@ public final class CreateTransmission {
             Class.forName(name).getMethod(method, types).invoke(null, args);
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException("Create 0.5.1 support (" + name + "." + method + ") is missing from this jar", e);
+        }
+    }
+
+    /** GameTests (I41): a creative motor at {@code pos} facing down, turning the interface below it at {@code rpm}. */
+    public static void placeTestMotor(Level level, BlockPos pos, int rpm) {
+        level.setBlock(pos, AllBlocks.CREATIVE_MOTOR.getDefaultState().setValue(BlockStateProperties.FACING, Direction.DOWN), 3);
+        if (level.getBlockEntity(pos) instanceof CreativeMotorBlockEntity motor) {
+            motor.generatedSpeed.setValue(rpm);
         }
     }
 

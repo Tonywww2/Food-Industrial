@@ -5,11 +5,13 @@ import com.tonywww.foodindustrial.platform.fluid.PlatformFluids;
 import com.tonywww.foodindustrial.platform.client.gui.Canvas;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
+import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotView;
 import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -106,6 +108,38 @@ final class JeiSupport {
     /** Fluid shown in a slot, as the mod's amount type. */
     static Optional<FluidAmount> displayedFluid(IRecipeSlotView view) {
         return view.getDisplayedIngredient(fluidType()).map(PlatformFluids::fromStack);
+    }
+
+    /**
+     * Appends {@code suffix} to the first line of a slot's tooltip, the ingredient's name (JEI puts the ingredient's own
+     * lines in before the slot's callbacks run): the toxicity word after a gas's name (text standard §3.1). Up to 1.20.1
+     * the builder only lists and removes text lines, so the lines are taken out and put back; from 1.21.1 its line list is
+     * edited in place. A builder that refuses (another viewer's bridge) gets the word as a line of its own.
+     */
+    static void appendToName(ITooltipBuilder tooltip, Component suffix) {
+        try {
+            //? if >=1.21 {
+            /*var lines = tooltip.getLines();
+            if (!lines.isEmpty() && lines.get(0).left().isPresent()) {
+                net.minecraft.network.chat.FormattedText name = lines.get(0).left().get();
+                Component named = name instanceof Component component ? component.copy().append(" ").append(suffix)
+                    : Component.literal(name.getString()).append(" ").append(suffix);
+                lines.set(0, com.mojang.datafixers.util.Either.left(named));
+                return;
+            }
+            *///?} else {
+            List<Component> lines = new ArrayList<>(tooltip.toLegacyToComponents());
+            if (!lines.isEmpty()) {
+                tooltip.removeAll(lines);
+                lines.set(0, lines.get(0).copy().append(" ").append(suffix));
+                tooltip.addAll(lines);
+                return;
+            }
+            //?}
+        } catch (UnsupportedOperationException ignored) {
+            // fall through to a line of its own
+        }
+        tooltip.add(suffix);
     }
 
     /** Replaces what a slot shows (the output of the selected device). */

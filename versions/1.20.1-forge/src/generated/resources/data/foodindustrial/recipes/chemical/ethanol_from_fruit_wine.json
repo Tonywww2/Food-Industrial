@@ -5,7 +5,7 @@
       "fluid": {
         "type": "foodindustrial:fluid",
         "amount": 1000,
-        "tag": "foodindustrial:fruit_wine"
+        "tag": "foodindustrial:fruit_wines"
       }
     }
   ],

@@ -1,0 +1,32 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "agar_cold_jelly|jelly_cubes"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:foods/vinegar"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:salt_position"
+      }
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      "taste",
+      "state"
+    ]
+  },
+  "result": {
+    "count": 4,
+    "item": "foodindustrial:agar_cold_jelly"
+  }
+}

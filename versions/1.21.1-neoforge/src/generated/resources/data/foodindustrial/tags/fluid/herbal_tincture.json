@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:herbal_tincture",
+    "foodindustrial:flowing_herbal_tincture",
+    {
+      "id": "#forge:herbal_tincture",
+      "required": false
+    },
+    {
+      "id": "#c:herbal_tincture",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "foodindustrial:grinding",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "carrot_puree|cooked_carrot"
+    }
+  ],
+  "mode": "wet_grinding",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "carrot_puree|vegetable_pulp"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

@@ -39,7 +39,13 @@ public final class Catalysts extends Batch {
         r(REACTING).in("materials/rhodium", 1).in("chemicals/iodine", 2).out("rhodium_iodide_catalyst", 2).temp("heated").tier(2)
             .add("rhodium_iodide_catalyst");
         r(KILN).in("materials/platinum", 2).in("materials/rhodium", 1).out("platinum_gauze", 2).mode("melting").add("platinum_gauze");
-        r(KILN).in("materials/vanadium", 2).out("vanadium_pentoxide", 1).mode("roasting").add("vanadium_pentoxide");
+        // sodium tungstate (additives/08 §C 催化剂与助剂: other mods' tungsten, 11 问题 4): the metal dissolved in caustic soda with air
+        // in the stirred reactor, as the cobalt acetate (2026-12-16 reading): 2 W + 4 NaOH + 3 O2 → 2 Na2WO4 + 2 H2O
+        r(REACTING).in("materials/tungsten", 1).in("chemicals/sodium_hydroxide", 2).out("sodium_tungstate", 1).fout("minecraft:water", B)
+            .temp("heated").air().tier(2).add("sodium_tungstate");
+        // the contact catalyst: vanadium roasted on a diatomite carrier like the other metal catalysts (D6, 2026-12-15, user; 2 + 1 → 2
+        // as the copper catalyst)
+        r(KILN).in("materials/vanadium", 2).in("catalysts/diatomite", 1).out("vanadium_pentoxide", 2).mode("roasting").add("vanadium_pentoxide");
         r(KILN).in("materials/gold", 1).in("catalysts/diatomite", 1).out("noble_metal_catalyst", 2).mode("melting")
             .add("noble_metal_catalyst_from_gold");
         r(KILN).in("materials/palladium", 1).in("catalysts/diatomite", 1).out("noble_metal_catalyst", 2).mode("melting")
@@ -63,6 +69,10 @@ public final class Catalysts extends Batch {
             .add("vpo_catalyst");
         r(REACTING).in("materials/silver", 1).in("chemicals/alumina", 1).out("silver_catalyst", 2).temp("heated").tier(2)
             .add("silver_catalyst");
+        // the metathesis catalyst (08 §C 催化剂与助剂, 2026-12-17 user): the tungsten carbene of industrial ethenolysis,
+        // made like the silver catalyst (W on alumina) and used up by count
+        r(REACTING).in("materials/tungsten", 1).in("chemicals/alumina", 1).out("metathesis", 2).temp("heated").tier(2)
+            .add("metathesis_catalyst");
         r(REACTING).in("materials/zinc", 1).fin("hydrochloric_acid", 2 * B).out("zinc_chloride", 1).fout("hydrogen", B)
             .add("zinc_chloride");
         // the resins (36, 62) from styrene (11 问题 43): suspension polymerization with toluene as porogen, the toluene stripped

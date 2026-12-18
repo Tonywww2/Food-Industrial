@@ -9,6 +9,7 @@
       "id": "#forge:dusts/palladium",
       "required": false
     },
+    "foodindustrial:palladium_ingot",
     {
       "id": "#c:ingots/palladium",
       "required": false

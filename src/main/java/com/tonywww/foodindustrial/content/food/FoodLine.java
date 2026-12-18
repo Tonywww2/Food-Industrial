@@ -54,11 +54,15 @@ public final class FoodLine {
         private final String container;
 
         public FoodItem(Properties properties) {
-            this(properties, "");
+            this(properties, "", false);
         }
 
-        public FoodItem(Properties properties, String container) {
-            super(properties);
+        /**
+         * A product in {@code container}; {@code drunk} gives it the drinking animation and sound (foods/08 §1 rule 8, I56):
+         * the mark of the export, set at registration, the use time and the container given back unchanged.
+         */
+        public FoodItem(Properties properties, String container, boolean drunk) {
+            super(properties, drunk);
             this.container = container;
         }
 

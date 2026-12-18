@@ -1,0 +1,5 @@
+{
+  "parent": "forge:item/bucket",
+  "fluid": "foodindustrial:carrot_juice_raw",
+  "loader": "forge:fluid_container"
+}

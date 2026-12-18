@@ -10,6 +10,7 @@ import com.tonywww.foodindustrial.platform.datagen.PlatformDatagen;
 import com.tonywww.foodindustrial.content.world.interaction.FluidBottleItem;
 import com.tonywww.foodindustrial.content.world.interaction.WorldInteractions;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -28,7 +29,10 @@ public final class WorldInteractionData {
         Models.handheldItem(sink, "flint_knife");
         Models.generatedItem(sink, FluidBottleItem.ID);
         Tags.write(sink, PlatformDatagen.Kind.ITEM_TAG, common + ":tools/knives", List.of(NS + ":flint_knife"));
-        Tags.write(sink, PlatformDatagen.Kind.ITEM_TAG, WorldInteractions.KNIVES, List.of("?#" + common + ":tools/knives", NS + ":flint_knife"));
+        List<String> knives = new ArrayList<>(List.of("?#" + common + ":tools/knives"));
+        PlatformDatagen.otherKnifeTags().forEach(tag -> knives.add("?#" + tag));
+        knives.add(NS + ":flint_knife");
+        Tags.write(sink, PlatformDatagen.Kind.ITEM_TAG, WorldInteractions.KNIVES, knives);
         Tags.write(sink, PlatformDatagen.Kind.BLOCK_TAG, NS + ":nitre_soil_sources", List.of("minecraft:dirt", "minecraft:coarse_dirt"));
         Tags.write(sink, PlatformDatagen.Kind.BLOCK_TAG, NS + ":harvest/latex", List.of("#" + NS + ":rubber_logs", "?#" + common + ":logs/rubber"));
         Tags.write(sink, PlatformDatagen.Kind.BLOCK_TAG, NS + ":harvest/resin", List.of("#minecraft:spruce_logs"));

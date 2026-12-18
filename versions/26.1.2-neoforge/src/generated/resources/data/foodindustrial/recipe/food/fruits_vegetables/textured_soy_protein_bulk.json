@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "textured_soy_protein|extruded"
+    }
+  ],
+  "outputs": [
+    {
+      "semi_finished": "textured_soy_protein|bulk"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

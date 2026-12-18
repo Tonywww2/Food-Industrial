@@ -63,6 +63,11 @@ public final class FoodStacks {
         return fluid != null && PRODUCTS.contains(PlatformTags.fluidId(fluid));
     }
 
+    /** Whether the item or fluid {@code id} (full id) carries quality: a product, a declared carrier (data generation, I54). */
+    public static boolean carriesId(String id) {
+        return CARRIERS.contains(id);
+    }
+
     public static boolean carries(Item item) {
         return CARRIERS.contains(PlatformTags.itemId(item));
     }

@@ -1,0 +1,31 @@
+{
+  "type": "foodindustrial:baking",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "popcorn|conditioned_corn"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 125,
+        "tag": "foodindustrial:foods/cooking_oil"
+      }
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "pan_roasting",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "popcorn|plain_puffed"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

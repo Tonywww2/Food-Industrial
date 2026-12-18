@@ -1,0 +1,28 @@
+{
+  "category": "foodindustrial:foods",
+  "icon": "foodindustrial:soft_white_sugar",
+  "name": "tag.item.foodindustrial.food_categories.sweeteners",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_sweeteners.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_sweeteners.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_sweeteners.page3"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_sweeteners.page4"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "book.foodindustrial.manual.entry.food_sweeteners.page5"
+    }
+  ],
+  "sortnum": 12
+}

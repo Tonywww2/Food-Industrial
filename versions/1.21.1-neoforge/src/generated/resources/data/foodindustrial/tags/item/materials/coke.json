@@ -9,6 +9,7 @@
       "id": "#c:gems/coke",
       "required": false
     },
+    "foodindustrial:coke",
     {
       "id": "#forge:coal_coke",
       "required": false

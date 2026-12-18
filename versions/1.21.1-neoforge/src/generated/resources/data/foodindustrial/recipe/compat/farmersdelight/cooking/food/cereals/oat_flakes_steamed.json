@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "ingredients": [
+    {
+      "tag": "foodindustrial:materials/oats"
+    },
+    {
+      "tag": "foodindustrial:materials/oats"
+    },
+    {
+      "tag": "foodindustrial:materials/oats"
+    },
+    {
+      "tag": "foodindustrial:materials/oats"
+    }
+  ],
+  "result": {
+    "components": {
+      "foodindustrial:semi_finished": "oat_flakes|steamed_oats"
+    },
+    "count": 4,
+    "id": "foodindustrial:semi_finished"
+  }
+}

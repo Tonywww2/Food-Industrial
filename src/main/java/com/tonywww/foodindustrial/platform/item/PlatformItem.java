@@ -29,9 +29,45 @@ import org.jetbrains.annotations.Nullable;
  * block goes through the vanilla {@code useOn(UseOnContext)}, which is the same on every node.
  */
 public class PlatformItem extends Item {
+    /** Drunk rather than eaten (I56): the drinking animation and sound up to 1.21.1, which ask the item. */
+    private final boolean drunk;
+
     public PlatformItem(Properties properties) {
-        super(properties);
+        this(properties, false);
     }
+
+    /**
+     * An item that is drunk (I56, foods/08 §1 rule 8) when {@code drunk} and {@code properties} make it food: the drinking
+     * animation and sound, the use time and everything else of the food unchanged. Up to 1.21.1 the item answers its use
+     * animation and eating sound; from 26.1 the consumable component carries both, so it is replaced by vanilla's drink.
+     */
+    public PlatformItem(Properties properties, boolean drunk) {
+        super(drunk ? drinking(properties) : properties);
+        this.drunk = drunk;
+    }
+
+    private static Properties drinking(Properties properties) {
+        //? if >=26.1 {
+        /*return properties.component(net.minecraft.core.component.DataComponents.CONSUMABLE,
+            net.minecraft.world.item.component.Consumables.DEFAULT_DRINK);
+        *///?} else {
+        return properties;
+        //?}
+    }
+
+    //? if <26.1 {
+    @Override
+    public net.minecraft.world.item.UseAnim getUseAnimation(ItemStack stack) {
+        net.minecraft.world.item.UseAnim animation = super.getUseAnimation(stack);
+        return drunk && animation == net.minecraft.world.item.UseAnim.EAT ? net.minecraft.world.item.UseAnim.DRINK : animation;
+    }
+
+    @Override
+    public net.minecraft.sounds.SoundEvent getEatingSound() {
+        // the sound when the drink is finished (vanilla's honey bottle does the same)
+        return drunk ? getDrinkingSound() : super.getEatingSound();
+    }
+    //?}
 
     /**
      * Adds lines below the item name. {@code shiftDown} is {@code true} while Shift is held on the

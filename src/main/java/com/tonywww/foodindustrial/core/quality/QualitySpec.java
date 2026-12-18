@@ -19,12 +19,14 @@ import java.util.Set;
  * quality of their inputs over.
  * <pre>
  * "quality": {
- *   "items": [ "color", { "item": "taste", "accepts": [ "sweetener", "citric_acid" ], "count": 2 } ],
+ *   "items": [ "color", { "item": "taste", "accepts": [ "sweetener", "citric_acid" ], "count": 2 },
+ *              { "item": "preservation", "also": [ "oxystearin" ] } ],
  *   "min_grade": "food"
  * }
  * </pre>
  * {@code items}: the evaluated quality items, 0–4, each with two quality slots (foods/04 §2); {@code accepts} lists
- * function classes ({@link AdditiveFunctions}) or materials and replaces the item's default classes; {@code count} is
+ * function classes ({@link AdditiveFunctions}) or materials and replaces the item's default classes; {@code also} lists
+ * materials taken besides them (a D.23 variety added to the item, foods/04 §2); {@code count} is
  * what each additive used on the item takes per run (default 1). {@code min_grade}: the purity the inputs must reach,
  * default food grade (foods/01 §5).
  *
@@ -36,8 +38,9 @@ public record QualitySpec(List<Slot> items, PurityGrade minGrade) {
      * One evaluated item.
      *
      * @param accepts classes or materials; empty = the item's default classes and its synergy partners
+     * @param also    materials taken besides {@code accepts} or the defaults (foods/04 §2: a D.23 variety added to the item)
      */
-    public record Slot(QualityItem item, List<String> accepts, int count) {
+    public record Slot(QualityItem item, List<String> accepts, int count, List<String> also) {
         private static final Codec<QualityItem> ITEM = Codec.STRING.comapFlatMap(id -> {
             QualityItem item = QualityItem.byId(id);
             return item == null ? DataResult.error(() -> "Unknown quality item " + id) : DataResult.success(item);
@@ -46,22 +49,31 @@ public record QualitySpec(List<Slot> items, PurityGrade minGrade) {
         private static final Codec<Slot> OBJECT = RecordCodecBuilder.create(instance -> instance.group(
             ITEM.fieldOf("item").forGetter(Slot::item),
             StrictCodecs.optional("accepts", Codec.STRING.listOf(), List.of()).forGetter(Slot::accepts),
-            StrictCodecs.optional("count", Codec.intRange(1, 64), 1).forGetter(Slot::count)
+            StrictCodecs.optional("count", Codec.intRange(1, 64), 1).forGetter(Slot::count),
+            StrictCodecs.optional("also", Codec.STRING.listOf(), List.of()).forGetter(Slot::also)
         ).apply(instance, Slot::new));
 
         /** A bare item name, or the full object. */
         public static final Codec<Slot> CODEC = Codec.either(ITEM, OBJECT).xmap(
             either -> either.map(item -> new Slot(item, List.of(), 1), slot -> slot),
-            slot -> slot.accepts.isEmpty() && slot.count == 1 ? Either.left(slot.item) : Either.right(slot));
+            slot -> slot.accepts.isEmpty() && slot.count == 1 && slot.also.isEmpty() ? Either.left(slot.item) : Either.right(slot));
 
         public Slot {
             accepts = List.copyOf(accepts);
+            also = List.copyOf(also);
+        }
+
+        public Slot(QualityItem item, List<String> accepts, int count) {
+            this(item, accepts, count, List.of());
         }
 
         /** Whether an additive of {@code material} may go on this item; a flavouring goes on taste only (I48, foods/11 §6). */
         public boolean accepts(String material) {
             if (Flavors.typeOfId(material) != null) {
                 return item == QualityItem.TASTE;
+            }
+            if (also.contains(material)) {
+                return true;
             }
             if (accepts.isEmpty()) {
                 return AdditiveFunctions.itemOf(AdditiveFunctions.classOf(material)) == item || Synergies.member(item, material);

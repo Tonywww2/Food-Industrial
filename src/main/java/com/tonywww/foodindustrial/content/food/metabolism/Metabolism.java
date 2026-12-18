@@ -47,7 +47,9 @@ public final class Metabolism {
     private static BooleanSupplier clearOnDeath = () -> true;
     private static BooleanSupplier impurity = () -> true;
     private static Supplier<List<String>> disabledNutrients = List::of;
-    private static final BooleanSupplier[] UNCONSCIOUS = new BooleanSupplier[Unconscious.values().length];
+    /** The unconsciousness rules, once ({@code values()} copies the array on every call). */
+    private static final Unconscious[] RULES = Unconscious.values();
+    private static final BooleanSupplier[] UNCONSCIOUS = new BooleanSupplier[RULES.length];
     @org.jetbrains.annotations.Nullable
     private static PlatformAttributes.PlayerAttribute rate;
 
@@ -266,8 +268,10 @@ public final class Metabolism {
     /** The nutrients the configuration leaves on (option {@code disabled_nutrients}, I46), as a mask by nutrient index. */
     static int nutrientMask() {
         int mask = MetabolismState.ALL_NUTRIENTS;
-        for (String id : disabledNutrients.get()) {
-            Substance substance = Substance.byId(id);
+        List<String> disabled = disabledNutrients.get();
+        // by index: read on every settlement, without an iterator (I35)
+        for (int i = 0; i < disabled.size(); i++) {
+            Substance substance = Substance.byId(disabled.get(i));
             if (substance != null && substance.nutrient()) {
                 mask &= ~(1 << substance.nutrientIndex());
             }
@@ -389,7 +393,7 @@ public final class Metabolism {
         view.rate = state.rate;
         view.impurityOn = state.impurityOn;
         view.nutrientsOn = state.nutrientsOn;
-        for (Unconscious rule : Unconscious.values()) {
+        for (Unconscious rule : RULES) {
             view.unconsciousRules[rule.ordinal()] = rule(rule);
         }
     }

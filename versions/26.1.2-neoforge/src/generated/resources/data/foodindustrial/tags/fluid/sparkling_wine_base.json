@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sparkling_wine_base",
+    "foodindustrial:flowing_sparkling_wine_base",
+    {
+      "id": "#forge:sparkling_wine_base",
+      "required": false
+    },
+    {
+      "id": "#c:sparkling_wine_base",
+      "required": false
+    }
+  ]
+}

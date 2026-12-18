@@ -1,0 +1,21 @@
+{
+  "type": "foodindustrial:forming",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "textured_soy_protein|conditioned"
+    }
+  ],
+  "mode": "molding",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "textured_soy_protein|extruded"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t2",
+    "temperature": "high"
+  },
+  "time": 100
+}

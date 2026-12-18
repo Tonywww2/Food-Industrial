@@ -11,6 +11,7 @@ import com.tonywww.foodindustrial.platform.datagen.PlatformDatagen;
 import com.tonywww.foodindustrial.platform.purity.PlatformIngredients;
 import com.tonywww.foodindustrial.platform.recipe.PlatformRecipeConditions;
 import com.tonywww.foodindustrial.core.recipe.ProcessType;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -28,8 +29,11 @@ public final class Workbench {
     /** The steps written during this run, in order. */
     private static final List<Written> WRITTEN = new ArrayList<>();
 
-    /** A written step: its recipe id, what it needs (each a list of alternatives) and what it makes. */
-    public record Written(String id, List<List<String>> needs, List<String> makes) {
+    /**
+     * A written step: its recipe id, what it needs (each a list of alternatives), what it makes, its process and, for an
+     * ingredient step, its quality items as written ({@code null} otherwise; I54: the reports and the quality checks).
+     */
+    public record Written(String id, List<List<String>> needs, List<String> makes, ProcessType process, @Nullable JsonObject quality) {
     }
 
     private final PlatformDatagen.Sink sink;
@@ -174,19 +178,7 @@ public final class Workbench {
             quality = new JsonObject();
             JsonArray list = new JsonArray();
             for (String item : items) {
-                int colon = item.indexOf(':');
-                if (colon < 0) {
-                    list.add(item);
-                    continue;
-                }
-                JsonObject slot = new JsonObject();
-                slot.addProperty("item", item.substring(0, colon));
-                JsonArray accepts = new JsonArray();
-                for (String accepted : item.substring(colon + 1).split(",")) {
-                    accepts.add(accepted);
-                }
-                slot.add("accepts", accepts);
-                list.add(slot);
+                list.add(ContentRecipe.qualityItem(item));
             }
             quality.add("items", list);
             if (minGrade != null && !minGrade.equals("food")) {
@@ -253,7 +245,7 @@ public final class Workbench {
             sink.json(PlatformDatagen.Kind.RECIPE, NS, prefix + "/workbench/" + name, condition == null ? json
                 : PlatformRecipeConditions.whenTagNotEmpty(json, condition));
             WRITTEN.add(new Written(NS + ":" + prefix + "/workbench/" + name, needs,
-                byproduct == null ? List.of(makes) : List.of(makes, byproduct)));
+                byproduct == null ? List.of(makes) : List.of(makes, byproduct), process, quality == null ? null : quality.deepCopy()));
         }
     }
 }

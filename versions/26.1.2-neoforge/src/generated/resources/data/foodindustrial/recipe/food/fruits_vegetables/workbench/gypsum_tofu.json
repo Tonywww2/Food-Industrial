@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:foods/douhua"
+    }
+  ],
+  "process": "forming",
+  "result": {
+    "count": 4,
+    "item": "foodindustrial:gypsum_tofu"
+  },
+  "tools": [
+    "#foodindustrial:molds/tofu_mold"
+  ]
+}

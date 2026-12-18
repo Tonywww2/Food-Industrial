@@ -27,11 +27,12 @@ class GuiLayoutTest {
 
     /** Layouts of machines/03 §3 that stress the automatic layout. */
     private static final IoLayout[] MORE = {
-        IoLayout.of(1, 1, 3, 3).withCatalyst(1).withUpgrades(3),                   // M27
+        IoLayout.of(2, 1, 3, 3).withCatalyst(1).withUpgrades(3),                   // M27 (two inputs, I56)
         IoLayout.of(2, 1, 3, 2).withCatalyst(2).withUpgrades(4),                   // M29
         IoLayout.of(0, 1, 2, 6).withUpgrades(3),                                   // M22
         IoLayout.of(2, 2, 2, 1),                                                   // M04 (no power)
         IoLayout.of(2, 2, 5, 2).withCatalyst(1).withUpgrades(3),                   // M23 (five input tanks, I31)
+        IoLayout.of(2, 2, 1, 0).withCatalyst(2).withFuel(1),                       // M06 (a second catalyst slot, I53)
     };
 
     /** The hand-cranked ones of I47.5: the ingredient-step devices with nine inputs, and M50 with its coolant beside the bar. */
@@ -213,7 +214,7 @@ class GuiLayoutTest {
         assertTrue(layout.energy() != null);
         assertTrue(layout.flame() == null);
         assertEquals(GuiLayout.ZoneKind.ENERGY, layout.zones().get(0).kind());
-        GuiLayout room = GuiLayout.of(IoLayout.of(2, 2, 1, 0).withCatalyst(1).withFuel(1), PowerKind.NONE);
+        GuiLayout room = GuiLayout.of(IoLayout.of(2, 2, 1, 0).withCatalyst(2).withFuel(1), PowerKind.NONE);  // M06 (C 2 from I53)
         assertTrue(room.flame() != null, "optional fuel (M06) still shows the flame and fuel slot");
     }
 

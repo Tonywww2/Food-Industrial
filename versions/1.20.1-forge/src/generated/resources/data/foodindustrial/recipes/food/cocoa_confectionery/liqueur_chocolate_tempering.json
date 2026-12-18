@@ -1,0 +1,26 @@
+{
+  "type": "foodindustrial:confectionery",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:foods/chocolate"
+      }
+    }
+  ],
+  "mode": "tempering",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "liqueur_chocolate|tempered"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1",
+    "temperature": [
+      "heated",
+      "cooling"
+    ]
+  },
+  "time": 200
+}

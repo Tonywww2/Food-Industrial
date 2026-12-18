@@ -1,8 +1,10 @@
 {
   "replace": false,
   "values": [
-    "foodindustrial:triolein",
-    "foodindustrial:flowing_triolein",
+    {
+      "id": "#foodindustrial:vegetable_oil",
+      "required": false
+    },
     {
       "id": "#forge:triolein",
       "required": false

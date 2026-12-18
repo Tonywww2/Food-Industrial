@@ -1,0 +1,54 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/sweet_berries"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/sorbitol"
+      }
+    },
+    {
+      "ingredient": {
+        "tag": "foodindustrial:chemicals/pectin"
+      }
+    }
+  ],
+  "mode": "blending",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "low_sugar_jam|mix"
+    }
+  ],
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "pectin"
+        ],
+        "item": "state"
+      },
+      {
+        "accepts": [
+          "potassium_sorbate"
+        ],
+        "item": "preservation"
+      },
+      {
+        "accepts": [
+          "fruity_flavoring"
+        ],
+        "item": "taste"
+      }
+    ]
+  },
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

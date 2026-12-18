@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "pectin_jelly_candy|thick_gel"
+    }
+  ],
+  "process": "confectionery",
+  "result": {
+    "count": 4,
+    "semi_finished": "pectin_jelly_candy|wet_candy"
+  },
+  "tools": [
+    "#foodindustrial:molds/starch_mogul"
+  ]
+}

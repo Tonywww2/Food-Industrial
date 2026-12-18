@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:beer_bright",
+    "foodindustrial:flowing_beer_bright",
+    {
+      "id": "#forge:beer_bright",
+      "required": false
+    },
+    {
+      "id": "#c:beer_bright",
+      "required": false
+    }
+  ]
+}

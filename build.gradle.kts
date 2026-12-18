@@ -126,6 +126,14 @@ loom {
             // Hand-made nutrition data of vanilla and the bundled mods' foods, input of the data run (I34).
             property("foodindustrial.nutritionInputs", rootProject.file("tools/export/nutrition/mods").absolutePath)
         }
+        // GameTests (D9, 2026-12-15): runGameTestServer starts a server that runs the mod's tests and exits with the
+        // number that failed (platform.dev.PlatformGameTests). Forge's own run template, in Loom's environment of that
+        // name (its launch arguments are kept per environment); server() would launch a plain server.
+        create("gameTestServer") {
+            environment("gameTestServer")
+            forgeTemplate("gameTestServer")
+            name("Minecraft GameTest Server ($nodeName)")
+        }
         configureEach {
             runDir("../../run/$nodeName")
             property("forge.logging.markers", "REGISTRIES")

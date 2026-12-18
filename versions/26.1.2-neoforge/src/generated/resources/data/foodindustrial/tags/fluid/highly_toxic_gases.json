@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:phosgene",
+    "foodindustrial:ketene",
+    "foodindustrial:chlorine_dioxide",
+    "foodindustrial:chlorine",
+    "foodindustrial:nitrogen_dioxide",
+    "foodindustrial:hydrogen_fluoride",
+    "foodindustrial:hydrogen_chloride",
+    "foodindustrial:sulfur_trioxide"
+  ]
+}

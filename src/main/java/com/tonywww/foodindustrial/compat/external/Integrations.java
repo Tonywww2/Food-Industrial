@@ -1,8 +1,11 @@
 package com.tonywww.foodindustrial.compat.external;
 
 import com.tonywww.foodindustrial.core.Tier;
+import com.tonywww.foodindustrial.core.gui.RecipeDevices;
 import com.tonywww.foodindustrial.core.machine.entity.MachineBlockEntity;
+import com.tonywww.foodindustrial.core.recipe.VanillaDevice;
 import com.tonywww.foodindustrial.core.recipe.gen.RecipeGen;
+import com.tonywww.foodindustrial.platform.compat.external.PlatformIntegrationFormats;
 import com.tonywww.foodindustrial.platform.PlatformConfig;
 import com.tonywww.foodindustrial.platform.recipe.PlatformRecipeConditions;
 
@@ -51,6 +54,10 @@ public final class Integrations {
         MachineBlockEntity.setCreateDrive(() -> enabled(CREATE.id()));
         RecipeGen.addFollower(IntegrationRecipes::generate);
         IntegrationPurityRules.bootstrap();
+        // Farmer's Delight's skillet and stove run the campfire recipes, the bridges of R07, R09 and R23 among them (I54)
+        for (String device : PlatformIntegrationFormats.campfireDevices()) {
+            RecipeDevices.addVanillaRunner(VanillaDevice.CAMPFIRE, device);
+        }
     }
 
     /** Whether integration {@code id} is switched on (unknown ids are off). */

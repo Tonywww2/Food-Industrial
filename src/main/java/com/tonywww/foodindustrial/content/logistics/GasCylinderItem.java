@@ -1,6 +1,7 @@
 package com.tonywww.foodindustrial.content.logistics;
 
 import com.tonywww.foodindustrial.core.purity.Purity;
+import com.tonywww.foodindustrial.core.machine.component.ToxicGas;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
 import com.tonywww.foodindustrial.core.text.Lang;
 import com.tonywww.foodindustrial.core.text.Tooltips;
@@ -31,7 +32,7 @@ public class GasCylinderItem extends PlatformTankItem {
     protected void appendTooltip(ItemStack stack, List<Component> lines, boolean shiftDown) {
         FluidAmount contents = PlatformFluidContainers.contained(stack);
         if (!contents.isEmpty()) {
-            lines.add(PlatformFluids.displayName(contents).copy().append(" ").append(Component.translatable(GuiText.key("tank", "amount"),
+            lines.add(ToxicGas.name(contents).copy().append(" ").append(Component.translatable(GuiText.key("tank", "amount"),
                 String.valueOf(contents.amount()), String.valueOf(CAPACITY))).withStyle(ChatFormatting.GRAY));
             if (Purity.bears(contents.fluid())) {
                 PurityText.purityLine(Purity.materialOf(contents.fluid()), Purity.get(contents), lines);

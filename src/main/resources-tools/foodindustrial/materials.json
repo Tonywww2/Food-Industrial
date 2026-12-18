@@ -4064,6 +4064,31 @@
    "texture": "powder"
   },
   {
+   "id": "chromium_oxide",
+   "name": {
+    "zh": "三氧化二铬",
+    "en": "Chromium(III) Oxide"
+   },
+   "professional": {
+    "zh": "三氧化二铬",
+    "en": "Chromium(III) Oxide"
+   },
+   "common": null,
+   "formula": "Cr2O3",
+   "state": "solid",
+   "category": "chemical",
+   "color": null,
+   "gtceu": null,
+   "tag": "chemicals/chromium_oxide",
+   "hazards": [],
+   "source": "09",
+   "purity": {
+    "category": "foodindustrial:k1_inorganic"
+   },
+   "bearer": true,
+   "texture": "powder"
+  },
+  {
    "id": "nitrosyl_chloride",
    "name": {
     "zh": "亚硝酰氯",
@@ -5669,29 +5694,6 @@
    "purity": null,
    "bearer": false,
    "texture": "flakes"
-  },
-  {
-   "id": "triolein",
-   "name": {
-    "zh": "油酸甘油三酯",
-    "en": "Glyceryl Trioleate"
-   },
-   "professional": {
-    "zh": "油酸甘油三酯",
-    "en": "Glyceryl Trioleate"
-   },
-   "common": null,
-   "formula": "C57H104O6",
-   "state": "liquid",
-   "category": "chemical",
-   "color": "#F0D870",
-   "gtceu": "seed_oil",
-   "tag": "triolein",
-   "hazards": [],
-   "source": "09",
-   "purity": null,
-   "bearer": false,
-   "texture": "viscous"
   },
   {
    "id": "glyceryl_monostearate",
@@ -10999,6 +11001,56 @@
    },
    "bearer": true,
    "texture": "powder"
+  },
+  {
+   "id": "butenedial_bisacetal",
+   "name": {
+    "zh": "1,1,4,4-四甲氧基-2-丁烯",
+    "en": "1,1,4,4-Tetramethoxy-2-butene"
+   },
+   "professional": {
+    "zh": "1,1,4,4-四甲氧基-2-丁烯",
+    "en": "1,1,4,4-Tetramethoxy-2-butene"
+   },
+   "common": null,
+   "formula": "C8H16O4",
+   "state": "liquid",
+   "category": "chemical",
+   "color": "#F2EFE2",
+   "gtceu": null,
+   "tag": "butenedial_bisacetal",
+   "hazards": [],
+   "source": "09",
+   "purity": {
+    "category": "foodindustrial:k4_organic_liquid"
+   },
+   "bearer": true,
+   "texture": "liquid"
+  },
+  {
+   "id": "methoxypropene",
+   "name": {
+    "zh": "1-甲氧基丙烯",
+    "en": "1-Methoxypropene"
+   },
+   "professional": {
+    "zh": "1-甲氧基丙烯",
+    "en": "1-Methoxypropene"
+   },
+   "common": null,
+   "formula": "C4H8O",
+   "state": "liquid",
+   "category": "chemical",
+   "color": "#F2EFE2",
+   "gtceu": null,
+   "tag": "methoxypropene",
+   "hazards": [],
+   "source": "09",
+   "purity": {
+    "category": "foodindustrial:k4_organic_liquid"
+   },
+   "bearer": true,
+   "texture": "liquid"
   },
   {
    "id": "octatrienedial",
@@ -16480,6 +16532,31 @@
    },
    "bearer": true,
    "texture": "liquid"
+  },
+  {
+   "id": "imidazole",
+   "name": {
+    "zh": "咪唑",
+    "en": "Imidazole"
+   },
+   "professional": {
+    "zh": "咪唑",
+    "en": "Imidazole"
+   },
+   "common": null,
+   "formula": "C3H4N2",
+   "state": "solid",
+   "category": "chemical",
+   "color": null,
+   "gtceu": null,
+   "tag": "chemicals/imidazole",
+   "hazards": [],
+   "source": "09",
+   "purity": {
+    "category": "foodindustrial:k3_organic_solid"
+   },
+   "bearer": true,
+   "texture": "powder"
   },
   {
    "id": "isoprene",
@@ -75927,29 +76004,6 @@
    "texture": "resin"
   },
   {
-   "id": "lingonberry",
-   "name": {
-    "zh": "越橘",
-    "en": "Lingonberry"
-   },
-   "professional": {
-    "zh": "越橘",
-    "en": "Lingonberry"
-   },
-   "common": null,
-   "formula": null,
-   "state": "solid",
-   "category": "raw",
-   "color": null,
-   "gtceu": null,
-   "tag": "materials/lingonberry",
-   "hazards": [],
-   "source": "08 §C",
-   "purity": null,
-   "bearer": false,
-   "texture": "fruit"
-  },
-  {
    "id": "red_rice_bran",
    "name": {
     "zh": "红米糠",
@@ -77330,29 +77384,6 @@
    "texture": "seed"
   },
   {
-   "id": "melon",
-   "name": {
-    "zh": "西瓜",
-    "en": "Melon"
-   },
-   "professional": {
-    "zh": "西瓜",
-    "en": "Melon"
-   },
-   "common": null,
-   "formula": null,
-   "state": "solid",
-   "category": "raw",
-   "color": null,
-   "gtceu": null,
-   "tag": "materials/melon",
-   "hazards": [],
-   "source": "08 §C",
-   "purity": null,
-   "bearer": false,
-   "texture": "fruit"
-  },
-  {
    "id": "eucalyptus_dives",
    "name": {
     "zh": "宽叶薄荷桉叶",
@@ -78202,29 +78233,6 @@
    "purity": null,
    "bearer": false,
    "texture": "fruit"
-  },
-  {
-   "id": "rose_flower",
-   "name": {
-    "zh": "玫瑰花",
-    "en": "Rose Flower"
-   },
-   "professional": {
-    "zh": "玫瑰花",
-    "en": "Rose Flower"
-   },
-   "common": null,
-   "formula": null,
-   "state": "solid",
-   "category": "raw",
-   "color": null,
-   "gtceu": null,
-   "tag": "materials/rose_flower",
-   "hazards": [],
-   "source": "08 §C",
-   "purity": null,
-   "bearer": false,
-   "texture": "flower"
   },
   {
    "id": "orris_root",
@@ -79538,29 +79546,6 @@
    "texture": "root"
   },
   {
-   "id": "oak_log",
-   "name": {
-    "zh": "白栎木",
-    "en": "Oak Log"
-   },
-   "professional": {
-    "zh": "白栎木",
-    "en": "Oak Log"
-   },
-   "common": null,
-   "formula": null,
-   "state": "solid",
-   "category": "raw",
-   "color": null,
-   "gtceu": null,
-   "tag": "materials/oak_log",
-   "hazards": [],
-   "source": "08 §C",
-   "purity": null,
-   "bearer": false,
-   "texture": "bark"
-  },
-  {
    "id": "tarragon",
    "name": {
     "zh": "龙蒿",
@@ -79968,29 +79953,6 @@
    "color": null,
    "gtceu": null,
    "tag": "materials/parsley",
-   "hazards": [],
-   "source": "08 §C",
-   "purity": null,
-   "bearer": false,
-   "texture": "leaf"
-  },
-  {
-   "id": "fir_needles",
-   "name": {
-    "zh": "冷杉针叶",
-    "en": "Fir Needles"
-   },
-   "professional": {
-    "zh": "冷杉针叶",
-    "en": "Fir Needles"
-   },
-   "common": null,
-   "formula": null,
-   "state": "solid",
-   "category": "raw",
-   "color": null,
-   "gtceu": null,
-   "tag": "materials/fir_needles",
    "hazards": [],
    "source": "08 §C",
    "purity": null,
@@ -81332,29 +81294,6 @@
    "texture": "flower"
   },
   {
-   "id": "dandelion",
-   "name": {
-    "zh": "蒲公英",
-    "en": "Dandelion"
-   },
-   "professional": {
-    "zh": "蒲公英",
-    "en": "Dandelion"
-   },
-   "common": null,
-   "formula": null,
-   "state": "solid",
-   "category": "raw",
-   "color": null,
-   "gtceu": null,
-   "tag": "materials/dandelion",
-   "hazards": [],
-   "source": "08 §C",
-   "purity": null,
-   "bearer": false,
-   "texture": "leaf"
-  },
-  {
    "id": "canadian_fleabane",
    "name": {
     "zh": "加拿大飞蓬",
@@ -82618,29 +82557,6 @@
    "purity": null,
    "bearer": false,
    "texture": "seed"
-  },
-  {
-   "id": "mushroom",
-   "name": {
-    "zh": "食用菌",
-    "en": "Mushroom"
-   },
-   "professional": {
-    "zh": "食用菌",
-    "en": "Mushroom"
-   },
-   "common": null,
-   "formula": null,
-   "state": "solid",
-   "category": "raw",
-   "color": null,
-   "gtceu": null,
-   "tag": "materials/mushroom",
-   "hazards": [],
-   "source": "08 §C",
-   "purity": null,
-   "bearer": false,
-   "texture": "mushroom"
   },
   {
    "id": "daidai_fruit",
@@ -89463,6 +89379,2030 @@
    "purity": null,
    "bearer": false,
    "texture": "seed"
+  },
+  {
+   "id": "apple_slices",
+   "name": {
+    "zh": "苹果片",
+    "en": "Apple Slices"
+   },
+   "professional": {
+    "zh": "苹果片",
+    "en": "Apple Slices"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#F0DCA0",
+   "gtceu": null,
+   "tag": "materials/apple_slices",
+   "hazards": [],
+   "source": "foods/19 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "pieces"
+  },
+  {
+   "id": "kelp_strips",
+   "name": {
+    "zh": "海带丝",
+    "en": "Kelp Strips"
+   },
+   "professional": {
+    "zh": "海带丝",
+    "en": "Kelp Strips"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#3E5A2E",
+   "gtceu": null,
+   "tag": "materials/kelp_strips",
+   "hazards": [],
+   "source": "foods/19 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "noodles"
+  },
+  {
+   "id": "salted_pehtze",
+   "name": {
+    "zh": "腐乳盐坯",
+    "en": "Salted Pehtze"
+   },
+   "professional": {
+    "zh": "腐乳盐坯",
+    "en": "Salted Pehtze"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#E6DCB4",
+   "gtceu": null,
+   "tag": "materials/salted_pehtze",
+   "hazards": [],
+   "source": "foods/19 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "block"
+  },
+  {
+   "id": "salted_plum",
+   "name": {
+    "zh": "梅坯",
+    "en": "Salted Plum"
+   },
+   "professional": {
+    "zh": "梅坯",
+    "en": "Salted Plum"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#B49A3C",
+   "gtceu": null,
+   "tag": "materials/salted_plum",
+   "hazards": [],
+   "source": "foods/19 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "fruit"
+  },
+  {
+   "id": "roasted_peanut",
+   "name": {
+    "zh": "焙炒花生",
+    "en": "Roasted Peanuts"
+   },
+   "professional": {
+    "zh": "焙炒花生",
+    "en": "Roasted Peanuts"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#B47A44",
+   "gtceu": null,
+   "tag": "materials/roasted_peanut",
+   "hazards": [],
+   "source": "foods/19 §6.10 (I52, 2026-12-15 user: shared by peanut butter, nougat and peanut brittle)",
+   "purity": null,
+   "bearer": false,
+   "texture": "seed"
+  },
+  {
+   "id": "soy_protein",
+   "name": {
+    "zh": "大豆蛋白",
+    "en": "Soy Protein"
+   },
+   "professional": {
+    "zh": "大豆蛋白",
+    "en": "Soy Protein"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#EAD8A8",
+   "gtceu": null,
+   "tag": "materials/soy_protein",
+   "hazards": [],
+   "source": "foods/19 §6.12 (no purity, 2026-12-15 user)",
+   "purity": null,
+   "bearer": false,
+   "texture": "powder"
+  },
+  {
+   "id": "raw_soy_milk",
+   "name": {
+    "zh": "豆浆",
+    "en": "Raw Soy Milk"
+   },
+   "professional": {
+    "zh": "豆浆",
+    "en": "Raw Soy Milk"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F2EAD0",
+   "gtceu": null,
+   "tag": "raw_soy_milk",
+   "hazards": [],
+   "source": "foods/19 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "cooked_soy_milk",
+   "name": {
+    "zh": "熟豆浆",
+    "en": "Cooked Soy Milk"
+   },
+   "professional": {
+    "zh": "熟豆浆",
+    "en": "Cooked Soy Milk"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F0E2C2",
+   "gtceu": null,
+   "tag": "cooked_soy_milk",
+   "hazards": [],
+   "source": "foods/19 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "soy_whey",
+   "name": {
+    "zh": "黄浆水",
+    "en": "Soy Whey"
+   },
+   "professional": {
+    "zh": "黄浆水",
+    "en": "Soy Whey"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E2D88C",
+   "gtceu": null,
+   "tag": "soy_whey",
+   "hazards": [],
+   "source": "foods/19 §5.1 (by-product of brine tofu and douhua)",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "stinky_brine",
+   "name": {
+    "zh": "臭卤",
+    "en": "Stinky Brine"
+   },
+   "professional": {
+    "zh": "臭卤",
+    "en": "Stinky Brine"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#6E6A44",
+   "gtceu": null,
+   "tag": "stinky_brine",
+   "hazards": [],
+   "source": "foods/19 §2",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "lactone_tofu_mix",
+   "name": {
+    "zh": "内酯豆腐（内酯浆）",
+    "en": "Lactone Tofu (Coagulant Mix)"
+   },
+   "professional": {
+    "zh": "内酯豆腐（内酯浆）",
+    "en": "Lactone Tofu (Coagulant Mix)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F2E8CC",
+   "gtceu": null,
+   "tag": "lactone_tofu_mix",
+   "hazards": [],
+   "source": "foods/19 §5.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "agar_cold_jelly_gel",
+   "name": {
+    "zh": "琼脂凉粉（胶液）",
+    "en": "Agar Cold Jelly (Gel Solution)"
+   },
+   "professional": {
+    "zh": "琼脂凉粉（胶液）",
+    "en": "Agar Cold Jelly (Gel Solution)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E8ECDE",
+   "gtceu": null,
+   "tag": "agar_cold_jelly_gel",
+   "hazards": [],
+   "source": "foods/19 §6.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "soy_protein_extract",
+   "name": {
+    "zh": "大豆蛋白（碱提液）",
+    "en": "Soy Protein (Alkaline Extract)"
+   },
+   "professional": {
+    "zh": "大豆蛋白（碱提液）",
+    "en": "Soy Protein (Alkaline Extract)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E4D6A2",
+   "gtceu": null,
+   "tag": "soy_protein_extract",
+   "hazards": [],
+   "source": "foods/19 §6.12",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "soy_protein_supernatant",
+   "name": {
+    "zh": "大豆蛋白（上清）",
+    "en": "Soy Protein (Supernatant)"
+   },
+   "professional": {
+    "zh": "大豆蛋白（上清）",
+    "en": "Soy Protein (Supernatant)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#ECE2B6",
+   "gtceu": null,
+   "tag": "soy_protein_supernatant",
+   "hazards": [],
+   "source": "foods/19 §6.12",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "pomace",
+   "name": {
+    "zh": "果渣",
+    "en": "Pomace"
+   },
+   "professional": {
+    "zh": "果渣",
+    "en": "Pomace"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#9A6A3A",
+   "gtceu": null,
+   "tag": "materials/pomace",
+   "hazards": [],
+   "source": "foods/21 §2, foods/22 (I53, 2026-12-15 user: one compostable pomace for the juices' by-products)",
+   "purity": null,
+   "bearer": false,
+   "texture": "lump"
+  },
+  {
+   "id": "residue",
+   "name": {
+    "zh": "残渣",
+    "en": "Residue"
+   },
+   "professional": {
+    "zh": "残渣",
+    "en": "Residue"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#7A6A50",
+   "gtceu": null,
+   "tag": "materials/residue",
+   "hazards": [],
+   "source": "foods/21 §4, foods/22 §3 (I53, 2026-12-15 user: one residue for the herb dregs and the nut residues)",
+   "purity": null,
+   "bearer": false,
+   "texture": "lump"
+  },
+  {
+   "id": "baijiu_mash",
+   "name": {
+    "zh": "白酒酒醅",
+    "en": "Baijiu Fermented Grains"
+   },
+   "professional": {
+    "zh": "白酒酒醅",
+    "en": "Baijiu Fermented Grains"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#A8644A",
+   "gtceu": null,
+   "tag": "materials/baijiu_mash",
+   "hazards": [],
+   "source": "foods/22 §1.3 (I53, 2026-12-15 user: shared with the aged vinegar)",
+   "purity": null,
+   "bearer": false,
+   "texture": "grain"
+  },
+  {
+   "id": "sweet_rice_mash",
+   "name": {
+    "zh": "米酒醪",
+    "en": "Sweet Rice Mash"
+   },
+   "professional": {
+    "zh": "米酒醪",
+    "en": "Sweet Rice Mash"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#F2ECD8",
+   "gtceu": null,
+   "tag": "materials/sweet_rice_mash",
+   "hazards": [],
+   "source": "foods/22 §1.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "grain"
+  },
+  {
+   "id": "nata_pellicle",
+   "name": {
+    "zh": "椰果菌膜",
+    "en": "Nata Pellicle"
+   },
+   "professional": {
+    "zh": "椰果菌膜",
+    "en": "Nata Pellicle"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#EEF0E4",
+   "gtceu": null,
+   "tag": "materials/nata_pellicle",
+   "hazards": [],
+   "source": "foods/22 §3.8",
+   "purity": null,
+   "bearer": false,
+   "texture": "tissue"
+  },
+  {
+   "id": "dried_shrimp_chips",
+   "name": {
+    "zh": "虾片干片",
+    "en": "Dried Shrimp Chips"
+   },
+   "professional": {
+    "zh": "虾片干片",
+    "en": "Dried Shrimp Chips"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#E8C8B0",
+   "gtceu": null,
+   "tag": "materials/dried_shrimp_chips",
+   "hazards": [],
+   "source": "foods/22 §3.10",
+   "purity": null,
+   "bearer": false,
+   "texture": "flakes"
+  },
+  {
+   "id": "corn_flake_base",
+   "name": {
+    "zh": "玉米片坯",
+    "en": "Corn Flake Base"
+   },
+   "professional": {
+    "zh": "玉米片坯",
+    "en": "Corn Flake Base"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#E8C060",
+   "gtceu": null,
+   "tag": "materials/corn_flake_base",
+   "hazards": [],
+   "source": "foods/22 §3.11",
+   "purity": null,
+   "bearer": false,
+   "texture": "flakes"
+  },
+  {
+   "id": "rice_chip_base",
+   "name": {
+    "zh": "米片坯",
+    "en": "Rice Chip Base"
+   },
+   "professional": {
+    "zh": "米片坯",
+    "en": "Rice Chip Base"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#EEE4C8",
+   "gtceu": null,
+   "tag": "materials/rice_chip_base",
+   "hazards": [],
+   "source": "foods/22 §3.13",
+   "purity": null,
+   "bearer": false,
+   "texture": "flakes"
+  },
+  {
+   "id": "fresh_yeast",
+   "name": {
+    "zh": "鲜酵母",
+    "en": "Fresh Yeast"
+   },
+   "professional": {
+    "zh": "鲜酵母",
+    "en": "Fresh Yeast"
+   },
+   "common": null,
+   "formula": null,
+   "state": "solid",
+   "category": "food",
+   "color": "#D8C8A0",
+   "gtceu": null,
+   "tag": "materials/fresh_yeast",
+   "hazards": [],
+   "source": "foods/22 §3.17",
+   "purity": null,
+   "bearer": false,
+   "texture": "paste"
+  },
+  {
+   "id": "black_tea_infusion",
+   "name": {
+    "zh": "茶汤",
+    "en": "Tea Infusion"
+   },
+   "professional": {
+    "zh": "茶汤",
+    "en": "Tea Infusion"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#A0501E",
+   "gtceu": null,
+   "tag": "black_tea_infusion",
+   "hazards": [],
+   "source": "foods/21 §1.4 (I53, 2026-12-15 user: brewed from black tea, from matcha or from the flavoured tea bag)",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "coffee_extract",
+   "name": {
+    "zh": "咖啡液",
+    "en": "Coffee Extract"
+   },
+   "professional": {
+    "zh": "咖啡液",
+    "en": "Coffee Extract"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#3A2414",
+   "gtceu": null,
+   "tag": "coffee_extract",
+   "hazards": [],
+   "source": "foods/21 §1.4",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "carbonated_water",
+   "name": {
+    "zh": "碳酸水",
+    "en": "Carbonated Water"
+   },
+   "professional": {
+    "zh": "碳酸水",
+    "en": "Carbonated Water"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#D8ECF4",
+   "gtceu": null,
+   "tag": "carbonated_water",
+   "hazards": [],
+   "source": "foods/21 §1.4",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "wort",
+   "name": {
+    "zh": "麦汁",
+    "en": "Wort"
+   },
+   "professional": {
+    "zh": "麦汁",
+    "en": "Wort"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#C08A3A",
+   "gtceu": null,
+   "tag": "wort",
+   "hazards": [],
+   "source": "foods/22 §1.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "hopped_wort",
+   "name": {
+    "zh": "啤酒花麦汁",
+    "en": "Hopped Wort"
+   },
+   "professional": {
+    "zh": "啤酒花麦汁",
+    "en": "Hopped Wort"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#B88A30",
+   "gtceu": null,
+   "tag": "hopped_wort",
+   "hazards": [],
+   "source": "foods/22 §1.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "malt_wash",
+   "name": {
+    "zh": "麦芽酒液",
+    "en": "Malt Wash"
+   },
+   "professional": {
+    "zh": "麦芽酒液",
+    "en": "Malt Wash"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#C8A050",
+   "gtceu": null,
+   "tag": "malt_wash",
+   "hazards": [],
+   "source": "foods/22 §1.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "molasses_wash",
+   "name": {
+    "zh": "糖蜜酒液",
+    "en": "Molasses Wash"
+   },
+   "professional": {
+    "zh": "糖蜜酒液",
+    "en": "Molasses Wash"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#6A4020",
+   "gtceu": null,
+   "tag": "molasses_wash",
+   "hazards": [],
+   "source": "foods/22 §1.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "red_yeast_mash",
+   "name": {
+    "zh": "红曲酒醪",
+    "en": "Red Yeast Rice Mash"
+   },
+   "professional": {
+    "zh": "红曲酒醪",
+    "en": "Red Yeast Rice Mash"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#A03028",
+   "gtceu": null,
+   "tag": "red_yeast_mash",
+   "hazards": [],
+   "source": "foods/22 §1.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "new_make_spirit",
+   "name": {
+    "zh": "新酒",
+    "en": "New-make Spirit"
+   },
+   "professional": {
+    "zh": "新酒",
+    "en": "New-make Spirit"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F0F0E8",
+   "gtceu": null,
+   "tag": "new_make_spirit",
+   "hazards": [],
+   "source": "foods/22 §1.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "raw_baijiu",
+   "name": {
+    "zh": "白酒原酒",
+    "en": "Raw Baijiu"
+   },
+   "professional": {
+    "zh": "白酒原酒",
+    "en": "Raw Baijiu"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F2F2EC",
+   "gtceu": null,
+   "tag": "raw_baijiu",
+   "hazards": [],
+   "source": "foods/22 §1.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "raw_rum",
+   "name": {
+    "zh": "朗姆原酒",
+    "en": "Raw Rum"
+   },
+   "professional": {
+    "zh": "朗姆原酒",
+    "en": "Raw Rum"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F0ECE0",
+   "gtceu": null,
+   "tag": "raw_rum",
+   "hazards": [],
+   "source": "foods/22 §1.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "raw_brandy",
+   "name": {
+    "zh": "白兰地原酒",
+    "en": "Raw Brandy"
+   },
+   "professional": {
+    "zh": "白兰地原酒",
+    "en": "Raw Brandy"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F0E8D8",
+   "gtceu": null,
+   "tag": "raw_brandy",
+   "hazards": [],
+   "source": "foods/22 §1.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "mint_tincture",
+   "name": {
+    "zh": "薄荷浸提液",
+    "en": "Mint Tincture"
+   },
+   "professional": {
+    "zh": "薄荷浸提液",
+    "en": "Mint Tincture"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#6AA060",
+   "gtceu": null,
+   "tag": "mint_tincture",
+   "hazards": [],
+   "source": "foods/22 §1.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "herbal_tincture",
+   "name": {
+    "zh": "草本浸提液",
+    "en": "Herbal Tincture"
+   },
+   "professional": {
+    "zh": "草本浸提液",
+    "en": "Herbal Tincture"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#7A6A2A",
+   "gtceu": null,
+   "tag": "herbal_tincture",
+   "hazards": [],
+   "source": "foods/22 §1.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "honey_must",
+   "name": {
+    "zh": "蜂蜜水",
+    "en": "Honey Must"
+   },
+   "professional": {
+    "zh": "蜂蜜水",
+    "en": "Honey Must"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E8C060",
+   "gtceu": null,
+   "tag": "honey_must",
+   "hazards": [],
+   "source": "foods/22 §2.9",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "almond_slurry",
+   "name": {
+    "zh": "杏仁浆",
+    "en": "Almond Slurry"
+   },
+   "professional": {
+    "zh": "杏仁浆",
+    "en": "Almond Slurry"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F4ECDC",
+   "gtceu": null,
+   "tag": "almond_slurry",
+   "hazards": [],
+   "source": "foods/22 §3.4",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "guilinggao_broth",
+   "name": {
+    "zh": "龟苓膏汁",
+    "en": "Guilinggao Broth"
+   },
+   "professional": {
+    "zh": "龟苓膏汁",
+    "en": "Guilinggao Broth"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#3A2A20",
+   "gtceu": null,
+   "tag": "guilinggao_broth",
+   "hazards": [],
+   "source": "foods/22 §3.6",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "coconut_water",
+   "name": {
+    "zh": "椰子水",
+    "en": "Coconut Water"
+   },
+   "professional": {
+    "zh": "椰子水",
+    "en": "Coconut Water"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#ECEEE0",
+   "gtceu": null,
+   "tag": "coconut_water",
+   "hazards": [],
+   "source": "foods/22 §3.8",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "collagen_slurry",
+   "name": {
+    "zh": "胶原浆",
+    "en": "Collagen Slurry"
+   },
+   "professional": {
+    "zh": "胶原浆",
+    "en": "Collagen Slurry"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E8D8C8",
+   "gtceu": null,
+   "tag": "collagen_slurry",
+   "hazards": [],
+   "source": "foods/22 §3.16",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "glucose_syrup_acid_hydrolysate",
+   "name": {
+    "zh": "葡萄糖浆（酸解液）",
+    "en": "Glucose Syrup (Acid Hydrolysate)"
+   },
+   "professional": {
+    "zh": "葡萄糖浆（酸解液）",
+    "en": "Glucose Syrup (Acid Hydrolysate)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E4D48C",
+   "gtceu": null,
+   "tag": "glucose_syrup_acid_hydrolysate",
+   "hazards": [],
+   "source": "foods/09 §4.7 (I52 follow-up, 2026-12-15 user: a low-tier route by acid conversion; to review)",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "carrot_juice_raw",
+   "name": {
+    "zh": "胡萝卜汁（原汁）",
+    "en": "Carrot Juice (Raw Juice)"
+   },
+   "professional": {
+    "zh": "胡萝卜汁（原汁）",
+    "en": "Carrot Juice (Raw Juice)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F08A30",
+   "gtceu": null,
+   "tag": "carrot_juice_raw",
+   "hazards": [],
+   "source": "foods/21 §2.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "lemon_soda_syrup",
+   "name": {
+    "zh": "柠檬汽水（糖浆）",
+    "en": "Lemon Soda (Syrup)"
+   },
+   "professional": {
+    "zh": "柠檬汽水（糖浆）",
+    "en": "Lemon Soda (Syrup)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F0EA90",
+   "gtceu": null,
+   "tag": "lemon_soda_syrup",
+   "hazards": [],
+   "source": "foods/21 §3.2",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "cola_syrup",
+   "name": {
+    "zh": "可乐（糖浆）",
+    "en": "Cola (Syrup)"
+   },
+   "professional": {
+    "zh": "可乐（糖浆）",
+    "en": "Cola (Syrup)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#3A1A0C",
+   "gtceu": null,
+   "tag": "cola_syrup",
+   "hazards": [],
+   "source": "foods/21 §3.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "ginger_ale_infusion",
+   "name": {
+    "zh": "姜汁汽水（姜汁）",
+    "en": "Ginger Ale (Ginger Infusion)"
+   },
+   "professional": {
+    "zh": "姜汁汽水（姜汁）",
+    "en": "Ginger Ale (Ginger Infusion)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E0C878",
+   "gtceu": null,
+   "tag": "ginger_ale_infusion",
+   "hazards": [],
+   "source": "foods/21 §3.4",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "ginger_ale_syrup",
+   "name": {
+    "zh": "姜汁汽水（糖浆）",
+    "en": "Ginger Ale (Syrup)"
+   },
+   "professional": {
+    "zh": "姜汁汽水（糖浆）",
+    "en": "Ginger Ale (Syrup)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E0B860",
+   "gtceu": null,
+   "tag": "ginger_ale_syrup",
+   "hazards": [],
+   "source": "foods/21 §3.4",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "orange_soda_syrup",
+   "name": {
+    "zh": "橙味汽水（糖浆）",
+    "en": "Orange Soda (Syrup)"
+   },
+   "professional": {
+    "zh": "橙味汽水（糖浆）",
+    "en": "Orange Soda (Syrup)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F08020",
+   "gtceu": null,
+   "tag": "orange_soda_syrup",
+   "hazards": [],
+   "source": "foods/21 §3.5",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "soda_water_base",
+   "name": {
+    "zh": "苏打水（料液）",
+    "en": "Soda Water (Mix)"
+   },
+   "professional": {
+    "zh": "苏打水（料液）",
+    "en": "Soda Water (Mix)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E4F0F4",
+   "gtceu": null,
+   "tag": "soda_water_base",
+   "hazards": [],
+   "source": "foods/21 §3.6",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "energy_drink_base",
+   "name": {
+    "zh": "能量饮料（料液）",
+    "en": "Energy Drink (Mix)"
+   },
+   "professional": {
+    "zh": "能量饮料（料液）",
+    "en": "Energy Drink (Mix)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E8D840",
+   "gtceu": null,
+   "tag": "energy_drink_base",
+   "hazards": [],
+   "source": "foods/21 §3.9",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "mint_drink_infusion",
+   "name": {
+    "zh": "薄荷饮料（薄荷汤）",
+    "en": "Mint Drink (Mint Infusion)"
+   },
+   "professional": {
+    "zh": "薄荷饮料（薄荷汤）",
+    "en": "Mint Drink (Mint Infusion)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#A8D088",
+   "gtceu": null,
+   "tag": "mint_drink_infusion",
+   "hazards": [],
+   "source": "foods/21 §3.12",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "sour_plum_drink_broth",
+   "name": {
+    "zh": "酸梅汤（汤液）",
+    "en": "Sour Plum Drink (Broth)"
+   },
+   "professional": {
+    "zh": "酸梅汤（汤液）",
+    "en": "Sour Plum Drink (Broth)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#5A2418",
+   "gtceu": null,
+   "tag": "sour_plum_drink_broth",
+   "hazards": [],
+   "source": "foods/21 §4.1",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "instant_coffee_concentrate",
+   "name": {
+    "zh": "速溶咖啡（浓缩液）",
+    "en": "Instant Coffee (Concentrate)"
+   },
+   "professional": {
+    "zh": "速溶咖啡（浓缩液）",
+    "en": "Instant Coffee (Concentrate)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#24140A",
+   "gtceu": null,
+   "tag": "instant_coffee_concentrate",
+   "hazards": [],
+   "source": "foods/21 §4.8",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "walnut_milk_slurry",
+   "name": {
+    "zh": "核桃露（核桃浆）",
+    "en": "Walnut Milk (Walnut Slurry)"
+   },
+   "professional": {
+    "zh": "核桃露（核桃浆）",
+    "en": "Walnut Milk (Walnut Slurry)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E8DCC4",
+   "gtceu": null,
+   "tag": "walnut_milk_slurry",
+   "hazards": [],
+   "source": "foods/21 §4.10",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "probiotic_milk_drink_ferment",
+   "name": {
+    "zh": "乳酸菌饮料（发酵乳）",
+    "en": "Probiotic Milk Drink (Fermented Milk)"
+   },
+   "professional": {
+    "zh": "乳酸菌饮料（发酵乳）",
+    "en": "Probiotic Milk Drink (Fermented Milk)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F4F0E4",
+   "gtceu": null,
+   "tag": "probiotic_milk_drink_ferment",
+   "hazards": [],
+   "source": "foods/21 §4.11",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "energy_gel_mix",
+   "name": {
+    "zh": "能量胶（胶液）",
+    "en": "Energy Gel (Gel)"
+   },
+   "professional": {
+    "zh": "能量胶（胶液）",
+    "en": "Energy Gel (Gel)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E8D8A0",
+   "gtceu": null,
+   "tag": "energy_gel_mix",
+   "hazards": [],
+   "source": "foods/21 §5.4",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "apple_wine_must",
+   "name": {
+    "zh": "苹果酒（发酵液）",
+    "en": "Apple Wine (Must)"
+   },
+   "professional": {
+    "zh": "苹果酒（发酵液）",
+    "en": "Apple Wine (Must)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E4CC68",
+   "gtceu": null,
+   "tag": "apple_wine_must",
+   "hazards": [],
+   "source": "foods/22 §2.5",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "berry_wine_must",
+   "name": {
+    "zh": "浆果酒（发酵液）",
+    "en": "Berry Wine (Must)"
+   },
+   "professional": {
+    "zh": "浆果酒（发酵液）",
+    "en": "Berry Wine (Must)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#9A2034",
+   "gtceu": null,
+   "tag": "berry_wine_must",
+   "hazards": [],
+   "source": "foods/22 §2.6",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "baijiu_aged",
+   "name": {
+    "zh": "白酒（陈酒）",
+    "en": "Baijiu (Aged)"
+   },
+   "professional": {
+    "zh": "白酒（陈酒）",
+    "en": "Baijiu (Aged)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F4F2E4",
+   "gtceu": null,
+   "tag": "baijiu_aged",
+   "hazards": [],
+   "source": "foods/22 §2.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "beer_raw",
+   "name": {
+    "zh": "啤酒（原酒）",
+    "en": "Beer (Green Beer)"
+   },
+   "professional": {
+    "zh": "啤酒（原酒）",
+    "en": "Beer (Green Beer)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#D8A840",
+   "gtceu": null,
+   "tag": "beer_raw",
+   "hazards": [],
+   "source": "foods/22 §2.4",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "wine_aged",
+   "name": {
+    "zh": "葡萄酒（陈酿）",
+    "en": "Wine (Aged)"
+   },
+   "professional": {
+    "zh": "葡萄酒（陈酿）",
+    "en": "Wine (Aged)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#6A1424",
+   "gtceu": null,
+   "tag": "wine_aged",
+   "hazards": [],
+   "source": "foods/22 §2.7",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "sparkling_wine_base",
+   "name": {
+    "zh": "起泡酒（装瓶液）",
+    "en": "Sparkling Wine (Tirage)"
+   },
+   "professional": {
+    "zh": "起泡酒（装瓶液）",
+    "en": "Sparkling Wine (Tirage)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E8DC9C",
+   "gtceu": null,
+   "tag": "sparkling_wine_base",
+   "hazards": [],
+   "source": "foods/22 §2.8",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "mead_young",
+   "name": {
+    "zh": "蜂蜜酒（新酒）",
+    "en": "Mead (Young Mead)"
+   },
+   "professional": {
+    "zh": "蜂蜜酒（新酒）",
+    "en": "Mead (Young Mead)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E8C870",
+   "gtceu": null,
+   "tag": "mead_young",
+   "hazards": [],
+   "source": "foods/22 §2.9",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "brandy_aged",
+   "name": {
+    "zh": "白兰地（陈酿）",
+    "en": "Brandy (Aged)"
+   },
+   "professional": {
+    "zh": "白兰地（陈酿）",
+    "en": "Brandy (Aged)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#B8702A",
+   "gtceu": null,
+   "tag": "brandy_aged",
+   "hazards": [],
+   "source": "foods/22 §2.10",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "whisky_aged",
+   "name": {
+    "zh": "威士忌（陈酿）",
+    "en": "Whisky (Aged)"
+   },
+   "professional": {
+    "zh": "威士忌（陈酿）",
+    "en": "Whisky (Aged)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#C08030",
+   "gtceu": null,
+   "tag": "whisky_aged",
+   "hazards": [],
+   "source": "foods/22 §2.11",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "vodka_spirit",
+   "name": {
+    "zh": "伏特加（精制酒精）",
+    "en": "Vodka (Filtered Spirit)"
+   },
+   "professional": {
+    "zh": "伏特加（精制酒精）",
+    "en": "Vodka (Filtered Spirit)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F4F6F6",
+   "gtceu": null,
+   "tag": "vodka_spirit",
+   "hazards": [],
+   "source": "foods/22 §2.12",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "rum_aged",
+   "name": {
+    "zh": "朗姆酒（陈酿）",
+    "en": "Rum (Aged)"
+   },
+   "professional": {
+    "zh": "朗姆酒（陈酿）",
+    "en": "Rum (Aged)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#A0602A",
+   "gtceu": null,
+   "tag": "rum_aged",
+   "hazards": [],
+   "source": "foods/22 §2.13",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "plum_wine_steep",
+   "name": {
+    "zh": "青梅酒（浸泡液）",
+    "en": "Plum Wine (Steep)"
+   },
+   "professional": {
+    "zh": "青梅酒（浸泡液）",
+    "en": "Plum Wine (Steep)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E8DC90",
+   "gtceu": null,
+   "tag": "plum_wine_steep",
+   "hazards": [],
+   "source": "foods/22 §2.14",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "plum_wine_aged",
+   "name": {
+    "zh": "青梅酒（陈酿）",
+    "en": "Plum Wine (Aged)"
+   },
+   "professional": {
+    "zh": "青梅酒（陈酿）",
+    "en": "Plum Wine (Aged)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#D8B860",
+   "gtceu": null,
+   "tag": "plum_wine_aged",
+   "hazards": [],
+   "source": "foods/22 §2.14",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "fruit_jelly_mix",
+   "name": {
+    "zh": "水果果冻（料液）",
+    "en": "Fruit Jelly (Mix)"
+   },
+   "professional": {
+    "zh": "水果果冻（料液）",
+    "en": "Fruit Jelly (Mix)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E05060",
+   "gtceu": null,
+   "tag": "fruit_jelly_mix",
+   "hazards": [],
+   "source": "foods/22 §3.1",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "fruit_jelly_sol",
+   "name": {
+    "zh": "水果果冻（溶胶液）",
+    "en": "Fruit Jelly (Sol)"
+   },
+   "professional": {
+    "zh": "水果果冻（溶胶液）",
+    "en": "Fruit Jelly (Sol)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E04858",
+   "gtceu": null,
+   "tag": "fruit_jelly_sol",
+   "hazards": [],
+   "source": "foods/22 §3.1",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "agar_jelly_dessert_mix",
+   "name": {
+    "zh": "琼脂果冻（料液）",
+    "en": "Agar Jelly (Mix)"
+   },
+   "professional": {
+    "zh": "琼脂果冻（料液）",
+    "en": "Agar Jelly (Mix)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#ECEADC",
+   "gtceu": null,
+   "tag": "agar_jelly_dessert_mix",
+   "hazards": [],
+   "source": "foods/22 §3.2",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "agar_jelly_dessert_sol",
+   "name": {
+    "zh": "琼脂果冻（溶胶液）",
+    "en": "Agar Jelly (Sol)"
+   },
+   "professional": {
+    "zh": "琼脂果冻（溶胶液）",
+    "en": "Agar Jelly (Sol)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E8E6D4",
+   "gtceu": null,
+   "tag": "agar_jelly_dessert_sol",
+   "hazards": [],
+   "source": "foods/22 §3.2",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "gelatin_jelly_mix",
+   "name": {
+    "zh": "明胶果冻（料液）",
+    "en": "Gelatin Jelly (Mix)"
+   },
+   "professional": {
+    "zh": "明胶果冻（料液）",
+    "en": "Gelatin Jelly (Mix)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F0A040",
+   "gtceu": null,
+   "tag": "gelatin_jelly_mix",
+   "hazards": [],
+   "source": "foods/22 §3.3",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "almond_tofu_mix",
+   "name": {
+    "zh": "杏仁豆腐（料液）",
+    "en": "Almond Tofu (Mix)"
+   },
+   "professional": {
+    "zh": "杏仁豆腐（料液）",
+    "en": "Almond Tofu (Mix)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F4EEE0",
+   "gtceu": null,
+   "tag": "almond_tofu_mix",
+   "hazards": [],
+   "source": "foods/22 §3.4",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "almond_tofu_sol",
+   "name": {
+    "zh": "杏仁豆腐（溶胶液）",
+    "en": "Almond Tofu (Sol)"
+   },
+   "professional": {
+    "zh": "杏仁豆腐（溶胶液）",
+    "en": "Almond Tofu (Sol)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F2ECDC",
+   "gtceu": null,
+   "tag": "almond_tofu_sol",
+   "hazards": [],
+   "source": "foods/22 §3.4",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "herbal_jelly_clear",
+   "name": {
+    "zh": "龟苓膏（清汁）",
+    "en": "Herbal Jelly (Clear Broth)"
+   },
+   "professional": {
+    "zh": "龟苓膏（清汁）",
+    "en": "Herbal Jelly (Clear Broth)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#4A3424",
+   "gtceu": null,
+   "tag": "herbal_jelly_clear",
+   "hazards": [],
+   "source": "foods/22 §3.6",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "herbal_jelly_mix",
+   "name": {
+    "zh": "龟苓膏（料液）",
+    "en": "Herbal Jelly (Mix)"
+   },
+   "professional": {
+    "zh": "龟苓膏（料液）",
+    "en": "Herbal Jelly (Mix)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#3E2C20",
+   "gtceu": null,
+   "tag": "herbal_jelly_mix",
+   "hazards": [],
+   "source": "foods/22 §3.6",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "herbal_jelly_paste",
+   "name": {
+    "zh": "龟苓膏（糊化液）",
+    "en": "Herbal Jelly (Gelatinized)"
+   },
+   "professional": {
+    "zh": "龟苓膏（糊化液）",
+    "en": "Herbal Jelly (Gelatinized)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#2A1C14",
+   "gtceu": null,
+   "tag": "herbal_jelly_paste",
+   "hazards": [],
+   "source": "foods/22 §3.6",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
+  },
+  {
+   "id": "popping_boba_mix",
+   "name": {
+    "zh": "爆爆珠（料液）",
+    "en": "Popping Boba (Mix)"
+   },
+   "professional": {
+    "zh": "爆爆珠（料液）",
+    "en": "Popping Boba (Mix)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#C82848",
+   "gtceu": null,
+   "tag": "popping_boba_mix",
+   "hazards": [],
+   "source": "foods/22 §3.7",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "dry_yeast_broth",
+   "name": {
+    "zh": "干酵母（培养液）",
+    "en": "Dry Yeast (Culture Broth)"
+   },
+   "professional": {
+    "zh": "干酵母（培养液）",
+    "en": "Dry Yeast (Culture Broth)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#C8B488",
+   "gtceu": null,
+   "tag": "dry_yeast_broth",
+   "hazards": [],
+   "source": "foods/22 §3.17",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "huangjiu_raw",
+   "name": {
+    "zh": "黄酒（生酒）",
+    "en": "Huangjiu (Raw Wine)"
+   },
+   "professional": {
+    "zh": "黄酒（生酒）",
+    "en": "Huangjiu (Raw Wine)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#B88030",
+   "gtceu": null,
+   "tag": "huangjiu_raw",
+   "hazards": [],
+   "source": "foods/22 §2.2 (2026-12-15 user: an ingredient step before bottling, I53)",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "beer_bright",
+   "name": {
+    "zh": "啤酒（清酒液）",
+    "en": "Beer (Bright Beer)"
+   },
+   "professional": {
+    "zh": "啤酒（清酒液）",
+    "en": "Beer (Bright Beer)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#E0B040",
+   "gtceu": null,
+   "tag": "beer_bright",
+   "hazards": [],
+   "source": "foods/22 §2.4 (2026-12-15 user: an ingredient step before bottling, I53)",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "wine_mix",
+   "name": {
+    "zh": "葡萄酒（料液）",
+    "en": "Wine (Mix)"
+   },
+   "professional": {
+    "zh": "葡萄酒（料液）",
+    "en": "Wine (Mix)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#6E1626",
+   "gtceu": null,
+   "tag": "wine_mix",
+   "hazards": [],
+   "source": "foods/22 §2.7 (2026-12-15 user: an ingredient step before bottling, I53)",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "plum_wine_filtrate",
+   "name": {
+    "zh": "青梅酒（滤液）",
+    "en": "Plum Wine (Filtrate)"
+   },
+   "professional": {
+    "zh": "青梅酒（滤液）",
+    "en": "Plum Wine (Filtrate)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#DCBA58",
+   "gtceu": null,
+   "tag": "plum_wine_filtrate",
+   "hazards": [],
+   "source": "foods/22 §2.14 (2026-12-15 user: an ingredient step before bottling, I53)",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "red_yeast_wine_raw",
+   "name": {
+    "zh": "红曲酒（生酒）",
+    "en": "Red Yeast Rice Wine (Raw Wine)"
+   },
+   "professional": {
+    "zh": "红曲酒（生酒）",
+    "en": "Red Yeast Rice Wine (Raw Wine)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#A42C2C",
+   "gtceu": null,
+   "tag": "red_yeast_wine_raw",
+   "hazards": [],
+   "source": "foods/22 §2.17 (2026-12-15 user: an ingredient step before bottling, I53)",
+   "purity": null,
+   "bearer": false,
+   "texture": "liquid"
+  },
+  {
+   "id": "lard_melted",
+   "name": {
+    "zh": "猪油（熔化）",
+    "en": "Lard (Melted)"
+   },
+   "professional": {
+    "zh": "猪油（熔化）",
+    "en": "Lard (Melted)"
+   },
+   "common": null,
+   "formula": null,
+   "state": "liquid",
+   "category": "food",
+   "color": "#F2E6C2",
+   "gtceu": null,
+   "tag": "lard_melted",
+   "hazards": [],
+   "source": "foods/09 §2 (2026-12-16 user: a T0 liquid cooking oil, in foods/cooking_oil; pending review)",
+   "purity": null,
+   "bearer": false,
+   "texture": "viscous"
   }
  ],
  "pending_sources": []

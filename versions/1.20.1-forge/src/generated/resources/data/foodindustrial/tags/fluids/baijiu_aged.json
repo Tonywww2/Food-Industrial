@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:baijiu_aged",
+    "foodindustrial:flowing_baijiu_aged",
+    {
+      "id": "#forge:baijiu_aged",
+      "required": false
+    },
+    {
+      "id": "#c:baijiu_aged",
+      "required": false
+    }
+  ]
+}

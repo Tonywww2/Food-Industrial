@@ -72,6 +72,8 @@ public final class Widgets {
     public static final int TEXT = 0xFFF2E5C8;
     static final int GOOD = 0xFF8DEC87;
     static final int BAD = 0xFFFF8469;
+    /** Over a venting switch that would let out a toxic gas (machines/03 §4.1). */
+    static final int VENT_HARMFUL = 0xB0D03A2E;
     static final int GLASS = 0xFF1B1B25;
     static final int AMBER = 0xFFFFDB84;
     public static final int TEXT_LIGHT = 0xFFFFFFFF;
@@ -136,8 +138,15 @@ public final class Widgets {
     }
 
     /** The six-pixel tanks still leave four pixels between the two button edges. */
-    static void ventButton(Canvas canvas, int mode, GuiLayout.Box box, boolean hovered) {
+    /**
+     * The venting switch under an output tank; {@code harmful} (a toxic gas in the tank and the switch not off,
+     * machines/03 §4.1) turns it red.
+     */
+    static void ventButton(Canvas canvas, int mode, GuiLayout.Box box, boolean hovered, boolean harmful) {
         button(canvas, box.x(), box.y(), box.w(), box.h(), hovered, mode != 0);
+        if (harmful) {
+            canvas.fill(box.x() + 1, box.y() + 1, box.x() + box.w() - 1, box.y() + box.h() - 1, VENT_HARMFUL);
+        }
         int state = Math.floorMod(mode, 3);
         if (box.w() < 10) {
             canvas.blit(ELEMENTS, box.x() + (box.w() - 4) / 2, box.y() + 2, 192 + state * 4, 32, 4, 5, SIZE, SIZE);

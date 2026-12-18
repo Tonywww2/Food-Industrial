@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "foodindustrial:block/purity_test_fluid"
+    }
+  }
+}

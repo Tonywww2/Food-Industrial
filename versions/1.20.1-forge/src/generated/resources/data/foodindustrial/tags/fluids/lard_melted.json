@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:lard_melted",
+    "foodindustrial:flowing_lard_melted",
+    {
+      "id": "#forge:lard_melted",
+      "required": false
+    },
+    {
+      "id": "#c:lard_melted",
+      "required": false
+    }
+  ]
+}

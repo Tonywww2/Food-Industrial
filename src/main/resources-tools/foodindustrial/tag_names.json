@@ -68,6 +68,10 @@
    "en": "Cooking Oils",
    "zh": "烹调油"
   },
+  "foods/liqueur": {
+   "en": "Liqueurs",
+   "zh": "利口酒"
+  },
   "foods/soy_sauce": {
    "en": "Soy Sauces",
    "zh": "酱油"
@@ -76,13 +80,25 @@
    "en": "Vinegars",
    "zh": "食醋"
   },
+  "fruit_wines": {
+   "en": "Fruit Wines",
+   "zh": "果酒类"
+  },
   "heat_sources": {
    "en": "Heat Source Fluids",
    "zh": "热源流体"
   },
+  "highly_toxic_gases": {
+   "en": "Highly Toxic Gases",
+   "zh": "剧毒气体"
+  },
   "honey": {
    "en": "Honey",
    "zh": "蜂蜜"
+  },
+  "jelly_juices": {
+   "en": "Juices for Jelly",
+   "zh": "果冻用果汁"
   },
   "kansui": {
    "en": "Kansui",
@@ -95,6 +111,14 @@
   "molasses": {
    "en": "Molasses",
    "zh": "糖蜜"
+  },
+  "toxic_gases": {
+   "en": "Toxic Gases",
+   "zh": "有毒气体"
+  },
+  "triolein": {
+   "en": "Glyceryl Trioleate",
+   "zh": "油酸甘油三酯"
   },
   "water": {
    "en": "Water",
@@ -141,6 +165,14 @@
   "culture_bench/vectors": {
    "en": "Expression Vectors",
    "zh": "表达载体"
+  },
+  "cultures/yeast": {
+   "en": "Brewer's Yeast",
+   "zh": "酿酒酵母"
+  },
+  "enzymes/malt": {
+   "en": "Malt",
+   "zh": "麦芽"
   },
   "flavor_carriers/emulsifiers": {
    "en": "Emulsion Flavoring Carriers",
@@ -298,9 +330,17 @@
    "en": "Jams",
    "zh": "果酱"
   },
+  "foods/liqueur": {
+   "en": "Liqueurs",
+   "zh": "利口酒"
+  },
   "foods/soy_sauce": {
    "en": "Soy Sauces",
    "zh": "酱油"
+  },
+  "foods/tofu": {
+   "en": "Tofu",
+   "zh": "豆腐"
   },
   "foods/vinegar": {
    "en": "Vinegars",
@@ -309,6 +349,10 @@
   "fumigatable": {
    "en": "Fumigatable Foods",
    "zh": "可熏蒸的食品"
+  },
+  "gypsum_coagulants": {
+   "en": "Gypsum Coagulants",
+   "zh": "石膏凝固剂"
   },
   "lamian_alkali": {
    "en": "Lamian Alkali",
@@ -406,6 +450,10 @@
    "en": "Cucumber",
    "zh": "黄瓜"
   },
+  "materials/dandelion": {
+   "en": "Dandelion",
+   "zh": "蒲公英"
+  },
   "materials/dried_kelp": {
    "en": "Dried Kelp",
    "zh": "干海带"
@@ -425,6 +473,10 @@
   "materials/feather": {
    "en": "Feather",
    "zh": "羽毛"
+  },
+  "materials/fir_needles": {
+   "en": "Fir Needles",
+   "zh": "冷杉针叶"
   },
   "materials/glass_bottle": {
    "en": "Glass Bottle",
@@ -506,9 +558,17 @@
    "en": "Calcite and Dripstone",
    "zh": "方解石与滴水石块"
   },
+  "materials/lingonberry": {
+   "en": "Lingonberry",
+   "zh": "越橘"
+  },
   "materials/logs": {
    "en": "Logs",
    "zh": "原木"
+  },
+  "materials/melon": {
+   "en": "Melon",
+   "zh": "西瓜"
   },
   "materials/milk": {
    "en": "Milk",
@@ -518,6 +578,10 @@
    "en": "Molybdenum",
    "zh": "钼"
   },
+  "materials/mushroom": {
+   "en": "Mushroom",
+   "zh": "食用菌"
+  },
   "materials/nickel": {
    "en": "Nickel",
    "zh": "镍"
@@ -525,6 +589,10 @@
   "materials/nuts": {
    "en": "Nuts",
    "zh": "坚果"
+  },
+  "materials/oak_log": {
+   "en": "Oak Log",
+   "zh": "白栎木"
   },
   "materials/oats": {
    "en": "Oats",
@@ -566,6 +634,10 @@
    "en": "Potato",
    "zh": "马铃薯"
   },
+  "materials/pumpkin_seeds": {
+   "en": "Pumpkin Seeds",
+   "zh": "南瓜种子"
+  },
   "materials/quartz": {
    "en": "Nether Quartz",
    "zh": "下界石英"
@@ -606,9 +678,17 @@
    "en": "Raw Salmon",
    "zh": "生鲑鱼"
   },
+  "materials/red_mushroom": {
+   "en": "Red Mushroom",
+   "zh": "红色蘑菇"
+  },
   "materials/rhodium": {
    "en": "Rhodium",
    "zh": "铑"
+  },
+  "materials/rose_flower": {
+   "en": "Rose Flower",
+   "zh": "玫瑰花"
   },
   "materials/rubber_log": {
    "en": "Rubber Log",
@@ -713,6 +793,10 @@
   "mustard_seeds": {
    "en": "Mustard Seeds",
    "zh": "芥菜籽"
+  },
+  "pickling_mushrooms": {
+   "en": "Mushrooms for Pickling",
+   "zh": "腌渍用蘑菇"
   },
   "poultry_eggs": {
    "en": "Poultry Eggs",

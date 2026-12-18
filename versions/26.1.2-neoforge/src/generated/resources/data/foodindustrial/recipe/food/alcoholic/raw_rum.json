@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:distilling",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:molasses_wash"
+      }
+    }
+  ],
+  "mode": "distillation",
+  "outputs": [
+    {
+      "amount": 300,
+      "fluid": "foodindustrial:raw_rum"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 200
+}

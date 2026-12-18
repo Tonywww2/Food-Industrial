@@ -51,4 +51,4 @@
 
 ## 待定
 
-- 有毒气体排放的后果（[additives/11 §待定问题 5](../additives/11-roadmap.md)）
+- 有毒气体排放的后果：2026-12-16 定为做（[additives/11 问题 80](../additives/11-roadmap.md)，用户同日批准），细则见 [machines/03 §4.1](../machines/03-io-layout.md)，实装见 [I56](I56-legacy-decisions.md)

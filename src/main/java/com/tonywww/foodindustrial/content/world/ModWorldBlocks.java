@@ -5,6 +5,7 @@ import com.tonywww.foodindustrial.content.material.ModMaterials;
 import com.tonywww.foodindustrial.content.world.source.SourceBlocks;
 import com.tonywww.foodindustrial.platform.item.PlatformBlocks;
 import com.tonywww.foodindustrial.platform.item.PlatformCompost;
+import com.tonywww.foodindustrial.platform.item.PlatformFuel;
 import com.tonywww.foodindustrial.platform.PlatformEvents;
 import com.tonywww.foodindustrial.platform.PlatformRegistry;
 import com.tonywww.foodindustrial.platform.world.PlatformPlants;
@@ -22,6 +23,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,7 +33,7 @@ import java.util.function.Supplier;
 /**
  * The I07 world blocks (additives/08 §C): mineral ores and crusts, crops with their wild plants, the
  * gardenia bush, vanilla pods, sea plants, nitre soil and the rubber wood set, plus the fallback
- * sulfur and apatite ores.
+ * sulfur and apatite ores, the metal ores of {@link OreMetal} with their raw metals and ingots, oil shale and coke.
  */
 public final class ModWorldBlocks {
     /** How a block looks and drops; data generation keys off it. */
@@ -46,6 +48,10 @@ public final class ModWorldBlocks {
      */
     public record Entry(String id, Kind kind, Supplier<Block> block, @Nullable Supplier<? extends Item> item,
                         @Nullable Supplier<? extends Item> produce, String nameZh, String nameEn) {
+    }
+
+    /** A metal of {@link OreMetal}: its ore, raw metal and ingot. */
+    public record Metal(OreMetal metal, Entry ore, Supplier<Item> raw, Supplier<Item> ingot) {
     }
 
     /** A crop: produce item, crop block and wild plant. */
@@ -67,6 +73,35 @@ public final class ModWorldBlocks {
     /** I31 (additives/08 世界生成表, values to review): sources of 509 B and of the chromium salts. */
     public static final Entry SELENIUM_ORE = block("selenium_ore", Kind.ORE, "硒矿石", "Selenium Ore", Block::new, Blocks.COAL_ORE);
     public static final Entry CHROMITE_ORE = block("chromite_ore", Kind.ORE, "铬铁矿石", "Chromite Ore", Block::new, Blocks.IRON_ORE);
+    /**
+     * The metal ores of {@link OreMetal} (silver 2026-12-16, the other eleven 2026-12-17), each followed by its raw metal and
+     * ingot: the ore drops the raw metal like vanilla gold ore, either smelts into the ingot; vanilla gold ore's
+     * properties, an iron pickaxe.
+     */
+    private static final Map<OreMetal, Metal> METALS = new EnumMap<>(OreMetal.class);
+
+    static {
+        for (OreMetal metal : OreMetal.values()) {
+            Supplier<Item>[] raw = holder();
+            Entry ore = ore(metal.oreId(), metal.nameZh() + "矿石", metal.nameEn() + " Ore", Blocks.GOLD_ORE, raw);
+            Supplier<Item> rawItem = item(metal.rawId(), "粗" + metal.nameZh(), "Raw " + metal.nameEn(), raw);
+            Supplier<Item> ingot = item(metal.ingotId(), metal.nameZh() + "锭", metal.nameEn() + " Ingot", null);
+            METALS.put(metal, new Metal(metal, ore, rawItem, ingot));
+        }
+    }
+
+    public static final Entry SILVER_ORE = METALS.get(OreMetal.SILVER).ore();
+    public static final Supplier<Item> RAW_SILVER = METALS.get(OreMetal.SILVER).raw();
+    public static final Supplier<Item> SILVER_INGOT = METALS.get(OreMetal.SILVER).ingot();
+    /**
+     * Oil shale (2026-12-17, user: the source of the mod's crude oil, dry-distilled in the earthen kiln): a fallback rock like
+     * the silver ore that drops itself; coal ore's properties, a stone pickaxe.
+     */
+    public static final Entry OIL_SHALE = block("oil_shale", Kind.ORE, "油页岩", "Oil Shale", Block::new, Blocks.COAL_ORE);
+    /** Coke (2026-12-17, user): a byproduct of the coal coking in the earthen kiln; furnace fuel like other mods' coal coke. */
+    public static final Supplier<Item> COKE = item("coke", "焦炭", "Coke", null);
+    /** Coke's burn time in ticks, the usual value of other mods' coal coke (twice coal's). */
+    private static final int COKE_BURN_TIME = 3200;
     /** I44 (08 §C): titanium and manganese ores, and rock and clay deposits that drop their lumps. */
     public static final Entry ILMENITE = block("ilmenite", Kind.ORE, "钛铁矿石", "Ilmenite Ore", Block::new, Blocks.IRON_ORE);
     public static final Entry PYROLUSITE = block("pyrolusite", Kind.ORE, "软锰矿石", "Pyrolusite Ore", Block::new, Blocks.IRON_ORE);
@@ -139,6 +174,23 @@ public final class ModWorldBlocks {
         return put(new Entry(id, kind, block, item, null, zh, en));
     }
 
+    /** An ore that drops a separate item {@code produce[0]}, registered after it (Silk Touch keeps the ore). */
+    private static Entry ore(String id, String zh, String en, Block like, Supplier<Item>[] produce) {
+        Supplier<Block> block = PlatformRegistry.block(id, Block::new, PlatformBlocks.copy(like));
+        Supplier<? extends Item> item = PlatformRegistry.blockItem(id, block, new Item.Properties());
+        return put(new Entry(id, Kind.ORE, block, item, () -> produce[0].get(), zh, en));
+    }
+
+    /** A plain item of the world blocks (raw and smelted metal), named here; {@code holder} receives it when given. */
+    private static Supplier<Item> item(String id, String zh, String en, @Nullable Supplier<Item>[] holder) {
+        Supplier<Item> item = PlatformRegistry.item(id, new Item.Properties());
+        if (holder != null) {
+            holder[0] = item;
+        }
+        Lang.add(Lang.item(id), zh, en);
+        return item;
+    }
+
     /** A rock or clay block that drops the lump material {@code lump} (Silk Touch keeps the block). */
     private static Entry deposit(String id, Kind kind, String zh, String en, Block like, String lump) {
         Supplier<Block> block = PlatformRegistry.block(id, Block::new, PlatformBlocks.copy(like));
@@ -203,6 +255,22 @@ public final class ModWorldBlocks {
         return List.copyOf(BY_ID.values());
     }
 
+    /** The metals of {@link OreMetal}, in its order. */
+    public static List<Metal> metals() {
+        return List.copyOf(METALS.values());
+    }
+
+    /** The metal whose ore {@code entry} is, or {@code null}. */
+    @Nullable
+    public static Metal metal(Entry entry) {
+        for (Metal metal : METALS.values()) {
+            if (metal.ore() == entry) {
+                return metal;
+            }
+        }
+        return null;
+    }
+
     public static List<Crop> crops() {
         return Collections.unmodifiableList(CROPS);
     }
@@ -220,13 +288,20 @@ public final class ModWorldBlocks {
             for (Entry entry : BY_ID.values()) {
                 if (entry.item() != null) {
                     output.accept(new ItemStack(entry.item().get()));
+                    Metal metal = metal(entry);
+                    if (metal != null) {
+                        output.accept(new ItemStack(metal.raw().get()));
+                        output.accept(new ItemStack(metal.ingot().get()));
+                    }
                 } else if (entry.kind() != Kind.WILD_PLANT && entry.produce() != null) {
                     output.accept(new ItemStack(entry.produce().get()));
                 }
             }
+            output.accept(new ItemStack(COKE.get()));
         });
         PlatformEvents.onCommonSetup(ModWorldBlocks::setFlammability);
         registerCompostables();
+        PlatformFuel.register(COKE, COKE_BURN_TIME);
         PlatformEvents.onAxeStrip((level, pos, original) -> {
             if (Fallbacks.TREE_BARK.enabled()) {
                 Block.popResource(level, pos, new ItemStack(ModMaterials.get("tree_bark").item().get()));

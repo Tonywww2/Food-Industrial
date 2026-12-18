@@ -2,6 +2,7 @@ package com.tonywww.foodindustrial.platform.recipe;
 
 import com.mojang.serialization.MapCodec;
 import com.tonywww.foodindustrial.platform.PlatformRegistry;
+import com.tonywww.foodindustrial.platform.item.PlatformCookingResults;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -15,6 +16,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.item.crafting.SmokingRecipe;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -106,6 +108,11 @@ public final class PlatformVanillaCooking {
 
     private static final Map<Block, Supplier<RecipeSerializer<?>>> SERIALIZERS = new EnumMap<>(Block.class);
 
+    static {
+        // the mixins of other mods' cooking blocks ask the foundation (Farmer's Delight 1.2's stove, I54)
+        PlatformCookingResults.setResolver(PlatformVanillaCooking::bridgeResult);
+    }
+
     /** Registers the serializers of the four blocks. Called once during mod construction. */
     @SuppressWarnings("unchecked")
     public static <D> void register(Bridge<D> bridge) {
@@ -180,6 +187,25 @@ public final class PlatformVanillaCooking {
         }
         *///?}
         return recipe instanceof Bridged;
+    }
+
+    /**
+     * What bridge recipe {@code recipe} (a cooking recipe, or a holder of one from 1.21 on) makes of {@code input}, with
+     * the input's purity and quality as on the vanilla blocks; {@code null} when it is no bridge recipe or nothing is
+     * made. For the blocks of other mods that take a recipe's fixed result (Farmer's Delight 1.2 stove and skillet, I54).
+     */
+    @Nullable
+    public static ItemStack bridgeResult(@Nullable Object recipe, ItemStack input) {
+        //? if >=1.21 {
+        /*if (recipe instanceof net.minecraft.world.item.crafting.RecipeHolder<?> holder) {
+            recipe = holder.value();
+        }
+        *///?}
+        if (!(recipe instanceof Bridged bridged) || input.isEmpty()) {
+            return null;
+        }
+        ItemStack result = bridged.core().assemble(input);
+        return result.isEmpty() ? null : result;
     }
 
     /** A recipe made by the bridge. */

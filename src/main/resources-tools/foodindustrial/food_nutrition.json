@@ -5725,7 +5725,7 @@
    "protein_g": 0.9,
    "per_serving": {
     "caffeine_mg": 15.36,
-    "alcohol_g": 0,
+    "alcohol_g": 2.4,
     "fast_sugar_g": 14.89,
     "nitrite_mg": 0,
     "vitamin_c_mg": 0,
@@ -5747,7 +5747,8 @@
     "processing": "按配料折算（fdc:167976 70 g、fdc:175097 30 g）；卡片：黑巧克力 70 g（FDC 167976）+ 咖啡利口酒 30 g（FDC 175097，53 proof）",
     "assumptions": [
      "快吸收糖：（黑巧克力 70 g × 54.5%＋利口酒 30 g × 38.3%）÷ 原料 100 g",
-     "两者的总糖全部为添加糖"
+     "两者的总糖全部为添加糖",
+     "酒精取卡片的估算 2.4 g（酒心 9 g，53 proof 为 26.5% vol，02 第 4.2 节；随 I53 补）"
     ]
    }
   },

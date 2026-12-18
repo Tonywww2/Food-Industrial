@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:molasses_wash",
+    "foodindustrial:flowing_molasses_wash",
+    {
+      "id": "#forge:molasses_wash",
+      "required": false
+    },
+    {
+      "id": "#c:molasses_wash",
+      "required": false
+    }
+  ]
+}

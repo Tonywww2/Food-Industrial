@@ -39,7 +39,8 @@
   "results": [
     {
       "count": 4,
-      "item": "foodindustrial:semi_finished"
+      "item": "foodindustrial:semi_finished",
+      "nbt": "{SemiFinished:\"ham_sausage|meat_mix\"}"
     }
   ]
 }

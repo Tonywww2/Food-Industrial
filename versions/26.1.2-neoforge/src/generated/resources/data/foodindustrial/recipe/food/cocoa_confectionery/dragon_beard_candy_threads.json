@@ -1,0 +1,26 @@
+{
+  "type": "foodindustrial:forming",
+  "catalyst": {
+    "ingredient": "#foodindustrial:molds/stretching_mold"
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "dragon_beard_candy|sugar_lump"
+    },
+    {
+      "ingredient": "#foodindustrial:materials/wheat_flour"
+    }
+  ],
+  "mode": "molding",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "dragon_beard_candy|sugar_threads"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

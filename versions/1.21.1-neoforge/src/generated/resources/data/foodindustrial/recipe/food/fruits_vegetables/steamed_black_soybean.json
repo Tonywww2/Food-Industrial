@@ -23,6 +23,9 @@
     {
       "count": 4,
       "item": "foodindustrial:steamed_black_soybean"
+    },
+    {
+      "item": "foodindustrial:black_soybean_hull"
     }
   ],
   "requirements": {

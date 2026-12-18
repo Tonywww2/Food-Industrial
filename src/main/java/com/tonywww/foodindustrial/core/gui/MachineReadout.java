@@ -32,7 +32,7 @@ import java.util.WeakHashMap;
 /**
  * What an in-world overlay (Jade, 2026-11-11) shows for a machine or a T0 device ({@link Source}) beyond its storage:
  * the status line, the states of the conditions the device's recipes care about (temperature, pressure,
- * atmosphere, surroundings, sterility), fuel or crank, catalyst uses, and the progress bars. The server
+ * atmosphere, surroundings, sterility), a toxic gas being vented, fuel or crank, catalyst uses, and the progress bars. The server
  * writes it with {@link #write} and {@link #bars}; the client turns it into lines with {@link #lines}.
  */
 public final class MachineReadout {
@@ -137,6 +137,7 @@ public final class MachineReadout {
             out.putInt("Mode", machine.modeIndex());
             out.putBoolean("AirBlocked", definition.airIntake() && !machine.airOpen());
             out.putBoolean("Interrupted", MachineAddons.interrupted(machine));
+            out.putBoolean("ToxicVent", machine.ventingToxicGas());
             MachineMode mode = machine.mode();
             List<String> asked = new ArrayList<>(asked(definition.spec(), machine.getLevel()));
             if (mode == null || !mode.outdoors()) {
@@ -235,6 +236,10 @@ public final class MachineReadout {
             }
             if (in.getBoolean("Interrupted", false)) {
                 lines.add(new Line(Component.translatable(GuiText.key("jade", "interrupted")), MachineTexts.Tone.WARNING));
+            }
+            if (in.getBoolean("ToxicVent", false)) {
+                // venting a toxic gas harms what is around (machines/03 §4.1)
+                lines.add(new Line(Component.translatable(GuiText.key("vent", "harmful")), MachineTexts.Tone.BAD));
             }
             if (view.contaminated) {
                 lines.add(new Line(Component.translatable(GuiText.key("info", "contaminated")), MachineTexts.Tone.BAD));

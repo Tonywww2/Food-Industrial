@@ -33,7 +33,8 @@
   "results": [
     {
       "count": 4,
-      "item": "foodindustrial:semi_finished"
+      "item": "foodindustrial:semi_finished",
+      "nbt": "{SemiFinished:\"apple_pie|filling\"}"
     }
   ]
 }

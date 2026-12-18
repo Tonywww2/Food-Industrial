@@ -395,7 +395,8 @@
     "en": "Apple Jam"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "glass_jar"
   },
   {
    "id": "berry_jam",
@@ -424,7 +425,8 @@
     "en": "Marmalade"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "glass_jar"
   },
   {
    "id": "low_sugar_jam",
@@ -433,7 +435,8 @@
     "en": "Low-Sugar Jam"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "glass_jar"
   },
   {
    "id": "dried_apple",
@@ -442,7 +445,8 @@
     "en": "Dried Apple"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "paper_bag"
   },
   {
    "id": "dried_berries",
@@ -451,7 +455,8 @@
     "en": "Dried Berries"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "paper_bag"
   },
   {
    "id": "candied_apple_slices",
@@ -460,7 +465,8 @@
     "en": "Candied Apple Slices"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "paper_bag"
   },
   {
    "id": "candied_citrus_peel",
@@ -469,7 +475,8 @@
     "en": "Candied Citrus Peel"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "paper_bag"
   },
   {
    "id": "preserved_plum",
@@ -478,7 +485,8 @@
     "en": "Preserved Plum"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "paper_bag"
   },
   {
    "id": "canned_apple",
@@ -487,7 +495,8 @@
     "en": "Canned Apples in Syrup"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "tin_can"
   },
   {
    "id": "canned_berries",
@@ -496,7 +505,8 @@
     "en": "Canned Berries"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "tin_can"
   },
   {
    "id": "sichuan_pickles",
@@ -505,7 +515,8 @@
     "en": "Sichuan Pickles"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "glass_jar"
   },
   {
    "id": "suancai",
@@ -514,7 +525,8 @@
     "en": "Suancai"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "zhacai",
@@ -523,7 +535,8 @@
     "en": "Zhacai"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "glass_jar"
   },
   {
    "id": "xuecai",
@@ -532,7 +545,8 @@
     "en": "Xuecai"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "pickled_cucumber",
@@ -541,7 +555,8 @@
     "en": "Pickled Cucumber"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "glass_jar"
   },
   {
    "id": "pickled_beetroot",
@@ -550,7 +565,8 @@
     "en": "Pickled Beetroot"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "glass_jar"
   },
   {
    "id": "sweet_sour_carrot",
@@ -559,7 +575,8 @@
     "en": "Sweet and Sour Carrot"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "carrot_puree",
@@ -568,7 +585,8 @@
     "en": "Carrot Puree"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "tin_can"
   },
   {
    "id": "canned_vegetables",
@@ -577,7 +595,8 @@
     "en": "Canned Mixed Vegetables"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "tin_can"
   },
   {
    "id": "dehydrated_vegetables",
@@ -586,7 +605,8 @@
     "en": "Dehydrated Vegetables"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "paper_bag"
   },
   {
    "id": "brine_tofu",
@@ -595,7 +615,8 @@
     "en": "Brine Tofu (Firm)"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "gypsum_tofu",
@@ -604,7 +625,8 @@
     "en": "Gypsum Tofu (Soft)"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "lactone_tofu",
@@ -613,7 +635,8 @@
     "en": "Silken Tofu"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "plastic_bag"
   },
   {
    "id": "douhua",
@@ -622,7 +645,8 @@
     "en": "Douhua"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "frozen_tofu",
@@ -631,7 +655,8 @@
     "en": "Frozen Tofu"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "dried_tofu",
@@ -640,7 +665,8 @@
     "en": "Dried Tofu"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "spiced_dried_tofu",
@@ -649,7 +675,8 @@
     "en": "Five-Spice Dried Tofu"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "braised_dried_tofu",
@@ -658,7 +685,8 @@
     "en": "Braised Dried Tofu"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "smoked_tofu",
@@ -667,7 +695,8 @@
     "en": "Smoked Dried Tofu"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "yuba",
@@ -676,7 +705,8 @@
     "en": "Yuba Sticks"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "tofu_skin",
@@ -685,7 +715,8 @@
     "en": "Fried Tofu Skin"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "white_fermented_tofu",
@@ -694,7 +725,8 @@
     "en": "White Fermented Tofu"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "glass_jar"
   },
   {
    "id": "red_fermented_tofu",
@@ -703,7 +735,8 @@
     "en": "Red Fermented Tofu"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "glass_jar"
   },
   {
    "id": "stinky_tofu",
@@ -712,7 +745,8 @@
     "en": "Stinky Tofu"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "douchi",
@@ -731,7 +765,8 @@
     "en": "Natto"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "textured_soy_protein",
@@ -740,7 +775,8 @@
     "en": "Textured Soy Protein"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "paper_bag"
   },
   {
    "id": "kelp_salad",
@@ -749,7 +785,8 @@
     "en": "Kelp Salad"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "kelp_knots",
@@ -758,7 +795,8 @@
     "en": "Kelp Knots"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "agar_cold_jelly",
@@ -767,7 +805,8 @@
     "en": "Agar Cold Jelly"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "stack": 16
   },
   {
    "id": "seasoned_seaweed_snack",
@@ -776,7 +815,8 @@
     "en": "Seasoned Seaweed Snack"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "paper_bag"
   },
   {
    "id": "canned_mushrooms",
@@ -785,7 +825,8 @@
     "en": "Canned Mushrooms"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "tin_can"
   },
   {
    "id": "pickled_mushrooms",
@@ -794,7 +835,8 @@
     "en": "Pickled Mushrooms"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "glass_jar"
   },
   {
    "id": "roasted_pumpkin_seeds",
@@ -803,7 +845,8 @@
     "en": "Roasted Pumpkin Seeds"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "paper_bag"
   },
   {
    "id": "salted_nuts",
@@ -812,7 +855,8 @@
     "en": "Salted Nuts"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "paper_bag"
   },
   {
    "id": "amber_walnuts",
@@ -821,7 +865,8 @@
     "en": "Amber Walnuts"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "plastic_bag"
   },
   {
    "id": "peanut_butter",
@@ -830,7 +875,8 @@
     "en": "Peanut Butter"
    },
    "category": "fruits_vegetables",
-   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类"
+   "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "glass_jar"
   },
   {
    "id": "sesame_paste",
@@ -840,6 +886,7 @@
    },
    "category": "fruits_vegetables",
    "category_name": "水果、蔬菜、豆类、食用菌、藻类、坚果及籽类",
+   "container": "glass_jar",
    "fluid": {
     "color": "#8A6A40",
     "texture": "viscous"
@@ -882,7 +929,8 @@
     "en": "Chocolate Chips"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "plastic_bag"
   },
   {
    "id": "coated_chocolate_beans",
@@ -891,7 +939,8 @@
     "en": "Sugar-Coated Chocolate Beans"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "plastic_bag"
   },
   {
    "id": "liqueur_chocolate",
@@ -900,7 +949,8 @@
     "en": "Liqueur Chocolate"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "stack": 16
   },
   {
    "id": "hard_candy",
@@ -909,7 +959,8 @@
     "en": "Hard Candy"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "paper_bag"
   },
   {
    "id": "mint_candy",
@@ -918,7 +969,8 @@
     "en": "Mint Candy"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "paper_bag"
   },
   {
    "id": "throat_lozenge",
@@ -927,7 +979,8 @@
     "en": "Throat Lozenge"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "paper_bag"
   },
   {
    "id": "gummy_candy",
@@ -936,7 +989,8 @@
     "en": "Gummy Candy"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "paper_bag"
   },
   {
    "id": "pectin_jelly_candy",
@@ -945,7 +999,8 @@
     "en": "Fruit Jelly Candy"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "paper_bag"
   },
   {
    "id": "marshmallow",
@@ -954,7 +1009,8 @@
     "en": "Marshmallow"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "paper_bag"
   },
   {
    "id": "nougat",
@@ -963,7 +1019,8 @@
     "en": "Nougat"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "paper_bag"
   },
   {
    "id": "toffee",
@@ -972,7 +1029,8 @@
     "en": "Toffee"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "paper_bag"
   },
   {
    "id": "caramel_candy",
@@ -981,7 +1039,8 @@
     "en": "Caramel Candy"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "paper_bag"
   },
   {
    "id": "milk_candy",
@@ -990,7 +1049,8 @@
     "en": "Milk Candy"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "paper_bag"
   },
   {
    "id": "chewing_gum",
@@ -999,7 +1059,8 @@
     "en": "Chewing Gum"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "paper_bag"
   },
   {
    "id": "sugar_free_gum",
@@ -1008,7 +1069,8 @@
     "en": "Sugar-Free Gum"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "paper_bag"
   },
   {
    "id": "lollipop",
@@ -1017,7 +1079,8 @@
     "en": "Lollipop"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "stack": 16
   },
   {
    "id": "tanghulu",
@@ -1026,7 +1089,8 @@
     "en": "Tanghulu"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "stack": 16
   },
   {
    "id": "dragon_beard_candy",
@@ -1035,7 +1099,8 @@
     "en": "Dragon Beard Candy"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "paper_bag"
   },
   {
    "id": "sesame_brittle",
@@ -1044,7 +1109,8 @@
     "en": "Sesame Brittle"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "paper_bag"
   },
   {
    "id": "peanut_brittle",
@@ -1053,7 +1119,8 @@
     "en": "Peanut Brittle"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "paper_bag"
   },
   {
    "id": "popping_candy",
@@ -1062,7 +1129,8 @@
     "en": "Popping Candy"
    },
    "category": "cocoa_confectionery",
-   "category_name": "可可制品、巧克力和巧克力制品以及糖果"
+   "category_name": "可可制品、巧克力和巧克力制品以及糖果",
+   "container": "paper_bag"
   },
   {
    "id": "self_rising_flour",
@@ -2632,7 +2700,8 @@
     "en": "Infant Rice Cereal"
    },
    "category": "special_dietary",
-   "category_name": "特殊膳食用食品"
+   "category_name": "特殊膳食用食品",
+   "container": "paper_bag"
   },
   {
    "id": "protein_powder",
@@ -2641,7 +2710,8 @@
     "en": "Protein Powder"
    },
    "category": "special_dietary",
-   "category_name": "特殊膳食用食品"
+   "category_name": "特殊膳食用食品",
+   "container": "paper_bag"
   },
   {
    "id": "meal_replacement_powder",
@@ -2650,7 +2720,8 @@
     "en": "Meal Replacement Powder"
    },
    "category": "special_dietary",
-   "category_name": "特殊膳食用食品"
+   "category_name": "特殊膳食用食品",
+   "container": "paper_bag"
   },
   {
    "id": "energy_gel",
@@ -2659,7 +2730,8 @@
     "en": "Energy Gel"
    },
    "category": "special_dietary",
-   "category_name": "特殊膳食用食品"
+   "category_name": "特殊膳食用食品",
+   "container": "plastic_bag"
   },
   {
    "id": "apple_juice",
@@ -2668,7 +2740,13 @@
     "en": "Apple Juice"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#E8C858",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "berry_juice",
@@ -2677,7 +2755,13 @@
     "en": "Berry Juice"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#B02840",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "carrot_juice",
@@ -2686,7 +2770,13 @@
     "en": "Carrot Juice"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "aluminum_can",
+   "fluid": {
+    "color": "#F07A28",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "beet_juice",
@@ -2695,7 +2785,13 @@
     "en": "Beet Juice"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#8A1838",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "watermelon_juice",
@@ -2704,7 +2800,14 @@
     "en": "Watermelon Juice"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "paper_cup",
+   "fluid": {
+    "color": "#F05060",
+    "texture": "liquid"
+   },
+   "stack": 16,
+   "drink": true
   },
   {
    "id": "grape_juice",
@@ -2713,7 +2816,13 @@
     "en": "Grape Juice"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#5A1A40",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "citrus_juice",
@@ -2722,7 +2831,13 @@
     "en": "Citrus Juice"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#F0A028",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "lemonade",
@@ -2731,7 +2846,14 @@
     "en": "Lemonade"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "paper_cup",
+   "fluid": {
+    "color": "#F2EEA0",
+    "texture": "liquid"
+   },
+   "stack": 16,
+   "drink": true
   },
   {
    "id": "lemon_soda",
@@ -2740,7 +2862,13 @@
     "en": "Lemon Soda"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "aluminum_can",
+   "fluid": {
+    "color": "#EEF0B8",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "cola",
@@ -2749,7 +2877,13 @@
     "en": "Cola"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "aluminum_can",
+   "fluid": {
+    "color": "#3A1A0C",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "ginger_ale",
@@ -2758,7 +2892,13 @@
     "en": "Ginger Ale"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "aluminum_can",
+   "fluid": {
+    "color": "#E8D088",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "orange_soda",
@@ -2767,7 +2907,13 @@
     "en": "Orange Soda"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "aluminum_can",
+   "fluid": {
+    "color": "#F08A28",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "soda_water",
@@ -2776,7 +2922,13 @@
     "en": "Soda Water"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "aluminum_can",
+   "fluid": {
+    "color": "#E4F0F4",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "sparkling_water",
@@ -2785,7 +2937,10 @@
     "en": "Sparkling Water"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "aluminum_can",
+   "pours": "carbonated_water",
+   "drink": true
   },
   {
    "id": "sports_drink",
@@ -2794,7 +2949,13 @@
     "en": "Sports Drink"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "aluminum_can",
+   "fluid": {
+    "color": "#A8D8F0",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "energy_drink",
@@ -2803,7 +2964,13 @@
     "en": "Energy Drink"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "aluminum_can",
+   "fluid": {
+    "color": "#E8D840",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "vitamin_water",
@@ -2812,7 +2979,13 @@
     "en": "Vitamin Water"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "pet_bottle",
+   "fluid": {
+    "color": "#F0C8D8",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "sour_plum_drink",
@@ -2821,7 +2994,13 @@
     "en": "Sour Plum Drink"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#6A2818",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "herbal_tea_drink",
@@ -2830,7 +3009,13 @@
     "en": "Herbal Tea Drink"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#5A3A18",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "iced_black_tea",
@@ -2839,7 +3024,13 @@
     "en": "Iced Black Tea"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "pet_bottle",
+   "fluid": {
+    "color": "#B0602A",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "green_tea_drink",
@@ -2848,7 +3039,13 @@
     "en": "Green Tea Drink"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "pet_bottle",
+   "fluid": {
+    "color": "#C8C878",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "milk_tea",
@@ -2857,7 +3054,13 @@
     "en": "Milk Tea"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "paper_cup",
+   "fluid": {
+    "color": "#C8A078",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "bubble_tea",
@@ -2866,7 +3069,9 @@
     "en": "Bubble Tea"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "paper_cup",
+   "drink": true
   },
   {
    "id": "canned_coffee",
@@ -2875,7 +3080,13 @@
     "en": "Canned Coffee"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "aluminum_can",
+   "fluid": {
+    "color": "#8A6040",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "instant_coffee",
@@ -2884,7 +3095,8 @@
     "en": "Instant Coffee"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "paper_bag"
   },
   {
    "id": "soy_milk",
@@ -2893,7 +3105,13 @@
     "en": "Soy Milk"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "glass_jar",
+   "fluid": {
+    "color": "#F0E6C8",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "walnut_milk",
@@ -2902,7 +3120,13 @@
     "en": "Walnut Milk"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "glass_jar",
+   "fluid": {
+    "color": "#E6D8BC",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "probiotic_milk_drink",
@@ -2911,7 +3135,13 @@
     "en": "Probiotic Milk Drink"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "pet_bottle",
+   "fluid": {
+    "color": "#F4EEDC",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "yogurt_drink",
@@ -2920,7 +3150,13 @@
     "en": "Yogurt Drink"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "pet_bottle",
+   "fluid": {
+    "color": "#F4ECE0",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "fruit_flavored_drink",
@@ -2929,7 +3165,13 @@
     "en": "Fruit-Flavored Drink"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "aluminum_can",
+   "fluid": {
+    "color": "#E04860",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "mint_drink",
@@ -2938,7 +3180,13 @@
     "en": "Mint Drink"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "pet_bottle",
+   "fluid": {
+    "color": "#B8E0A0",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "honey_lemon_tea",
@@ -2947,7 +3195,13 @@
     "en": "Honey Lemon Tea"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "glass_jar",
+   "fluid": {
+    "color": "#D8A040",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "ginger_tea",
@@ -2956,7 +3210,13 @@
     "en": "Ginger Tea"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "glass_jar",
+   "fluid": {
+    "color": "#B87A30",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "fruit_drink_powder",
@@ -2965,7 +3225,8 @@
     "en": "Fruit Drink Powder"
    },
    "category": "beverages",
-   "category_name": "饮料类"
+   "category_name": "饮料类",
+   "container": "paper_bag"
   },
   {
    "id": "sweet_rice_wine",
@@ -2974,7 +3235,13 @@
     "en": "Sweet Rice Wine"
    },
    "category": "alcoholic",
-   "category_name": "酒类"
+   "category_name": "酒类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#F2ECDC",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "huangjiu",
@@ -2988,7 +3255,8 @@
    "fluid": {
     "color": "#B07020",
     "texture": "liquid"
-   }
+   },
+   "drink": true
   },
   {
    "id": "baijiu",
@@ -2997,7 +3265,13 @@
     "en": "Baijiu"
    },
    "category": "alcoholic",
-   "category_name": "酒类"
+   "category_name": "酒类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#F4F4EE",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "beer",
@@ -3006,7 +3280,13 @@
     "en": "Beer"
    },
    "category": "alcoholic",
-   "category_name": "酒类"
+   "category_name": "酒类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#E0A830",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "apple_wine",
@@ -3016,10 +3296,12 @@
    },
    "category": "alcoholic",
    "category_name": "酒类",
+   "container": "glass_bottle",
    "fluid": {
     "color": "#E0C060",
     "texture": "liquid"
-   }
+   },
+   "drink": true
   },
   {
    "id": "berry_wine",
@@ -3028,7 +3310,13 @@
     "en": "Berry Wine"
    },
    "category": "alcoholic",
-   "category_name": "酒类"
+   "category_name": "酒类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#8A1830",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "wine",
@@ -3037,7 +3325,10 @@
     "en": "Grape Wine"
    },
    "category": "alcoholic",
-   "category_name": "酒类"
+   "category_name": "酒类",
+   "container": "glass_bottle",
+   "pours": "wine",
+   "drink": true
   },
   {
    "id": "sparkling_wine",
@@ -3046,7 +3337,13 @@
     "en": "Sparkling Wine"
    },
    "category": "alcoholic",
-   "category_name": "酒类"
+   "category_name": "酒类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#F0E4A8",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "mead",
@@ -3055,7 +3352,13 @@
     "en": "Mead"
    },
    "category": "alcoholic",
-   "category_name": "酒类"
+   "category_name": "酒类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#E8C060",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "brandy",
@@ -3064,7 +3367,13 @@
     "en": "Brandy"
    },
    "category": "alcoholic",
-   "category_name": "酒类"
+   "category_name": "酒类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#B0601E",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "whisky",
@@ -3073,7 +3382,13 @@
     "en": "Whisky"
    },
    "category": "alcoholic",
-   "category_name": "酒类"
+   "category_name": "酒类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#C07828",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "rum",
@@ -3082,7 +3397,13 @@
     "en": "Rum"
    },
    "category": "alcoholic",
-   "category_name": "酒类"
+   "category_name": "酒类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#9A5A24",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "vodka",
@@ -3091,7 +3412,13 @@
     "en": "Vodka"
    },
    "category": "alcoholic",
-   "category_name": "酒类"
+   "category_name": "酒类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#F4F6F8",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "plum_wine",
@@ -3100,7 +3427,13 @@
     "en": "Plum Liqueur"
    },
    "category": "alcoholic",
-   "category_name": "酒类"
+   "category_name": "酒类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#D8B050",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "mint_liqueur",
@@ -3109,7 +3442,13 @@
     "en": "Mint Liqueur"
    },
    "category": "alcoholic",
-   "category_name": "酒类"
+   "category_name": "酒类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#40B868",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "herbal_liqueur",
@@ -3118,7 +3457,13 @@
     "en": "Herbal Liqueur"
    },
    "category": "alcoholic",
-   "category_name": "酒类"
+   "category_name": "酒类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#7A5A20",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "red_yeast_wine",
@@ -3127,7 +3472,13 @@
     "en": "Red Yeast Rice Wine"
    },
    "category": "alcoholic",
-   "category_name": "酒类"
+   "category_name": "酒类",
+   "container": "glass_bottle",
+   "fluid": {
+    "color": "#A02828",
+    "texture": "liquid"
+   },
+   "drink": true
   },
   {
    "id": "fruit_jelly",
@@ -3136,7 +3487,8 @@
     "en": "Fruit Jelly"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "container": "glass_jar"
   },
   {
    "id": "agar_jelly_dessert",
@@ -3145,7 +3497,8 @@
     "en": "Agar Jelly"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "container": "glass_jar"
   },
   {
    "id": "gelatin_jelly",
@@ -3154,7 +3507,8 @@
     "en": "Gelatin Jelly"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "container": "glass_jar"
   },
   {
    "id": "almond_tofu",
@@ -3163,7 +3517,8 @@
     "en": "Almond Tofu"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "container": "glass_jar"
   },
   {
    "id": "caramel_custard",
@@ -3172,7 +3527,8 @@
     "en": "Caramel Custard"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "container": "glass_jar"
   },
   {
    "id": "herbal_jelly",
@@ -3181,7 +3537,8 @@
     "en": "Guilinggao"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "container": "tin_can"
   },
   {
    "id": "popping_boba",
@@ -3190,7 +3547,8 @@
     "en": "Popping Boba"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "container": "plastic_bag"
   },
   {
    "id": "nata_de_coco",
@@ -3199,7 +3557,8 @@
     "en": "Coconut Gel"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "container": "glass_jar"
   },
   {
    "id": "potato_chips",
@@ -3208,7 +3567,9 @@
     "en": "Potato Chips"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "container": "plastic_bag",
+   "stack": 16
   },
   {
    "id": "shrimp_chips",
@@ -3217,7 +3578,9 @@
     "en": "Prawn Crackers"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "container": "plastic_bag",
+   "stack": 16
   },
   {
    "id": "corn_flakes",
@@ -3226,7 +3589,9 @@
     "en": "Corn Flakes"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "container": "plastic_bag",
+   "stack": 16
   },
   {
    "id": "popcorn",
@@ -3235,7 +3600,9 @@
     "en": "Popcorn"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "container": "plastic_bag",
+   "stack": 16
   },
   {
    "id": "rice_crust",
@@ -3244,7 +3611,9 @@
     "en": "Guoba"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "container": "plastic_bag",
+   "stack": 16
   },
   {
    "id": "rice_cracker",
@@ -3253,7 +3622,9 @@
     "en": "Puffed Rice Cracker"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "container": "plastic_bag",
+   "stack": 16
   },
   {
    "id": "flavoured_tea_bag",
@@ -3262,7 +3633,8 @@
     "en": "Flavored Tea Bag"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "container": "tea_bag"
   },
   {
    "id": "collagen_casing",
@@ -3271,7 +3643,8 @@
     "en": "Collagen Casing"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "stack": 16
   },
   {
    "id": "dry_yeast",
@@ -3280,7 +3653,8 @@
     "en": "Dry Yeast"
    },
    "category": "other",
-   "category_name": "其他类"
+   "category_name": "其他类",
+   "container": "paper_bag"
   }
  ]
 }

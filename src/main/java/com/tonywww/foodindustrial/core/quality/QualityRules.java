@@ -241,6 +241,39 @@ public final class QualityRules {
         return allAbove ? FoodQuality.LABEL_PREMIUM : FoodQuality.LABEL_NONE;
     }
 
+    /**
+     * The best grade {@code slot} can reach in the ingredient step of {@code product} (plain id; foods/04 §3, foods/11 §6):
+     * excellent when it accepts both halves of a synergy row of its item, or, on taste, names a flavouring type the
+     * product may take; else good (any accepted additive). For the recipe pages (I54).
+     */
+    public static int bestGrade(QualitySpec.Slot slot, String product) {
+        if (slot.item() == QualityItem.TASTE && !NO_FLAVORING.contains(plain(product))) {
+            for (String entry : slot.accepts()) {
+                if (Flavors.typeOfId(entry) != null) {
+                    return FoodQuality.EXCELLENT;
+                }
+            }
+        }
+        for (Synergies.Row row : Synergies.ROWS) {
+            if (row.item() == slot.item() && row.first().stream().anyMatch(slot::accepts) && row.second().stream().anyMatch(slot::accepts)) {
+                return FoodQuality.EXCELLENT;
+            }
+        }
+        return FoodQuality.GOOD;
+    }
+
+    /**
+     * The best overall grade the ingredient step of {@code product} reaches with additives alone, before a premium label
+     * raises it (foods/04 §4: the items' best grades averaged); ordinary when it evaluates no item.
+     */
+    public static int bestGrade(QualitySpec spec, String product) {
+        int code = 0;
+        for (QualitySpec.Slot slot : spec.items()) {
+            code = FoodQuality.withItem(code, slot.item(), bestGrade(slot, product));
+        }
+        return FoodQuality.grade(code);
+    }
+
     /** A processing step: the inputs' quality merged (foods/05 §2). */
     public static int carried(int[] codes) {
         int code = FoodQuality.NONE;

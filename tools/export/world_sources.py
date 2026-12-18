@@ -106,6 +106,8 @@ NEW_ITEMS = {
     'peanut': ('花生', 'Peanut', 'peanut', 'seed', '#C8A070'),
     'cucumber': ('黄瓜', 'Cucumber', 'cucumber', 'fruit', '#4E8A30'),
     'pineapple': ('菠萝', 'Pineapple', 'pineapple', 'fruit', '#E8B830'),
+    # castor (蓖麻, review 2026-12 §3.6 row 1, 2026-12-17 user): the castor oil of 18 N343 is pressed from these beans
+    'castor_bean': ('蓖麻籽', 'Castor Bean', 'castor_bean', 'seed', '#8A5A3A'),
     # trees and bushes
     'cassia_bark': ('桂皮', 'Cassia Bark', 'cinnamon', 'bark', '#7A4A2A'),
     'walnut': ('核桃', 'Walnut', 'walnut', 'seed', '#A07850'),
@@ -130,7 +132,7 @@ NEW_ITEMS = {
 # extra tags the source items join (materials/<tag>): hawthorn (19 §1.1) is the hawthorn fruit of 08
 EXTRA_TAGS = {'hawthorn': ['hawthorn_fruit'], 'ilmenite': ['ilmenite'], 'pyrolusite': ['pyrolusite'],
               # foods/23 (2026-11-25): the new fallbacks also join the group tags; red radish is a radish; laver is the I07-style sea plant
-              'leafy_greens': ['cabbage', 'napa_cabbage', 'spinach'], 'nuts': ['walnut'], 'citrus': ['orange', 'lemon'],
+              'leafy_greens': ['cabbage', 'napa_cabbage', 'spinach'], 'nuts': ['walnut'], 'citrus': ['orange', 'lemon', 'grapefruit', 'lime'],
               'radish': ['red_radish'], 'laver': ['laver']}
 
 # ------------------------------------------------------------------ tags of other mods (外部优先)
@@ -157,17 +159,14 @@ LINKED = {
     'cowhide': {'items': ['minecraft:leather'], 'forge': ['#forge:leather'], 'c': ['#c:leathers']},
     # other mods' wheat flour (Create: #forge:flour/wheat on 1.20.1, #c:flours/wheat on 1.21.1; I47, 2026-11-25 user)
     'wheat_flour': {'common': ['flour/wheat', 'flours/wheat']},
-    # 草本 (foods/21 §1.1): the herb materials of 08
+    # 草本 (foods/21 §1.1): the herb materials of 08; mint and peppermint left out, their drinks and liqueurs take them by name
+    # (I53, 2026-12-15 user)
     'herbs': {'own': ['materials/licorice_root', 'materials/german_chamomile', 'materials/roman_chamomile', 'materials/chrysanthemum_flower',
-                      'materials/mint', 'materials/rosemary', 'materials/peppermint', 'materials/monk_fruit', 'materials/perilla_leaf',
+                      'materials/rosemary', 'materials/monk_fruit', 'materials/perilla_leaf',
                       'materials/angelica_root', 'materials/angelica_dahurica_root', 'materials/atractylodes_rhizome', 'materials/sage']},
-    # raw materials of 08 §C that are vanilla blocks or other mods' items (their 获取 names them; not exported before I44)
-    'melon': {'items': ['minecraft:melon_slice']},
-    'oak_log': {'own': [], 'items': ['#minecraft:oak_logs']},
-    'dandelion': {'items': ['minecraft:dandelion']},
-    'mushroom': {'items': ['minecraft:brown_mushroom']},
-    'rose_flower': {'items': ['minecraft:rose_bush']},
-    'fir_needles': {'items': ['minecraft:spruce_leaves']},
+    # 西瓜、白栎木、蒲公英、食用菌、玫瑰花、冷杉针叶 were here until 2026-12-17: the mod registered an item of its own
+    # for each, which nothing produced, so the user had the seven registrations dropped and their tags now take the
+    # vanilla items from 08 §A like the other vanilla-only materials (review 2026-12 §3.9).
     'lime': {'common': ['fruits/lime']},
     'grapefruit': {'common': ['fruits/grapefruit']},
     # crops of this list that Pam's also grows: its items count too
@@ -291,6 +290,8 @@ crop('pineapple', '菠萝', 'Pineapple', [('pineapple', 1, 1)], DG, '#E8B830', 2
 # flavour raw materials that no mod gave (additives/08 §B, 2026-11-25 user): sources of 125 and 133 (litsea: a bush below)
 crop('lemongrass', '柠檬草', 'Lemongrass', [('lemongrass', 1, 3)], '#9AB858', '#A0C058', 2, 'tropical')
 crop('caraway', '葛缕子', 'Caraway', [('caraway_seed', 1, 3)], YG, '#7A5A38', 2, 'cold')
+# castor (review 2026-12 §3.6 row 1, 2026-12-17 user): a warm-climate oil crop, wild in the savannas; not edible
+crop('castor', '蓖麻', 'Castor', [('castor_bean', 1, 3)], DG, '#8A5A3A', 2, 'tropical', wild='savanna')
 
 # ------------------------------------------------------------------ wild herbs
 
@@ -512,6 +513,9 @@ tree('massoia', '香厚壳桂', 'Massoia', 'jungle', trunk='own', strip=[('masso
 tree('cassia', '肉桂', 'Cassia', 'subtropical', trunk='own', strip=[('cassia_bark', 1, 2)], leaves=DK, bark='#6A4A30')
 tree('walnut', '核桃', 'Walnut', 'forest', fruit=[('walnut', 1, 3)], colour='#8AA050')
 tree('orange', '甜橙', 'Sweet Orange', 'subtropical', fruit=[('orange', 1, 3)], leaves=DK, colour='#F08A20')
+# grapefruit and lime (review 2026-12 §3.6 rows 10, 11, 2026-12-17 user): one tree each, done like the sweet orange
+tree('grapefruit', '葡萄柚', 'Grapefruit', 'subtropical', fruit=[('grapefruit', 1, 2)], leaves=DK, colour='#F0B060')
+tree('lime', '白柠檬', 'Lime', 'jungle', fruit=[('lime', 1, 3)], leaves=DK, colour='#9AD040')
 tree('papaya', '番木瓜', 'Papaya', 'jungle', trunk='jungle', form='palm', fruit=[('papaya', 1, 2)], colour='#F0A040')
 bush('grape', '葡萄', 'Grape', 'mediterranean', fruit=[('grape', 1, 3)], colour='#6A2A6A')
 bush('tea', '茶', 'Tea', 'subtropical', leaf=[('tea_leaf', 1, 3)], leaves=DK, bloom='#F0F0E0')

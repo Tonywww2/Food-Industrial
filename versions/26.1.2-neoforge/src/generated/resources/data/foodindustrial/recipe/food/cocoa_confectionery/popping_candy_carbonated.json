@@ -1,0 +1,28 @@
+{
+  "type": "foodindustrial:absorbing",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "popping_candy|candy_mass"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:carbon_dioxide"
+      }
+    }
+  ],
+  "mode": "carbonation",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "popping_candy|carbonated"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1",
+    "pressure": "high"
+  },
+  "time": 200
+}

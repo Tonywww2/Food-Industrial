@@ -1,0 +1,22 @@
+{
+  "type": "foodindustrial:cutting",
+  "catalyst": {
+    "ingredient": "#foodindustrial:knives"
+  },
+  "inputs": [
+    {
+      "ingredient": "#foodindustrial:materials/potato"
+    }
+  ],
+  "mode": "slicing",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "potato_chips|raw_slices"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

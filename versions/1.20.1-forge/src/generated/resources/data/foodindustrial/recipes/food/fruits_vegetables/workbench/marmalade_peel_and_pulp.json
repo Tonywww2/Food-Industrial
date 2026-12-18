@@ -1,0 +1,24 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "byproduct": {
+    "item": "foodindustrial:citrus_peel"
+  },
+  "ingredients": [
+    {
+      "count": 4,
+      "ingredient": {
+        "tag": "foodindustrial:materials/citrus"
+      }
+    }
+  ],
+  "process": "cutting",
+  "result": {
+    "count": 4,
+    "semi_finished": "marmalade|peel_and_pulp"
+  },
+  "tools": [
+    {
+      "tag": "foodindustrial:knives"
+    }
+  ]
+}

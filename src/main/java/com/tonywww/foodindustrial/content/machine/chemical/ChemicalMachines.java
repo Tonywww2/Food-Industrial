@@ -49,7 +49,7 @@ public final class ChemicalMachines {
         "放入电解槽或电弧炉的电极槽", "Electrode of the electrolytic cell and arc furnace");
     /** T4 module of M22; crafted from I17 on. */
     public static final MachineModule MOLECULAR_DISTILLATION = MachineModule.register(new MachineModule("molecular_distillation",
-        Capabilities.of("method.molecular_distillation", "pressure.vacuum", "method.vacuum"), 1000),
+        Capabilities.of("method.molecular_distillation", "pressure.vacuum", "method.vacuum"), 1000, Tier.T4),
         described("molecular_distillation", 1, "分子蒸馏组件", "Molecular Distillation Unit",
             "装入精馏塔后可在真空下进行分子蒸馏", "Distillation column module: molecular distillation"));
 
@@ -59,7 +59,10 @@ public final class ChemicalMachines {
 
     // ---- machines ----
 
-    /** M22 (O 1, FI 2, FO 6, U 3, X 1; phase 1; multiblock): a column of 2–6 trays, one fraction per tray. */
+    /**
+     * M22 (O 1, FI 2, FO 6, U 3, X 1; phase 1; multiblock): a column of 2–6 trays, one fraction per tray; air intakes in the
+     * walls for cryogenic air separation (I56).
+     */
     public static final MachineDefinition DISTILLATION_COLUMN = MachineDefinition.builder("distillation_column")
         .name("精馏塔", "Distillation Column")
         .description("每层塔板最多分离出 1 种馏分", "Fractional distillation; one tray per fraction")
@@ -72,13 +75,15 @@ public final class ChemicalMachines {
             MachineMode.of("cryogenic_separation", Capabilities.of("temperature.freezing")),
             MachineMode.of("stripping", Capabilities.NONE))
         .modules(MOLECULAR_DISTILLATION)
+        // air for cryogenic separation (I56, 11 问题 83): intakes take the place of tower walls, as on M19, M20 and M27
+        .airIntake()
         .power(PowerKind.ENERGY)
         .phase(TickPhase.HEATING)
         .structure(StructurePattern.builder()
             .layer("###", "###", "#C#")
             .layer("###", "# #", "###").repeat(2, 6)
             .layer("###", "###", "###")
-            .where('#', Lang.block("chemical_tower_wall"), true, CHEMICAL_TOWER_WALL)
+            .where('#', Lang.block("chemical_tower_wall"), true, CHEMICAL_TOWER_WALL, MechanicalMachines.AIR_INTAKE)
             .build())
         .entity(DistillationColumnBlockEntity::new)
         .shaped()
@@ -150,7 +155,7 @@ public final class ChemicalMachines {
         .register();
 
     /**
-     * M27 (I 1, O 1, FI 3, FO 3, C 1, U 3; phase 1; multiblock): a furnace of refractory bricks with 1–4
+     * M27 (I 2, O 1, FI 3, FO 3, C 1, U 3; phase 1; multiblock; I 2 from I56 for the alumina and coal of aluminium chloride): a furnace of refractory bricks with 1–4
      * furnace tube segments standing on the middle of its top.
      */
     public static final MachineDefinition GAS_PHASE_REACTOR = MachineDefinition.builder("gas_phase_reactor")
@@ -158,7 +163,7 @@ public final class ChemicalMachines {
         .description("增设炉管可提高裂解主产物的产量，最多装 4 段", "Burning, catalysis, cracking; tubes raise cracking yield")
         .tier(Tier.T3)
         .types(ProcessTypes.GAS_REACTING)
-        .layout(IoLayout.of(1, 1, 3, 3).withCatalyst(1).withUpgrades(3))
+        .layout(IoLayout.of(2, 1, 3, 3).withCatalyst(1).withUpgrades(3))
         .capabilities(Capabilities.of("temperature.heated", "temperature.high"))
         .modes(MachineMode.of("burning", Capabilities.NONE), MachineMode.of("gas_catalysis", Capabilities.NONE),
             MachineMode.of(GasPhaseReactorBlockEntity.CRACKING, Capabilities.NONE), MachineMode.of("fluidized_bed", Capabilities.NONE))
@@ -214,6 +219,7 @@ public final class ChemicalMachines {
     /** Loads the class (registration happens in the static fields). Called during mod construction. */
     public static void bootstrap() {
         machines();
+        AirSeparationRecipe.bootstrap();
         sharedTags();
     }
 

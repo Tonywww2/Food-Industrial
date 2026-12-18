@@ -1,0 +1,16 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "pickled_beetroot|vinegar_cured"
+    },
+    {
+      "ingredient": "#foodindustrial:containers/glass_jar"
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "item": "foodindustrial:pickled_beetroot"
+  }
+}

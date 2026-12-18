@@ -183,6 +183,11 @@ public final class Minerals extends Batch {
         m27("burning").in("materials/selenium").out("selenium_dioxide").add("selenium_dioxide");
         x(KILN).in("materials/selenium_ore", 4).out("selenium_dioxide").out("sulfur_dioxide").mode("roasting").tier(2)
             .add("selenium_dioxide_from_ore");
+        // crude selenium itself (2026-12-17 user, review 2026-12 §3.9): the dioxide dissolved to selenous acid and reduced
+        // by sulfur dioxide, the way selenium is precipitated from anode-slime liquors (Wikipedia: Selenium 生产;
+        // US 3,433,596); the sulfuric acid formed needs the corrosion-resistant lining
+        m14acid().in("selenium_dioxide").in("sulfur_dioxide", 2).in("water", 2).out("selenium").out("sulfuric_acid", 2)
+            .add("selenium_from_dioxide");
         m14().in("selenium_dioxide").in("sodium_hydroxide", 2).in("water").out("sodium_selenite").add("sodium_selenite");
         m14().in("sodium_selenite").in("hydrogen_peroxide").out("sodium_selenate").add("sodium_selenate");
         // 511: selenium-rich soybeans defatted with hexane, protein extracted with dilute alkali and precipitated with ethanol
@@ -259,6 +264,13 @@ public final class Minerals extends Batch {
         m14acid().in("sodium_chromate", 2).in("sulfuric_acid").out("sodium_dichromate").out("sodium_sulfate").add("sodium_dichromate");
         m14acid().in("sodium_dichromate").in("sulfuric_acid").in("sulfur_dioxide", 3).out("chromium_sulfate").out("sodium_sulfate")
             .add("chromium_sulfate_from_dichromate");
+        // 527, 528 C (2026-12-17 user, review 2026-12 §3.9): chromium metal of this mod, so the chromite ore also feeds
+        // route A: the dichromate reduced by sulfur to chromium(III) oxide, which aluminium reduces to the metal
+        // (Wikipedia: Chromium(III) oxide, Chromium). The thermite heats itself, so no electrode.
+        x(KILN).in("sodium_dichromate").in("sulfur").out("chromium_oxide").out("sodium_sulfate").mode("reduction").tier(2)
+            .add("chromium_oxide");
+        x(KILN).in("chromium_oxide").in("materials/aluminum", 2).out("chromium", 2).out("alumina").mode("reduction")
+            .temp("high").add("chromium");
         // 528 B: methanol the reducing agent, so no chlorine and eight parts of acid (US4528175; 11 问题 42)
         m14acid().in("sodium_dichromate").in("hydrochloric_acid", 8).in("methanol").out("chromium_chloride", 2).out("salt", 2)
             .out("carbon_dioxide").add("chromium_chloride_from_dichromate");

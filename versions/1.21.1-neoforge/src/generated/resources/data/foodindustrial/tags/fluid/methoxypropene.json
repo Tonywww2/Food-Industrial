@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methoxypropene",
+    "foodindustrial:flowing_methoxypropene",
+    {
+      "id": "#forge:methoxypropene",
+      "required": false
+    },
+    {
+      "id": "#c:methoxypropene",
+      "required": false
+    }
+  ]
+}

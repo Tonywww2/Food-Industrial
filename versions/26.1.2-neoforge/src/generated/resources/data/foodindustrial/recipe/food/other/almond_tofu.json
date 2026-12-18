@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:chilling",
+  "inputs": [
+    {
+      "semi_finished": "almond_tofu|canned"
+    }
+  ],
+  "mode": "chilling",
+  "outputs": [
+    {
+      "item": "foodindustrial:almond_tofu"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 400
+}

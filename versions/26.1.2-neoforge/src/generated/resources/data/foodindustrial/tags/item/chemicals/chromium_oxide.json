@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:chromium_oxide",
+    {
+      "id": "#forge:dusts/chromium_oxide",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/chromium_oxide",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/chromium_oxide",
+      "required": false
+    },
+    {
+      "id": "#c:gems/chromium_oxide",
+      "required": false
+    }
+  ]
+}

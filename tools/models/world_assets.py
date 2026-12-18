@@ -23,6 +23,7 @@ import zipfile
 from PIL import Image
 
 from lib import assets, paths
+from art.palette import METALS
 from lib.assets import blockstate, item_model, model, write_json
 
 ROOT = paths.ROOT
@@ -41,7 +42,14 @@ ORES = {
     'chromite_ore': ((125, 125, 125), (40, 40, 44)),  # I31
     'ilmenite': ((125, 125, 125), (30, 30, 34)),  # I44
     'pyrolusite': ((125, 125, 125), (52, 46, 44)),  # I44
+    'silver_ore': ((125, 125, 125), (200, 206, 214)),  # 2026-12-16 fallback; drawn by art/draw/ores.py
+    # 2026-12-17: the other metal ores and oil shale, drawn by art/draw/ores.py (these colours only for a missing texture)
+    **{f'{metal}_ore': ((125, 125, 125), (200, 200, 200)) for metal in METALS if metal != 'silver'},
+    'oil_shale': ((50, 45, 39), (93, 84, 73)),
 }
+# plain items of the world blocks, drawn by art/item_art.py: the raw metals and ingots of the metal ores (silver
+# 2026-12-16, the others 2026-12-17) and coke (2026-12-17)
+METAL_ITEMS = tuple(name for metal in METALS for name in (f'raw_{metal}', f'{metal}_ingot')) + ('coke',)
 FULL_BLOCKS = {  # plain cube blocks: base colour, speck colour
     'rock_salt': ((214, 190, 190), (245, 236, 236)),
     'trona_ore': ((219, 207, 160), (246, 244, 236)),
@@ -70,6 +78,8 @@ def simple_blocks():
         blockstate(name, {'': {'model': f'{NS}:block/{name}'}})
         model(name, 'minecraft:block/cube_all', {'all': f'{NS}:block/{name}'})
         item_model(name, parent=f'{NS}:block/{name}')
+    for name in METAL_ITEMS:
+        item_model(name, layer0=f'{NS}:item/{name}')
 
 
 def crops():

@@ -261,6 +261,12 @@
     "foodindustrial:grape_bush": {
       "chance": 0.3
     },
+    "foodindustrial:grapefruit_leaves": {
+      "chance": 0.3
+    },
+    "foodindustrial:grapefruit_sapling": {
+      "chance": 0.3
+    },
     "foodindustrial:guaiac_leaves": {
       "chance": 0.3
     },
@@ -349,6 +355,12 @@
       "chance": 0.3
     },
     "foodindustrial:lemon_sapling": {
+      "chance": 0.3
+    },
+    "foodindustrial:lime_leaves": {
+      "chance": 0.3
+    },
+    "foodindustrial:lime_sapling": {
       "chance": 0.3
     },
     "foodindustrial:litsea_bush": {
@@ -497,6 +509,9 @@
     },
     "foodindustrial:pine_sapling": {
       "chance": 0.3
+    },
+    "foodindustrial:pomace": {
+      "chance": 0.5
     },
     "foodindustrial:pummelo_leaves": {
       "chance": 0.3

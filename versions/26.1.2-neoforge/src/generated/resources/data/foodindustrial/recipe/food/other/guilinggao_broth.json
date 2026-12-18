@@ -1,0 +1,30 @@
+{
+  "type": "foodindustrial:boiling",
+  "inputs": [
+    {
+      "count": 3,
+      "ingredient": "#foodindustrial:materials/herbs"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:water"
+      }
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:guilinggao_broth"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

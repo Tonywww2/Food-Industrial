@@ -379,6 +379,13 @@
    "texture": "fruit",
    "colour": "#E8B830"
   },
+  "castor_bean": {
+   "zh": "蓖麻籽",
+   "en": "Castor Bean",
+   "tag": "castor_bean",
+   "texture": "seed",
+   "colour": "#8A5A3A"
+  },
   "cassia_bark": {
    "zh": "桂皮",
    "en": "Cassia Bark",
@@ -512,7 +519,9 @@
   ],
   "citrus": [
    "orange",
-   "lemon"
+   "lemon",
+   "grapefruit",
+   "lime"
   ],
   "radish": [
    "red_radish"
@@ -2125,6 +2134,23 @@
    "level": 2,
    "climate": "cold",
    "wild": null
+  },
+  {
+   "id": "castor",
+   "zh": "蓖麻",
+   "en": "Castor",
+   "drops": [
+    [
+     "castor_bean",
+     1,
+     3
+    ]
+   ],
+   "leaf": "#3A6E34",
+   "colour": "#8A5A3A",
+   "level": 2,
+   "climate": "tropical",
+   "wild": "savanna"
   }
  ],
  "wild": [
@@ -5790,6 +5816,56 @@
    "rarity": 8
   },
   {
+   "id": "grapefruit",
+   "zh": "葡萄柚",
+   "en": "Grapefruit",
+   "biome": "subtropical",
+   "trunk": "oak",
+   "form": "tree",
+   "flower": [],
+   "fruit": [
+    [
+     "grapefruit",
+     1,
+     2
+    ]
+   ],
+   "leaf": [],
+   "strip": [],
+   "wood": [],
+   "tap": null,
+   "leaves": "#2E5A2A",
+   "bloom": "#F0F0F0",
+   "colour": "#F0B060",
+   "bark": null,
+   "rarity": 8
+  },
+  {
+   "id": "lime",
+   "zh": "白柠檬",
+   "en": "Lime",
+   "biome": "jungle",
+   "trunk": "oak",
+   "form": "tree",
+   "flower": [],
+   "fruit": [
+    [
+     "lime",
+     1,
+     3
+    ]
+   ],
+   "leaf": [],
+   "strip": [],
+   "wood": [],
+   "tap": null,
+   "leaves": "#2E5A2A",
+   "bloom": "#F0F0F0",
+   "colour": "#9AD040",
+   "bark": null,
+   "rarity": 8
+  },
+  {
    "id": "papaya",
    "zh": "番木瓜",
    "en": "Papaya",
@@ -6162,46 +6238,13 @@
     "materials/german_chamomile",
     "materials/roman_chamomile",
     "materials/chrysanthemum_flower",
-    "materials/mint",
     "materials/rosemary",
-    "materials/peppermint",
     "materials/monk_fruit",
     "materials/perilla_leaf",
     "materials/angelica_root",
     "materials/angelica_dahurica_root",
     "materials/atractylodes_rhizome",
     "materials/sage"
-   ]
-  },
-  "melon": {
-   "items": [
-    "minecraft:melon_slice"
-   ]
-  },
-  "oak_log": {
-   "own": [],
-   "items": [
-    "#minecraft:oak_logs"
-   ]
-  },
-  "dandelion": {
-   "items": [
-    "minecraft:dandelion"
-   ]
-  },
-  "mushroom": {
-   "items": [
-    "minecraft:brown_mushroom"
-   ]
-  },
-  "rose_flower": {
-   "items": [
-    "minecraft:rose_bush"
-   ]
-  },
-  "fir_needles": {
-   "items": [
-    "minecraft:spruce_leaves"
    ]
   },
   "lime": {

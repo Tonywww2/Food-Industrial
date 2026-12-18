@@ -26,6 +26,10 @@
   ],
   "results": [
     {
+      "count": 1,
+      "id": "foodindustrial:pomace"
+    },
+    {
       "amount": 1000,
       "id": "foodindustrial:raw_berry_juice"
     }

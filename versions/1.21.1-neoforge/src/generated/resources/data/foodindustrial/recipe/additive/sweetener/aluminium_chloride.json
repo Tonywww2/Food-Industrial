@@ -1,5 +1,5 @@
 {
-  "type": "foodindustrial:reacting",
+  "type": "foodindustrial:gas_reacting",
   "inputs": [
     {
       "ingredient": {
@@ -20,6 +20,7 @@
       }
     }
   ],
+  "mode": "fluidized_bed",
   "outputs": [
     {
       "count": 2,

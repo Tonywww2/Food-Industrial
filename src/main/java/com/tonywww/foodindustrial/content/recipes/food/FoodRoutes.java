@@ -62,6 +62,12 @@ final class FoodRoutes {
         return producers.containsKey(id);
     }
 
+    /** The step that makes {@code id} at its earliest tier, or {@code null} when it cannot be made. */
+    @Nullable
+    String via(String id) {
+        return via.get(id);
+    }
+
     @Nullable
     private Tier earliest(Step step) {
         Tier at = step.base();
@@ -100,7 +106,19 @@ final class FoodRoutes {
         if (!hasRecipe(product)) {
             return "（没有配方）";
         }
+        Set<String> lacking = lacking(product);
+        return lacking.isEmpty() ? "（缺少起始来源）" : String.join(" / ", lacking).replace("|", "\\|");
+    }
+
+    /**
+     * The unavailable inputs without a recipe found along the routes of {@code product} (the missing items of
+     * {@link #explanation}); {@code product} itself when it has no recipe, empty when it can be made.
+     */
+    Set<String> lacking(String product) {
         Set<String> lacking = new TreeSet<>();
+        if (tier(product) != null) {
+            return lacking;
+        }
         Set<String> seen = new HashSet<>();
         ArrayDeque<String> pending = new ArrayDeque<>();
         pending.add(product);
@@ -121,6 +139,6 @@ final class FoodRoutes {
                 }
             }
         }
-        return lacking.isEmpty() ? "（缺少起始来源）" : String.join(" / ", lacking).replace("|", "\\|");
+        return lacking;
     }
 }

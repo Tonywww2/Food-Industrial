@@ -39,6 +39,7 @@ GREENS = {
     'lime':   '193626 284f28 426b31 609137 84b43f a2ce4a c5e261 e2ee87 f5f8b0',
     'straw':  '452b20 69411f 825721 a17123 c59730 e2b942 f5d765 ffe887 fff6bd',
     'umber':  '26171b 3c231d 553222 744927 926135 b07941 ca9554 dfb674 f7d893',
+    'citron': '2c2b10 474213 5c6024 737b31 949b3e aaad4b bdc057 cdcd5d e0df8c',
 }
 GREENS = {name: colors(values) for name, values in GREENS.items()}
 RED = colors('4c1421 731425 941520 b6251c dd361b f35120 ff762e ffa759 ffd594')
