@@ -13,8 +13,8 @@ Kinds (user, 2026-11-19):
          shears pick the plant itself to move it
   tree   a tree: sapling + its own leaves on a vanilla trunk, or its own log when bark, wood, resin or latex
          comes from the trunk; flowers (age 2) and fruit (age 3) are picked from the leaves by hand,
-         leaf products with shears (age 3); bark by stripping the log, resin and latex by tapping it
-         with a knife (W02), wood by breaking it
+         leaf products with shears (age 3); bark by stripping the log, resin and latex by tapping the log
+         (or, for the papaya, the leaves bearing green fruit) with a knife (W02), wood by breaking it
   bush   a one-block shrub or woody vine (like the gardenia bush): the same stages on the bush itself
 
 Counts, villager levels, rarities and biomes follow I44 (confirmed 2026-12-14).
@@ -358,10 +358,12 @@ WOODS = {'oak', 'birch', 'spruce', 'jungle', 'acacia', 'dark_oak', 'cherry'}
 def tree(tid, zh, en, biome, trunk='oak', form='tree', flower=(), fruit=(), leaf=(), strip=(), wood=(), tap=None,
          leaves='#4E8C3A', bloom='#F0F0F0', colour='#C04030', bark=None, rarity=8):
     """trunk: a vanilla wood type, or 'own' (own log, bark colour); form: tree, conifer, palm or bush.
-    tap: (result, kind, amount) with kind item or fluid (fluids come in a bottle, 250 mB)."""
+    tap: (result, kind, amount[, leaf_age]) with kind item or fluid (fluids come in a bottle, 250 mB);
+    with leaf_age the knife taps the leaves at that age instead of the log (the papaya, 2026-12-17)."""
     assert form in ('tree', 'conifer', 'palm', 'bush'), tid
     assert (trunk in WOODS) or (trunk == 'own' and bark), tid
     assert form == 'bush' or trunk != 'own' or strip or wood or tap, tid
+    assert tap is None or len(tap) == 3 or (len(tap) == 4 and trunk != 'own'), tid
     TREES.append({'id': tid, 'zh': zh, 'en': en, 'biome': biome, 'trunk': trunk, 'form': form,
                   'flower': [list(d) for d in flower], 'fruit': [list(d) for d in fruit], 'leaf': [list(d) for d in leaf],
                   'strip': [list(d) for d in strip], 'wood': [list(d) for d in wood], 'tap': list(tap) if tap else None,
@@ -516,7 +518,10 @@ tree('orange', '甜橙', 'Sweet Orange', 'subtropical', fruit=[('orange', 1, 3)]
 # grapefruit and lime (review 2026-12 §3.6 rows 10, 11, 2026-12-17 user): one tree each, done like the sweet orange
 tree('grapefruit', '葡萄柚', 'Grapefruit', 'subtropical', fruit=[('grapefruit', 1, 2)], leaves=DK, colour='#F0B060')
 tree('lime', '白柠檬', 'Lime', 'jungle', fruit=[('lime', 1, 3)], leaves=DK, colour='#9AD040')
-tree('papaya', '番木瓜', 'Papaya', 'jungle', trunk='jungle', form='palm', fruit=[('papaya', 1, 2)], colour='#F0A040')
+# the papaya's latex is scored off the leaves that carry green fruit (age 2), the fruit itself picked when ripe
+# (2026-12-17 user: 按现实中来; NHB papaya guide)
+tree('papaya', '番木瓜', 'Papaya', 'jungle', trunk='jungle', form='palm', fruit=[('papaya', 1, 2)], colour='#F0A040',
+     tap=('papaya_latex', 'fluid', 250, 2))
 bush('grape', '葡萄', 'Grape', 'mediterranean', fruit=[('grape', 1, 3)], colour='#6A2A6A')
 bush('tea', '茶', 'Tea', 'subtropical', leaf=[('tea_leaf', 1, 3)], leaves=DK, bloom='#F0F0E0')
 bush('litsea', '山鸡椒', 'Litsea', 'subtropical', fruit=[('litsea_berry', 1, 3)], bloom='#F0E8B0', colour='#3A3A28')

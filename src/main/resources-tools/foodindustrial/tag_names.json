@@ -138,6 +138,10 @@
    "en": "Chemicals",
    "zh": "化学品"
   },
+  "chemicals/hardened_oil": {
+   "en": "Hardened Oil",
+   "zh": "氢化油（硬化油）"
+  },
   "containers": {
    "en": "Containers and Packaging",
    "zh": "容器与包装"

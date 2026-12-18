@@ -29,6 +29,9 @@
       "purity": {
         "mode": "source"
       }
+    },
+    {
+      "item": "foodindustrial:lignin"
     }
   ],
   "requirements": {

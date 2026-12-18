@@ -26,7 +26,7 @@
 | 葱 | `materials/onion` → `materials/scallion` | 花卷（改用大葱，第 8 节第 2 条）；洋葱另用于洋葱油、洋葱油树脂（N074、N260） | 是 |
 | 燕麦 | `materials/oats` | 燕麦片 | 是 |
 | 花生 | `materials/peanut` | 花生油、花生红衣色素 | 否 |
-| 菠萝、木瓜 | `materials/pineapple`、`materials/papaya` | 菠萝蛋白酶、木瓜蛋白酶（101） | 否 |
+| 菠萝、木瓜 | `materials/pineapple`、`materials/papaya` | 菠萝蛋白酶（101）；木瓜蛋白酶 2026-12-17 起由树上割取的木瓜乳汁得到，果实本身不再压榨 | 否 |
 | 柑橘、橙、柠檬 | `materials/citrus`、`materials/orange`、`materials/lemon` | 柑橘汁与柑橘皮（果胶、橙皮苷、柠檬烯）、柠檬醛、柠檬酸钙 | 否 |
 | 葡萄 | `materials/grape` | 葡萄汁与葡萄皮渣（色素）；葡萄酒（第 7 批） | 否 |
 | 茶叶 | `materials/tea` | 茶黄素、咖啡因 | 否 |
@@ -65,7 +65,7 @@
 | 核桃 | 核桃 `walnut`，乔木 | 果实 `walnut`，同时进 `materials/nuts` | 森林 | 胡桃（*Juglans regia*）温带落叶乔木 |
 | 橙 | 甜橙 `orange`，乔木 | 果实 `orange`，同时进 `materials/citrus` | 竹林与樱花树林 | 亚热带常绿果树 |
 | 柠檬 | 现有柠檬树（柠檬叶） | 加果实 `lemon`，同时进 `materials/citrus` | 地中海型（风袭丘陵等） | 同一物种共用一棵树（additives/08 §C 来源规则） |
-| 木瓜 | 番木瓜 `papaya`，乔木 | 果实 `papaya` | 丛林 | 热带果树 |
+| 木瓜 | 番木瓜 `papaya`，乔木 | 果实 `papaya`；结青果的树叶可割取木瓜乳汁（H15，2026-12-17） | 丛林 | 热带果树 |
 | 葡萄 | 葡萄 `grape`，灌木 | 果实 `grape` | 地中海型 | 木质藤本，按灌木做 |
 | 茶叶 | 茶 `tea`，灌木 | 叶 `tea_leaf` | 竹林与樱花树林 | 山茶科常绿灌木，采嫩叶 |
 | 椰子 | 现有椰子树 | 加一种果实掉落 `coconut`（现有椰子干照旧） | 沙滩 | — |

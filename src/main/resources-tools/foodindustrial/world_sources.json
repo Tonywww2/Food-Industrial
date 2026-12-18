@@ -5883,7 +5883,12 @@
    "leaf": [],
    "strip": [],
    "wood": [],
-   "tap": null,
+   "tap": [
+    "papaya_latex",
+    "fluid",
+    250,
+    2
+   ],
    "leaves": "#4E8C3A",
    "bloom": "#F0F0F0",
    "colour": "#F0A040",

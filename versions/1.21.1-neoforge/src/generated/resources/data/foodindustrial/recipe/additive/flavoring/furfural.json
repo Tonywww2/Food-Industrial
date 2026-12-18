@@ -19,6 +19,9 @@
     {
       "amount": 1000,
       "fluid": "foodindustrial:furfural"
+    },
+    {
+      "item": "foodindustrial:lignin"
     }
   ],
   "requirements": {

@@ -25,6 +25,12 @@
       }
     },
     {
+      "item": "foodindustrial:citrinin",
+      "purity": {
+        "mode": "source"
+      }
+    },
+    {
       "amount": 800,
       "fluid": "foodindustrial:ethanol",
       "purity": {

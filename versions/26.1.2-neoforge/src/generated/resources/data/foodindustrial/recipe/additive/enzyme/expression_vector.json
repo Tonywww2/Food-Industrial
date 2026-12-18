@@ -5,7 +5,7 @@
       "ingredient": "#foodindustrial:cultures/e_coli"
     },
     {
-      "ingredient": "#foodindustrial:chemicals/agar"
+      "ingredient": "#foodindustrial:chemicals/agarose"
     }
   ],
   "mode": "recombination",

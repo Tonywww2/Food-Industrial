@@ -1,5 +1,7 @@
 package com.tonywww.foodindustrial.content.recipes.chemical;
 
+import com.tonywww.foodindustrial.content.material.tags.ModTags;
+import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.core.recipe.gen.Batch;
 import com.tonywww.foodindustrial.core.recipe.gen.RecipeGen;
 
@@ -23,6 +25,9 @@ public final class Organics extends Batch {
 
     static void bootstrap() {
         RecipeGen.register(out -> new Organics(out).generate());
+        // 09 counts hardened oil as tristearin, so the ester made from stearic acid and glycerol is hardened oil
+        // (2026-12-17 user, review 2026-12 §3.10)
+        ModTags.extra("chemicals/hardened_oil", ModInfo.MOD_ID + ":tristearin");
     }
 
     private void generate() {
@@ -104,6 +109,11 @@ public final class Organics extends Batch {
             .temp("heated").cat("catalysts/nickel", 64).add("hardened_oil");
         r(REACTING).in("chemicals/hardened_oil", 1).fin("water", 3 * B).out("stearic_acid", 3).src().fout("glycerol", B).src()
             .pressure("high").temp("high").add("hardened_oil_splitting");
+        // tristearin, hardened oil's representative substance (09): stearic acid esterified with glycerol
+        // (21 CFR 172.811), C3H8O3 + 3 C18H36O2 → C57H110O6 + 3 H2O; it joins the hardened oil tag (ModTags below)
+        // the esterification runs hot, as 137's rosin glycerol ester does at 250 °C, so hardened oil stays a T3 material
+        r(REACTING).in("chemicals/stearic_acid", 3).fin("glycerol", B).out("tristearin", 1).temp("high")
+            .add("tristearin");
         // 324: lauryl alcohol by hydrogenating lauric acid (nickel, game simplification)
         r(REACTING).in("chemicals/lauric_acid", 1).fin("hydrogen", 2 * B).fout("lauryl_alcohol", B).mode("hydrogenation")
             .pressure("high").temp("heated").cat("catalysts/nickel", 64).add("lauryl_alcohol");

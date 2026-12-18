@@ -31,7 +31,8 @@ class RecipeChecksTest {
     @Test
     void materialsWithoutPurity() {
         // enzymes, distilled water and mixtures have no purity data, so their items never store Purity
-        for (String id : List.of("enzymes", "beta_amylase", "distilled_water", "bittern", "expression_vector")) {
+        // (the generic 酶制剂 item is gone since 2026-12-17; β-amylase and papain stand for the enzymes)
+        for (String id : List.of("papain", "beta_amylase", "distilled_water", "bittern", "expression_vector")) {
             assertNull(PurityData.current().material("foodindustrial:" + id), id);
         }
         assertFalse(PurityData.current().material("foodindustrial:brine").bears(), "K0 without source purity");

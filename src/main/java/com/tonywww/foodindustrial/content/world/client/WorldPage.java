@@ -83,6 +83,9 @@ public final class WorldPage {
 
     public static WorldPage of(HarvestRecipe recipe) {
         WorldPage page = new WorldPage(recipe.block(), recipe.requirements(), recipe, null, null);
+        if (recipe.age().isPresent()) {
+            page.notes.add(Component.translatable(RecipeText.key("unripe_fruit")));
+        }
         if (recipe.cooldown() > 0) {
             page.notes.add(Component.translatable(RecipeText.key("cooldown"), String.valueOf(recipe.cooldown() / 20)));
         }

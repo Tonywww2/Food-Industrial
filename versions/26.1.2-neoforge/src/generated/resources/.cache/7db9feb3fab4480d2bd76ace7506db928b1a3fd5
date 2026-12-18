@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-17T02:30:17.264119999	Food Industrial: world sources
+// 26.1.2	2026-12-17T19:02:37.857482452	Food Industrial: world sources
 e8469a3a708e4dd7262ffd8c0d7285a12bc4257f assets/foodindustrial/items/adzuki_bean.json
 655761090bad2f560c64fb42a33881e33c581a4c assets/foodindustrial/items/aglaia_bush.json
 a67fdba582d4865d1e1535271b919a7061cf6acd assets/foodindustrial/items/american_chestnut_leaves.json
@@ -762,6 +762,7 @@ be32cf04c4dbd1a8d2770563c7ab9663ee01320b data/foodindustrial/recipe/world/tap_je
 7e441d72e99c8844de60dd4a2efd3e39bcbb129d data/foodindustrial/recipe/world/tap_karaya.json
 8c381cb7df76eaa7d4e2a54d28473ff5a7df8eae data/foodindustrial/recipe/world/tap_myrrh.json
 2b72edb351c89cb181684980a481af431280a683 data/foodindustrial/recipe/world/tap_oriental_sweetgum.json
+8598195a323200bd33ec58f34483bca36933105c data/foodindustrial/recipe/world/tap_papaya.json
 54987e4eabefe26d81e3ec16fd6b7c590e438a53 data/foodindustrial/recipe/world/tap_peru_balsam.json
 2f670fc0beee865ee26fbaed2985539ea8d5f8ec data/foodindustrial/recipe/world/tap_sapodilla.json
 dbb9fc6fb9429bd40a83746b0cfdc8e4590f7c4a data/foodindustrial/recipe/world/tap_sorva.json

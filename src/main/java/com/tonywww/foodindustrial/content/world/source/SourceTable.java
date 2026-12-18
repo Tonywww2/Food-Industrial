@@ -50,7 +50,8 @@ public final class SourceTable {
 
     /**
      * A tree or bush. {@code trunk}: a vanilla wood type or {@code own}; {@code form}: tree, conifer, palm or bush.
-     * {@code tap}: what tapping the own log with a knife gives ({@code item}, {@code bottled} item, or {@code fluid} in mB).
+     * {@code tap}: what tapping with a knife gives ({@code item}, {@code bottled} item, or {@code fluid} in mB), from the
+     * own log or, when {@link Tap#leafAge()} is set, from the leaves at that age (the papaya's green fruit, 2026-12-17).
      */
     public record Tree(String id, String zh, String en, String biome, String trunk, String form, List<Drop> flower, List<Drop> fruit,
                        List<Drop> leaf, List<Drop> strip, List<Drop> wood, @Nullable Tap tap, String leaves, String bloom, String colour,
@@ -64,7 +65,11 @@ public final class SourceTable {
         }
     }
 
-    public record Tap(String result, String kind, int amount) {
+    public record Tap(String result, String kind, int amount, @Nullable Integer leafAge) {
+        /** Whether the leaves are tapped instead of the log. */
+        public boolean onLeaves() {
+            return leafAge != null;
+        }
     }
 
     /** Extra loot of a vanilla block of the same species (acorns from oak leaves, carrot seeds). */
@@ -162,7 +167,8 @@ public final class SourceTable {
             Tap tap = null;
             if (t.has("tap") && t.get("tap").isJsonArray()) {
                 JsonArray array = t.getAsJsonArray("tap");
-                tap = new Tap(array.get(0).getAsString(), array.get(1).getAsString(), array.get(2).getAsInt());
+                tap = new Tap(array.get(0).getAsString(), array.get(1).getAsString(), array.get(2).getAsInt(),
+                    array.size() > 3 ? array.get(3).getAsInt() : null);
             }
             trees.add(new Tree(text(t, "id"), text(t, "zh"), text(t, "en"), text(t, "biome"), text(t, "trunk"), text(t, "form"),
                 drops(t.getAsJsonArray("flower")), drops(t.getAsJsonArray("fruit")), drops(t.getAsJsonArray("leaf")),

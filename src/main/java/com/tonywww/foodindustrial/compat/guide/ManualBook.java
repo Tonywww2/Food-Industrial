@@ -529,9 +529,9 @@ public final class ManualBook {
                 "In the game, a knife cuts both."},
             {"papain", NS + ":flint_knife", "木瓜嫩肉", "Papaya Tenderising",
                 "中美洲居民曾用木瓜叶和木瓜乳汁包裹肉块，使肉质更嫩。",
-                "游戏中用螺旋压榨机压榨木瓜，即可得到木瓜蛋白酶。",
+                "游戏中主手持刀、副手拿玻璃瓶，右键结出青果的番木瓜树叶割取乳汁，干燥后得到木瓜蛋白酶。",
                 "In Central America, meat was wrapped in papaya leaves and latex to tenderise it.",
-                "In the game, use a screw press to extract papain from papayas."}
+                "In the game, score the leaves bearing green fruit with a knife and dry the latex into papain."}
         };
         int sort = 0;
         for (String[] row : items) {

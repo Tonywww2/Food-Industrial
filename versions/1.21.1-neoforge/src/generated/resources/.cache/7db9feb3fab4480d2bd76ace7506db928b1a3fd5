@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-17T02:28:13.709895484	Food Industrial: world sources
+// 1.21.1	2026-12-17T19:01:27.892474037	Food Industrial: world sources
 232a0fe688fe983b075a849f87f085586d39f5f8 data/foodindustrial/enchantment/dismemberment.json
 f59af1dfcd1c4ac7243e272768dc6a4f7400a26e data/foodindustrial/loot_table/blocks/adzuki_bean_crop.json
 566ea40cf61901906d3e773c2e59d190ba662f3d data/foodindustrial/loot_table/blocks/aglaia_bush.json
@@ -413,6 +413,7 @@ e27ed546126fba081bc6cab2b2d1f5e1d8be107c data/foodindustrial/recipe/world/tap_je
 cd4da81a4cdf7d36a6ecdd6b2cf42051e2033d57 data/foodindustrial/recipe/world/tap_karaya.json
 3dc10dd1cd253588494a5edfd9245934a73a001c data/foodindustrial/recipe/world/tap_myrrh.json
 7c953e24ebdd47935dcdbbb006c0788cb97b7022 data/foodindustrial/recipe/world/tap_oriental_sweetgum.json
+da8662eb250c480fb40a17d60b2433052b208389 data/foodindustrial/recipe/world/tap_papaya.json
 48339abda201e6a65da1bd39e7e5b64177d2f735 data/foodindustrial/recipe/world/tap_peru_balsam.json
 71876562f6e77e939b5f8bd9ed6fe43da116bdad data/foodindustrial/recipe/world/tap_sapodilla.json
 63c24c9d2b3786e1e42a6d6664457e36233fe23b data/foodindustrial/recipe/world/tap_sorva.json

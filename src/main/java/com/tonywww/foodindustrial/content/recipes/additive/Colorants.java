@@ -70,6 +70,10 @@ public final class Colorants extends Batch {
         r(BOILING).fin("beetroot_juice", 2 * B).out("betanin", 1).src(0.15).mode("concentration").pressure("vacuum")
             .add("betanin_vacuum_concentrate");
         r(DRYING).in("chemicals/betanin", 2).out("betanin", 1).heat("sensitive").add("betanin_spray_drying");
+        // betanidin is betanin's aglycone (Wikipedia 'Betanin'): β-glucosidase takes the glucose off,
+        // C24H26N2O13 + H2O → C18H16N2O8 + C6H12O6 (2026-12-17 user)
+        r(REACTING).in("chemicals/betanin", 1).fin("water", B).cat("enzymes/beta_glucosidase", ENZYME_RUNS)
+            .out("betanidin", 1).out("glucose", 1).src().tier(2).add("betanidin");
         // 20 A: carrots extracted with acetone (T2), saponified, crystallized; B: two-strain fermentation (T4)
         r(EXTRACTING).in("materials/carrot", 8).fin("acetone", B).fout("natural_carotene", 250).src(2).fout("acetone", 750).src()
             .mode("solvent_extraction").add("carrot_oleoresin");
@@ -82,8 +86,15 @@ public final class Colorants extends Batch {
         // 21 A: red yeast rice in the koji room (T1, random purity); B: extracted with ethanol (T2), spray dried (T3); C: aseptic (T4)
         r(SOLID_FERMENTING).in("materials/steamed_rice", 4).fin("water", B).cat("cultures/monascus", CULTURE_RUNS)
             .out("red_yeast_rice", 4).purityRange(40, 73).mode("koji_tray").add("red_yeast_rice");
-        r(EXTRACTING).in("chemicals/red_yeast_rice", 4).fin("ethanol", B).out("monascorubrin", 1).src(5).fout("ethanol", 800).src()
-            .mode("solvent_extraction").add("monascus_red_extract");
+        // citrinin comes out of the mould's rice with the pigments (Wikipedia 'Citrinin'): a byproduct of both extractions
+        r(EXTRACTING).in("chemicals/red_yeast_rice", 4).fin("ethanol", B).out("monascorubrin", 1).src(5).out("citrinin", 1).src()
+            .fout("ethanol", 800).src().mode("solvent_extraction").add("monascus_red_extract");
+        // the orange pigment itself: methanol takes it out of the rice, and a primary amine turns it red at once
+        // (US 5,013,565: the orange precursor dissolved in methanol, glutamic acid among the amines)
+        r(EXTRACTING).in("chemicals/red_yeast_rice", 4).fin("methanol", B).out("rubropunctatin", 1).src(5)
+            .fout("methanol", 800).src().mode("solvent_extraction").add("monascus_orange_extract");
+        r(REACTING).in("chemicals/rubropunctatin", 1).in("chemicals/monosodium_glutamate", 1).fin("water", B)
+            .out("monascorubrin", 1).src(10).tier(2).add("monascorubrin_from_rubropunctatin");
         r(DRYING).in("chemicals/monascorubrin", 2).out("monascorubrin", 1).heat("sensitive").add("monascus_red_spray_drying");
         r(FERMENTING).in("chemicals/glucose", 2).fin("water", 2 * B).cat("cultures/monascus", CULTURE_RUNS, PURE)
             .out("monascorubrin", 1).src(10).sterile().mode("aerated").add("monascus_red_aseptic");
@@ -129,11 +140,12 @@ public final class Colorants extends Batch {
         r(FERMENTING).in("chemicals/glucose", 2).fin("crude_soybean_oil", 500).fin("water", B).cat("cultures/ashbya", CULTURE_RUNS, PURE)
             .out("riboflavin", 1).src(80).sterile().mode("aerated").add("riboflavin");
         recrystallizing("riboflavin");
-        // 64 A: caramel with ammonia (class III) or ammonia and sulfite (class IV) (T3)
-        r(REACTING).in("chemicals/sucrose", 2).fin("ammonia", 200).fin("water", B).fout("caramel", B).src(45).temp("heated")
-            .add("caramel_ammonia");
+        // 64 A: caramel with ammonia (class III) or ammonia and sulfite (class IV) (T3); the ammonia leaves
+        // 4-methylimidazole behind in both (IARC monograph 101), a byproduct of these two recipes only
+        r(REACTING).in("chemicals/sucrose", 2).fin("ammonia", 200).fin("water", B).fout("caramel", B).src(45)
+            .out("methylimidazole", 1).src().temp("heated").add("caramel_ammonia");
         r(REACTING).in("chemicals/sucrose", 2).fin("ammonia", 200).fin("sulfur_dioxide", 200).fin("water", B).fout("caramel", B).src(45)
-            .temp("heated").add("caramel_ammonium_sulfite");
+            .out("methylimidazole", 1).src().temp("heated").add("caramel_ammonium_sulfite");
     }
 
     // ---- 79–84 synthetic colours and their lakes ----

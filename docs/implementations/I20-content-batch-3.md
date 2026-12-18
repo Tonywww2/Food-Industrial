@@ -197,6 +197,14 @@
 - 色淀按自身的染料含量定档，同国标的做法：色淀的食品级界限是 10%，色素纯度降到粗制（50%）做出的色淀约 16.5%，除胭脂红铝色淀（22%，此时为精制）外仍是食品级。保持现行规则，不让色淀的档位随色素的档位走（用户定（2026-12-15））。
 - 本次核对的来源：GB 1886.223-2016 正文的理化指标表（[chemalink](https://www.chemalink.net/standard/download/73ccda2150f3b6c4.html)）；GB 1886.221-2016 英文版（[chinesestandard.net](https://www.chinesestandard.net/PDF/English.amp.aspx/GB1886.221-2016)，含量“符合附录 A.4 的声称值”，代替 GB 4480.2-2001）；GB 6227.2-2005 日落黄铝色淀（[chemalink](https://www.chemalink.net/standard/download/a39bbeefea19bfaf.html)，含量 10.0%）与 GB 6227.1-2010 日落黄 ≥87.0%（[chemalink](https://www.chemalink.net/standard/download/645186a6d29e0de7.html)）；GB 1886.224-2016 现行（[ChemLinked](https://food.chemlinked.com/database/view/310)）；GB 4481.2-2010 现行（[chinesestandard.net](https://www.chinesestandard.net/Related.aspx/GB4481.2-1994)）；GB 1886.357-2022 的名称与范围（[chinesestandard.net](https://www.chinesestandard.net/PDF-EN/GB1886.357-2022EN-P08P-H6686H-839927.pdf)）；JECFA《Aluminium lakes of colouring matters, general specifications》（[FAO](https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/monograph11/additive-013-m11.pdf)）；DyStar 的 [FD&C Red No. 40 Lake Low](https://www.dystar.com/?p=22397) 与 [FD&C Yellow No. 6 Aluminum Lake](https://www.dystar.com/fdc-regulated-lakes/fdc-yellow-no-6-aluminum-lake-36-42/)。GB 4481.2-2010 的 10.0%、GB 4480.2-2001 的 20.0% 与 GB 1886.218、1886.357 的“符合声称”沿用 additives/10 §1.5（2026-11-05）的记录，本次没有查到原文
 
+## 2026-12-17 晚（用户定）：本批的四项与木瓜乳汁
+
+- 101 木瓜蛋白酶：去掉“木瓜 ×4 压榨”，改为木瓜乳汁 1 桶干燥 → ×1（同 416 无花果蛋白酶）；乳汁由树上割取（[I44](I44-ingredient-sources.md)）。菠萝蛋白酶的压榨不变
+- 124 糠醛：半纤维素酸水解多一个副产木质素 ×1；另加一条由半乳糖醛酸来的（半乳糖醛酸 ×1 + 硫酸 100 mB → 糠醛 1 桶 + 二氧化碳 1 桶，M14 加热 T2；C6H10O7 → C5H4O2 + CO2 + 3 H2O，水不写）
+- 137 松香甘油酯：加松香酸一条（松香 ×2 + 乙醇 1 桶 + 盐酸 100 mB → 松香酸 ×1（来源 90%）+ 乙醇 800 mB，R06 加热 T2）与由它酯化的 `rosin_glycerol_ester_from_abietic_acid`（高温档，纯度沿用松香酸）；原来由松香的一条不变
+- 94–106 表达载体：`expression_vector` 的培养基由琼脂换成琼脂糖，其余培养台配方仍用琼脂（用户同意改这一条）
+- 取消登记：4-氨基-1-萘磺酸（81）、牛磺酸钠（120）、二氢三甲基吡嗪（132 B）、异丁烷（§C 上游）与酶制剂总物料 `enzymes`，相邻两步本来就合成一条配方，信息留在 [09 §不再登记的中间体](../additives/09-chemical-formulas.md)
+
 ## 待审（实现时拟定，请确认）
 
 2026-11-12 的三条已审定（11 问题 43），处理见上节。2026-12-16 实装用户定的 9 处时拟定的（汇总在[待审汇总 3.4](../review-2026-12.md#34-第三批设计侧对照的实装i20-待审)；第 3 条同日晚已定）：
@@ -206,6 +214,8 @@
 3. 已定（2026-12-16 晚，用户）：109 保留经噻唑的路线，不加第二条路线；另加后备银矿石，只装本模组也有银（实装见 [I07](I07-worldgen-and-crops.md) 实现记录、[additives/08 §C](../additives/08-raw-materials.md)、[11 问题 14](../additives/11-roadmap.md)）。原问题：噻唑的上游环氧乙烷只有银催化剂一条路线，银原先只来自他模组，盐酸硫胺、硝酸硫胺、二苯乙醇酮等单装时做不出（报表见上节）。加银矿石后的报表见上节“加后备银矿石后的报表”
 4. 82 的档次：配方照旧不写档次（T1），但耐腐蚀只有 M14 有，实际最早仍是 T2，与改前相同
 5. 05 P71 的设备照 `slot_fit.md` 写成 M03 熬煮灶（T1）、M14、M23、M29；233 胭脂红色淀的配比不同，写“见 15”
+
+- 2026-12-17 晚“既无产出也无使用的物料”一轮实装时拟定（请确认）：读法逐条在[审定页 3.10](../review-2026-12.md)，新文字在 4.9，命名与标签名在 5.12。
 
 ## 待定
 

@@ -10,6 +10,7 @@ import com.tonywww.foodindustrial.core.text.Lang;
 import com.tonywww.foodindustrial.core.purity.PurityText;
 import com.tonywww.foodindustrial.platform.Platform;
 import com.tonywww.foodindustrial.platform.fluid.PlatformFluids;
+import com.tonywww.foodindustrial.platform.item.PlatformFuel;
 import com.tonywww.foodindustrial.platform.PlatformRegistry;
 import com.tonywww.foodindustrial.core.registry.ModCreativeTabs;
 import net.minecraft.world.item.Item;
@@ -120,10 +121,20 @@ public final class ModMaterials {
         return map.get(fluid);
     }
 
-    /** Registers texts, creative tab entries and the bucket tooltip. */
+    /**
+     * Lignin's burn time in ticks (2026-12-17 user: the hydrolysis residue is burnt for energy): coal's own time, as
+     * charcoal has, lignin's heating value being close to coal's and far above wood's (review 2026-12 §3.10).
+     */
+    private static final int LIGNIN_BURN_TIME = 1600;
+
+    /** Registers texts, creative tab entries, the bucket tooltip and the materials that burn as fuel. */
     public static void bootstrap() {
         for (Entry entry : BY_ID.values()) {
             addLang(entry.def());
+        }
+        Entry lignin = BY_ID.get("lignin");
+        if (lignin != null && lignin.item() != null) {
+            PlatformFuel.register(lignin.item(), LIGNIN_BURN_TIME);
         }
         PlatformFluids.setBucketTooltip((stack, fluid, lines, shiftDown) -> {
             MaterialDef def = byFluid(fluid);

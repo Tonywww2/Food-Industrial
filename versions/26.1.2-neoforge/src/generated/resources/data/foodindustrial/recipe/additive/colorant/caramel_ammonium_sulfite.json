@@ -35,6 +35,12 @@
         "mode": "source",
         "value": 45
       }
+    },
+    {
+      "item": "foodindustrial:methylimidazole",
+      "purity": {
+        "mode": "source"
+      }
     }
   ],
   "requirements": {

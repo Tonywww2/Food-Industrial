@@ -17,6 +17,7 @@
     {
       "id": "#c:gems/hardened_oil",
       "required": false
-    }
+    },
+    "foodindustrial:tristearin"
   ]
 }

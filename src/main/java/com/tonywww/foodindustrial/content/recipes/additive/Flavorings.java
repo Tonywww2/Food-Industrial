@@ -76,7 +76,13 @@ public final class Flavorings extends Batch {
             .mode("dry_distillation").add("maltol");
         r(DISTILLING).in("chemicals/maltol", 2).out("maltol", 1).mode("sublimation").add("maltol_sublimation");
         // 124: furfural from pentosans, ethyl maltol (Grignard, ring expansion collapsed; T3 reactor)
-        r(REACTING).in("materials/hemicellulose", 4).fin("sulfuric_acid", B).fout("furfural", B).temp("heated").add("furfural");
+        // the acid hydrolysis leaves the bark's lignin behind (2026-12-17 user; Wikipedia 'Black liquor')
+        r(REACTING).in("materials/hemicellulose", 4).fin("sulfuric_acid", B).fout("furfural", B).out("lignin", 1).temp("heated")
+            .add("furfural");
+        // galacturonic acid heated in dilute sulfuric acid also gives furfural: C6H10O7 → C5H4O2 + CO2 + 3 H2O
+        // (Cárdenas-Galindo et al. 2024, Bioresources and Bioprocessing; the water it gives is not written)
+        r(REACTING).in("chemicals/galacturonic_acid", 1).fin("sulfuric_acid", 100).fout("furfural", B)
+            .fout("carbon_dioxide", B).temp("heated").tier(2).add("furfural_from_galacturonic_acid");
         r(REACTING).fin("furfural", B).fin("ethanol", B).fin("chlorine", B).out("ethyl_maltol", 1).src(80).temp("heated").tier(3)
             .add("ethyl_maltol");
         recrystallizing("ethyl_maltol");

@@ -1,0 +1,33 @@
+{
+  "type": "foodindustrial:crystallizing",
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": "#foodindustrial:chemicals/agar"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:propylene_glycol"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": "foodindustrial:agarose"
+    },
+    {
+      "amount": 800,
+      "fluid": "foodindustrial:propylene_glycol",
+      "purity": {
+        "mode": "source"
+      }
+    }
+  ],
+  "requirements": {
+    "min_tier": "t2",
+    "temperature": "heated"
+  },
+  "time": 200
+}

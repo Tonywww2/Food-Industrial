@@ -161,7 +161,7 @@
 | 香荚兰 | `materials/vanilla` | 本模组香荚兰（I07）、`#forge:crops/vanillabean` | 本模组香荚兰（I07）、`#c:crops/vanillabean` | 30 |
 | 芝麻 | `materials/sesame` | `#forge:crops/sesameseeds` | `#c:crops/sesameseeds` | 油脂 |
 | 花生 | `materials/peanut` | `#forge:crops/peanut` | `#c:crops/peanut` | 油脂 |
-| 木瓜 | `materials/papaya` | `#forge:fruits/papaya` | `#c:fruits/papaya` | 101（植物蛋白酶） |
+| 木瓜 | `materials/papaya` | `#forge:fruits/papaya` | `#c:fruits/papaya` | 果实本身（木瓜蛋白酶改由乳汁得到，2026-12-17） |
 | 菠萝 | `materials/pineapple` | `#forge:fruits/pineapple` | `#c:fruits/pineapple` | 101（植物蛋白酶） |
 | 栀子 | `materials/gardenia` | 本模组栀子（I07） | 本模组栀子（I07） | 62 |
 | 迷迭香 | `materials/rosemary` | 本模组迷迭香（I07） | 本模组迷迭香（I07） | 67 |
@@ -389,7 +389,7 @@
 | 胃黏膜 | `materials/gastric_mucosa` | 物品 | 用带“肢解”附魔的武器击杀成年猪时掉落（2026-11-18，11 问题 69，见 [../foods/17](../foods/17-batch5-meat.md) 第 1.1 节） | 415 | 胃蛋白酶原 | gastric_mucosa | Gastric Mucosa | 原料 | — |
 | 肝脏 | `materials/liver` | 物品 | 用带“肢解”附魔的武器击杀成年牛（含哞菇）、猪时掉落（2026-11-18，11 问题 69，见 [../foods/17](../foods/17-batch5-meat.md) 第 1.1 节）（不含鱼肝） | 390 | 过氧化氢酶 | liver | Liver | 原料 | — |
 | 无花果乳汁 | `ficus_latex`（流体） | 流体 | 本模组树木，采花、叶、果、皮；树脂与胶乳用 H15 割取；作物模组提供无花果树时扩展 H15 割取 | 416 | 无花果蛋白酶 | ficus_latex | Fig Latex | 原料 | #F0EEE6 |
-| 木瓜乳汁 | `papaya_latex`（流体） | 流体 | 未熟木瓜（`materials/papaya`）H15 割取（07 第 101 号；木瓜的割取暂不做） | 101 | 木瓜蛋白酶 | papaya_latex | Papaya Latex | 原料 | #F2F0E4 |
+| 木瓜乳汁 | `papaya_latex`（流体） | 流体 | 本模组树木，结出青果（AGE 2）的番木瓜树叶用 H15 割取（07 第 101 号；2026-12-17 用户定“按照现实中来”） | 101 | 木瓜蛋白酶 | papaya_latex | Papaya Latex | 原料 | #F2F0E4 |
 | 大麦 | `materials/barley` | 作物 | 本模组作物，种子由村民交易或战利品；潘马斯 `#forge:crops/barley` 未核对 | 402（大麦麦芽）、378（诱导底物） | 淀粉、β-葡聚糖 | barley | Barley | 原料 | — |
 | 皱胃 | `materials/abomasum` | 物品 | 用带“肢解”附魔的武器击杀成年牛（含哞菇）时必定掉落（2026-11-18，11 问题 69，见 [../foods/17](../foods/17-batch5-meat.md) 第 1.1 节）；原定击杀成年牛掉落（2026-11-17，11 问题 65，[../foods/15](../foods/15-batch4-dairy.md) 第 1.1 节） | 105 A、工程菌（凝乳酶）供体 | 凝乳酶原、胃蛋白酶原 | abomasum | Abomasum | 原料 | — |
 | 菊芋块茎 | `materials/jerusalem_artichoke` | 作物 | 本模组作物，种子由村民交易或战利品 | 395 | 菊粉 | jerusalem_artichoke | Jerusalem Artichoke | 原料 | — |
@@ -753,7 +753,7 @@
 | 葡萄糖氧化酶 | `enzymes/glucose_oxidase` | 黑曲霉发酵 | 98（13 号酶法氧化） | glucose_oxidase | Glucose Oxidase | 酶 |
 | 果胶酶 | `enzymes/pectinase` | 黑曲霉发酵 | 99 | pectinase | Pectinase | 酶 |
 | 纤维素酶 | `enzymes/cellulase` | 李氏木霉发酵 | 100 | cellulase | Cellulase | 酶 |
-| 木瓜蛋白酶 | `enzymes/papain` | 木瓜压榨、醇沉 | 101 | papain | Papain | 酶 |
+| 木瓜蛋白酶 | `enzymes/papain` | 木瓜乳汁干燥（2026-12-17 用户定：去掉压榨，只由乳汁得到） | 101 | papain | Papain | 酶 |
 | 菠萝蛋白酶 | `enzymes/bromelain` | 菠萝压榨、醇沉 | 101 | bromelain | Fruit Bromelain | 酶 |
 | 脂肪酶 | `enzymes/lipase` | 米黑根毛霉发酵 | 102 | lipase | Triacylglycerol Lipase | 酶 |
 | 乳糖酶 | `enzymes/lactase` | 乳克鲁维酵母发酵 | 103 | lactase | β-Galactosidase (Lactase) | 酶 |

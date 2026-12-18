@@ -162,6 +162,10 @@ final class ManualRecipes {
             .outFluid("saltpeter_liquor", BUCKET).time(1200).add("saltpeter_liquor");
         recipe(out, ProcessTypes.CRYSTALLIZING).inFluid("saltpeter_liquor", BUCKET).in("chemicals/wood_ash", 1)
             .out("potassium_nitrate", 1).source(90).heated().stirs(STIRS).add("potassium_nitrate");
+        // the liquor of a nitre bed is mostly calcium nitrate: boiled down without potash it crystallizes as such
+        // (2026-12-17 user; Wikipedia 'Potassium nitrate')
+        recipe(out, ProcessTypes.CRYSTALLIZING).inFluid("saltpeter_liquor", BUCKET)
+            .out("calcium_nitrate", 1).source(90).heated().stirs(STIRS).add("calcium_nitrate");
         recrystallizing(out, "potassium_nitrate", "refined");
     }
 

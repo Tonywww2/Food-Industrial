@@ -1,0 +1,32 @@
+{
+  "type": "nuclearcraft:crystallizer",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "nuclearcraft"
+    },
+    {
+      "type": "foodindustrial:integration",
+      "mod": "nuclearcraft",
+      "tiers": [
+        "t4"
+      ]
+    }
+  ],
+  "inputFluids": [
+    {
+      "amount": 1000,
+      "tag": "foodindustrial:saltpeter_liquor"
+    }
+  ],
+  "output": [
+    {
+      "type": "forge:nbt",
+      "item": "foodindustrial:calcium_nitrate",
+      "nbt": "{Purity:37b}"
+    }
+  ],
+  "powerModifier": 1.0,
+  "radiation": 1.0,
+  "timeModifier": 1.0
+}

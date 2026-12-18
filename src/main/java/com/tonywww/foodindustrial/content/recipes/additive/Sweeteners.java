@@ -56,8 +56,9 @@ public final class Sweeteners extends Batch {
         resin("steviol_glycosides", "catalysts/macroporous_resin");
         r(DRYING).in("chemicals/steviol_glycosides", 2).out("steviol_glycosides", 1).heat("sensitive").add("steviol_glycosides_spray_drying");
         // 37 A: hemicellulose hydrolysed (T3), xylose decoloured, hydrogenated: C5H10O5 + H2 → C5H12O5
+        // the acid hydrolysis leaves the bark's lignin behind, as in 124 (2026-12-17 user; Wikipedia 'Black liquor')
         r(REACTING).in("materials/hemicellulose", 4).fin("sulfuric_acid", 500).fin("water", 2 * B).out("xylose", 2).src()
-            .temp("heated").tier(2).add("xylose");
+            .out("lignin", 1).temp("heated").tier(2).add("xylose");
         decolouring("xylose");
         recrystallizing("xylose");
         r(REACTING).in("chemicals/xylose", 1).fin("hydrogen", B).fin("water", B).out("xylitol", 1).mode("hydrogenation").pressure("high")

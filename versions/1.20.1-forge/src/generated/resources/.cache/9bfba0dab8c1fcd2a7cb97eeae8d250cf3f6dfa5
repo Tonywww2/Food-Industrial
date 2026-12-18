@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-17T13:13:56.4293493	Food Industrial: tags
+// 1.20.1	2026-12-17T18:56:35.170997043	Food Industrial: tags
 948a9e1038ff2db6163ca57a0e98fc6aefabde5e data/c/tags/fluids/abe_broth.json
 b6e0c02d00dd6537dc60e429107634789d67b25f data/c/tags/fluids/acetaldehyde.json
 5f028bb31de7a18626d38e05ea11befdc6bc0972 data/c/tags/fluids/acetic_acid.json
@@ -116,7 +116,6 @@ d9b8bf55d1880920f5b45479e376cb36805f7322 data/c/tags/fluids/dichloromethane.json
 a362550eaf792092feb0c1b81025fce1f1731224 data/c/tags/fluids/diethyl_octadecenedioate.json
 52c887dcb42c464ff37bfbc40b700c36e2a69d1a data/c/tags/fluids/diethyl_oxalate.json
 7623f83bd88d86d94e49229ac21a5a5b64b675c2 data/c/tags/fluids/diethyl_oxaloacetate.json
-b9eb3add83c7e46e02b978f4d458fcacafc6b8cd data/c/tags/fluids/dihydrotrimethylpyrazine.json
 ec6c0792af028248f9e79628484231c5679fce48 data/c/tags/fluids/diisobutylene.json
 12455ce1f533f7def1ace59302a9609b1a0c14be data/c/tags/fluids/diisopropyl_ketone.json
 63c3ec872d7d0b1d0a8b8e7598916acb3e163210 data/c/tags/fluids/diisopropylbenzene.json
@@ -166,7 +165,7 @@ ad1252a83ffe27a97616b26cedf4b1ba0729ed5a data/c/tags/fluids/furan.json
 6bfd72dd890543a8270891f7e01d1543818dce18 data/c/tags/fluids/furfural.json
 4862d715d1725aaafbe5563df6c726866ef2ed07 data/c/tags/fluids/gamma_decalactone.json
 23689a46eee3764267834ab428a0f1b1b896ab46 data/c/tags/fluids/gamma_linolenic_acid.json
-dfb3c996eb1ddaa224f5501d8c8bc304f4bbd74a data/c/tags/fluids/gaseous.json
+348fe986430be59ae991b9480b70ed2c8908e47a data/c/tags/fluids/gaseous.json
 b113d3dc3ce2edc3162b6de1d6d1cf9b76fb5fe8 data/c/tags/fluids/geniposide.json
 b9daa7c3c8e43eee56bbb00a9a8271425e75427e data/c/tags/fluids/geranylamine.json
 c8bc0b420c0cd3b40a620f16355799a4fcfc41bd data/c/tags/fluids/gluconic_acid.json
@@ -214,7 +213,6 @@ a7a5900e3e3224e676ffc7f6858e69ae8332f8b4 data/c/tags/fluids/hydroxymethoxyphenyl
 a398b2516fddaf867e1f597119a8c3aaf0503b12 data/c/tags/fluids/iron_pentacarbonyl.json
 0db497ba6e9ec35589b1b80c0f71b962990a7e55 data/c/tags/fluids/isoamyl_acetate.json
 e31d5d23dddb02f75587a5ab103682a46a41c4e0 data/c/tags/fluids/isoamyl_alcohol.json
-b502c6bd68942c37952d7e7843899cdc9ecff33d data/c/tags/fluids/isobutane.json
 da175825888c8e2e18900479bc8dbadfdd2fa4e9 data/c/tags/fluids/isobutyl_tiglate.json
 296bae18085f933b11975b5715364ef5808a7a4c data/c/tags/fluids/isobutylamine.json
 0cb3a798b30b4bf7ac85d1ecb8fb9e5961613d1e data/c/tags/fluids/isobutylene.json
@@ -386,7 +384,6 @@ c7fbd912ec01f69b3bf9f0fa904af8974b38ef1b data/c/tags/fluids/sodium_isethionate.j
 3a52b4eb077ca2ea283e95c298fa5a415cd501df data/c/tags/fluids/sodium_methylselenolate.json
 45762e0d257442b8e92a08b07b7dd5903fae20b6 data/c/tags/fluids/sodium_silicate.json
 aa603e0d3cc890b8c59bf0fd59b9b2b966d2a30a data/c/tags/fluids/sodium_tartrate.json
-1864de4ef1d85ec24e1881a60017ca4f56ff8670 data/c/tags/fluids/sodium_taurinate.json
 4ca257bc9423f1b278edcd87c5a9a1b7d4929b1f data/c/tags/fluids/sorbitan_monolaurate.json
 ea9972340e3e742298de8578df910ae2821f84fc data/c/tags/fluids/sorbitan_monooleate.json
 f34b2f57b4d51824722d3f3f7df3d564c5142c79 data/c/tags/fluids/sorbitol_syrup.json
@@ -547,7 +544,6 @@ bb15a55d1fe8a30fa62fd7a81d4d447788c7ea6d data/c/tags/items/buckets/diethyl_gluta
 df38bbfd3de43bb9c9b0ac20771f56c022479c84 data/c/tags/items/buckets/diethyl_octadecenedioate.json
 d48ff6700c4fd1413d7ce9781332d69a95e7b802 data/c/tags/items/buckets/diethyl_oxalate.json
 580e86884463feebd4e2911289ba40cbff62e1ae data/c/tags/items/buckets/diethyl_oxaloacetate.json
-89df300f835e99adc584b30784bf03f42d1f1937 data/c/tags/items/buckets/dihydrotrimethylpyrazine.json
 55ec96d00f1c8831d1a75981f83ef26accfff8ca data/c/tags/items/buckets/diisobutylene.json
 5e0bd42e54b0a571309f17678c22dab4d265d0e4 data/c/tags/items/buckets/diisopropyl_ketone.json
 2bce881fd0f92b138ba5bf5ab4007cb4e1d84d97 data/c/tags/items/buckets/diisopropylbenzene.json
@@ -794,7 +790,6 @@ dab2d0e9a9b04ee2e99a6e71a758831e1a01ec56 data/c/tags/items/buckets/sodium_isethi
 3c57171a46a6bb1e9d3e6d00ef7335dddccf38a5 data/c/tags/items/buckets/sodium_methylselenolate.json
 6ca76b072079d72a65eff5a7af22e1d3ff8b4e07 data/c/tags/items/buckets/sodium_silicate.json
 7beebaf031cb6cffb21f81ddf08a07f09f2e18ed data/c/tags/items/buckets/sodium_tartrate.json
-4dbadc028e0aa66951ab5823517c68b10ece882f data/c/tags/items/buckets/sodium_taurinate.json
 932f8c5d69bedfecbed66b49352042bf579f4337 data/c/tags/items/buckets/sorbitan_monolaurate.json
 9a8895379c89e14d6eff30b6ffcad891450fbde8 data/c/tags/items/buckets/sorbitan_monooleate.json
 c1e75e5403cd8ff18d820dfdf9425594e7393019 data/c/tags/items/buckets/sorbitol_syrup.json
@@ -861,7 +856,6 @@ bb179b8bdf7d424edc8f2edcd091f554daf407ab data/c/tags/items/dusts/acetyl_h_acid.j
 cd97d3f09dc9cb2848ad353f0e63a273cbd545f9 data/c/tags/items/dusts/acetylated_distarch_phosphate.json
 70ae3b0b9fc5456540f821adee922490d6cc1200 data/c/tags/items/dusts/acid_treated_starch.json
 ccac452bb53362478299da3f464d85c00c082760 data/c/tags/items/dusts/acorn_shell_brown.json
-16fffe7fb1fef261dde2e09ab62fb297c43b5f37 data/c/tags/items/dusts/adenylic_acid.json
 ee0b62b0e7affdd1b1368d2db9154dada7d8ae27 data/c/tags/items/dusts/adipic_acid.json
 8f0a59b73dfc0c4bcaca66d4a48519c105f381f8 data/c/tags/items/dusts/advantame.json
 8a435b4f6b2e8aa00018e340468b4f75957c48fc data/c/tags/items/dusts/agar.json
@@ -1284,7 +1278,6 @@ cb6b33d030915977746e82c1f243524980394fc9 data/c/tags/items/dusts/mulberry_red.js
 421a9bdf8f353c1347fa8ac45f7784a0e1ccb116 data/c/tags/items/dusts/n_phenylglycine.json
 63374fedf7bcb13757bb5721311b2346eefb9e24 data/c/tags/items/dusts/naphthalene.json
 0a20bb06a95837f8c26fe2c058943b4c985947de data/c/tags/items/dusts/naphthalene_sulfonic_acid.json
-5bd91b26083b17d99eaf97946f0c5ac532c29878 data/c/tags/items/dusts/naphthionic_acid.json
 c5a73254ca48432bef5682733fb40abfe59eb917 data/c/tags/items/dusts/naphthylamine.json
 8e3850d91fdc4fbc908c5ae3ff112e9f971cc7d9 data/c/tags/items/dusts/natamycin.json
 cffcacb200e9c7773f735354ee1eb739fab67916 data/c/tags/items/dusts/natural_rubber.json
@@ -1920,7 +1913,7 @@ ce479fedc8c6de3d62cbd17df338f0b80f48d4a2 data/foodindustrial/tags/fluids/cedar_l
 1d078b2d602a74dbb9941dbdb756f05e2d20c7f2 data/foodindustrial/tags/fluids/celery_leaf_oil.json
 bf4fa248c936160a222975d00e23911532c4ba33 data/foodindustrial/tags/fluids/celery_seed_co2_extract.json
 b2250a1a31e00ce228670dda1bb6ddede16d746f data/foodindustrial/tags/fluids/celery_seed_oil.json
-316f328bf3d4c7fef654a7c0ffca93b3ea0f0a58 data/foodindustrial/tags/fluids/chemicals.json
+1f78db07c3ecad0e6afedd577c7369f93d6affac data/foodindustrial/tags/fluids/chemicals.json
 8e1a83338553e49b5fe94527a76a2134a1c29e43 data/foodindustrial/tags/fluids/chestnut_leaf_extract.json
 328510b082a5ec1d04b246163a9fceb28a528aa1 data/foodindustrial/tags/fluids/chili_oil.json
 9775a5e3b6d5b3fe7ceda72896582d56d34b5be3 data/foodindustrial/tags/fluids/chili_sauce.json
@@ -2156,7 +2149,6 @@ c7b2a98635b3f9c2f868f553235003400f53d56c data/foodindustrial/tags/fluids/dihydro
 65449966b2e7b2b61801a0b6499975f5c5b302da data/foodindustrial/tags/fluids/dihydrojasmone.json
 eaffe0de9431d28a9eda8a9b08348e91f2aa55c1 data/foodindustrial/tags/fluids/dihydromintlactone.json
 2599084385af6bcf0877d897fdfbce60d7e3077d data/foodindustrial/tags/fluids/dihydronootkatone.json
-db75ba52088fc3e6478987a1795b9e473313095a data/foodindustrial/tags/fluids/dihydrotrimethylpyrazine.json
 94d13002591c0fd38c762b88e50692b11a26395b data/foodindustrial/tags/fluids/diisobutyl_ketone.json
 b48c991f9bd5e3c40e30498fba8f16173defd0a1 data/foodindustrial/tags/fluids/diisobutylene.json
 26814f3452875ff07da4eb6ee8e045342b3d0a6f data/foodindustrial/tags/fluids/diisopropyl_disulfide.json
@@ -2687,7 +2679,6 @@ cdc5e2209ee3718be90cccf86a4a42596b3d9d64 data/foodindustrial/tags/fluids/isoamyl
 a715f54f3cb626e797a4c8621d7a4c541e1a5f66 data/foodindustrial/tags/fluids/isoamylidene_acetone.json
 093eb6a032ae57d4496003c1c6d3584233c88f41 data/foodindustrial/tags/fluids/isobornyl_acetate.json
 3afd23039ad41794e7e28d2c83fc33606b080f39 data/foodindustrial/tags/fluids/isobornyl_isobutyrate.json
-ea9d5126d44111cc1dbef551d855b6c651fc64da data/foodindustrial/tags/fluids/isobutane.json
 e951cc84eaa0dbd9fa4af1b933244ed537624aea data/foodindustrial/tags/fluids/isobutanol.json
 4b173ae9fd6f0103b7e634ed34e7e70ace0c3ffb data/foodindustrial/tags/fluids/isobutyl_acetate.json
 c489f7cd25b5a6f7ceffeb89dda991f702b55e74 data/foodindustrial/tags/fluids/isobutyl_angelate.json
@@ -3588,7 +3579,6 @@ c79be73527639807408e0cfc30d47aab87e2f520 data/foodindustrial/tags/fluids/sodium_
 358d40019d06836ad3778c1e169f0634c87d8f42 data/foodindustrial/tags/fluids/sodium_methylselenolate.json
 9ddad9ef8c994e25eadbdd00b6637b85c9f81b2c data/foodindustrial/tags/fluids/sodium_silicate.json
 e8095a76af518734d785c5676d8e96c96f76f63e data/foodindustrial/tags/fluids/sodium_tartrate.json
-37c6fefec25bc48ef580632bc404f925e676b57b data/foodindustrial/tags/fluids/sodium_taurinate.json
 e6fcbaf6fd4a11fe64a699fb0fbf5aa913da35ea data/foodindustrial/tags/fluids/sophora_flower_absolute.json
 981a63e69acfed275e03bb9491e646433bcae657 data/foodindustrial/tags/fluids/sorbet_base.json
 2ab92f96a5e59c1161ed254f83ceb0bf0cfe6816 data/foodindustrial/tags/fluids/sorbet_raw.json
@@ -3894,7 +3884,7 @@ c0b7142730c35aa28dbe22aae7eb6258409277d6 data/foodindustrial/tags/items/catalyst
 4a8618452fd86df7a5f2f87f1e6c9a59d6155437 data/foodindustrial/tags/items/catalysts/vanadium.json
 12ee3f4aed0cbd7f55d7a56e3b852179bff899bf data/foodindustrial/tags/items/catalysts/vpo.json
 9800d03bdaebd5d742180638e9d8a98dd3bb127c data/foodindustrial/tags/items/catalysts/zinc_chloride.json
-f89af7fbce4251f642551c34fb217342773fb884 data/foodindustrial/tags/items/chemicals.json
+638cca21252ef8f44d8e03e919fab5ba60f97b37 data/foodindustrial/tags/items/chemicals.json
 a252ac7f08e29d29ce4dc80ff2a64d786e85d1d5 data/foodindustrial/tags/items/chemicals/abietic_acid.json
 228c89e984a1216ddbc432bbea236e1cc828e83f data/foodindustrial/tags/items/chemicals/acesulfame_acid.json
 3d0707839b6be27bdd4504e397e39c60528473c0 data/foodindustrial/tags/items/chemicals/acesulfame_potassium.json
@@ -3916,7 +3906,6 @@ c9f2be352d101e56ecc690225f9b05c692018f5c data/foodindustrial/tags/items/chemical
 af268f1c9af2c6e9db61143eeeacd2e50d65dffe data/foodindustrial/tags/items/chemicals/acorn_shell_brown.json
 2f0d6c73d4f37caf1a26dac2f535e870cf6086c6 data/foodindustrial/tags/items/chemicals/activated_carbon.json
 3eb537d2965c0472ed5e4fbe5f0dae9a18e05e6d data/foodindustrial/tags/items/chemicals/activated_clay.json
-96ee6ae03589a6115bdd0ce7363cd857f7f8381c data/foodindustrial/tags/items/chemicals/adenylic_acid.json
 a67fbaf8d3e66d3d4628c6e311aff68ec75573ae data/foodindustrial/tags/items/chemicals/adipic_acid.json
 bf8ff8628d7bd5f130b0193a97b86d70d4993141 data/foodindustrial/tags/items/chemicals/advantame.json
 1a3d7de1a8996c701687254aeebe39dacef2be84 data/foodindustrial/tags/items/chemicals/agar.json
@@ -4193,7 +4182,6 @@ eec415d278d8d231bdd2a9dae4d4270951e9e329 data/foodindustrial/tags/items/chemical
 9b47fe0a14fab2d125c2fe83d10fe71dbe0d33e2 data/foodindustrial/tags/items/chemicals/electrolytic_iron.json
 4995743f38b581da857545e146a7800660c85c1b data/foodindustrial/tags/items/chemicals/elemi_resinoid.json
 afcbbb66efff4963b023e5c17d0898f2f42dd1dd data/foodindustrial/tags/items/chemicals/enzymatically_modified_isoquercitrin.json
-b2e3315aec7cbfa48c289d10a4c47572b8196d0a data/foodindustrial/tags/items/chemicals/enzymes.json
 9c712ed9d9fe21ada0756b1e94245abe180ac4b7 data/foodindustrial/tags/items/chemicals/epigallocatechin_gallate.json
 3f9142ea7283608e783e692f23ed51d069baff5a data/foodindustrial/tags/items/chemicals/epoxysuccinic_acid.json
 c6b11bec895a00b3358cec0b22aab403f9382912 data/foodindustrial/tags/items/chemicals/epsilon_polylysine.json
@@ -4293,7 +4281,7 @@ bdbf265720df4b77ad15859842ef01ef504159c1 data/foodindustrial/tags/items/chemical
 29e4b7f58976708883b626b6a6621767a19b8731 data/foodindustrial/tags/items/chemicals/gum_base.json
 58c5344ec9b277bcc48712413db0c97369ce047c data/foodindustrial/tags/items/chemicals/gypsum.json
 90f66665ebe69d04a01d8b3530aecff7254c3db8 data/foodindustrial/tags/items/chemicals/h_acid.json
-0592a822cfcac3a0168f13932a12ad397cf457a9 data/foodindustrial/tags/items/chemicals/hardened_oil.json
+90a84619646ae7fc838b3bdd85bdc12a971e0b32 data/foodindustrial/tags/items/chemicals/hardened_oil.json
 73485db00b447b5eb792c3b05e5ffa34ad8210d3 data/foodindustrial/tags/items/chemicals/haskap_red.json
 01d1cd2191ad342d7cbe71d28dcc9d81aa158052 data/foodindustrial/tags/items/chemicals/helichrysum_concrete.json
 d16785146e4c33e33eb932868c45aa75430770ae data/foodindustrial/tags/items/chemicals/heme_iron.json
@@ -4511,7 +4499,6 @@ f5ccabb15dda87fdd9ef8cd1c628e4f0b0c872ba data/foodindustrial/tags/items/chemical
 a6e6eabf4c20bf676affd5eb53a291605b9036be data/foodindustrial/tags/items/chemicals/n_phenylglycine.json
 c9e91d1f51efc867f219ffca2bf003f270672a3c data/foodindustrial/tags/items/chemicals/naphthalene.json
 755072d818315446afc2800469e7f0b32403b09b data/foodindustrial/tags/items/chemicals/naphthalene_sulfonic_acid.json
-a829211be78458c8dbd277cecdf51b71ddd7e6be data/foodindustrial/tags/items/chemicals/naphthionic_acid.json
 3f4605eb795efd7179566c047c37c4924ca4f523 data/foodindustrial/tags/items/chemicals/naphthyl_ethyl_ether.json
 33e635e6c7305bf17fe64be4ad087b89516c8104 data/foodindustrial/tags/items/chemicals/naphthyl_isobutyl_ether.json
 5a7bedf0033e456304f9700f81b4140302963e13 data/foodindustrial/tags/items/chemicals/naphthylamine.json
@@ -5727,7 +5714,6 @@ d9b8bf55d1880920f5b45479e376cb36805f7322 data/forge/tags/fluids/dichloromethane.
 a362550eaf792092feb0c1b81025fce1f1731224 data/forge/tags/fluids/diethyl_octadecenedioate.json
 52c887dcb42c464ff37bfbc40b700c36e2a69d1a data/forge/tags/fluids/diethyl_oxalate.json
 7623f83bd88d86d94e49229ac21a5a5b64b675c2 data/forge/tags/fluids/diethyl_oxaloacetate.json
-b9eb3add83c7e46e02b978f4d458fcacafc6b8cd data/forge/tags/fluids/dihydrotrimethylpyrazine.json
 ec6c0792af028248f9e79628484231c5679fce48 data/forge/tags/fluids/diisobutylene.json
 12455ce1f533f7def1ace59302a9609b1a0c14be data/forge/tags/fluids/diisopropyl_ketone.json
 63c3ec872d7d0b1d0a8b8e7598916acb3e163210 data/forge/tags/fluids/diisopropylbenzene.json
@@ -5777,7 +5763,7 @@ ad1252a83ffe27a97616b26cedf4b1ba0729ed5a data/forge/tags/fluids/furan.json
 6bfd72dd890543a8270891f7e01d1543818dce18 data/forge/tags/fluids/furfural.json
 4862d715d1725aaafbe5563df6c726866ef2ed07 data/forge/tags/fluids/gamma_decalactone.json
 23689a46eee3764267834ab428a0f1b1b896ab46 data/forge/tags/fluids/gamma_linolenic_acid.json
-dfb3c996eb1ddaa224f5501d8c8bc304f4bbd74a data/forge/tags/fluids/gaseous.json
+348fe986430be59ae991b9480b70ed2c8908e47a data/forge/tags/fluids/gaseous.json
 b113d3dc3ce2edc3162b6de1d6d1cf9b76fb5fe8 data/forge/tags/fluids/geniposide.json
 b9daa7c3c8e43eee56bbb00a9a8271425e75427e data/forge/tags/fluids/geranylamine.json
 c8bc0b420c0cd3b40a620f16355799a4fcfc41bd data/forge/tags/fluids/gluconic_acid.json
@@ -5825,7 +5811,6 @@ a7a5900e3e3224e676ffc7f6858e69ae8332f8b4 data/forge/tags/fluids/hydroxymethoxyph
 a398b2516fddaf867e1f597119a8c3aaf0503b12 data/forge/tags/fluids/iron_pentacarbonyl.json
 0db497ba6e9ec35589b1b80c0f71b962990a7e55 data/forge/tags/fluids/isoamyl_acetate.json
 e31d5d23dddb02f75587a5ab103682a46a41c4e0 data/forge/tags/fluids/isoamyl_alcohol.json
-b502c6bd68942c37952d7e7843899cdc9ecff33d data/forge/tags/fluids/isobutane.json
 da175825888c8e2e18900479bc8dbadfdd2fa4e9 data/forge/tags/fluids/isobutyl_tiglate.json
 296bae18085f933b11975b5715364ef5808a7a4c data/forge/tags/fluids/isobutylamine.json
 0cb3a798b30b4bf7ac85d1ecb8fb9e5961613d1e data/forge/tags/fluids/isobutylene.json
@@ -5997,7 +5982,6 @@ c7fbd912ec01f69b3bf9f0fa904af8974b38ef1b data/forge/tags/fluids/sodium_isethiona
 3a52b4eb077ca2ea283e95c298fa5a415cd501df data/forge/tags/fluids/sodium_methylselenolate.json
 45762e0d257442b8e92a08b07b7dd5903fae20b6 data/forge/tags/fluids/sodium_silicate.json
 aa603e0d3cc890b8c59bf0fd59b9b2b966d2a30a data/forge/tags/fluids/sodium_tartrate.json
-1864de4ef1d85ec24e1881a60017ca4f56ff8670 data/forge/tags/fluids/sodium_taurinate.json
 4ca257bc9423f1b278edcd87c5a9a1b7d4929b1f data/forge/tags/fluids/sorbitan_monolaurate.json
 ea9972340e3e742298de8578df910ae2821f84fc data/forge/tags/fluids/sorbitan_monooleate.json
 f34b2f57b4d51824722d3f3f7df3d564c5142c79 data/forge/tags/fluids/sorbitol_syrup.json
@@ -6158,7 +6142,6 @@ bb15a55d1fe8a30fa62fd7a81d4d447788c7ea6d data/forge/tags/items/buckets/diethyl_g
 df38bbfd3de43bb9c9b0ac20771f56c022479c84 data/forge/tags/items/buckets/diethyl_octadecenedioate.json
 d48ff6700c4fd1413d7ce9781332d69a95e7b802 data/forge/tags/items/buckets/diethyl_oxalate.json
 580e86884463feebd4e2911289ba40cbff62e1ae data/forge/tags/items/buckets/diethyl_oxaloacetate.json
-89df300f835e99adc584b30784bf03f42d1f1937 data/forge/tags/items/buckets/dihydrotrimethylpyrazine.json
 55ec96d00f1c8831d1a75981f83ef26accfff8ca data/forge/tags/items/buckets/diisobutylene.json
 5e0bd42e54b0a571309f17678c22dab4d265d0e4 data/forge/tags/items/buckets/diisopropyl_ketone.json
 2bce881fd0f92b138ba5bf5ab4007cb4e1d84d97 data/forge/tags/items/buckets/diisopropylbenzene.json
@@ -6405,7 +6388,6 @@ dab2d0e9a9b04ee2e99a6e71a758831e1a01ec56 data/forge/tags/items/buckets/sodium_is
 3c57171a46a6bb1e9d3e6d00ef7335dddccf38a5 data/forge/tags/items/buckets/sodium_methylselenolate.json
 6ca76b072079d72a65eff5a7af22e1d3ff8b4e07 data/forge/tags/items/buckets/sodium_silicate.json
 7beebaf031cb6cffb21f81ddf08a07f09f2e18ed data/forge/tags/items/buckets/sodium_tartrate.json
-4dbadc028e0aa66951ab5823517c68b10ece882f data/forge/tags/items/buckets/sodium_taurinate.json
 932f8c5d69bedfecbed66b49352042bf579f4337 data/forge/tags/items/buckets/sorbitan_monolaurate.json
 9a8895379c89e14d6eff30b6ffcad891450fbde8 data/forge/tags/items/buckets/sorbitan_monooleate.json
 c1e75e5403cd8ff18d820dfdf9425594e7393019 data/forge/tags/items/buckets/sorbitol_syrup.json
@@ -6472,7 +6454,6 @@ bb179b8bdf7d424edc8f2edcd091f554daf407ab data/forge/tags/items/dusts/acetyl_h_ac
 cd97d3f09dc9cb2848ad353f0e63a273cbd545f9 data/forge/tags/items/dusts/acetylated_distarch_phosphate.json
 70ae3b0b9fc5456540f821adee922490d6cc1200 data/forge/tags/items/dusts/acid_treated_starch.json
 ccac452bb53362478299da3f464d85c00c082760 data/forge/tags/items/dusts/acorn_shell_brown.json
-16fffe7fb1fef261dde2e09ab62fb297c43b5f37 data/forge/tags/items/dusts/adenylic_acid.json
 ee0b62b0e7affdd1b1368d2db9154dada7d8ae27 data/forge/tags/items/dusts/adipic_acid.json
 8f0a59b73dfc0c4bcaca66d4a48519c105f381f8 data/forge/tags/items/dusts/advantame.json
 8a435b4f6b2e8aa00018e340468b4f75957c48fc data/forge/tags/items/dusts/agar.json
@@ -6895,7 +6876,6 @@ cb6b33d030915977746e82c1f243524980394fc9 data/forge/tags/items/dusts/mulberry_re
 421a9bdf8f353c1347fa8ac45f7784a0e1ccb116 data/forge/tags/items/dusts/n_phenylglycine.json
 63374fedf7bcb13757bb5721311b2346eefb9e24 data/forge/tags/items/dusts/naphthalene.json
 0a20bb06a95837f8c26fe2c058943b4c985947de data/forge/tags/items/dusts/naphthalene_sulfonic_acid.json
-5bd91b26083b17d99eaf97946f0c5ac532c29878 data/forge/tags/items/dusts/naphthionic_acid.json
 c5a73254ca48432bef5682733fb40abfe59eb917 data/forge/tags/items/dusts/naphthylamine.json
 8e3850d91fdc4fbc908c5ae3ff112e9f971cc7d9 data/forge/tags/items/dusts/natamycin.json
 cffcacb200e9c7773f735354ee1eb739fab67916 data/forge/tags/items/dusts/natural_rubber.json

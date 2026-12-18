@@ -113,10 +113,25 @@
 - 读法（待审）：傅–克烷基化照第五批 ST15 的写法（S0107 2-异丙基苯酚：苯酚 ×1 + 丙烯 1,000 mB，三氯化铝，加热）；04 的方程式 C7H8O + C3H6 → C10H14O 是一比一
 - 改后百里酚在 `food_tiers.md` 为 T3（随丙烯），百里香酚甲醚、dl-薄荷酮甘油缩酮随之有了档次
 
+## 2026-12-17 晚（用户定）：既无产出也无使用的物料，本批六项
+
+[审定页 3.9](../review-2026-12.md) 末列的 17 种物料里属于本批的（读法在 3.10）：
+
+- 硝酸钙 `calcium_nitrate`（24）：T0 由硝水熬出（[I12](I12-t0-manual-devices.md)），T2 由石灰石加硝酸制得；与钾碱复分解出硝石 ×2 + 碳酸钙（`additive/color_retention` 的三条，Ca(NO3)2 + K2CO3 → 2 KNO3 + CaCO3）
+- 半乳糖醛酸 `galacturonic_acid`（16）：果胶液 2 桶 + 聚半乳糖醛酸酶（催化剂）→ 1（`additive/thickener/galacturonic_acid`，M14 T2）；最初写的是果胶 ×1 + 水，糠醛因此算“可能带品质”、热力精炼机少了 41 条呋喃类香料的联动，同夜用户定“换原料避开”，改成不经乙醇的果胶液（[审定页 3.10](../review-2026-12.md) 第 23 条）；下游的糠醛在[第三批](I20-content-batch-3.md)
+- 琼脂糖 `agarose`（14）：琼脂 ×2 + 丙二醇 1 桶 → 1 + 丙二醇 800 mB（`additive/thickener/agarose`，R06 加热 T2，US 4,990,611）；培养台的表达载体配方改用它（[第三批](I20-content-batch-3.md)），`CultureBenchSlots` 的培养基槽加这条标签
+- 甜菜素 `betanidin`（19）：甜菜红苷 ×1 + 水 + β-葡萄糖苷酶（催化剂）→ 1 + 葡萄糖 ×1（`additive/colorant/betanidin`，M14 T2）；作副产，无下游
+- 桔青霉素 `citrinin`（21 B）：红曲米醇提（`monascus_red_extract`）多一个副产；240 A 的黄色素一条没有加（产物槽已满，见[审定页 3.10](../review-2026-12.md)）
+- 红斑素 `rubropunctatin`（21）：红曲米用甲醇提取得到（`monascus_orange_extract`），与谷氨酸钠反应转成红曲红（`monascorubrin_from_rubropunctatin`，US 5,013,565，游戏简化）
+- 木质素 `lignin`（37 A）：半纤维素酸水解多一个副产（[第三批](I20-content-batch-3.md) 124 同样），作熔炉燃料（1,600 tick）
+- 硬脂酸甘油三酯 `tristearin`（基础化学品）：硬脂酸 ×3 + 甘油 → 1（`chemical/tristearin`，R11 高温档，21 CFR 172.811），并入 `chemicals/hardened_oil` 标签；与 `hardened_oil_splitting` 互逆、无净增益
+
 ## 待审（实现时拟定，请确认）
 
 - 百里酚配方的用量与催化剂（见上节），请确认。
 - 2026-11-12 的一条已审定（11 问题 44），处理见上节。
+
+- 2026-12-17 晚“既无产出也无使用的物料”一轮实装时拟定（请确认）：读法逐条在[审定页 3.10](../review-2026-12.md)，新文字在 4.9，命名与标签名在 5.12。
 
 ## 待定
 

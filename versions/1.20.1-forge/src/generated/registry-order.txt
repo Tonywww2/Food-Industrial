@@ -2,7 +2,7 @@
 # its IDs in registry order, then each creative tab of the mod in display order. Written by RegistryOrder;
 # a change to the code that is not meant to change the order must leave this file unchanged.
 
-[registry forge:fluid_type] 2245
+[registry forge:fluid_type] 2242
 foodindustrial:distilled_water
 foodindustrial:seawater
 foodindustrial:bittern
@@ -109,14 +109,11 @@ foodindustrial:diethyl_oxaloacetate
 foodindustrial:dimethylformamide
 foodindustrial:tert_butyl_chloride
 foodindustrial:chlorodimethylbutane
-foodindustrial:isobutane
 foodindustrial:benzal_chloride
 foodindustrial:ethyl_vanillylmandelic_acid
 foodindustrial:diacetyl
 foodindustrial:propylenediamine
-foodindustrial:dihydrotrimethylpyrazine
 foodindustrial:sodium_isethionate
-foodindustrial:sodium_taurinate
 foodindustrial:retinol
 foodindustrial:methylpyridine
 foodindustrial:cyclohexane
@@ -2252,7 +2249,7 @@ foodindustrial:purity_test_fluid
 [registry minecraft:attribute] 1
 foodindustrial:metabolic_rate
 
-[registry minecraft:block] 2747
+[registry minecraft:block] 2745
 foodindustrial:distilled_water
 foodindustrial:seawater
 foodindustrial:bittern
@@ -2340,9 +2337,7 @@ foodindustrial:benzal_chloride
 foodindustrial:ethyl_vanillylmandelic_acid
 foodindustrial:diacetyl
 foodindustrial:propylenediamine
-foodindustrial:dihydrotrimethylpyrazine
 foodindustrial:sodium_isethionate
-foodindustrial:sodium_taurinate
 foodindustrial:retinol
 foodindustrial:methylpyridine
 foodindustrial:cyclohexane
@@ -5087,7 +5082,7 @@ foodindustrial:civet
 foodindustrial:beaver
 foodindustrial:duck
 
-[registry minecraft:fluid] 4490
+[registry minecraft:fluid] 4484
 foodindustrial:distilled_water
 foodindustrial:flowing_distilled_water
 foodindustrial:seawater
@@ -5300,8 +5295,6 @@ foodindustrial:tert_butyl_chloride
 foodindustrial:flowing_tert_butyl_chloride
 foodindustrial:chlorodimethylbutane
 foodindustrial:flowing_chlorodimethylbutane
-foodindustrial:isobutane
-foodindustrial:flowing_isobutane
 foodindustrial:benzal_chloride
 foodindustrial:flowing_benzal_chloride
 foodindustrial:ethyl_vanillylmandelic_acid
@@ -5310,12 +5303,8 @@ foodindustrial:diacetyl
 foodindustrial:flowing_diacetyl
 foodindustrial:propylenediamine
 foodindustrial:flowing_propylenediamine
-foodindustrial:dihydrotrimethylpyrazine
-foodindustrial:flowing_dihydrotrimethylpyrazine
 foodindustrial:sodium_isethionate
 foodindustrial:flowing_sodium_isethionate
-foodindustrial:sodium_taurinate
-foodindustrial:flowing_sodium_taurinate
 foodindustrial:retinol
 foodindustrial:flowing_retinol
 foodindustrial:methylpyridine
@@ -9579,7 +9568,7 @@ foodindustrial:flowing_red_yeast_wine
 foodindustrial:purity_test_fluid
 foodindustrial:flowing_purity_test_fluid
 
-[registry minecraft:item] 4678
+[registry minecraft:item] 4673
 foodindustrial:distilled_water_bucket
 foodindustrial:seawater_bucket
 foodindustrial:bittern_bucket
@@ -9846,7 +9835,6 @@ foodindustrial:sucrose_monostearate
 foodindustrial:sorbitan_monostearate
 foodindustrial:inosinic_disodium
 foodindustrial:guanylic_disodium
-foodindustrial:adenylic_acid
 foodindustrial:benzene_bucket
 foodindustrial:nitrobenzene_bucket
 foodindustrial:aniline_bucket
@@ -9907,7 +9895,6 @@ foodindustrial:methyl_cyclopentenolone
 foodindustrial:sulfanilic_diazonium_bucket
 foodindustrial:hydrazinobenzenesulfonic_acid
 foodindustrial:diethyl_oxaloacetate_bucket
-foodindustrial:naphthionic_acid
 foodindustrial:g_acid
 foodindustrial:cresidine_sulfonic_acid
 foodindustrial:benzaldehyde_2_sulfonic_acid
@@ -9938,9 +9925,7 @@ foodindustrial:benzal_chloride_bucket
 foodindustrial:ethyl_vanillylmandelic_acid_bucket
 foodindustrial:diacetyl_bucket
 foodindustrial:propylenediamine_bucket
-foodindustrial:dihydrotrimethylpyrazine_bucket
 foodindustrial:sodium_isethionate_bucket
-foodindustrial:sodium_taurinate_bucket
 foodindustrial:edta
 foodindustrial:cholesterol
 foodindustrial:dehydrocholesterol
@@ -10490,7 +10475,6 @@ foodindustrial:polyvinyl_acetate
 foodindustrial:polyisobutylene
 foodindustrial:natural_rubber
 foodindustrial:rosin
-foodindustrial:enzymes
 foodindustrial:tannin
 foodindustrial:rosin_glycerol_ester
 foodindustrial:beeswax
@@ -14341,7 +14325,7 @@ foodindustrial:pumping
 [registry minecraft:worldgen/placement_modifier_type] 1
 foodindustrial:enabled
 
-[creative tab foodindustrial:chemicals] 5314
+[creative tab foodindustrial:chemicals] 5298
 foodindustrial:distilled_water_bucket
 foodindustrial:bittern_bucket
 foodindustrial:salt {Purity:17b}
@@ -15593,11 +15577,6 @@ foodindustrial:guanylic_disodium {Purity:25b}
 foodindustrial:guanylic_disodium {Purity:33b}
 foodindustrial:guanylic_disodium {Purity:51b}
 foodindustrial:guanylic_disodium {Purity:69b}
-foodindustrial:adenylic_acid {Purity:17b}
-foodindustrial:adenylic_acid {Purity:25b}
-foodindustrial:adenylic_acid {Purity:33b}
-foodindustrial:adenylic_acid {Purity:51b}
-foodindustrial:adenylic_acid {Purity:69b}
 foodindustrial:benzene_bucket {Purity:8b}
 foodindustrial:benzene_bucket {Purity:16b}
 foodindustrial:benzene_bucket {Purity:25b}
@@ -15890,11 +15869,6 @@ foodindustrial:diethyl_oxaloacetate_bucket {Purity:16b}
 foodindustrial:diethyl_oxaloacetate_bucket {Purity:25b}
 foodindustrial:diethyl_oxaloacetate_bucket {Purity:33b}
 foodindustrial:diethyl_oxaloacetate_bucket {Purity:59b}
-foodindustrial:naphthionic_acid {Purity:17b}
-foodindustrial:naphthionic_acid {Purity:25b}
-foodindustrial:naphthionic_acid {Purity:33b}
-foodindustrial:naphthionic_acid {Purity:51b}
-foodindustrial:naphthionic_acid {Purity:69b}
 foodindustrial:g_acid {Purity:17b}
 foodindustrial:g_acid {Purity:25b}
 foodindustrial:g_acid {Purity:33b}
@@ -16037,13 +16011,7 @@ foodindustrial:propylenediamine_bucket {Purity:16b}
 foodindustrial:propylenediamine_bucket {Purity:25b}
 foodindustrial:propylenediamine_bucket {Purity:33b}
 foodindustrial:propylenediamine_bucket {Purity:59b}
-foodindustrial:dihydrotrimethylpyrazine_bucket {Purity:8b}
-foodindustrial:dihydrotrimethylpyrazine_bucket {Purity:16b}
-foodindustrial:dihydrotrimethylpyrazine_bucket {Purity:25b}
-foodindustrial:dihydrotrimethylpyrazine_bucket {Purity:33b}
-foodindustrial:dihydrotrimethylpyrazine_bucket {Purity:59b}
 foodindustrial:sodium_isethionate_bucket
-foodindustrial:sodium_taurinate_bucket
 foodindustrial:edta {Purity:17b}
 foodindustrial:edta {Purity:25b}
 foodindustrial:edta {Purity:33b}
@@ -20430,8 +20398,7 @@ foodindustrial:sapodilla_sapling
 foodindustrial:sapodilla_leaves
 foodindustrial:swiftlet_nest
 
-[creative tab foodindustrial:cultures] 502
-foodindustrial:enzymes
+[creative tab foodindustrial:cultures] 501
 foodindustrial:acetobacter {Purity:-8b}
 foodindustrial:acetobacter {Purity:0b}
 foodindustrial:acetobacter {Purity:25b}

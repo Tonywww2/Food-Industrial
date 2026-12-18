@@ -7418,31 +7418,6 @@
    "texture": "powder"
   },
   {
-   "id": "adenylic_acid",
-   "name": {
-    "zh": "5'-腺苷酸",
-    "en": "5'-Adenylic Acid"
-   },
-   "professional": {
-    "zh": "5'-腺苷酸",
-    "en": "5'-Adenylic Acid"
-   },
-   "common": null,
-   "formula": "C10H14N5O7P",
-   "state": "solid",
-   "category": "chemical",
-   "color": null,
-   "gtceu": null,
-   "tag": "chemicals/adenylic_acid",
-   "hazards": [],
-   "source": "09",
-   "purity": {
-    "category": "foodindustrial:k3_organic_solid"
-   },
-   "bearer": true,
-   "texture": "powder"
-  },
-  {
    "id": "benzene",
    "name": {
     "zh": "苯",
@@ -8972,31 +8947,6 @@
    "texture": "liquid"
   },
   {
-   "id": "naphthionic_acid",
-   "name": {
-    "zh": "4-氨基-1-萘磺酸",
-    "en": "4-Amino-1-naphthalenesulfonic Acid"
-   },
-   "professional": {
-    "zh": "4-氨基-1-萘磺酸",
-    "en": "4-Amino-1-naphthalenesulfonic Acid"
-   },
-   "common": null,
-   "formula": "C10H9NO3S",
-   "state": "solid",
-   "category": "chemical",
-   "color": null,
-   "gtceu": null,
-   "tag": "chemicals/naphthionic_acid",
-   "hazards": [],
-   "source": "09",
-   "purity": {
-    "category": "foodindustrial:k3_organic_solid"
-   },
-   "bearer": true,
-   "texture": "powder"
-  },
-  {
    "id": "g_acid",
    "name": {
     "zh": "2-萘酚-6,8-二磺酸",
@@ -9541,31 +9491,6 @@
    "texture": "powder"
   },
   {
-   "id": "isobutane",
-   "name": {
-    "zh": "异丁烷",
-    "en": "Isobutane"
-   },
-   "professional": {
-    "zh": "异丁烷",
-    "en": "Isobutane"
-   },
-   "common": null,
-   "formula": "C4H10",
-   "state": "gas",
-   "category": "chemical",
-   "color": "#E8E8E8",
-   "gtceu": null,
-   "tag": "isobutane",
-   "hazards": [],
-   "source": "09",
-   "purity": {
-    "category": "foodindustrial:k9_gas"
-   },
-   "bearer": true,
-   "texture": "gas"
-  },
-  {
    "id": "bht",
    "name": {
     "zh": "二丁基羟基甲苯",
@@ -9791,31 +9716,6 @@
    "texture": "liquid"
   },
   {
-   "id": "dihydrotrimethylpyrazine",
-   "name": {
-    "zh": "二氢三甲基吡嗪",
-    "en": "Dihydrotrimethylpyrazine"
-   },
-   "professional": {
-    "zh": "二氢三甲基吡嗪",
-    "en": "Dihydrotrimethylpyrazine"
-   },
-   "common": null,
-   "formula": "C7H12N2",
-   "state": "liquid",
-   "category": "chemical",
-   "color": "#E8D8A0",
-   "gtceu": null,
-   "tag": "dihydrotrimethylpyrazine",
-   "hazards": [],
-   "source": "09",
-   "purity": {
-    "category": "foodindustrial:k4_organic_liquid"
-   },
-   "bearer": true,
-   "texture": "liquid"
-  },
-  {
    "id": "sodium_isethionate",
    "name": {
     "zh": "羟乙基磺酸钠",
@@ -9832,31 +9732,6 @@
    "color": "#F0F0F0",
    "gtceu": null,
    "tag": "sodium_isethionate",
-   "hazards": [],
-   "source": "09",
-   "purity": {
-    "category": "foodindustrial:k0_raw"
-   },
-   "bearer": false,
-   "texture": "liquid"
-  },
-  {
-   "id": "sodium_taurinate",
-   "name": {
-    "zh": "牛磺酸钠",
-    "en": "Sodium Taurinate"
-   },
-   "professional": {
-    "zh": "牛磺酸钠",
-    "en": "Sodium Taurinate"
-   },
-   "common": null,
-   "formula": "C2H6NNaO3S",
-   "state": "solution",
-   "category": "chemical",
-   "color": "#F0F0F0",
-   "gtceu": null,
-   "tag": "sodium_taurinate",
    "hazards": [],
    "source": "09",
    "purity": {
@@ -23966,29 +23841,6 @@
    "purity": null,
    "bearer": false,
    "texture": "resin"
-  },
-  {
-   "id": "enzymes",
-   "name": {
-    "zh": "酶制剂",
-    "en": "Enzyme Preparation"
-   },
-   "professional": {
-    "zh": "酶制剂",
-    "en": "Enzyme Preparation"
-   },
-   "common": null,
-   "formula": null,
-   "state": "solid",
-   "category": "enzyme",
-   "color": null,
-   "gtceu": null,
-   "tag": "chemicals/enzymes",
-   "hazards": [],
-   "source": "09",
-   "purity": null,
-   "bearer": false,
-   "texture": "enzyme_liquid"
   },
   {
    "id": "tannin",

@@ -65,6 +65,9 @@ public final class SourceData {
             }
             Models.itemDefinition(sink, t.id() + "_sapling");
             Models.itemDefinition(sink, t.id() + "_leaves");
+            if (t.tap() != null && t.tap().onLeaves()) {
+                sink.json(PlatformDatagen.Kind.RECIPE, NS, "world/tap_" + t.id(), tapRecipe(t));
+            }
             sink.json(PlatformDatagen.Kind.BLOCK_LOOT, NS, t.id() + "_sapling", table(t.id() + "_sapling", Loot.selfPool(NS + ":" + t.id() + "_sapling")));
             sink.json(PlatformDatagen.Kind.BLOCK_LOOT, NS, t.id() + "_leaves", leavesLoot(t.id()));
             if (tree.log() != null) {
@@ -194,12 +197,18 @@ public final class SourceData {
 
     // ------------------------------------------------------------------ recipes
 
-    /** W02 tapping of an own log with a knife (H15), a glass bottle in the off hand for fluids and bottled syrups. */
+    /**
+     * W02 tapping with a knife (H15), a glass bottle in the off hand for fluids and bottled syrups: the own log, or
+     * the leaves at the tap's age (the papaya's green fruit, 2026-12-17 user).
+     */
     private static JsonObject tapRecipe(SourceTable.Tree tree) {
         SourceTable.Tap tap = tree.tap();
         JsonObject recipe = new JsonObject();
         recipe.addProperty("type", NS + ":harvesting");
-        recipe.addProperty("block", NS + ":" + tree.id() + "_log");
+        recipe.addProperty("block", NS + ":" + tree.id() + (tap.onLeaves() ? "_leaves" : "_log"));
+        if (tap.onLeaves()) {
+            recipe.addProperty("age", tap.leafAge());
+        }
         recipe.add("tool", PlatformDatagen.ingredient("#" + NS + ":knives"));
         if (!tap.kind().equals("item")) {
             recipe.add("container", PlatformDatagen.ingredient("minecraft:glass_bottle"));

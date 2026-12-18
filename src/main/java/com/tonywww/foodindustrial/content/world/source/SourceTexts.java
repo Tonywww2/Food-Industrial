@@ -66,8 +66,11 @@ final class SourceTexts {
             if (tree.tap() != null) {
                 boolean bottle = !tree.tap().kind().equals("item");
                 String result = tree.tap().kind().equals("fluid") ? tree.tap().result() + "_bucket" : tree.tap().result();
-                page(done, result, whereZh + (bottle ? "副手拿玻璃瓶，用主手的刀右键原木采集" : "主手持刀右键原木采集"),
-                    whereEn + (bottle ? "tap its log with a knife, a glass bottle in the other hand" : "tap its log with a knife"));
+                String whatZh = tree.tap().onLeaves() ? "结出青果的树叶" : "原木";
+                String whatEn = tree.tap().onLeaves() ? "the leaves bearing green fruit" : "its log";
+                page(done, result, whereZh + (bottle ? "副手拿玻璃瓶，用主手的刀右键" + whatZh + "采集" : "主手持刀右键" + whatZh + "采集"),
+                    whereEn + (bottle ? "tap " + whatEn + " with a knife, a glass bottle in the other hand"
+                        : "tap " + whatEn + " with a knife"));
             }
         }
         for (SourceTable.Drop drop : data.gardeniaFlower()) {

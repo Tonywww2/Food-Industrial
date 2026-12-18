@@ -79,6 +79,8 @@ public final class CultureBenchSlots {
             }
         }
         entry(MEDIA, "#" + NS + ":chemicals/agar");
+        // the expression vector is built on an agarose gel (2026-12-17 user), the other recipes still take agar
+        entry(MEDIA, "#" + NS + ":chemicals/agarose");
         entry(MEDIA, "#" + NS + ":chemicals/glucose");
         for (String donor : List.of("abomasum", "pancreas", "liver", "gastric_mucosa", "raw_fish", "red_algae_carrageenan")) {
             entry(DONORS, "#" + NS + ":materials/" + donor);

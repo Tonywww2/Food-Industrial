@@ -4,6 +4,7 @@ import com.tonywww.foodindustrial.core.recipe.gen.Batch;
 import com.tonywww.foodindustrial.core.recipe.gen.RecipeGen;
 
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.BOILING;
+import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.CRYSTALLIZING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.DISTILLING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.ELECTROLYZING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.EXTRACTING;
@@ -60,6 +61,12 @@ public final class Thickeners extends Batch {
             .temp("heated").tier(2).add("pectin_liquor_from_citrus_peel");
         r(REACTING).fin("pectin_liquor", 2 * B).fin("ethanol", B).out("pectin", 1).src(60).fout("ethanol", 800).src().tier(2)
             .add("pectin_precipitating");
+        // pectin is a chain of galacturonic acid: polygalacturonase cuts the pectin of the liquor into the monomer (2026-12-17 user)
+        r(REACTING).fin("pectin_liquor", 2 * B).cat("enzymes/polygalacturonase", ENZYME_RUNS).out("galacturonic_acid", 1).tier(2)
+            .add("galacturonic_acid");
+        // agar is mostly agarose: hot propylene glycol dissolves it, the agarose settles out on cooling (US 4,990,611)
+        r(CRYSTALLIZING).in("chemicals/agar", 2).fin("propylene_glycol", B).out("agarose", 1)
+            .fout("propylene_glycol", 800).src().temp("heated").tier(2).add("agarose");
         // 17 A: hide or bone glue boiled down (T1); B: bones demineralized and limed; C: hides in acid (T2)
         r(BOILING).in("materials/hide", 4).fin("water", 2 * B).out("gelatin", 1).src(30).add("hide_glue");
         r(BOILING).in("materials/bone", 8).fin("water", 2 * B).out("gelatin", 1).src(25).add("bone_glue");

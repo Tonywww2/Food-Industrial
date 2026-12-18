@@ -66,11 +66,11 @@ public final class Enzymes extends Batch {
         // 384 A: tannase also in the koji room, tree bark (tannin) as the inducer, the extraction merged (T1 route of 93)
         r(SOLID_FERMENTING).in("materials/steamed_wheat", 4).in("materials/tannin_source", 1).fin("water", B).cat("cultures/aspergillus_oryzae", CULTURE_RUNS)
             .out("tannase", 2).mode("koji_tray").add("tannase_koji");
-        // 96: barley malt steeped (T1); 101: papaya and pineapple pressed (T1); 105: calf abomasum in brine (T1); 106: yeast autolysed (T2)
+        // 96: barley malt steeped (T1); 101: pineapple pressed, papain from the latex below (T1); 105: calf abomasum in
+        // brine (T1); 106: yeast autolysed (T2)
         // 96: the malt extract (402, α- and β-amylase) fractionated by salting out with ammonium sulfate (2026-11-12, 11 问题 41)
         r(REACTING).in("enzymes/malt_carbohydrase", 2).in("chemicals/ammonium_sulfate", 1).fin("water", B).out("beta_amylase", 1)
             .tier(2).add("beta_amylase");
-        r(PRESSING).in("materials/papaya", 4).out("papain", 1).add("papain");
         r(PRESSING).in("materials/pineapple", 4).out("bromelain", 1).add("bromelain");
         r(EXTRACTING).in("materials/abomasum", 1).fin("brine", B).out("chymosin", 2).add("chymosin_from_abomasum");
         r(EXTRACTING).in("materials/spent_yeast", 4).fin("water", B).out("invertase", 2).temp("heated").tier(2).add("invertase");
@@ -91,7 +91,8 @@ public final class Enzymes extends Batch {
      */
     private void recombination() {
         // the expression vector prepared from E. coli colonies (game abstraction)
-        r(CULTURING).in("cultures/e_coli", 1).in("chemicals/agar", 1).out("expression_vector", 1).out("e_coli", 1).mode("recombination")
+        // agarose, not agar: the gel the DNA is run on (2026-12-17 user; Wikipedia 'Agarose')
+        r(CULTURING).in("cultures/e_coli", 1).in("chemicals/agarose", 1).out("expression_vector", 1).out("e_coli", 1).mode("recombination")
             .plateWeights(3, 1).add("expression_vector");
         engineered("engineered_psicose_epimerase", "bacillus_subtilis", "samples/straw");
         engineered("engineered_aldc", "bacillus_subtilis", "samples/soil");
@@ -211,6 +212,9 @@ public final class Enzymes extends Batch {
             .out("pepsin", 2).temp("heated").tier(2).add("pepsin");
         // 416: fig latex filtered and dried cool
         r(DRYING).fin("ficus_latex", B).out("ficin", 1).add("ficin");
+        // 101 (2026-12-17 user, 按现实): papain comes from the latex scored off green papayas (W02), dried like ficin
+        // (NHB papaya cultivation guide); the former pressing of the fruit is gone
+        r(DRYING).fin("papaya_latex", B).out("papain", 1).add("papain");
     }
 
     // ---- P96 immobilization (2026-11-11, user: an item each) ----

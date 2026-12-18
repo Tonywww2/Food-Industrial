@@ -5,7 +5,7 @@
 [registry minecraft:attribute] 1
 foodindustrial:metabolic_rate
 
-[registry minecraft:block] 2747
+[registry minecraft:block] 2745
 foodindustrial:distilled_water
 foodindustrial:seawater
 foodindustrial:bittern
@@ -93,9 +93,7 @@ foodindustrial:benzal_chloride
 foodindustrial:ethyl_vanillylmandelic_acid
 foodindustrial:diacetyl
 foodindustrial:propylenediamine
-foodindustrial:dihydrotrimethylpyrazine
 foodindustrial:sodium_isethionate
-foodindustrial:sodium_taurinate
 foodindustrial:retinol
 foodindustrial:methylpyridine
 foodindustrial:cyclohexane
@@ -2843,7 +2841,7 @@ foodindustrial:civet
 foodindustrial:beaver
 foodindustrial:duck
 
-[registry minecraft:fluid] 4490
+[registry minecraft:fluid] 4484
 foodindustrial:distilled_water
 foodindustrial:flowing_distilled_water
 foodindustrial:seawater
@@ -3056,8 +3054,6 @@ foodindustrial:tert_butyl_chloride
 foodindustrial:flowing_tert_butyl_chloride
 foodindustrial:chlorodimethylbutane
 foodindustrial:flowing_chlorodimethylbutane
-foodindustrial:isobutane
-foodindustrial:flowing_isobutane
 foodindustrial:benzal_chloride
 foodindustrial:flowing_benzal_chloride
 foodindustrial:ethyl_vanillylmandelic_acid
@@ -3066,12 +3062,8 @@ foodindustrial:diacetyl
 foodindustrial:flowing_diacetyl
 foodindustrial:propylenediamine
 foodindustrial:flowing_propylenediamine
-foodindustrial:dihydrotrimethylpyrazine
-foodindustrial:flowing_dihydrotrimethylpyrazine
 foodindustrial:sodium_isethionate
 foodindustrial:flowing_sodium_isethionate
-foodindustrial:sodium_taurinate
-foodindustrial:flowing_sodium_taurinate
 foodindustrial:retinol
 foodindustrial:flowing_retinol
 foodindustrial:methylpyridine
@@ -7335,7 +7327,7 @@ foodindustrial:flowing_red_yeast_wine
 foodindustrial:purity_test_fluid
 foodindustrial:flowing_purity_test_fluid
 
-[registry minecraft:item] 4678
+[registry minecraft:item] 4673
 foodindustrial:distilled_water_bucket
 foodindustrial:seawater_bucket
 foodindustrial:bittern_bucket
@@ -7602,7 +7594,6 @@ foodindustrial:sucrose_monostearate
 foodindustrial:sorbitan_monostearate
 foodindustrial:inosinic_disodium
 foodindustrial:guanylic_disodium
-foodindustrial:adenylic_acid
 foodindustrial:benzene_bucket
 foodindustrial:nitrobenzene_bucket
 foodindustrial:aniline_bucket
@@ -7663,7 +7654,6 @@ foodindustrial:methyl_cyclopentenolone
 foodindustrial:sulfanilic_diazonium_bucket
 foodindustrial:hydrazinobenzenesulfonic_acid
 foodindustrial:diethyl_oxaloacetate_bucket
-foodindustrial:naphthionic_acid
 foodindustrial:g_acid
 foodindustrial:cresidine_sulfonic_acid
 foodindustrial:benzaldehyde_2_sulfonic_acid
@@ -7694,9 +7684,7 @@ foodindustrial:benzal_chloride_bucket
 foodindustrial:ethyl_vanillylmandelic_acid_bucket
 foodindustrial:diacetyl_bucket
 foodindustrial:propylenediamine_bucket
-foodindustrial:dihydrotrimethylpyrazine_bucket
 foodindustrial:sodium_isethionate_bucket
-foodindustrial:sodium_taurinate_bucket
 foodindustrial:edta
 foodindustrial:cholesterol
 foodindustrial:dehydrocholesterol
@@ -8246,7 +8234,6 @@ foodindustrial:polyvinyl_acetate
 foodindustrial:polyisobutylene
 foodindustrial:natural_rubber
 foodindustrial:rosin
-foodindustrial:enzymes
 foodindustrial:tannin
 foodindustrial:rosin_glycerol_ester
 foodindustrial:beeswax
@@ -12129,7 +12116,7 @@ foodindustrial:player_data
 [registry neoforge:condition_codecs] 1
 foodindustrial:integration
 
-[registry neoforge:fluid_type] 2245
+[registry neoforge:fluid_type] 2242
 foodindustrial:distilled_water
 foodindustrial:seawater
 foodindustrial:bittern
@@ -12236,14 +12223,11 @@ foodindustrial:diethyl_oxaloacetate
 foodindustrial:dimethylformamide
 foodindustrial:tert_butyl_chloride
 foodindustrial:chlorodimethylbutane
-foodindustrial:isobutane
 foodindustrial:benzal_chloride
 foodindustrial:ethyl_vanillylmandelic_acid
 foodindustrial:diacetyl
 foodindustrial:propylenediamine
-foodindustrial:dihydrotrimethylpyrazine
 foodindustrial:sodium_isethionate
-foodindustrial:sodium_taurinate
 foodindustrial:retinol
 foodindustrial:methylpyridine
 foodindustrial:cyclohexane

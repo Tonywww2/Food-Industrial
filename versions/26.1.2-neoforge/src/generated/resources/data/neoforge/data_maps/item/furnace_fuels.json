@@ -2,6 +2,9 @@
   "values": {
     "foodindustrial:coke": {
       "burn_time": 3200
+    },
+    "foodindustrial:lignin": {
+      "burn_time": 1600
     }
   }
 }

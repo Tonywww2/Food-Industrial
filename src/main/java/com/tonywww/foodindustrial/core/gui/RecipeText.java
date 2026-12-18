@@ -94,6 +94,7 @@ public final class RecipeText {
         add("tool", "主手持此工具右击方块", "Right-click the block with this tool in the main hand");
         add("container", "副手持此容器收集产物", "Hold this container in the off hand to collect the product");
         add("cooldown", "冷却 %s 秒", "Cooldown %s s");
+        add("unripe_fruit", "果实未熟时才能割取", "Only while the fruit is still unripe");
         add("transfer_device", "当前机器不支持此配方", "This machine cannot run this recipe");
         add("transfer_missing", "背包中的原料不足", "Missing ingredients in the inventory");
         add("tool_kept", "合成后工具会留在原格", "Not used up; stays in the grid");

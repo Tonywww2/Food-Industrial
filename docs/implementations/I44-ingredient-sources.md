@@ -112,6 +112,15 @@
 
 西瓜、白栎木、蒲公英、食用菌、玫瑰花、冷杉针叶原来在 `world_sources.py` 的 `LINKED` 里把原版物品加进各自的 `materials/<名>`，同时物料表又为它们注册了一个同名物品（没有任何配方产出）。用户定取消这 7 项（含越橘）的注册，只留标签：六条 `LINKED` 随之去掉，标签内容改由 [08 §A](../additives/08-raw-materials.md) 的两栏给出（越橘本来就在那里），数据只写一处。生成清单的其余部分不变。
 
+## 2026-12-17 晚（用户定）：番木瓜割取乳汁
+
+用户定“按照现实中来”：现实里木瓜蛋白酶是划开树上未熟的青果、收集流出的乳汁晒干得到的（[NHB 番木瓜栽培指南](https://www.nhb.gov.in/pdf/fruits/papaya/pap003.pdf)）。番木瓜长在丛林、用丛林原木作树干，没有自己的原木，所以割取挂在树叶上：
+
+- `world_sources.py` 的 `tree('papaya', …)` 加 `tap=('papaya_latex', 'fluid', 250, 2)`，第四个数是树叶的年龄；`SourceTable.Tap` 多一个 `leafAge`，`SourceData.tapRecipe` 对这类树写出 `world/tap_papaya`，方块为 `papaya_leaves`、带 `age: 2`
+- `HarvestRecipe` 加可选字段 `age`（0–3），匹配时比对 `FruitLeavesBlock.AGE`（[machines/01 §3.3](../machines/01-recipe-types.md) 已写）。AGE 2 是结着青果、还没成熟的状态（AGE 3 才换成结果的模型、空手右键摘果），所以割取与摘果不冲突：右键事件先于方块的 `use`，AGE 3 时割取配方不匹配，照常摘果
+- 乳汁 250 mB 装液体瓶，刀耗 1 点耐久，同一方块冷却 6,000 tick，树叶留在 AGE 2 继续长熟（同 H15 的其他割取）
+- JEI 的 W02 配方页多一行“果实未熟时才能割取”，木瓜乳汁桶的来源信息页由 `SourceTexts` 按树叶的写法给出
+
 ## 用户确认（2026-12-14）
 
 - 生成清单的全部数值：作物的成熟掉落与农民等级、村庄气候；草本与树木的群系组和稀有度（树 1/8，沙漠树 1/16，椰子 1/4，果丛 1/32，草本 1/24）；各部位的数量；见 [I44 生成清单](lists/I44-generation-list.md)

@@ -9,6 +9,7 @@ import com.tonywww.foodindustrial.platform.data.PlatformTags;
 import com.tonywww.foodindustrial.platform.purity.PlatformIngredients;
 import com.tonywww.foodindustrial.core.recipe.Conditions;
 import com.tonywww.foodindustrial.core.recipe.ProcessOutput;
+import com.tonywww.foodindustrial.platform.world.FruitLeavesBlock;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -24,11 +25,15 @@ import java.util.Optional;
  *   "tool": { "tag": "foodindustrial:knives" }, "container": { "item": "minecraft:glass_bottle" },
  *   "result": { "fluid": "foodindustrial:latex", "amount": 250 }, "cooldown": 6000 }
  * </pre>
+ * {@code age} limits the recipe to a plant block of that age (0–3): the papaya's leaves carry green fruit at age 2 and
+ * ripe fruit at age 3, so tapping the latex asks for age 2 and never takes the place of picking the fruit
+ * (2026-12-17 user, review 2026-12 §3.10).
  */
-public record HarvestRecipe(String block, Ingredient tool, Optional<Ingredient> container, ProcessOutput result, int cooldown,
-                            Conditions requirements) {
+public record HarvestRecipe(String block, Optional<Integer> age, Ingredient tool, Optional<Ingredient> container, ProcessOutput result,
+                            int cooldown, Conditions requirements) {
     public static final MapCodec<HarvestRecipe> CODEC = RecordCodecBuilder.<HarvestRecipe>mapCodec(instance -> instance.group(
         Codec.STRING.fieldOf("block").forGetter(HarvestRecipe::block),
+        StrictCodecs.optional("age", Codec.intRange(0, 3)).forGetter(HarvestRecipe::age),
         PlatformIngredients.codec().fieldOf("tool").forGetter(HarvestRecipe::tool),
         StrictCodecs.optional("container", PlatformIngredients.codec()).forGetter(HarvestRecipe::container),
         ProcessOutput.CODEC.fieldOf("result").forGetter(HarvestRecipe::result),
@@ -47,6 +52,9 @@ public record HarvestRecipe(String block, Ingredient tool, Optional<Ingredient> 
     }
 
     public boolean matches(BlockState state) {
+        if (age.isPresent() && (!state.hasProperty(FruitLeavesBlock.AGE) || !age.get().equals(state.getValue(FruitLeavesBlock.AGE)))) {
+            return false;
+        }
         if (block.startsWith("#")) {
             return state.is(PlatformTags.blockTag(block.substring(1)));
         }

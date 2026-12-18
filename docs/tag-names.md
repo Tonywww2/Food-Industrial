@@ -81,6 +81,7 @@
 | 流体 | `foods/vinegar` | 食醋 | Vinegars | 同上 |
 | 物品 | `animal_fats` | 动物脂肪 | Animal Fats | 猪油、牛油、动物脂 |
 | 物品 | `cooking_fats` | 炼制油脂 | Rendered Fats | 猪油、牛油 |
+| 物品 | `chemicals/hardened_oil` | 氢化油（硬化油） | Hardened Oil | 硬化油与硬脂酸甘油三酯（2026-12-17 用户定：代表物并入标签，不再只有一种物料，名称要自己写） |
 | 物品 | `food_emulsifiers` | 食品乳化剂 | Food Emulsifiers | 单硬脂酸甘油酯、卵磷脂 |
 | 物品 | `stock_meats` | 熬汤用肉 | Stock Meats | 熬肉汤的生肉 |
 | 物品 | `poultry_eggs` | 禽蛋 | Poultry Eggs | 鸭蛋、鸡蛋（皮蛋、生咸蛋、糟蛋） |

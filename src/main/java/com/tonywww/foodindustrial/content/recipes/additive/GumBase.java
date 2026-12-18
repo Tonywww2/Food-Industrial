@@ -4,6 +4,7 @@ import com.tonywww.foodindustrial.core.recipe.gen.Batch;
 import com.tonywww.foodindustrial.core.recipe.gen.RecipeGen;
 
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.BOILING;
+import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.CRYSTALLIZING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.DISTILLING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.DRYING;
 import static com.tonywww.foodindustrial.core.recipe.ProcessTypes.EXTRACTING;
@@ -51,6 +52,12 @@ public final class GumBase extends Batch {
         r(DISTILLING).fin("resin", B).out("rosin", 1).fout("turpentine", 100).mode("steam_distillation").method("oil_separation")
             .add("rosin");
         r(REACTING).in("chemicals/rosin", 2).fin("glycerol", B).out("rosin_glycerol_ester", 2).temp("high").add("rosin_glycerol_ester");
+        // abietic acid, rosin's main component (09): the resin acids isomerized by acid in ethanol and crystallized
+        // (chemicalbook 'abietic acid'), and esterified with glycerol like the rosin above, at a higher purity
+        r(CRYSTALLIZING).in("chemicals/rosin", 2).fin("ethanol", B).fin("hydrochloric_acid", 100).out("abietic_acid", 1)
+            .src(90).fout("ethanol", 800).src().temp("heated").tier(2).add("abietic_acid");
+        r(REACTING).in("chemicals/abietic_acid", 2).fin("glycerol", B).out("rosin_glycerol_ester", 2).keep().temp("high")
+            .add("rosin_glycerol_ester_from_abietic_acid");
         // 138: beeswax melted from comb (T1); microcrystalline wax from crude oil vacuum residue (T3)
         r(BOILING).in("materials/honeycomb", 4).fin("water", B).out("beeswax", 1).temp("heated").add("beeswax");
         decolouring("beeswax");

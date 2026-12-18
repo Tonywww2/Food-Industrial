@@ -77,6 +77,19 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 - 04、13、14 中全部可解析的反应式（93 + 43 + 57 = 193 条）用同样的元素计数逐条检查配平；聚合、水解成单体等不定比式（7 条）人工核对。
 - 本表与 02 的核对脚本思路相同，可在实现时转为单元测试，防止后续修改引入错误。
 
+## 不再登记的中间体（2026-12-17 晚用户定）
+
+下面六种只在 Tooltip 里出现过，没有配方产出、也没有配方用到，用户定“去掉这些登记”，本表不再给它们行（物品 / 流体、贴图、名称与 Shift 描述一并取消）。它们所在的路线把相邻两步并成一条配方（18 §1.5 的区分手段④反过来用），信息保留在这里：
+
+| 原 ID | 名称 | 化学式 | 原本在哪条路线 | 并成一条的配方 |
+| --- | --- | --- | --- | --- |
+| `adenylic_acid` | 5'-腺苷酸 | `C10H14N5O7P` | 13 第 73 号 A 酵母 RNA 酶解、15 第 177 号 | 酵母 RNA 一步酶解并脱氨出肌苷酸（`additive/flavor_enhancer` 的 73 A） |
+| `naphthionic_acid` | 4-氨基-1-萘磺酸 | `C10H9NO3S` | 13 第 81 号，15 第 194、199 号 | 1-萘胺硫酸烘焙与重氮化并成一条（`chemical` 的萘胺重氮盐） |
+| `dihydrotrimethylpyrazine` | 二氢三甲基吡嗪 | `C7H12N2` | 14 第 132 号 B | 缩合与脱氢并成一条（`additive/flavoring` 的三甲基吡嗪） |
+| `sodium_taurinate` | 牛磺酸钠 | `C2H6NNaO3S` | 14 第 120 号 | 高压氨解与酸化并成一条（`additive/other_nutrient` 的牛磺酸） |
+| `isobutane` | 异丁烷 | `C4H10` | 14 §异丁烯上游、第 88、90–92、135 号 | 异丁烯直接由丁烷脱氢得到（`additive/sweetener` 的异丁烯） |
+| `enzymes` | 酶制剂 | 蛋白质 | 酶制剂的总名目 | 没有路线；各酶各自登记，标签族 `enzymes/…` 不变 |
+
 ## A 无机物
 
 | 建议 ID | 名称 | 化学式 / 组成 | 状态 | GTCEu 材料 | 核对 | 备注 | 英文名（待审） | 分类 | 颜色 | 纯度类别 |
@@ -134,7 +147,7 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 | `sodium_nitrite` | 亚硝酸钠 | `NaNO2` | 固 | sodium_nitrite | ✓ |  | Sodium Nitrite | 化学品 | — | K1 |
 | `sodium_nitrate` | 硝酸钠 | `NaNO3` | 固 | — | ✓ | 第四批 173 号 | Sodium Nitrate | 化学品 | — | K1 |
 | `potassium_nitrate` | 硝酸钾（硝石） | `KNO3` | 固 | saltpeter | ✓ |  | Potassium Nitrate (Saltpeter) | 化学品 | — | K1 |
-| `calcium_nitrate` | 硝酸钙 | `Ca(NO3)2` | 固 | — | ✓ | 硝土主成分之一 | Calcium Nitrate | 化学品 | — | K1 |
+| `calcium_nitrate` | 硝酸钙 | `Ca(NO3)2` | 固 | — | ✓ | 硝土主成分之一；硝水不加草木灰熬出，或石灰石加硝酸制得；与钾碱复分解出硝酸钾（24 号的第三条路线，2026-12-17 用户定） | Calcium Nitrate | 化学品 | — | K1 |
 | `hydroxyapatite` | 羟基磷灰石（骨灰） | `Ca5(PO4)3OH` | 固 | — | ✓ |  | Hydroxyapatite (Bone Ash) | 化学品 | — | K1 |
 | `fluorapatite` | 氟磷灰石 | `Ca5(PO4)3F` | 固 | apatite（GT 为氯磷灰石 Ca5(PO4)3Cl） | ✓ |  | Fluorapatite | 化学品 | — | K1 |
 | `tricalcium_phosphate` | 磷酸三钙 | `Ca3(PO4)2` | 固 | tricalcium_phosphate | ✓ |  | Tricalcium Phosphate | 化学品 | — | K1 |
@@ -294,7 +307,7 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 | `gluconic_acid` | 葡萄糖酸 | `C6H12O7` | 液 | — | ✓ |  | Gluconic Acid | 化学品 | #F0E0B0 | K4 |
 | `glucono_delta_lactone` | 葡萄糖酸-δ-内酯（内酯） | `C6H10O6` | 固 | — | ✓ |  | Glucono-δ-lactone (GDL) | 化学品 | — | K3 |
 | `mannitol` | D-甘露糖醇 | `C6H14O6` | 固 | — | ✓ | 海带联产 | D-Mannitol | 化学品 | — | K2 |
-| `galacturonic_acid` | 半乳糖醛酸 | `C6H10O7` | 固 | — | ✓ | 果胶单元 | Galacturonic Acid | 化学品 | — | K3 |
+| `galacturonic_acid` | 半乳糖醛酸 | `C6H10O7` | 固 | — | ✓ | 果胶单元；果胶液经聚半乳糖醛酸酶水解得到（不经乙醇沉淀的果胶，免得糠醛算“可能带品质”，2026-12-17 夜用户定），稀硫酸加热后脱羧成糠醛（124 号的第二条路线，2026-12-17 用户定） | Galacturonic Acid | 化学品 | — | K3 |
 | `toluene` | 甲苯 | `C7H8` | 液 | toluene | ✓ |  | Toluene | 化学品 | #E8E8E0 | K4 |
 | `benzoic_acid` | 苯甲酸 | `C7H6O2` | 固 | — | ✓ | 第四批 332 号 | Benzoic Acid | 化学品 | — | K3 |
 | `sodium_benzoate` | 苯甲酸钠 | `C7H5NaO2` | 固 | — | ✓ |  | Sodium Benzoate | 化学品 | — | K3 |
@@ -308,7 +321,7 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 | `glycerol` | 丙三醇（甘油） | `C3H8O3` | 液 | glycerol | ✓ |  | Glycerol (Glycerin) | 化学品 | #F0F0F0 | K4 |
 | `stearic_acid` | 硬脂酸 | `C18H36O2` | 固 | — | ✓ | 第四批 276 号 | Stearic Acid | 化学品 | — | K7 |
 | `sodium_stearate` | 硬脂酸钠（肥皂） | `C18H35NaO2` | 固 | — | ✓ | 皂化副产 | Sodium Stearate (Soap) | 化学品 | — | K7 |
-| `tristearin` | 硬脂酸甘油三酯 | `C57H110O6` | 固 | — | ✓ | 硬化油的代表物；动物脂见 `animal_fat`（2026-11-05）；多组分混合物，不带纯度（2026-11-05） | Glyceryl Tristearate | 化学品 | — | — |
+| `tristearin` | 硬脂酸甘油三酯 | `C57H110O6` | 固 | — | ✓ | 硬化油的代表物；动物脂见 `animal_fat`（2026-11-05）；多组分混合物，不带纯度（2026-11-05）；硬脂酸与甘油酯化得到，并入 `chemicals/hardened_oil` 标签，用处与硬化油相同（21 CFR 172.811，2026-12-17 用户定） | Glyceryl Tristearate | 化学品 | — | — |
 | `glyceryl_monostearate` | 单硬脂酸甘油酯 | `C21H42O4` | 固 | — | ✓ |  | Glyceryl Monostearate | 化学品 | — | K8 |
 | `menthol` | l-薄荷醇（薄荷脑） | `C10H20O` | 固 | — | ✓ |  | l-Menthol (Menthol Crystals) | 化学品 | — | K3 |
 | `menthone` | 薄荷酮 | `C10H18O` | 液 | — | ✓ | 薄荷素油主成分之一 | Menthone | 化学品 | #F0F0E0 | K4 |
@@ -319,15 +332,15 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 | `glyoxylic_acid` | 乙醛酸 | `C2H2O3` | 液 | — | ✓ |  | Glyoxylic Acid | 化学品 | #F0F0E8 | K4 |
 | `vanillylmandelic_acid` | 3-甲氧基-4-羟基扁桃酸 | `C9H10O5` | 固 | — | ✓ |  | 4-Hydroxy-3-methoxymandelic Acid | 化学品 | — | K3 |
 | `vanillin` | 香兰素 | `C8H8O3` | 固 | — | ✓ |  | Vanillin | 化学品 | — | K3 |
-| `betanidin` | 甜菜素 | `C18H16N2O8` | 固 | — | ✓ | 甜菜红苷的苷元 | Betanidin | 化学品 | — | K5 |
+| `betanidin` | 甜菜素 | `C18H16N2O8` | 固 | — | ✓ | 甜菜红苷的苷元；甜菜红苷经 β-葡萄糖苷酶水解得到，联产葡萄糖，暂无下游（19 号，2026-12-17 用户定） | Betanidin | 化学品 | — | K5 |
 | `betanin` | 甜菜苷 | `C24H26N2O13` | 固 | — | ✓ | 甜菜红主成分 | Betanin | 化学品 | — | K5 |
 | `beta_carotene` | β-胡萝卜素 | `C40H56` | 固 | — | ✓ | 第四批 197 号；油树脂另设 `natural_carotene`（235） | β-Carotene | 化学品 | — | K5 |
-| `citrinin` | 桔青霉素 | `C13H14O5` | 固 | — | ✓ | 红曲杂质 | Citrinin | 化学品 | — | K5 |
-| `rubropunctatin` | 红斑素 | `C21H22O5` | 固 | — |  | 红曲红组分 | Rubropunctatin | 化学品 | — | K5 |
+| `citrinin` | 桔青霉素 | `C13H14O5` | 固 | — | ✓ | 红曲杂质；红曲米两条醇提（21 B、240 A 中的红色素提取）的副产，无下游（2026-12-17 用户定；240 A 的那条因设备产物槽已满没有加，见审定页 3.10） | Citrinin | 化学品 | — | K5 |
+| `rubropunctatin` | 红斑素 | `C21H22O5` | 固 | — |  | 红曲红组分；红曲米用甲醇提取得到，与谷氨酸钠反应转成红曲红（US 5,013,565；游戏简化，21 号，2026-12-17 用户定） | Rubropunctatin | 化学品 | — | K5 |
 | `monascorubrin` | 红曲红素 | `C23H26O5` | 固 | — |  | 红曲红组分 | Monascorubrin | 化学品 | — | K5 |
 | `chlorophyll_a` | 叶绿素 a | `C55H72MgN4O5` | 固 | — |  |  | Chlorophyll A | 化学品 | — | K5 |
 | `sodium_copper_chlorophyllin` | 叶绿素铜钠盐 | `C34H31CuN4Na3O6` | 固 | — |  | 以铜叶绿酸 e6 三钠计 | Sodium Copper Chlorophyllin | 化学品 | — | K5 |
-| `methylimidazole` | 4-甲基咪唑 | `C4H6N2` | 固 | — | ✓ | III/IV 类焦糖色杂质 | 4-Methylimidazole | 化学品 | — | K3 |
+| `methylimidazole` | 4-甲基咪唑 | `C4H6N2` | 固 | — | ✓ | III/IV 类焦糖色杂质；64 号两条氨法焦糖色的副产，无下游（IARC 专著，2026-12-17 用户定） | 4-Methylimidazole | 化学品 | — | K3 |
 | `ketene` | 乙烯酮 | `C2H2O` | 气 | — | ✓ |  | Ketene | 化学品 | #E8E8D8 | K9 |
 | `diketene` | 双乙烯酮 | `C4H4O2` | 液 | — | ✓ |  | Diketene | 化学品 | #E8E0C0 | K4 |
 | `crotonaldehyde` | 巴豆醛 | `C4H6O` | 液 | — | ✓ |  | Crotonaldehyde | 化学品 | #F0E8B0 | K4 |
@@ -376,7 +389,6 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 | `sorbitan_monostearate` | 山梨醇酐单硬脂酸酯（司盘 60） | `C24H46O6` | 固 | — | ✓ |  | Sorbitan Monostearate (Span 60) | 化学品 | — | K8 |
 | `inosinic_disodium` | 5'-肌苷酸二钠 | `C10H11N4Na2O8P` | 固 | — | ✓ | 第四批 177 号；表 B.3 S0855 | Disodium 5'-Inosinate | 化学品 | — | K3 |
 | `guanylic_disodium` | 5'-鸟苷酸二钠 | `C10H12N5Na2O8P` | 固 | — | ✓ | 第四批 176 号；表 B.3 S0854 | Disodium 5'-Guanylate | 化学品 | — | K3 |
-| `adenylic_acid` | 5'-腺苷酸 | `C10H14N5O7P` | 固 | — | ✓ | 脱氨转化为肌苷酸 | 5'-Adenylic Acid | 化学品 | — | K3 |
 | `benzene` | 苯 | `C6H6` | 液 | benzene | ✓ |  | Benzene | 化学品 | #F0F0E0 | K4 |
 | `nitrobenzene` | 硝基苯 | `C6H5NO2` | 液 | nitrobenzene | ✓ |  | Nitrobenzene | 化学品 | #E8D060 | K4 |
 | `aniline` | 苯胺 | `C6H7N` | 液 | — | ✓ |  | Aniline | 化学品 | #B88850 | K4 |
@@ -438,7 +450,6 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 | `sulfanilic_diazonium` | 对磺基苯重氮盐 | `C6H4N2O3S` | 溶液 | — | ✓ | 偶氮色素重氮组分 | 4-Sulfobenzenediazonium Salt | 化学品 | #E8E0C0 | K0 |
 | `hydrazinobenzenesulfonic_acid` | 对肼基苯磺酸 | `C6H8N2O3S` | 固 | — | ✓ | 柠檬黄中间体 | 4-Hydrazinobenzenesulfonic Acid | 化学品 | — | K3 |
 | `diethyl_oxaloacetate` | 草酰乙酸二乙酯 | `C8H12O5` | 液 | — | ✓ | 柠檬黄中间体 | Diethyl Oxaloacetate | 化学品 | #E8E0B0 | K4 |
-| `naphthionic_acid` | 4-氨基-1-萘磺酸 | `C10H9NO3S` | 固 | — | ✓ | 胭脂红重氮组分 | 4-Amino-1-naphthalenesulfonic Acid | 化学品 | — | K3 |
 | `g_acid` | 2-萘酚-6,8-二磺酸 | `C10H8O7S2` | 固 | — | ✓ | 胭脂红偶合组分 | 2-Naphthol-6,8-disulfonic Acid | 化学品 | — | K3 |
 | `cresidine_sulfonic_acid` | 4-氨基-5-甲氧基-2-甲基苯磺酸 | `C8H11NO4S` | 固 | — | ✓ | 诱惑红重氮组分 | 4-Amino-5-methoxy-2-methylbenzenesulfonic Acid | 化学品 | — | K3 |
 | `benzaldehyde_2_sulfonic_acid` | 苯甲醛-2-磺酸 | `C7H6O4S` | 固 | — | ✓ | 亮蓝中间体 | Benzaldehyde-2-sulfonic Acid | 化学品 | — | K3 |
@@ -460,7 +471,6 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 | `chlorodimethylbutane` | 1-氯-3,3-二甲基丁烷 | `C6H13Cl` | 液 | — | ✓ | 纽甜中间体 | 1-Chloro-3,3-dimethylbutane | 化学品 | #F0F0F0 | K4 |
 | `neotame` | 纽甜 | `C20H30N2O5` | 固 | — | ✓ | 高倍甜味剂 | Neotame | 化学品 | — | K3 |
 | `sodium_cyclamate` | 环己基氨基磺酸钠（甜蜜素） | `C6H12NNaO3S` | 固 | — | ✓ | 高倍甜味剂 | Sodium Cyclohexylsulfamate (Cyclamate) | 化学品 | — | K3 |
-| `isobutane` | 异丁烷 | `C4H10` | 气 | — | ✓ | 脱氢制异丁烯 | Isobutane | 化学品 | #E8E8E8 | K9 |
 | `bht` | 二丁基羟基甲苯 | `C15H24O` | 固 | — | ✓ | 合成抗氧化剂 | Butylated Hydroxytoluene | 化学品 | — | K3 |
 | `bha` | 丁基羟基茴香醚 | `C11H16O2` | 固 | — | ✓ | 合成抗氧化剂，以 3-异构体计 | Butylated Hydroxyanisole | 化学品 | — | K3 |
 | `tbhq` | 特丁基对苯二酚 | `C10H14O2` | 固 | — | ✓ | 合成抗氧化剂 | tert-Butylhydroquinone | 化学品 | — | K3 |
@@ -470,16 +480,14 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 | `ethyl_vanillylmandelic_acid` | 3-乙氧基-4-羟基扁桃酸 | `C10H12O5` | 溶液 | — | ✓ | 乙基香兰素中间体 | 3-Ethoxy-4-hydroxymandelic Acid | 化学品 | #E8E0C8 | K0 |
 | `diacetyl` | 2,3-丁二酮 | `C4H6O2` | 液 | — | ✓ | 吡嗪原料，奶油香 | 2,3-Butanedione | 化学品 | #E8D040 | K4 |
 | `propylenediamine` | 1,2-丙二胺 | `C3H10N2` | 液 | — | ✓ | 吡嗪原料 | 1,2-Diaminopropane | 化学品 | #F0F0E8 | K4 |
-| `dihydrotrimethylpyrazine` | 二氢三甲基吡嗪 | `C7H12N2` | 液 | — | ✓ | 吡嗪中间体 | Dihydrotrimethylpyrazine | 化学品 | #E8D8A0 | K4 |
 | `sodium_isethionate` | 羟乙基磺酸钠 | `C2H5NaO4S` | 溶液 | — | ✓ | 牛磺酸中间体 | Sodium Isethionate | 化学品 | #F0F0F0 | K0 |
-| `sodium_taurinate` | 牛磺酸钠 | `C2H6NNaO3S` | 溶液 | — | ✓ | 牛磺酸中间体 | Sodium Taurinate | 化学品 | #F0F0F0 | K0 |
 | `edta` | 乙二胺四乙酸 | `C10H16N2O8` | 固 | — | ✓ | 螯合剂 | Ethylenediaminetetraacetic Acid | 化学品 | — | K3 |
 | `cholesterol` | 胆固醇 | `C27H46O` | 固 | — | ✓ | 羊毛脂提取 | Cholesterol | 化学品 | — | K3 |
 | `dehydrocholesterol` | 7-脱氢胆固醇 | `C27H44O` | 固 | — | ✓ | 维生素 D3 前体 | 7-Dehydrocholesterol | 化学品 | — | K3 |
 | `retinol` | 视黄醇 | `C20H30O` | 液 | — | ✓ | 维生素 A | Retinol | 化学品 | #E8C040 | K4 |
 | `methylpyridine` | 3-甲基吡啶 | `C6H7N` | 液 | — | ✓ | 烟酰胺原料 | 3-Methylpyridine | 化学品 | #F0F0E0 | K4 |
 | `cyanopyridine` | 3-氰基吡啶 | `C6H4N2` | 固 | — | ✓ | 烟酰胺中间体 | 3-Cyanopyridine | 化学品 | — | K3 |
-| `abietic_acid` | 松香酸 | `C20H30O2` | 固 | — | ✓ | 松香主成分 | Abietic Acid | 化学品 | — | K5 |
+| `abietic_acid` | 松香酸 | `C20H30O2` | 固 | — | ✓ | 松香主成分；松香在乙醇中加盐酸异构、重结晶得到，再与甘油酯化出纯度更高的松香甘油酯（137 号的第二条路线，2026-12-17 用户定） | Abietic Acid | 化学品 | — | K5 |
 | `cyclohexane` | 环己烷 | `C6H12` | 液 | — |  | 第四批：144、284 | Cyclohexane | 化学品 | #E4ECEC | K4 |
 | `cyclohexanol` | 环己醇 | `C6H12O` | 液 | — |  | 第四批：144（KA 油按此计，游戏简化） | Cyclohexanol | 化学品 | #E8EAE0 | K4 |
 | `sodium_tartrate` | 酒石酸钠 | `C4H4Na2O6` | 溶液 | — |  | 第四批：161 | Sodium Tartrate | 化学品 | #E4EEE8 | K0 |
@@ -1024,11 +1032,11 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 | `alginic_acid` | 海藻酸 | `(C6H8O6)n` | 固 | — |  |  | Alginic Acid | 化学品 | — | K6 |
 | `sodium_alginate` | 海藻酸钠 | `(C6H7NaO6)n` | 固 | — |  | 表 B.2 N396 | Sodium Alginate | 化学品 | — | K6 |
 | `calcium_alginate` | 海藻酸钙 | `[(C6H7O6)2Ca]n` | 固 | — |  | 第四批 317 号 | Calcium Alginate | 化学品 | — | K6 |
-| `agarose` | 琼脂糖 | `(C12H18O9)n` | 固 | — |  | 琼脂主成分 | Agarose | 化学品 | — | K6 |
+| `agarose` | 琼脂糖 | `(C12H18O9)n` | 固 | — |  | 琼脂主成分；琼脂热溶于丙二醇、冷却析出（US 4,990,611）；培养台构建表达载体改用它，其余培养配方仍用琼脂（2026-12-17 用户定） | Agarose | 化学品 | — | K6 |
 | `pectin` | 果胶 | 部分甲酯化的聚半乳糖醛酸，单元 C6H8O6 / C7H10O6 | 固 | — |  |  | Pectin | 化学品 | — | K6 |
 | `gelatin` | 明胶 | 蛋白质（甘氨酸–脯氨酸–羟脯氨酸重复） | 固 | gelatin |  |  | Gelatin | 化学品 | — | K6 |
 | `gluten` | 面筋 | 蛋白质（麦醇溶蛋白 + 麦谷蛋白） | 固 | — |  |  | Gluten | 化学品 | — | K6 |
-| `lignin` | 木质素 | 酚类聚合物 | 固 | — |  | 多组分混合物，不带纯度（2026-11-05） | Lignin | 化学品 | — | — |
+| `lignin` | 木质素 | 酚类聚合物 | 固 | — |  | 多组分混合物，不带纯度（2026-11-05）；37 A、124 两条半纤维素酸水解的副产，作熔炉燃料（燃烧 1,600 tick，同煤与木炭，2026-12-17 用户定） | Lignin | 化学品 | — | — |
 | `caramel` | 焦糖色 | 糖类热解聚合物 | 液 | — |  | 第四批 239 号 | Caramel Color | 化学品 | #4A2408 | K5 |
 | `wood_tar` | 木焦油 | 酚类混合物（愈创木酚、甲酚等） | 液 | creosote（近似） |  | 导入 `#forge:creosote`；杂酚油为其馏分；多组分混合物，不带纯度（2026-11-05） | Wood Tar | 化学品 | #3A2414 | — |
 | `wood_vinegar` | 木醋液 | 乙酸、甲醇、丙酮与水的混合物 | 液 | — |  | 1 C 木材干馏的冷凝液，蒸馏分出甲醇与乙酸；多组分混合物，不带纯度；I18 补（2026-11-11）；表 B.2 N267 的香料级另设 `refined_wood_vinegar`（2026-11-12） | Wood Vinegar | 化学品 | #8A5A2C | — |
@@ -1045,7 +1053,6 @@ GTCEu（GregTech CEu Modern）用 `Material.Builder(...).components(...)` 定义
 | `polyisobutylene` | 聚异丁烯 | `(C4H8)n` | 固 | — |  | 胶基 | Polyisobutylene | 化学品 | — | K3 |
 | `natural_rubber` | 天然橡胶 | `(C5H8)n` | 固 | rubber |  | 胶基 | Natural Rubber | 化学品 | — | K6 |
 | `rosin` | 松香 | 树脂酸混合物，主成分松香酸 C20H30O2 | 固 | — |  | 多组分混合物，不带纯度（2026-11-05） | Rosin | 化学品 | — | — |
-| `enzymes` | 酶制剂 | 蛋白质 | 固 | — |  | 不带纯度（2026-11-05） | Enzyme Preparation | 酶 | — | — |
 | `tannin` | 单宁 | 没食子酰葡萄糖混合物，以单宁酸 C76H52O46 计 | 固 | — |  | 没食子酸原料 | Tannin | 化学品 | — | K5 |
 | `rosin_glycerol_ester` | 松香甘油酯 | 松香酸与丙三醇的酯混合物 | 固 | — |  | 胶基树脂 | Glycerol Ester of Rosin | 化学品 | — | K5 |
 | `beeswax` | 蜂蜡 | 棕榈酸三十醇酯等长链酯混合物 | 固 | — |  | 胶基蜡、上光；第四批 280 号 | Beeswax | 化学品 | — | K7 |
