@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:chloropyrazine",
+    {
+      "id": "#forge:chloropyrazine",
+      "required": false
+    },
+    {
+      "id": "#c:chloropyrazine",
+      "required": false
+    }
+  ]
+}

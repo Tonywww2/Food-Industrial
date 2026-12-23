@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethyl_nonanoate",
+    {
+      "id": "#forge:ethyl_nonanoate",
+      "required": false
+    },
+    {
+      "id": "#c:ethyl_nonanoate",
+      "required": false
+    }
+  ]
+}

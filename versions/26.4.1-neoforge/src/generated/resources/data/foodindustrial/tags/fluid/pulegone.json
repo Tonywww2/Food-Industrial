@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:pulegone",
+    {
+      "id": "#forge:pulegone",
+      "required": false
+    },
+    {
+      "id": "#c:pulegone",
+      "required": false
+    }
+  ]
+}

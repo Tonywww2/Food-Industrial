@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:amyl_octanoate",
+    {
+      "id": "#forge:amyl_octanoate",
+      "required": false
+    },
+    {
+      "id": "#c:amyl_octanoate",
+      "required": false
+    }
+  ]
+}

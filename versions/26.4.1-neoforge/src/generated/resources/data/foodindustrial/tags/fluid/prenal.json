@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:prenal",
+    {
+      "id": "#forge:prenal",
+      "required": false
+    },
+    {
+      "id": "#c:prenal",
+      "required": false
+    }
+  ]
+}

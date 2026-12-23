@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:latex",
+    {
+      "id": "#forge:latex",
+      "required": false
+    },
+    {
+      "id": "#c:latex",
+      "required": false
+    }
+  ]
+}

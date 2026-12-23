@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dihydromintlactone",
+    {
+      "id": "#forge:dihydromintlactone",
+      "required": false
+    },
+    {
+      "id": "#c:dihydromintlactone",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:phosgene",
+    {
+      "id": "#forge:phosgene",
+      "required": false
+    },
+    {
+      "id": "#c:phosgene",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:thiodipropionitrile",
+    {
+      "id": "#forge:thiodipropionitrile",
+      "required": false
+    },
+    {
+      "id": "#c:thiodipropionitrile",
+      "required": false
+    }
+  ]
+}

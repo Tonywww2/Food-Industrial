@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:cumene",
+    {
+      "id": "#forge:cumene",
+      "required": false
+    },
+    {
+      "id": "#c:cumene",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:lanolin",
+    {
+      "id": "#forge:dusts/lanolin",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/lanolin",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/lanolin",
+      "required": false
+    },
+    {
+      "id": "#c:gems/lanolin",
+      "required": false
+    }
+  ]
+}

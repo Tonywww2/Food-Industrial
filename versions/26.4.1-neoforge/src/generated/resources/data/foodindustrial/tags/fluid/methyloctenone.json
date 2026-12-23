@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methyloctenone",
+    {
+      "id": "#forge:methyloctenone",
+      "required": false
+    },
+    {
+      "id": "#c:methyloctenone",
+      "required": false
+    }
+  ]
+}

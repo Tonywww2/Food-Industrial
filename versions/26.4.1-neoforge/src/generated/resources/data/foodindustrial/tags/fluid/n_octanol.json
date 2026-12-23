@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:n_octanol",
+    {
+      "id": "#forge:n_octanol",
+      "required": false
+    },
+    {
+      "id": "#c:n_octanol",
+      "required": false
+    }
+  ]
+}

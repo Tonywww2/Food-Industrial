@@ -27,6 +27,7 @@ stonecutter {
         versions(
             "1.21.1-neoforge" to "1.21.1",
             "26.1.2-neoforge" to "26.1.2",
+            "26.4.1-neoforge" to "26.4.1",
         ).buildscript("build-neoforge.gradle.kts")
 
         // Source committed to git is always the 1.20.1-forge variant.

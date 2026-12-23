@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "foodindustrial:swiftlet_nest",
+    "properties": {
+      "facing": "east"
+    }
+  }
+}

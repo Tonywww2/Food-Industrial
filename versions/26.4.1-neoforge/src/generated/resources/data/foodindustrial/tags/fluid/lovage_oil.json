@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:lovage_oil",
+    {
+      "id": "#forge:lovage_oil",
+      "required": false
+    },
+    {
+      "id": "#c:lovage_oil",
+      "required": false
+    }
+  ]
+}

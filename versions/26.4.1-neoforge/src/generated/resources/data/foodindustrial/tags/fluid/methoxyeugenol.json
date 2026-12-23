@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methoxyeugenol",
+    {
+      "id": "#forge:methoxyeugenol",
+      "required": false
+    },
+    {
+      "id": "#c:methoxyeugenol",
+      "required": false
+    }
+  ]
+}

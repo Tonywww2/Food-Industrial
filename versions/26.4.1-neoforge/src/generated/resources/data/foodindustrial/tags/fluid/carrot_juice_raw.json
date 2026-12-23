@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:carrot_juice_raw",
+    {
+      "id": "#forge:carrot_juice_raw",
+      "required": false
+    },
+    {
+      "id": "#c:carrot_juice_raw",
+      "required": false
+    }
+  ]
+}

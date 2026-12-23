@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:berry_wine_must",
+    {
+      "id": "#forge:berry_wine_must",
+      "required": false
+    },
+    {
+      "id": "#c:berry_wine_must",
+      "required": false
+    }
+  ]
+}

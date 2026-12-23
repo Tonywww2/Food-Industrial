@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:thiophene",
+    {
+      "id": "#forge:thiophene",
+      "required": false
+    },
+    {
+      "id": "#c:thiophene",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:amylcinnamaldehyde",
+    {
+      "id": "#forge:amylcinnamaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:amylcinnamaldehyde",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:terpinolene",
+    {
+      "id": "#forge:terpinolene",
+      "required": false
+    },
+    {
+      "id": "#c:terpinolene",
+      "required": false
+    }
+  ]
+}

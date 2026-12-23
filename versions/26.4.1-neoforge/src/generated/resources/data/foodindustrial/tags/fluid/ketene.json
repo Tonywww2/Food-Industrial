@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ketene",
+    {
+      "id": "#forge:ketene",
+      "required": false
+    },
+    {
+      "id": "#c:ketene",
+      "required": false
+    }
+  ]
+}

@@ -148,6 +148,16 @@ public final class PlatformRegistry {
         //?}
     }
 
+    //? if >=26.4 {
+    /*/^*
+     * Lets lookups of {@code foodindustrial:<from>}, an entry only earlier Minecraft versions have, find
+     * {@code foodindustrial:<to>}. Used inside {@code platform}.
+     ^/
+    public static <T> void alias(ResourceKey<? extends Registry<T>> registry, String from, String to) {
+        registerFor(registry).addAlias(PlatformIdentifier.id(from), PlatformIdentifier.id(to));
+    }
+    *///?}
+
     private static Item.Properties itemProperties(String name, Item.Properties properties) {
         //? if >=1.21.2 {
         /*return properties.setId(PlatformIdentifier.key(Registries.ITEM, name));

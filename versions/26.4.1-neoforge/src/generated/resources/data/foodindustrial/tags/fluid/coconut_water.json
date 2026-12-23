@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:coconut_water",
+    {
+      "id": "#forge:coconut_water",
+      "required": false
+    },
+    {
+      "id": "#c:coconut_water",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:cutting",
+  "catalyst": {
+    "ingredient": "#foodindustrial:knives"
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "kelp_strips|cooked_kelp"
+    }
+  ],
+  "mode": "slicing",
+  "outputs": [
+    {
+      "count": 4,
+      "item": "foodindustrial:kelp_strips"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

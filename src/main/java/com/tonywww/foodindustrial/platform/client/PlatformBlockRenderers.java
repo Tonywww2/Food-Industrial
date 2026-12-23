@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Quaternionf;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +23,9 @@ import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.eventbus.api.IEventBus;
 //?} else {
 /*import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+*///?}
+//? if neoforge && <26.4 {
+/*import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 *///?}
 //? if neoforge && <26.1 {
 /*import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
@@ -44,6 +47,13 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
+*///?}
+//? if >=26.4 {
+/*import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.neoforged.neoforge.registries.RegisterEvent;
 *///?}
 
 /**
@@ -105,6 +115,17 @@ public final class PlatformBlockRenderers {
 
     /** Called by {@link PlatformClient#bind}. */
     static void bind(IEventBus modBus) {
+        //? if >=26.4 {
+        /*modBus.addListener((RegisterEvent event) -> event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, registry -> {
+            for (Entry<?> entry : ENTRIES) {
+                registry.register(id(entry.type()), renderer(entry));
+            }
+            for (ContentsEntry<?> entry : CONTENTS) {
+                registry.register(id(entry.type()), contentsRenderer(entry));
+            }
+            PlatformPanels.register(registry);
+        }));
+        *///?} else {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
             for (Entry<?> entry : ENTRIES) {
                 register(event, entry);
@@ -114,8 +135,23 @@ public final class PlatformBlockRenderers {
             }
             PlatformPanels.register(event);
         });
+        //?}
     }
 
+    //? if >=26.4 {
+    /*/^* A renderer is registered under the ID of its block entity type; the client's registries fill after the common ones. ^/
+    static Identifier id(Supplier<? extends BlockEntityType<?>> type) {
+        return BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type.get());
+    }
+
+    private static <T extends BlockEntity> BlockEntityRendererProvider<T, FluidBoxState> renderer(Entry<T> entry) {
+        return context -> new FluidBoxRenderer<>(entry.content());
+    }
+
+    private static <T extends BlockEntity> BlockEntityRendererProvider<T, ContentsState> contentsRenderer(ContentsEntry<T> entry) {
+        return context -> new ContentsRenderer<>(entry.provider(), context.itemModelResolver());
+    }
+    *///?} else {
     private static <T extends BlockEntity> void register(EntityRenderersEvent.RegisterRenderers event, Entry<T> entry) {
         event.registerBlockEntityRenderer(entry.type().get(), context -> new FluidBoxRenderer<>(entry.content()));
     }
@@ -127,13 +163,23 @@ public final class PlatformBlockRenderers {
         event.registerBlockEntityRenderer(entry.type().get(), context -> new ContentsRenderer<>(entry.provider()));
         //?}
     }
+    //?}
+
+    /** Turns the pose. */
+    static void rotate(PoseStack poseStack, Quaternionf rotation) {
+        //? if >=26.4 {
+        /*poseStack.rotate(rotation);
+        *///?} else {
+        poseStack.mulPose(rotation);
+        //?}
+    }
 
     /** Moves the pose to an item placement (FIXED display: a full-size flat item faces +z). */
     private static void place(PoseStack poseStack, ItemPlacement item) {
         poseStack.translate(item.x(), item.y(), item.z());
-        poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(item.yaw()));
+        rotate(poseStack, com.mojang.math.Axis.YP.rotationDegrees(item.yaw()));
         if (item.flat()) {
-            poseStack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90.0F));
+            rotate(poseStack, com.mojang.math.Axis.XP.rotationDegrees(90.0F));
         }
         poseStack.scale(item.size(), item.size(), item.size());
     }

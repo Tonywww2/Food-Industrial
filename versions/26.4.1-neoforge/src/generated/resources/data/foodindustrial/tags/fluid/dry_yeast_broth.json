@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dry_yeast_broth",
+    {
+      "id": "#forge:dry_yeast_broth",
+      "required": false
+    },
+    {
+      "id": "#c:dry_yeast_broth",
+      "required": false
+    }
+  ]
+}

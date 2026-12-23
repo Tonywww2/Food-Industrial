@@ -60,7 +60,7 @@ public class HandPumpBlock extends PlatformEntityBlock {
                         player.setItemInHand(hand, result);
                     } else {
                         held.shrink(1);
-                        player.getInventory().placeItemBackInInventory(result);
+                        PlatformPlayers.give(player, result);
                     }
                 }
             }

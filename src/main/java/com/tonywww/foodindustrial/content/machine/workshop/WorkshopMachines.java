@@ -15,6 +15,8 @@ import com.tonywww.foodindustrial.core.machine.definition.StructurePattern;
 import com.tonywww.foodindustrial.core.machine.definition.TickPhase;
 import com.tonywww.foodindustrial.core.machine.entity.MachineBlockEntity;
 import com.tonywww.foodindustrial.platform.PlatformRegistry;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks.Sound;
 import com.tonywww.foodindustrial.platform.machine.PlatformKinetics;
 import com.tonywww.foodindustrial.core.recipe.Capabilities;
 import com.tonywww.foodindustrial.core.recipe.ProcessTypes;
@@ -25,7 +27,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.List;
@@ -42,16 +43,16 @@ public final class WorkshopMachines {
     // ---- members and attachments ----
 
     public static final Supplier<CasingBlock> KOJI_ROOM_WALL = casing("koji_room_wall", "曲房墙", "Koji Room Wall",
-        BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.WOOD));
+        PlatformBlocks.of(Sound.WOOD).strength(1.5F));
     public static final Supplier<CasingBlock> KILN_BRICK = casing("kiln_brick", "窑砖", "Kiln Bricks",
         BlockBehaviour.Properties.of().strength(2.0F, 6.0F).requiresCorrectToolForDrops());
     public static final Supplier<CasingBlock> DRYING_ROOM_WALL = casing("drying_room_wall", "烘房墙", "Drying Room Wall",
         BlockBehaviour.Properties.of().strength(2.0F, 6.0F).requiresCorrectToolForDrops());
 
     public static final Supplier<HandCrankBlock> HAND_CRANK = PlatformRegistry.block(HandCrankBlock.ID, HandCrankBlock::new,
-        BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOD).noOcclusion());
+        PlatformBlocks.of(Sound.WOOD).strength(0.5F).noOcclusion());
     public static final Supplier<Block> CONDENSER = PlatformRegistry.block("condenser", Block::new,
-        BlockBehaviour.Properties.of().strength(3.0F).sound(SoundType.COPPER).requiresCorrectToolForDrops());
+        PlatformBlocks.of(Sound.COPPER).strength(3.0F).requiresCorrectToolForDrops());
 
     public static final Supplier<Item> ESSENTIAL_OIL_SEPARATOR = PlatformRegistry.item("essential_oil_separator",
         props -> new DescribedItem(props, "essential_oil_separator"), new Item.Properties().stacksTo(1));
@@ -306,7 +307,7 @@ public final class WorkshopMachines {
     }
 
     private static BlockBehaviour.Properties wood() {
-        return BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.WOOD);
+        return PlatformBlocks.of(Sound.WOOD).strength(2.0F);
     }
 
     /**

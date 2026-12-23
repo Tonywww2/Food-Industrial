@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:petroleum_ether",
+    {
+      "id": "#forge:petroleum_ether",
+      "required": false
+    },
+    {
+      "id": "#c:petroleum_ether",
+      "required": false
+    }
+  ]
+}

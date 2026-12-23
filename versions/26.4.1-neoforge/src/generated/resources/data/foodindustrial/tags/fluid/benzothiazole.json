@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:benzothiazole",
+    {
+      "id": "#forge:benzothiazole",
+      "required": false
+    },
+    {
+      "id": "#c:benzothiazole",
+      "required": false
+    }
+  ]
+}

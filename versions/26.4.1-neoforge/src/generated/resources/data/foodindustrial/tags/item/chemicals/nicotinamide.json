@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:nicotinamide",
+    {
+      "id": "#forge:dusts/nicotinamide",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/nicotinamide",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/nicotinamide",
+      "required": false
+    },
+    {
+      "id": "#c:gems/nicotinamide",
+      "required": false
+    }
+  ]
+}

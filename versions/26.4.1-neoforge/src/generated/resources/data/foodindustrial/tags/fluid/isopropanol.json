@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isopropanol",
+    {
+      "id": "#forge:isopropanol",
+      "required": false
+    },
+    {
+      "id": "#c:isopropanol",
+      "required": false
+    }
+  ]
+}

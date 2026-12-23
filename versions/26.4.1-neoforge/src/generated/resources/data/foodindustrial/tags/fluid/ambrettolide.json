@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ambrettolide",
+    {
+      "id": "#forge:ambrettolide",
+      "required": false
+    },
+    {
+      "id": "#c:ambrettolide",
+      "required": false
+    }
+  ]
+}

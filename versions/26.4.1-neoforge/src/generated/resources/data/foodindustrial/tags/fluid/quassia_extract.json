@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:quassia_extract",
+    {
+      "id": "#forge:quassia_extract",
+      "required": false
+    },
+    {
+      "id": "#c:quassia_extract",
+      "required": false
+    }
+  ]
+}

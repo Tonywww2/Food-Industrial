@@ -7,6 +7,8 @@ import com.tonywww.foodindustrial.core.text.Lang;
 import com.tonywww.foodindustrial.core.gui.GuiText;
 import com.tonywww.foodindustrial.core.gui.MachineReadout;
 import com.tonywww.foodindustrial.platform.Platform;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks.Sound;
 import com.tonywww.foodindustrial.platform.item.PlatformItems;
 import com.tonywww.foodindustrial.platform.PlatformRegistry;
 import com.tonywww.foodindustrial.platform.data.PlatformTags;
@@ -18,7 +20,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -61,7 +62,7 @@ public final class Handcraft {
     public static final Supplier<HandPumpBlock> HAND_PUMP = PlatformRegistry.block("hand_seawater_pump",
         props -> new HandPumpBlock(props, () -> HAND_PUMP_TYPE[0].get()),
         // stands beside water: solid, so flowing water does not wash it away
-        BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.WOOD).noOcclusion().forceSolidOn());
+        PlatformBlocks.of(Sound.WOOD).strength(1.5F).noOcclusion().forceSolidOn());
 
     static {
         HAND_PUMP_TYPE[0] = PlatformRegistry.blockEntity("hand_seawater_pump",
@@ -119,10 +120,10 @@ public final class Handcraft {
 
     private static BlockBehaviour.Properties properties(T0Kind kind) {
         return switch (kind) {
-            case IRON_POT -> BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.METAL).noOcclusion();
-            case CLAY_POT, CROCK, SALT_PAN -> BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.DECORATED_POT).noOcclusion();
-            case KOJI_TRAY -> BlockBehaviour.Properties.of().strength(0.8F).sound(SoundType.BAMBOO_WOOD).noOcclusion();
-            default -> BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.WOOD).noOcclusion();
+            case IRON_POT -> PlatformBlocks.of(Sound.METAL).strength(2.0F).noOcclusion();
+            case CLAY_POT, CROCK, SALT_PAN -> PlatformBlocks.of(Sound.DECORATED_POT).strength(1.5F).noOcclusion();
+            case KOJI_TRAY -> PlatformBlocks.of(Sound.BAMBOO_WOOD).strength(0.8F).noOcclusion();
+            default -> PlatformBlocks.of(Sound.WOOD).strength(1.5F).noOcclusion();
         };
     }
 

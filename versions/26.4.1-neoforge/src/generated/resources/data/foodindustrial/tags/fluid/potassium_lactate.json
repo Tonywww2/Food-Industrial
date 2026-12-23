@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:potassium_lactate",
+    {
+      "id": "#forge:potassium_lactate",
+      "required": false
+    },
+    {
+      "id": "#c:potassium_lactate",
+      "required": false
+    }
+  ]
+}

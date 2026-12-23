@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dewaxed_oil",
+    {
+      "id": "#forge:dewaxed_oil",
+      "required": false
+    },
+    {
+      "id": "#c:dewaxed_oil",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:farnesol",
+    {
+      "id": "#forge:farnesol",
+      "required": false
+    },
+    {
+      "id": "#c:farnesol",
+      "required": false
+    }
+  ]
+}

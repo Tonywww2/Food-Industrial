@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:myrcene",
+    {
+      "id": "#forge:myrcene",
+      "required": false
+    },
+    {
+      "id": "#c:myrcene",
+      "required": false
+    }
+  ]
+}

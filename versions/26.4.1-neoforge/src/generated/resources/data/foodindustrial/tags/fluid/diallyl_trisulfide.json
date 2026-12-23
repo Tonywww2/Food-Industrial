@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:diallyl_trisulfide",
+    {
+      "id": "#forge:diallyl_trisulfide",
+      "required": false
+    },
+    {
+      "id": "#c:diallyl_trisulfide",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:glutaraldehyde",
+    {
+      "id": "#forge:glutaraldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:glutaraldehyde",
+      "required": false
+    }
+  ]
+}

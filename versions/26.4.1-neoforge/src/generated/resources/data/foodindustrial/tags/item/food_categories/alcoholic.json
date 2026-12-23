@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sweet_rice_wine",
+    "foodindustrial:huangjiu",
+    "foodindustrial:baijiu",
+    "foodindustrial:beer",
+    "foodindustrial:apple_wine",
+    "foodindustrial:berry_wine",
+    "foodindustrial:wine",
+    "foodindustrial:sparkling_wine",
+    "foodindustrial:mead",
+    "foodindustrial:brandy",
+    "foodindustrial:whisky",
+    "foodindustrial:rum",
+    "foodindustrial:vodka",
+    "foodindustrial:plum_wine",
+    "foodindustrial:mint_liqueur",
+    "foodindustrial:herbal_liqueur",
+    "foodindustrial:red_yeast_wine"
+  ]
+}

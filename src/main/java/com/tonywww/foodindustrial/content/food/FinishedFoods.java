@@ -103,6 +103,7 @@ public final class FinishedFoods {
             FLUIDS.values().forEach(fluid -> output.accept(new ItemStack(fluid.bucket().get())));
             ModMaterials.foodIntermediates(output);
         });
+        ModCreativeTabs.icon(ModCreativeTabs.Tab.PRODUCTS, () -> new ItemStack(BY_ID.get("white_bread").get()));
     }
 
     /** The bulk fluid of a liquid product: same ID, a bucket, names, the fluid tag {@code foodindustrial:<id>}. */
@@ -115,8 +116,7 @@ public final class FinishedFoods {
         Lang.addName(Lang.fluid(food.id()), food.zh(), food.en());
         Lang.addName(Lang.block(food.id()), food.zh(), food.en());
         Lang.addName(Lang.item(food.id() + "_bucket"), food.zh() + "桶", food.en() + " Bucket");
-        ModTags.extraFluid(food.id(), NS + ":" + food.id());
-        ModTags.extraFluid(food.id(), NS + ":flowing_" + food.id());
+        PlatformFluids.paths(food.id()).forEach(path -> ModTags.extraFluid(food.id(), NS + ":" + path));
     }
 
     private static Supplier<? extends Fluid> pouredMaterial(String material) {

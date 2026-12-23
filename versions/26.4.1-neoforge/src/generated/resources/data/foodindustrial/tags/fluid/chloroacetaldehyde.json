@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:chloroacetaldehyde",
+    {
+      "id": "#forge:chloroacetaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:chloroacetaldehyde",
+      "required": false
+    }
+  ]
+}

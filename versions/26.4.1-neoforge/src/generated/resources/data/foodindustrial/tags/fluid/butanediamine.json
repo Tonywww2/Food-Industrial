@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:butanediamine",
+    {
+      "id": "#forge:butanediamine",
+      "required": false
+    },
+    {
+      "id": "#c:butanediamine",
+      "required": false
+    }
+  ]
+}

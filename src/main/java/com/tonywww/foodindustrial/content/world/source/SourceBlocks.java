@@ -6,6 +6,7 @@ import com.tonywww.foodindustrial.core.text.Lang;
 import com.tonywww.foodindustrial.content.material.tags.ModTags;
 import com.tonywww.foodindustrial.platform.item.PlatformBlocks;
 import com.tonywww.foodindustrial.platform.item.PlatformCompost;
+import com.tonywww.foodindustrial.platform.item.PlatformFuel;
 import com.tonywww.foodindustrial.platform.PlatformEvents;
 import com.tonywww.foodindustrial.platform.PlatformRegistry;
 import com.tonywww.foodindustrial.platform.data.PlatformTags;
@@ -237,13 +238,16 @@ public final class SourceBlocks {
             log = PlatformRegistry.block(id + "_log", tree.strip().isEmpty() ? PlatformPlants.log()
                 : PlatformPlants.strippableLog(() -> PlatformTags.block("minecraft:stripped_" + strippedWood(tree) + "_log").orElseThrow()),
                 PlatformBlocks.copy(Blocks.OAK_LOG));
-            TAB.add(PlatformRegistry.blockItem(id + "_log", log, new Item.Properties()));
+            Supplier<? extends Item> logItem = PlatformRegistry.blockItem(id + "_log", log, new Item.Properties());
+            TAB.add(logItem);
+            PlatformFuel.registerTagged(logItem, PlatformFuel.WOOD_BLOCK);
             Lang.add(Lang.block(id + "_log"), tree.zh() + "原木", tree.en() + " Log");
         }
         Supplier<? extends Item> saplingItem = PlatformRegistry.blockItem(id + "_sapling", sapling, new Item.Properties());
         Supplier<? extends Item> leavesItem = PlatformRegistry.blockItem(id + "_leaves", leaves, new Item.Properties());
         TAB.add(saplingItem);
         TAB.add(leavesItem);
+        PlatformFuel.registerTagged(saplingItem, PlatformFuel.SAPLING);
         PlatformCompost.register(saplingItem, 0.3F);
         PlatformCompost.register(leavesItem, 0.3F);
         Lang.add(Lang.block(id + "_sapling"), tree.zh() + "树苗", tree.en() + " Sapling");

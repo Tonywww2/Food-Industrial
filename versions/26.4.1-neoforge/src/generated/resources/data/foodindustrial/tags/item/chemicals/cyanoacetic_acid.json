@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:cyanoacetic_acid",
+    {
+      "id": "#forge:dusts/cyanoacetic_acid",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/cyanoacetic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/cyanoacetic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:gems/cyanoacetic_acid",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:nonenynol",
+    {
+      "id": "#forge:nonenynol",
+      "required": false
+    },
+    {
+      "id": "#c:nonenynol",
+      "required": false
+    }
+  ]
+}

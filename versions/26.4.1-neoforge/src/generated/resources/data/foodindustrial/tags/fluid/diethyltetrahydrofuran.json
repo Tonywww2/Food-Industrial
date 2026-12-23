@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:diethyltetrahydrofuran",
+    {
+      "id": "#forge:diethyltetrahydrofuran",
+      "required": false
+    },
+    {
+      "id": "#c:diethyltetrahydrofuran",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "type": "foodindustrial:forming",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:materials/rice"
+    },
+    {
+      "ingredient": "#foodindustrial:salt_position"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 125,
+        "tag": "foodindustrial:foods/cooking_oil"
+      }
+    }
+  ],
+  "mode": "molding",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "rice_cracker|plain_cake"
+    }
+  ],
+  "quality": {
+    "items": [
+      "taste",
+      "color",
+      "preservation"
+    ]
+  },
+  "requirements": {
+    "min_tier": "t2",
+    "temperature": "high"
+  },
+  "time": 100
+}

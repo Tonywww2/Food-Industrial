@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:collagen_slurry",
+    {
+      "id": "#forge:collagen_slurry",
+      "required": false
+    },
+    {
+      "id": "#c:collagen_slurry",
+      "required": false
+    }
+  ]
+}

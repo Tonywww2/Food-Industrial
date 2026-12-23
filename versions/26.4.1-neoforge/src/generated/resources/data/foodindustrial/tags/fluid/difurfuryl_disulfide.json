@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:difurfuryl_disulfide",
+    {
+      "id": "#forge:difurfuryl_disulfide",
+      "required": false
+    },
+    {
+      "id": "#c:difurfuryl_disulfide",
+      "required": false
+    }
+  ]
+}

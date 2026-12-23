@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sec_butylcyclohexanone",
+    {
+      "id": "#forge:sec_butylcyclohexanone",
+      "required": false
+    },
+    {
+      "id": "#c:sec_butylcyclohexanone",
+      "required": false
+    }
+  ]
+}

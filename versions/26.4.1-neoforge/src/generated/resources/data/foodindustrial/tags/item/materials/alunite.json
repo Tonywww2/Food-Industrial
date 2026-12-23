@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:alunite_ore",
+    {
+      "id": "#c:ores/alunite",
+      "required": false
+    },
+    {
+      "id": "#forge:ores/alunite",
+      "required": false
+    }
+  ]
+}

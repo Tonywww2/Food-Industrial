@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:nisin",
+    {
+      "id": "#forge:dusts/nisin",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/nisin",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/nisin",
+      "required": false
+    },
+    {
+      "id": "#c:gems/nisin",
+      "required": false
+    }
+  ]
+}

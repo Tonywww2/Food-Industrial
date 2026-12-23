@@ -14,16 +14,19 @@ import java.util.function.Supplier;
 //? if forge {
 import net.minecraftforge.event.LootTableLoadEvent;
 //?} else {
-/*import net.minecraft.core.HolderLookup;
-import net.minecraft.resources.RegistryOps;
+/*import net.minecraft.resources.RegistryOps;
 import com.mojang.serialization.JsonOps;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
+*///?}
+//? if >=26.4 {
+/*import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 *///?}
 
 /**
  * Pools added to existing loot tables when they load (I44: village chests, oak leaves, carrots, fishing,
  * shipwrecks). Pools are vanilla loot JSON built by the business code, parsed with the node's own loot
- * deserializer so the same JSON works on every node.
+ * deserializer so the same JSON works on every node ({@link #nodeFormat}).
  */
 public final class PlatformLoot {
     private static final Map<String, List<Supplier<JsonObject>>> POOLS = new LinkedHashMap<>();
@@ -45,6 +48,79 @@ public final class PlatformLoot {
     public static Set<String> tables() {
         return Collections.unmodifiableSet(POOLS.keySet());
     }
+
+    /**
+     * Loot JSON in the form this node reads. The business code writes tables and pools in vanilla's form up to 26.1, which
+     * the nodes up to there read as it is. From 26.4 on a condition or function is named by its {@code type}; an object
+     * takes one {@code condition} and one {@code modifier} in place of lists (several conditions become
+     * {@code minecraft:all_of}, several functions a list applied in order); {@code minecraft:block_state_property} is
+     * {@code minecraft:match_block}; rolls and counts are whole numbers.
+     */
+    public static JsonObject nodeFormat(JsonObject loot) {
+        //? if >=26.4 {
+        /*return rewritten(loot).getAsJsonObject();
+        *///?} else {
+        return loot;
+        //?}
+    }
+
+    //? if >=26.4 {
+    /*private static JsonElement rewritten(JsonElement json) {
+        if (json.isJsonArray()) {
+            JsonArray list = new JsonArray();
+            json.getAsJsonArray().forEach(element -> list.add(rewritten(element)));
+            return list;
+        }
+        if (!json.isJsonObject()) {
+            return json;
+        }
+        JsonObject object = new JsonObject();
+        json.getAsJsonObject().entrySet().forEach(member -> {
+            JsonElement value = rewritten(member.getValue());
+            switch (member.getKey()) {
+                case "condition", "function" -> object.add("type", value);
+                case "conditions" -> object.add("condition", allOf(value.getAsJsonArray()));
+                case "functions" -> object.add("modifier", value.getAsJsonArray().size() == 1 ? value.getAsJsonArray().get(0) : value);
+                case "rolls", "count" -> object.add(member.getKey(), whole(value));
+                default -> object.add(member.getKey(), value);
+            }
+        });
+        return object.has("block") && object.has("type") && object.get("type").getAsString().equals("minecraft:block_state_property")
+            ? matchBlock(object) : object;
+    }
+
+    private static JsonElement allOf(JsonArray conditions) {
+        if (conditions.size() == 1) {
+            return conditions.get(0);
+        }
+        JsonObject all = new JsonObject();
+        all.addProperty("type", "minecraft:all_of");
+        all.add("terms", conditions);
+        return all;
+    }
+
+    private static JsonObject matchBlock(JsonObject blockState) {
+        JsonObject match = new JsonObject();
+        match.addProperty("type", "minecraft:match_block");
+        match.add("blocks", blockState.get("block"));
+        match.add("state", blockState.get("properties"));
+        return match;
+    }
+
+    /^* A number, or the bounds of a uniform one, without a fraction. ^/
+    private static JsonElement whole(JsonElement number) {
+        if (number.isJsonPrimitive()) {
+            return new com.google.gson.JsonPrimitive(number.getAsInt());
+        }
+        JsonObject provider = number.getAsJsonObject();
+        provider.entrySet().forEach(member -> {
+            if (!member.getKey().equals("type")) {
+                member.setValue(whole(member.getValue()));
+            }
+        });
+        return provider;
+    }
+    *///?}
 
     public static void onLoad(LootTableLoadEvent event) {
         List<Supplier<JsonObject>> pools = POOLS.get(event.getName().toString());
@@ -127,8 +203,7 @@ public final class PlatformLoot {
     }
     //?} else {
     /*private static LootPool parse(LootTableLoadEvent event, JsonObject json) {
-        HolderLookup.Provider registries = event.getRegistries();
-        return LootPool.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, registries), json)
+        return LootPool.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, event.getRegistries()), nodeFormat(json))
             .getOrThrow(message -> new IllegalStateException("Bad loot pool for " + event.getName() + ": " + message));
     }
     *///?}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:benzylamine",
+    {
+      "id": "#forge:benzylamine",
+      "required": false
+    },
+    {
+      "id": "#c:benzylamine",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:soy_protein_supernatant",
+    {
+      "id": "#forge:soy_protein_supernatant",
+      "required": false
+    },
+    {
+      "id": "#c:soy_protein_supernatant",
+      "required": false
+    }
+  ]
+}

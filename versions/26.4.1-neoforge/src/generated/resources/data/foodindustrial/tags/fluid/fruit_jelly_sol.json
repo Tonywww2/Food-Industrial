@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:fruit_jelly_sol",
+    {
+      "id": "#forge:fruit_jelly_sol",
+      "required": false
+    },
+    {
+      "id": "#c:fruit_jelly_sol",
+      "required": false
+    }
+  ]
+}

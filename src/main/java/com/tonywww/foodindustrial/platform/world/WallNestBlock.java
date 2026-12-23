@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
-//? if >=1.21 {
+//? if >=1.21 && <26.4 {
 /*import com.mojang.serialization.MapCodec;
 *///?}
 
@@ -22,7 +22,7 @@ import org.jetbrains.annotations.Nullable;
  * which must be sturdy. It does not fall when the wall goes (like a placed decoration).
  */
 public class WallNestBlock extends HorizontalDirectionalBlock {
-    //? if >=1.21 {
+    //? if >=1.21 && <26.4 {
     /*public static final MapCodec<WallNestBlock> CODEC = simpleCodec(WallNestBlock::new);
     *///?}
     private static final VoxelShape NORTH = Block.box(3.0, 5.0, 0.0, 13.0, 11.0, 6.0);
@@ -35,7 +35,7 @@ public class WallNestBlock extends HorizontalDirectionalBlock {
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    //? if >=1.21 {
+    //? if >=1.21 && <26.4 {
     /*@Override
     protected MapCodec<WallNestBlock> codec() {
         return CODEC;

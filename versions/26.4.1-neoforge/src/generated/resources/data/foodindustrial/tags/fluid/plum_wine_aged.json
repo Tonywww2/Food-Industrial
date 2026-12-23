@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:plum_wine_aged",
+    {
+      "id": "#forge:plum_wine_aged",
+      "required": false
+    },
+    {
+      "id": "#c:plum_wine_aged",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hexenylcyclopentanone",
+    {
+      "id": "#forge:hexenylcyclopentanone",
+      "required": false
+    },
+    {
+      "id": "#c:hexenylcyclopentanone",
+      "required": false
+    }
+  ]
+}

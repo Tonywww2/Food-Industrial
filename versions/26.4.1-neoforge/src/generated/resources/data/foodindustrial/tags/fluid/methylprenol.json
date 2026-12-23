@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylprenol",
+    {
+      "id": "#forge:methylprenol",
+      "required": false
+    },
+    {
+      "id": "#c:methylprenol",
+      "required": false
+    }
+  ]
+}

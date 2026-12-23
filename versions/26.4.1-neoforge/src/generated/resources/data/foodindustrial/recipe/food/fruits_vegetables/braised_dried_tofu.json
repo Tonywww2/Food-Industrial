@@ -1,0 +1,31 @@
+{
+  "type": "foodindustrial:cooking",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:foods/dried_tofu"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:master_stock"
+      }
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "braising",
+  "outputs": [
+    {
+      "count": 4,
+      "item": "foodindustrial:braised_dried_tofu"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

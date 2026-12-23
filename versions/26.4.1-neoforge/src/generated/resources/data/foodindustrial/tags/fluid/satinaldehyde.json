@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:satinaldehyde",
+    {
+      "id": "#forge:satinaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:satinaldehyde",
+      "required": false
+    }
+  ]
+}

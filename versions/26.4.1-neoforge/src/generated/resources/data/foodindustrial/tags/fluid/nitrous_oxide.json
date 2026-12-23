@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:nitrous_oxide",
+    {
+      "id": "#forge:nitrous_oxide",
+      "required": false
+    },
+    {
+      "id": "#c:nitrous_oxide",
+      "required": false
+    }
+  ]
+}

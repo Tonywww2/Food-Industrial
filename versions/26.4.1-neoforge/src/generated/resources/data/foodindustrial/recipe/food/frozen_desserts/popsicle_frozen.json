@@ -1,0 +1,31 @@
+{
+  "type": "foodindustrial:chilling",
+  "catalyst": {
+    "ingredient": "#foodindustrial:molds/popsicle_mold"
+  },
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:popsicle_base"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:materials/stick"
+    }
+  ],
+  "mode": "quick_freezing",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "popsicle|frozen"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1",
+    "temperature": "freezing"
+  },
+  "time": 400
+}

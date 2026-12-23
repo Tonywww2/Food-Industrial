@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:monomenthyl_glutarate",
+    {
+      "id": "#forge:monomenthyl_glutarate",
+      "required": false
+    },
+    {
+      "id": "#c:monomenthyl_glutarate",
+      "required": false
+    }
+  ]
+}

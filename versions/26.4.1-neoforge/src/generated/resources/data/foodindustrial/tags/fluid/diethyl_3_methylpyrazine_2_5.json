@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:diethyl_3_methylpyrazine_2_5",
+    {
+      "id": "#forge:diethyl_3_methylpyrazine_2_5",
+      "required": false
+    },
+    {
+      "id": "#c:diethyl_3_methylpyrazine_2_5",
+      "required": false
+    }
+  ]
+}

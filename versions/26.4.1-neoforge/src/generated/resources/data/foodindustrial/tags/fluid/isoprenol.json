@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isoprenol",
+    {
+      "id": "#forge:isoprenol",
+      "required": false
+    },
+    {
+      "id": "#c:isoprenol",
+      "required": false
+    }
+  ]
+}

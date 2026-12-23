@@ -1,0 +1,27 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "hard_candy|candy_mass"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/menthol"
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "menthol"
+        ],
+        "item": "taste"
+      }
+    ]
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "throat_lozenge|lozenge_mix"
+  }
+}

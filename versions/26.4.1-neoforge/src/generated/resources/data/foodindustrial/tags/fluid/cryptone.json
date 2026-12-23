@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:cryptone",
+    {
+      "id": "#forge:cryptone",
+      "required": false
+    },
+    {
+      "id": "#c:cryptone",
+      "required": false
+    }
+  ]
+}

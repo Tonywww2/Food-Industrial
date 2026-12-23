@@ -1,0 +1,20 @@
+{
+  "type": "foodindustrial:curing",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "zhacai|seasoned_mash"
+    }
+  ],
+  "mode": "aging",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "zhacai|bulk"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 12000
+}

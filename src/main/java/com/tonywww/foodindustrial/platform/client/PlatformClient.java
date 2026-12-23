@@ -31,7 +31,9 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 //?} else {
 /*import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+*///?}
+//? if neoforge && <26.4 {
+/*import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 *///?}
 //? if <26.1 {
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -51,6 +53,14 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 import net.minecraft.client.resources.model.sprite.Material;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
 import net.neoforged.neoforge.client.fluid.FluidTintSources;
+*///?}
+//? if >=26.4 {
+/*import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.util.FormattedCharSequence;
+import net.neoforged.neoforge.client.IItemDecorator;
+import net.neoforged.neoforge.registries.RegisterEvent;
 *///?}
 
 /**
@@ -99,10 +109,23 @@ public final class PlatformClient {
 
     private static void registerItemDecorations(RegisterItemDecorationsEvent event) {
         for (SlotLabel label : SLOT_LABELS) {
+            //? if >=26.4 {
+            /*event.register(label.item().get(), new IItemDecorator() {
+                @Override
+                public void extractMainDecorations(GuiGraphicsExtractor graphics, Font font, ItemStack stack, int x, int y) {
+                }
+
+                @Override
+                public void extractAfterDecorations(GuiGraphicsExtractor graphics, Font font, ItemStack stack, int x, int y) {
+                    drawLabel(graphics, font, label, x, y);
+                }
+            });
+            *///?} else {
             event.register(label.item().get(), (graphics, font, stack, x, y) -> {
                 drawLabel(graphics, font, label, x, y);
                 return false;
             });
+            //?}
         }
     }
 
@@ -192,14 +215,8 @@ public final class PlatformClient {
             return;
         }
         int at = elements.size();
-        if (at > 1) {
-            String modName = Platform.modName(
-                net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace());
-            boolean last = modName != null && elements.get(at - 1).left()
-                .map(text -> modName.equals(net.minecraft.ChatFormatting.stripFormatting(text.getString()))).orElse(false);
-            if (last) {
-                at--;
-            }
+        if (at > 1 && elements.get(at - 1).left().map(text -> namesMod(stack, plain(text))).orElse(false)) {
+            at--;
         }
         for (Function<ItemStack, TooltipRows> hook : TOOLTIP_ROWS) {
             TooltipRows rows = hook.apply(stack);
@@ -207,6 +224,55 @@ public final class PlatformClient {
                 elements.add(at++, Either.right(rows));
             }
         }
+    }
+
+    /** Whether {@code line} is the name of the mod that {@code stack} comes from. */
+    private static boolean namesMod(ItemStack stack, String line) {
+        String modName = Platform.modName(
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace());
+        return modName != null && modName.equals(net.minecraft.ChatFormatting.stripFormatting(line));
+    }
+
+    //? if >=26.4 {
+    /*/^*
+     * The lines of a slot's tooltip with the parts, at the same place: a slot is a widget whose tooltip the loader's
+     * event for parts does not see. Called by the mixin into the graphics; {@code texts} are the lines as text.
+     ^/
+    public static List<ClientTooltipComponent> withRows(ItemStack stack, List<FormattedCharSequence> texts, List<ClientTooltipComponent> lines) {
+        if (stack.isEmpty() || TOOLTIP_ROWS.isEmpty() || lines.stream().anyMatch(TooltipRowsRenderer.class::isInstance)) {
+            return lines;
+        }
+        int at = lines.size();
+        if (texts.size() > 1 && namesMod(stack, plain(texts.get(texts.size() - 1)))) {
+            at--;
+        }
+        List<ClientTooltipComponent> result = new ArrayList<>(lines);
+        for (Function<ItemStack, TooltipRows> hook : TOOLTIP_ROWS) {
+            TooltipRows rows = hook.apply(stack);
+            if (rows != null) {
+                result.add(at++, ClientTooltipComponent.create(rows));
+            }
+        }
+        return result;
+    }
+
+    private static String plain(FormattedCharSequence text) {
+        StringBuilder characters = new StringBuilder();
+        text.accept((index, style, character) -> {
+            characters.appendCodePoint(character);
+            return true;
+        });
+        return characters.toString();
+    }
+    *///?}
+
+    /** The characters of {@code text} without its style. */
+    public static String plain(FormattedText text) {
+        //? if >=26.4 {
+        /*return text.getString(Integer.MAX_VALUE);
+        *///?} else {
+        return text.getString();
+        //?}
     }
 
     /** Runs at the end of every client tick. Call during mod construction from client-only code. */
@@ -254,8 +320,14 @@ public final class PlatformClient {
         *///?}
         //? if forge {
         modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> SCREEN_ENTRIES.forEach(PlatformClient::registerVanilla)));
-        //?} else {
+        //?}
+        //? if neoforge && <26.4 {
         /*modBus.addListener((RegisterMenuScreensEvent event) -> SCREEN_ENTRIES.forEach(entry -> registerEvent(event, entry)));
+        *///?}
+        //? if >=26.4 {
+        /*// a screen is registered under the ID of its menu type; the client's registries fill after the common ones
+        modBus.addListener((RegisterEvent event) -> event.register(ClientRegistries.MENU_SCREEN, registry ->
+            SCREEN_ENTRIES.forEach(entry -> registry.register(BuiltInRegistries.MENU.getKey(entry.type().get()), entry.constructor()))));
         *///?}
         //? if neoforge && <26.1 {
         /*modBus.addListener(PlatformClient::registerFluidExtensions);
@@ -275,7 +347,8 @@ public final class PlatformClient {
     private static <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void registerVanilla(ScreenEntry<M, U> entry) {
         MenuScreens.register(entry.type().get(), entry.constructor());
     }
-    //?} else {
+    //?}
+    //? if neoforge && <26.4 {
     /*private static <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void registerEvent(RegisterMenuScreensEvent event, ScreenEntry<M, U> entry) {
         event.register(entry.type().get(), entry.constructor());
     }
@@ -312,12 +385,22 @@ public final class PlatformClient {
     /*private static void registerFluidModels(RegisterFluidModelsEvent event) {
         for (PlatformFluids.Registered fluid : PlatformFluids.registered()) {
             PlatformFluids.Spec spec = fluid.spec();
-            event.register(new FluidModel.Unbaked(
+            register(event, fluid, new FluidModel.Unbaked(
                 new Material(PlatformIdentifier.id(ModInfo.MOD_ID, spec.stillTexture())),
                 new Material(PlatformIdentifier.id(ModInfo.MOD_ID, spec.flowingTexture())),
                 null,
-                FluidTintSources.constant(spec.color())), fluid.source().get(), fluid.flowing().get());
+                FluidTintSources.constant(spec.color())));
         }
+    }
+    *///?}
+    //? if >=26.1 && <26.4 {
+    /*private static void register(RegisterFluidModelsEvent event, PlatformFluids.Registered fluid, FluidModel.Unbaked model) {
+        event.register(model, fluid.source().get(), fluid.flowing().get());
+    }
+    *///?}
+    //? if >=26.4 {
+    /*private static void register(RegisterFluidModelsEvent event, PlatformFluids.Registered fluid, FluidModel.Unbaked model) {
+        event.register(fluid.source().get(), model);
     }
     *///?}
 }

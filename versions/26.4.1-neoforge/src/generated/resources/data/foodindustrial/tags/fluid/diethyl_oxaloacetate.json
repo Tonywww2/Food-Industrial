@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:diethyl_oxaloacetate",
+    {
+      "id": "#forge:diethyl_oxaloacetate",
+      "required": false
+    },
+    {
+      "id": "#c:diethyl_oxaloacetate",
+      "required": false
+    }
+  ]
+}

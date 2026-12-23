@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:trithiaheptane",
+    {
+      "id": "#forge:trithiaheptane",
+      "required": false
+    },
+    {
+      "id": "#c:trithiaheptane",
+      "required": false
+    }
+  ]
+}

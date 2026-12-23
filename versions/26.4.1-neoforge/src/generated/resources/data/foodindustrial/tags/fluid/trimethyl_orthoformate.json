@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:trimethyl_orthoformate",
+    {
+      "id": "#forge:trimethyl_orthoformate",
+      "required": false
+    },
+    {
+      "id": "#c:trimethyl_orthoformate",
+      "required": false
+    }
+  ]
+}

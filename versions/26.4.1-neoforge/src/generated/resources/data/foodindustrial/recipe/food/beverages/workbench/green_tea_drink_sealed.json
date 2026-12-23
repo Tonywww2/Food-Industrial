@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "ingredient": "foodindustrial:green_tea_drink_bucket"
+    },
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:containers/pet_bottle"
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "count": 4,
+    "semi_finished": "green_tea_drink|sealed"
+  }
+}

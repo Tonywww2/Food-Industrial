@@ -83,7 +83,7 @@ public final class ToxicGas {
     /** Declares the config option and the texts. Called during mod construction. */
     public static void bootstrap() {
         enabled = PlatformConfig.commonBoolean("hazards", "toxic_gas_venting",
-            "Venting toxic gases harms living things nearby (the toxicity words in tooltips stay)", true);
+            "Venting toxic gases harms living things nearby (tooltips still show the toxicity)", true);
         Lang.add(Lang.gui("gas", "highly_toxic"), "剧毒", "Highly toxic");
         Lang.add(Lang.gui("gas", "toxic"), "有毒", "Toxic");
         Lang.add(Lang.gui("vent", "harmful"), "排放会伤及周围生物", "Venting harms nearby creatures");

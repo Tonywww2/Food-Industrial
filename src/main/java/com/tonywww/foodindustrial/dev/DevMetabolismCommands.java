@@ -20,6 +20,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -38,28 +40,23 @@ final class DevMetabolismCommands {
                 .then(Commands.argument("player", EntityArgument.player())
                     .executes(command -> show(command, EntityArgument.getPlayer(command, "player")))))
             .then(Commands.literal("set")
-                .then(Commands.argument("substance", StringArgumentType.word())
-                    .suggests((command, builder) -> {
-                        for (Substance substance : Substance.all()) {
-                            builder.suggest(substance.id());
-                        }
-                        return builder.buildFuture();
-                    })
-                    .then(Commands.argument("value", DoubleArgumentType.doubleArg(0))
+                .then(Commands.argument("substance", PlatformCommands.word())
+                    .suggests(PlatformCommands.suggest(() -> Arrays.stream(Substance.all()).map(Substance::id).toList()))
+                    .then(Commands.argument("value", PlatformCommands.number(0))
                         .executes(DevMetabolismCommands::set))))
             .then(Commands.literal("eat")
                 .then(Commands.argument("item", PlatformCommands.itemArgument(context))
                     .executes(command -> eat(command, 1))
-                    .then(Commands.argument("servings", IntegerArgumentType.integer(1, 1000))
+                    .then(Commands.argument("servings", PlatformCommands.integer(1, 1000))
                         .executes(command -> eat(command, IntegerArgumentType.getInteger(command, "servings"))))))
             .then(Commands.literal("grade")
-                .then(Commands.argument("grade", StringArgumentType.word())
-                    .suggests((command, builder) -> builder.suggest("homemade").suggest("poor").buildFuture())
+                .then(Commands.argument("grade", PlatformCommands.word())
+                    .suggests(PlatformCommands.suggest(() -> List.of("homemade", "poor")))
                     .executes(command -> grade(command, 1))
-                    .then(Commands.argument("servings", IntegerArgumentType.integer(1, 1000))
+                    .then(Commands.argument("servings", PlatformCommands.integer(1, 1000))
                         .executes(command -> grade(command, IntegerArgumentType.getInteger(command, "servings"))))))
             .then(Commands.literal("advance")
-                .then(Commands.argument("ticks", LongArgumentType.longArg(1))
+                .then(Commands.argument("ticks", PlatformCommands.longNumber(1))
                     .executes(command -> {
                         ServerPlayer player = command.getSource().getPlayerOrException();
                         Metabolism.advance(player, LongArgumentType.getLong(command, "ticks"));

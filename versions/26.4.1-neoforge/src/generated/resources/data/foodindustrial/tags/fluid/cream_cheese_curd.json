@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:cream_cheese_curd",
+    {
+      "id": "#forge:cream_cheese_curd",
+      "required": false
+    },
+    {
+      "id": "#c:cream_cheese_curd",
+      "required": false
+    }
+  ]
+}

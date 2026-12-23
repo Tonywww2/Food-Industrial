@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "foodindustrial:sea_buckthorn_bush",
+    "properties": {
+      "age": "3"
+    }
+  }
+}

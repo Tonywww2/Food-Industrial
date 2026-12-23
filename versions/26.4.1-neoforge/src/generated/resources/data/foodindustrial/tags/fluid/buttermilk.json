@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:buttermilk",
+    {
+      "id": "#forge:buttermilk",
+      "required": false
+    },
+    {
+      "id": "#c:buttermilk",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:oxalic_acid",
+    {
+      "id": "#forge:dusts/oxalic_acid",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/oxalic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/oxalic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:gems/oxalic_acid",
+      "required": false
+    }
+  ]
+}

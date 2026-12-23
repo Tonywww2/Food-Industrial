@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dimethyldichlorosilane",
+    {
+      "id": "#forge:dimethyldichlorosilane",
+      "required": false
+    },
+    {
+      "id": "#c:dimethyldichlorosilane",
+      "required": false
+    }
+  ]
+}

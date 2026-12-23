@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:pentyl_3h_furanone",
+    {
+      "id": "#forge:pentyl_3h_furanone",
+      "required": false
+    },
+    {
+      "id": "#c:pentyl_3h_furanone",
+      "required": false
+    }
+  ]
+}

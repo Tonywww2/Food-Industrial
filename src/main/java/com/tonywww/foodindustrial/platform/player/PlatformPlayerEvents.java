@@ -385,15 +385,18 @@ public final class PlatformPlayerEvents {
                 event.setCancellationResult(InteractionResult.FAIL);
             }
         });
+        bus.addListener((LivingEntityUseItemEvent.Start event) -> {
+            if (event.getEntity() instanceof Player player && blocked(player, Interaction.USE_ITEM)) {
+                event.setCanceled(true);
+            }
+        });
+        *///?}
+        //? if neoforge && <26.4 {
+        /*// from 26.4 on EntityInteract is the only event of a right click on an entity
         bus.addListener((PlayerInteractEvent.EntityInteractSpecific event) -> {
             if (blocked(event.getEntity(), Interaction.OPEN_CONTAINER)) {
                 event.setCanceled(true);
                 event.setCancellationResult(InteractionResult.FAIL);
-            }
-        });
-        bus.addListener((LivingEntityUseItemEvent.Start event) -> {
-            if (event.getEntity() instanceof Player player && blocked(player, Interaction.USE_ITEM)) {
-                event.setCanceled(true);
             }
         });
         *///?}

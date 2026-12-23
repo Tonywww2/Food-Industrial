@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:verbenone",
+    {
+      "id": "#forge:verbenone",
+      "required": false
+    },
+    {
+      "id": "#c:verbenone",
+      "required": false
+    }
+  ]
+}

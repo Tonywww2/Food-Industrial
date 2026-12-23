@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:propanethiol",
+    {
+      "id": "#forge:propanethiol",
+      "required": false
+    },
+    {
+      "id": "#c:propanethiol",
+      "required": false
+    }
+  ]
+}

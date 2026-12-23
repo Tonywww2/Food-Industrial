@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ambrette_tincture",
+    {
+      "id": "#forge:ambrette_tincture",
+      "required": false
+    },
+    {
+      "id": "#c:ambrette_tincture",
+      "required": false
+    }
+  ]
+}

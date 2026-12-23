@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:menthadienol",
+    {
+      "id": "#forge:menthadienol",
+      "required": false
+    },
+    {
+      "id": "#c:menthadienol",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:tetrahydrofurfuryl_acetate",
+    {
+      "id": "#forge:tetrahydrofurfuryl_acetate",
+      "required": false
+    },
+    {
+      "id": "#c:tetrahydrofurfuryl_acetate",
+      "required": false
+    }
+  ]
+}

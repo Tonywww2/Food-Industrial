@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:glycerol",
+    {
+      "id": "#forge:glycerol",
+      "required": false
+    },
+    {
+      "id": "#c:glycerol",
+      "required": false
+    }
+  ]
+}

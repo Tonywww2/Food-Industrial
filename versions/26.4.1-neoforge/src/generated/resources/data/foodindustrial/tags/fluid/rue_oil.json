@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:rue_oil",
+    {
+      "id": "#forge:rue_oil",
+      "required": false
+    },
+    {
+      "id": "#c:rue_oil",
+      "required": false
+    }
+  ]
+}

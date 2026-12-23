@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:attapulgite_deposit",
+    "foodindustrial:bentonite_deposit",
+    "foodindustrial:diatomite_deposit",
+    "foodindustrial:trona_ore",
+    "foodindustrial:nitratine",
+    "foodindustrial:nitre_soil"
+  ]
+}

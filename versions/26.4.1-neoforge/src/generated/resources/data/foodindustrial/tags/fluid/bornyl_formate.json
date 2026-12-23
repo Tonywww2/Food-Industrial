@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:bornyl_formate",
+    {
+      "id": "#forge:bornyl_formate",
+      "required": false
+    },
+    {
+      "id": "#c:bornyl_formate",
+      "required": false
+    }
+  ]
+}

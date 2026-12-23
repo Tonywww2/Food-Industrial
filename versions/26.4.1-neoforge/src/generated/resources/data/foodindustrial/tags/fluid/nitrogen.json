@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:nitrogen",
+    {
+      "id": "#forge:nitrogen",
+      "required": false
+    },
+    {
+      "id": "#c:nitrogen",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:phenethylamine",
+    {
+      "id": "#forge:phenethylamine",
+      "required": false
+    },
+    {
+      "id": "#c:phenethylamine",
+      "required": false
+    }
+  ]
+}

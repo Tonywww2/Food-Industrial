@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sorbitol_syrup",
+    {
+      "id": "#forge:sorbitol_syrup",
+      "required": false
+    },
+    {
+      "id": "#c:sorbitol_syrup",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:nutmeg_oil",
+    {
+      "id": "#forge:nutmeg_oil",
+      "required": false
+    },
+    {
+      "id": "#c:nutmeg_oil",
+      "required": false
+    }
+  ]
+}

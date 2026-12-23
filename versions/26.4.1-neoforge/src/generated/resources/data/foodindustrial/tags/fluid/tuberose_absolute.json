@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:tuberose_absolute",
+    {
+      "id": "#forge:tuberose_absolute",
+      "required": false
+    },
+    {
+      "id": "#c:tuberose_absolute",
+      "required": false
+    }
+  ]
+}

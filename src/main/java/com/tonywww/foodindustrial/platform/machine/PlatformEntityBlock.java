@@ -26,7 +26,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.function.Supplier;
-//? if >=1.21 {
+//? if >=1.21 && <26.4 {
 /*import com.mojang.serialization.MapCodec;
 *///?}
 //? if >=26.1 {
@@ -175,9 +175,28 @@ public abstract class PlatformEntityBlock extends BaseEntityBlock {
         return ticksOnServer() ? (BlockEntityTicker<T>) SERVER_TICKER : null;
     }
 
+    //? if >=26.4 {
+    /*/^*
+     * From 26.4 on a changed block entity does not tell its neighbours but asks each whether it wants a block update for
+     * it. Being asked is the notice of {@code onNeighborChange}; the answer stays no, as the block update is another
+     * event ({@link #neighborChanged}).
+     ^/
+    @Override
+    public boolean handlesAnalogSignal(BlockState state, LevelReader level, BlockPos pos, Direction side, boolean indirect) {
+        if (!indirect) {
+            notifyNeighborStorage(level, pos);
+        }
+        return super.handlesAnalogSignal(state, level, pos, side, indirect);
+    }
+    *///?} else {
     @Override
     public void onNeighborChange(BlockState state, LevelReader level, BlockPos pos, BlockPos neighbor) {
         super.onNeighborChange(state, level, pos, neighbor);
+        notifyNeighborStorage(level, pos);
+    }
+    //?}
+
+    private static void notifyNeighborStorage(LevelReader level, BlockPos pos) {
         if (level.getBlockEntity(pos) instanceof PlatformBlockEntity blockEntity) {
             blockEntity.onNeighborChanged();
         }
@@ -243,15 +262,17 @@ public abstract class PlatformEntityBlock extends BaseEntityBlock {
         };
     }
 
-    //? if >=26.1 {
+    //? if >=1.21 && <26.4 {
     /*private final MapCodec<PlatformEntityBlock> codec = simpleCodec(properties -> this);
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
         return codec;
     }
+    *///?}
 
-    @Override
+    //? if >=26.1 {
+    /*@Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         UseResult result = onUse(state, level, pos, player, hand, hit, stack);
         // PASS_TO_ITEM maps to PASS: the empty-hand pass is skipped and the item is used
@@ -265,14 +286,7 @@ public abstract class PlatformEntityBlock extends BaseEntityBlock {
     *///?}
 
     //? if >=1.21 && <26.1 {
-    /*private final MapCodec<PlatformEntityBlock> codec = simpleCodec(properties -> this);
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return codec;
-    }
-
-    @Override
+    /*@Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }

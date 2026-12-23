@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:honey_must",
+    {
+      "id": "#forge:honey_must",
+      "required": false
+    },
+    {
+      "id": "#c:honey_must",
+      "required": false
+    }
+  ]
+}

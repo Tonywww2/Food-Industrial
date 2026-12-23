@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:phenylbutenal",
+    {
+      "id": "#forge:phenylbutenal",
+      "required": false
+    },
+    {
+      "id": "#c:phenylbutenal",
+      "required": false
+    }
+  ]
+}

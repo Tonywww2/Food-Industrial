@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:butyl_stearate",
+    {
+      "id": "#forge:butyl_stearate",
+      "required": false
+    },
+    {
+      "id": "#c:butyl_stearate",
+      "required": false
+    }
+  ]
+}

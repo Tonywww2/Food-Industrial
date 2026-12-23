@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:leaf_formate",
+    {
+      "id": "#forge:leaf_formate",
+      "required": false
+    },
+    {
+      "id": "#c:leaf_formate",
+      "required": false
+    }
+  ]
+}

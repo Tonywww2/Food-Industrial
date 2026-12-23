@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:mint_drink_infusion",
+    {
+      "id": "#forge:mint_drink_infusion",
+      "required": false
+    },
+    {
+      "id": "#c:mint_drink_infusion",
+      "required": false
+    }
+  ]
+}

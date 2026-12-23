@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:nucleotide_hydrolysate",
+    {
+      "id": "#forge:nucleotide_hydrolysate",
+      "required": false
+    },
+    {
+      "id": "#c:nucleotide_hydrolysate",
+      "required": false
+    }
+  ]
+}

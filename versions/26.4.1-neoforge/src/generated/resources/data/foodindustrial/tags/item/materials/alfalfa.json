@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:alfalfa",
+    {
+      "id": "#c:crops/alfalfa",
+      "required": false
+    },
+    {
+      "id": "#forge:crops/alfalfa",
+      "required": false
+    }
+  ]
+}

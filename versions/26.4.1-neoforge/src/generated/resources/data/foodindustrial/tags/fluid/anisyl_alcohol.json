@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:anisyl_alcohol",
+    {
+      "id": "#forge:anisyl_alcohol",
+      "required": false
+    },
+    {
+      "id": "#c:anisyl_alcohol",
+      "required": false
+    }
+  ]
+}

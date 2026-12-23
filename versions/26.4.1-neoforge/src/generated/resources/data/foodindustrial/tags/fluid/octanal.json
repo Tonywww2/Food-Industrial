@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:octanal",
+    {
+      "id": "#forge:octanal",
+      "required": false
+    },
+    {
+      "id": "#c:octanal",
+      "required": false
+    }
+  ]
+}

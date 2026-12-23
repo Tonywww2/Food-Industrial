@@ -16,6 +16,10 @@ import net.minecraft.client.input.MouseButtonEvent;
 *///?} else {
 import net.minecraft.client.gui.GuiGraphics;
 //?}
+//? if >=26.4 {
+/*import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
+*///?}
 
 /**
  * Container screen with stable hooks (machines/04): {@link #drawBackground} (screen coordinates),
@@ -50,7 +54,10 @@ public abstract class PlatformScreen<M extends AbstractContainerMenu> extends Ab
     protected void drawOverlay(Canvas canvas, int mouseX, int mouseY) {
     }
 
-    /** A click before slots handle it; return {@code true} to consume it. Screen coordinates. */
+    /**
+     * A click before slots handle it; return {@code true} to consume it. Screen coordinates;
+     * {@code button} is 0 for the left, 1 for the right and 2 for the middle button on every node.
+     */
     protected boolean onClick(double mouseX, double mouseY, int button) {
         return false;
     }
@@ -72,9 +79,29 @@ public abstract class PlatformScreen<M extends AbstractContainerMenu> extends Ab
     /** The slot under the mouse, or {@code null}. */
     @Nullable
     public Slot hoveredSlot() {
+        //? if >=26.4 {
+        /*return getRawHoveredSlot();
+        *///?} else {
         return getSlotUnderMouse();
+        //?}
     }
 
+    //? if >=26.4 {
+    /*/^* The slots are widgets with their own tooltip each. ^/
+    @Override
+    protected void updateSlotWidgets() {
+        SlotWidget.TooltipProvider tooltips = (slot, stack) -> {
+            List<Component> lines = new ArrayList<>(getTooltipFromItem(minecraft, stack));
+            appendSlotTooltip(slot, lines);
+            return Tooltip.createForItem(lines, stack);
+        };
+        List<SlotWidget> widgets = new ArrayList<>();
+        for (Slot slot : menu.slots) {
+            widgets.add(new SlotWidget(slot, minecraft, imageWidth, leftPos, topPos, tooltips));
+        }
+        setSlotWidgets(widgets);
+    }
+    *///?} else {
     @Override
     protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
         List<Component> lines = new ArrayList<>(super.getTooltipFromContainerItem(stack));
@@ -84,6 +111,7 @@ public abstract class PlatformScreen<M extends AbstractContainerMenu> extends Ab
         }
         return lines;
     }
+    //?}
 
     public int left() {
         return leftPos;
@@ -101,7 +129,39 @@ public abstract class PlatformScreen<M extends AbstractContainerMenu> extends Ab
         return imageHeight;
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        drawBackground(new Canvas(graphics, font), graphics.mouseX(), graphics.mouseY());
+    }
+
+    @Override
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        drawForeground(new Canvas(graphics, font), graphics.mouseX(), graphics.mouseY());
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        drawOverlay(new Canvas(graphics, font), graphics.mouseX(), graphics.mouseY());
+    }
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        // 26.4 numbers the buttons as SDL does: 1 left, 2 middle, 3 right
+        int button = event.isLeftMouse() ? 0 : event.isRightMouse() ? 1 : event.isMiddleMouse() ? 2 : event.button() - 1;
+        if (onClick(event.x(), event.y(), button)) {
+            return true;
+        }
+        return super.mouseClicked(event, doubleClick);
+    }
+
+    @Override
+    protected boolean hasClickedOutside(double mouseX, double mouseY) {
+        return super.hasClickedOutside(mouseX, mouseY) && !isInsideExtras(mouseX, mouseY);
+    }
+    *///?} else if >=26.1 {
     /*@Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractBackground(graphics, mouseX, mouseY, partialTick);

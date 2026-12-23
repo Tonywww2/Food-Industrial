@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dibromohexane",
+    {
+      "id": "#forge:dibromohexane",
+      "required": false
+    },
+    {
+      "id": "#c:dibromohexane",
+      "required": false
+    }
+  ]
+}

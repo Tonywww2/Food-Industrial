@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hexynol",
+    {
+      "id": "#forge:hexynol",
+      "required": false
+    },
+    {
+      "id": "#c:hexynol",
+      "required": false
+    }
+  ]
+}

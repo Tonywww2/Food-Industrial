@@ -2,6 +2,7 @@ package com.tonywww.foodindustrial.platform.world;
 
 import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.platform.PlatformIdentifier;
+import com.tonywww.foodindustrial.platform.datagen.PlatformDatagen;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.ItemLike;
@@ -9,8 +10,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CocoaBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 
+import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 //? if forge {
@@ -20,15 +22,23 @@ import net.minecraft.world.level.block.grower.AbstractTreeGrower;
 //?}
 //? if neoforge && <26.1 {
 /*import net.minecraft.world.level.block.LeavesBlock;
-import net.minecraft.world.level.block.grower.TreeGrower;
-
-import java.util.Optional;
 *///?}
+//? if neoforge {
+/*import net.minecraft.world.level.block.grower.TreeGrower;
+*///?}
+//? if <26.4 {
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+//?}
 //? if >=26.1 {
 /*import net.minecraft.world.level.block.TintedParticleLeavesBlock;
-import net.minecraft.world.level.block.grower.TreeGrower;
-
-import java.util.Optional;
+*///?}
+//? if >=26.4 {
+/*import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.util.random.WeightedList;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.neoforged.neoforge.registries.datamaps.builtin.Transformable;
 *///?}
 
 /**
@@ -72,7 +82,12 @@ public final class PlatformPlants {
 
     /** I44: a sapling that may also stand on sand ({@code #minecraft:sand}) when {@code sand}: palms on beaches, desert trees. */
     public static Function<BlockBehaviour.Properties, Block> sapling(String treeFeature, boolean sand) {
+        //? if >=26.4 {
+        /*ResourceKey<Feature> key = PlatformIdentifier.key(Registries.FEATURE, treeFeature);
+        TreeGrower grower = new TreeGrower(WeightedList.of(key), WeightedList.of(), WeightedList.of(), key);
+        *///?} else {
         ResourceKey<ConfiguredFeature<?, ?>> key = PlatformIdentifier.key(Registries.CONFIGURED_FEATURE, treeFeature);
+        //?}
         //? if forge {
         AbstractTreeGrower grower = new AbstractTreeGrower() {
             @Override
@@ -80,7 +95,8 @@ public final class PlatformPlants {
                 return key;
             }
         };
-        //?} else {
+        //?}
+        //? if neoforge && <26.4 {
         /*TreeGrower grower = new TreeGrower(ModInfo.MOD_ID + ":" + treeFeature, Optional.empty(), Optional.of(key), Optional.empty());
         *///?}
         if (sand) {
@@ -123,4 +139,32 @@ public final class PlatformPlants {
     public static Function<BlockBehaviour.Properties, Block> strippableLog(Supplier<? extends Block> stripped) {
         return properties -> new StrippableLogBlock(properties, stripped);
     }
+
+    /**
+     * The data generator of what axes strip where the node reads it from data, the data map
+     * {@code neoforge:transformables} (26.4 on); none before, where the block answers. The content catalogue adds it
+     * to its generators ({@code stripping}).
+     */
+    public static Optional<Consumer<PlatformDatagen.Sink>> strippingGenerator() {
+        //? if >=26.4 {
+        /*return Optional.of(PlatformPlants::strippings);
+        *///?} else {
+        return Optional.empty();
+        //?}
+    }
+
+    //? if >=26.4 {
+    /*private static void strippings(PlatformDatagen.Sink sink) {
+        JsonObject values = new JsonObject();
+        for (Block block : BuiltInRegistries.BLOCK) {
+            if (block instanceof StrippableLogBlock log) {
+                JsonElement stripping = Transformable.CODEC.encodeStart(sink.ops(), Transformable.stripping(log, log.stripped())).getOrThrow();
+                values.add(BuiltInRegistries.BLOCK.getKey(block).toString(), stripping);
+            }
+        }
+        JsonObject json = new JsonObject();
+        json.add("values", values);
+        sink.json(PlatformDatagen.Kind.DATA, "neoforge", "data_maps/block/transformables", json);
+    }
+    *///?}
 }

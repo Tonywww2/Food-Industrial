@@ -1,0 +1,22 @@
+{
+  "type": "foodindustrial:sterilizing",
+  "inputs": [
+    {
+      "semi_finished": "red_yeast_wine|sealed"
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "pasteurizing",
+  "outputs": [
+    {
+      "item": "foodindustrial:red_yeast_wine"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

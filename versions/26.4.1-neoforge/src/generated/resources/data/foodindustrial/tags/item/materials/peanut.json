@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:crops/peanut",
+      "required": false
+    },
+    {
+      "id": "#forge:crops/peanut",
+      "required": false
+    },
+    "foodindustrial:peanut"
+  ]
+}

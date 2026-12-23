@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dihydrojasmone",
+    {
+      "id": "#forge:dihydrojasmone",
+      "required": false
+    },
+    {
+      "id": "#c:dihydrojasmone",
+      "required": false
+    }
+  ]
+}

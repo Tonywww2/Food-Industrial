@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "semi_finished": "salted_duck|brined"
+    }
+  ],
+  "outputs": [
+    {
+      "semi_finished": "salted_duck|raw"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

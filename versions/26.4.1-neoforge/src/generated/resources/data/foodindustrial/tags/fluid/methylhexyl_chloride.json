@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylhexyl_chloride",
+    {
+      "id": "#forge:methylhexyl_chloride",
+      "required": false
+    },
+    {
+      "id": "#c:methylhexyl_chloride",
+      "required": false
+    }
+  ]
+}

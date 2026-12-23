@@ -18,7 +18,7 @@ import os
 import subprocess
 import sys
 
-NODES = os.environ.get('FI_NODES', '1.20.1-forge,1.21.1-neoforge,26.1.2-neoforge').split(',')
+NODES = os.environ.get('FI_NODES', '1.20.1-forge,1.21.1-neoforge,26.1.2-neoforge,26.4.1-neoforge').split(',')
 NS = 'foodindustrial:'
 
 

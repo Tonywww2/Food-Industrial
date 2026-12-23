@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:epoxybutane",
+    {
+      "id": "#forge:epoxybutane",
+      "required": false
+    },
+    {
+      "id": "#c:epoxybutane",
+      "required": false
+    }
+  ]
+}

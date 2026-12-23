@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sulfur",
+    {
+      "id": "#forge:dusts/sulfur",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/sulfur",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/sulfur",
+      "required": false
+    },
+    {
+      "id": "#c:gems/sulfur",
+      "required": false
+    }
+  ]
+}

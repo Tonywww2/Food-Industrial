@@ -4,6 +4,7 @@ import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
 import com.tonywww.foodindustrial.platform.PlatformIdentifier;
 import com.tonywww.foodindustrial.platform.PlatformRegistry;
+import com.tonywww.foodindustrial.platform.datagen.PlatformDatagen;
 import com.tonywww.foodindustrial.platform.item.PlatformFoodData;
 import com.tonywww.foodindustrial.platform.item.PlatformBlocks;
 import com.tonywww.foodindustrial.platform.item.PlatformItem;
@@ -24,6 +25,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 //? if forge {
@@ -35,8 +38,6 @@ import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.ForgeRegistries;
-
-import java.util.function.Consumer;
 //?} else {
 /*import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -44,11 +45,20 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
+*///?}
+//? if neoforge && <26.4 {
+/*import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 *///?}
 //? if >=26.1 {
 /*import net.neoforged.neoforge.transfer.fluid.FluidResource;
+*///?}
+//? if >=26.4 {
+/*import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.common.Tags;
 *///?}
 
 /**
@@ -57,6 +67,10 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * Every registered fluid gets a fluid type, a source and a flowing fluid. Liquids also get a liquid
  * block and a bucket; gases get neither and report {@link #isGas} (negative density, the loaders'
  * "lighter than air" convention, so other mods recognise them as gases too).
+ * <p>
+ * Minecraft 26.4 has no fluid types and one fluid for the source and its flow: there the properties sit
+ * on the fluid itself, {@link Registered#flowing()} is the source, and gases are known by the common tag
+ * {@code c:gaseous}.
  */
 public final class PlatformFluids {
     private static final List<Registered> REGISTERED = new ArrayList<>();
@@ -138,15 +152,29 @@ public final class PlatformFluids {
 
     /** Whether the fluid is a gas (stored in tanks, no bucket, cannot be placed). */
     public static boolean isGas(Fluid fluid) {
+        //? if >=26.4 {
+        /*if (fluid instanceof OwnFluid own) {
+            return own.spec.gas();
+        }
+        return fluid.defaultFluidState().is(Tags.Fluids.GASEOUS) || fluid.defaultFluidState().is(Tags.Fluids.LIGHTER_THAN_AIR);
+        *///?} else {
         return fluid.getFluidType().isLighterThanAir();
+        //?}
     }
 
-    /** Registers {@code foodindustrial:<name>} (source) and {@code foodindustrial:flowing_<name>}. */
+    /** Registry paths of the fluids {@link #register} makes for {@code name}: the source, then its flowing form where the node has one. */
+    public static List<String> paths(String name) {
+        //? if >=26.4 {
+        /*return List.of(name);
+        *///?} else {
+        return List.of(name, "flowing_" + name);
+        //?}
+    }
+
+    /** Registers {@code foodindustrial:<name>} (source) and, before 26.4, {@code foodindustrial:flowing_<name>}. */
     public static Registered register(String name, Spec spec) {
         Holder holder = new Holder(name, spec);
-        holder.type = PlatformRegistry.register(fluidTypeRegistry(), name, () -> createType(spec));
-        holder.sourceFluid = PlatformRegistry.register(Registries.FLUID, name, () -> createSource(holder));
-        holder.flowingFluid = PlatformRegistry.register(Registries.FLUID, "flowing_" + name, () -> createFlowing(holder));
+        registerFluids(holder);
         if (!spec.gas()) {
             holder.liquidBlock = PlatformRegistry.block(name,
                 properties -> new FluidContainers.Liquid(() -> (FlowingFluid) holder.sourceFluid.get(), properties, spec.pickupPurity()),
@@ -212,7 +240,9 @@ public final class PlatformFluids {
     private static final class Holder implements Registered {
         private final String name;
         private final Spec spec;
+        //? if <26.4 {
         private Supplier<FluidType> type;
+        //?}
         private Supplier<Fluid> sourceFluid;
         private Supplier<Fluid> flowingFluid;
         @Nullable
@@ -235,7 +265,22 @@ public final class PlatformFluids {
 
     private static BlockBehaviour.Properties liquidBlockProperties() {
         return PlatformBlocks.noCollision(BlockBehaviour.Properties.of()).replaceable().strength(100.0F)
-            .pushReaction(PushReaction.DESTROY).noLootTable().liquid();
+            .pushReaction(destroyedByPistons()).noLootTable().liquid();
+    }
+
+    private static PushReaction destroyedByPistons() {
+        //? if >=26.4 {
+        /*return PushReaction.POPPED;
+        *///?} else {
+        return PushReaction.DESTROY;
+        //?}
+    }
+
+    //? if <26.4 {
+    private static void registerFluids(Holder holder) {
+        holder.type = PlatformRegistry.register(fluidTypeRegistry(), holder.name, () -> createType(holder.spec));
+        holder.sourceFluid = PlatformRegistry.register(Registries.FLUID, holder.name, () -> createSource(holder));
+        holder.flowingFluid = PlatformRegistry.register(Registries.FLUID, "flowing_" + holder.name, () -> createFlowing(holder));
     }
 
     private static FluidType.Properties typeProperties(Spec spec) {
@@ -248,9 +293,15 @@ public final class PlatformFluids {
             properties.density(1000)
                 .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
                 .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY);
+            // entities move in it as in water: before 26.1 they do so in every fluid type, on 26.1 only in these
+            // (elsewhere they stand still)
+            //? if >=26.1 {
+            /*properties.isWaterLike(true);
+            *///?}
         }
         return properties;
     }
+    //?}
 
     //? if forge {
     private static net.minecraft.resources.ResourceKey<net.minecraft.core.Registry<FluidType>> fluidTypeRegistry() {
@@ -321,7 +372,9 @@ public final class PlatformFluids {
         // Forge: buckets provide their handler through Item#initCapabilities.
         net.minecraftforge.common.ForgeMod.enableMilkFluid();
     }
-    //?} else {
+    //?}
+
+    //? if neoforge && <26.4 {
     /*private static net.minecraft.resources.ResourceKey<net.minecraft.core.Registry<FluidType>> fluidTypeRegistry() {
         return NeoForgeRegistries.Keys.FLUID_TYPES;
     }
@@ -353,8 +406,79 @@ public final class PlatformFluids {
     private static Fluid createFlowing(Holder holder) {
         return new BaseFlowingFluid.Flowing(fluidProperties(holder));
     }
+    *///?}
 
-    static int stackPurity(FluidStack stack) {
+    //? if >=26.4 {
+    /*private static void registerFluids(Holder holder) {
+        holder.sourceFluid = PlatformRegistry.register(Registries.FLUID, holder.name, () -> new OwnFluid(holder));
+        holder.flowingFluid = holder.sourceFluid;
+        // worlds from before 26.4 have scheduled ticks of the flowing form
+        PlatformRegistry.alias(Registries.FLUID, "flowing_" + holder.name, holder.name);
+    }
+
+    private static Fluid.Properties fluidProperties(Holder holder) {
+        // the name key of the other nodes' fluid type
+        Fluid.Properties properties = Fluid.Properties.of().descriptionId("fluid_type." + ModInfo.MOD_ID + "." + holder.name);
+        if (holder.spec.gas()) {
+            return properties.canPushEntity(false).canDrown(false);
+        }
+        // what the other nodes' liquids have by default; they are no water, which only the vanilla fluid is
+        return properties.bucketItem(PlatformIdentifier.key(Registries.ITEM, holder.name + "_bucket"))
+            .soundEvent(SoundEvents.BUCKET_FILL)
+            .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)
+            .fallDistanceMultiplier(0.5F)
+            .drag(0.8F)
+            .pathfindable();
+    }
+
+    /^* A mod fluid, source and flow in one. ^/
+    private static final class OwnFluid extends BaseFlowingFluid {
+        private final Spec spec;
+
+        private OwnFluid(Holder holder) {
+            super(fluidProperties(holder), holder.spec.gas() ? null : () -> holder.liquidBlock.get());
+            this.spec = holder.spec;
+        }
+
+        /^* The current pushes entities like water's. ^/
+        @Override
+        public double getFlowScale(Level level) {
+            return Fluids.WATER.getFlowScale(level);
+        }
+
+        @Override
+        public ItemStack getBucket(FluidStack stack) {
+            return bucketWithPurity(super.getBucket(stack), stack);
+        }
+    }
+
+    /^*
+     * Writes the vanilla fluid tags that let entities swim and float in the mod's liquids, as in every liquid before 26.4
+     * (its fluid type's {@code canSwim}).
+     ^/
+    public static Optional<Consumer<PlatformDatagen.Sink>> movementTags() {
+        return Optional.of(sink -> {
+            JsonArray values = new JsonArray();
+            for (Registered fluid : REGISTERED) {
+                if (!fluid.spec().gas()) {
+                    values.add(PlatformDatagen.optionalTagEntry(ModInfo.MOD_ID + ":" + fluid.name()));
+                }
+            }
+            JsonObject tag = new JsonObject();
+            tag.add("values", values);
+            sink.json(PlatformDatagen.Kind.FLUID_TAG, "minecraft", "swimmable", tag);
+            sink.json(PlatformDatagen.Kind.FLUID_TAG, "minecraft", "entity_floatable", tag);
+        });
+    }
+    *///?} else {
+    /** The data generator of what lets entities swim in the mod's liquids: tags from 26.4 on, none before (the fluid type says it). */
+    public static Optional<Consumer<PlatformDatagen.Sink>> movementTags() {
+        return Optional.empty();
+    }
+    //?}
+
+    //? if neoforge {
+    /*static int stackPurity(FluidStack stack) {
         Byte value = stack.get(PlatformPurity.COMPONENT.get());
         return value == null ? FluidAmount.NO_PURITY : value;
     }

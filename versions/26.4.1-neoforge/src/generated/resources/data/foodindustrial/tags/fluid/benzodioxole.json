@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:benzodioxole",
+    {
+      "id": "#forge:benzodioxole",
+      "required": false
+    },
+    {
+      "id": "#c:benzodioxole",
+      "required": false
+    }
+  ]
+}

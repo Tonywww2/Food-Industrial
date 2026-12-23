@@ -143,7 +143,7 @@ final class ProcessCategory implements IRecipeCategory<ProcessCategory.Entry> {
             @Override
             public boolean handleInput(double mouseX, double mouseY, IJeiUserInput input) {
                 InputConstants.Key key = input.getKey();
-                if (key.getType() != InputConstants.Type.MOUSE || key.getValue() != 0) {
+                if (key.getType() != InputConstants.Type.MOUSE || key.getValue() != InputConstants.MOUSE_BUTTON_LEFT) {
                     return false;
                 }
                 if (input.isSimulate()) {

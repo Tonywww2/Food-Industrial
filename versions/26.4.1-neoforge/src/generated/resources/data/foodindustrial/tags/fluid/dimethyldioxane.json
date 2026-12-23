@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dimethyldioxane",
+    {
+      "id": "#forge:dimethyldioxane",
+      "required": false
+    },
+    {
+      "id": "#c:dimethyldioxane",
+      "required": false
+    }
+  ]
+}

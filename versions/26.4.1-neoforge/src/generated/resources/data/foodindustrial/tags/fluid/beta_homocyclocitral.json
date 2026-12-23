@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:beta_homocyclocitral",
+    {
+      "id": "#forge:beta_homocyclocitral",
+      "required": false
+    },
+    {
+      "id": "#c:beta_homocyclocitral",
+      "required": false
+    }
+  ]
+}

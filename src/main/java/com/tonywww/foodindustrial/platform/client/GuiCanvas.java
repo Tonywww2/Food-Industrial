@@ -1,23 +1,38 @@
 package com.tonywww.foodindustrial.platform.client;
 
-import com.mojang.datafixers.util.Either;
 import com.tonywww.foodindustrial.platform.PlatformIdentifier;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+//? if forge {
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
+import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
+import net.minecraftforge.client.ForgeHooksClient;
+import net.minecraftforge.client.event.RenderTooltipEvent;
+import org.joml.Vector2ic;
+//?} else {
+/*import com.mojang.datafixers.util.Either;
+import net.minecraft.network.chat.FormattedText;
+*///?}
 //? if <26.1 {
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 //?} else {
 /*import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
+*///?}
+//? if >=26.1 && <26.4 {
+/*import com.mojang.blaze3d.pipeline.RenderPipeline;
+import net.minecraft.client.renderer.RenderPipelines;
+*///?}
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
 *///?}
 
 /**
@@ -44,6 +59,15 @@ final class GuiCanvas {
     }
     *///?}
 
+    //? if >=26.1 && <26.4 {
+    /*/^* How the GUI draws a texture. ^/
+    private static final RenderPipeline TEXTURED = RenderPipelines.GUI_TEXTURED;
+    *///?}
+    //? if >=26.4 {
+    /*/^* How the GUI draws a texture. ^/
+    private static final GuiPipeline TEXTURED = GuiPipeline.TEXTURED;
+    *///?}
+
     private GuiCanvas() {
     }
 
@@ -59,7 +83,7 @@ final class GuiCanvas {
         //? if <26.1 {
         graphics.blit(IDS.computeIfAbsent(texture, PlatformIdentifier::parse), x, y, size, size, 0, 0, textureSize, textureSize, textureSize, textureSize);
         //?} else {
-        /*graphics.blit(RenderPipelines.GUI_TEXTURED, IDS.computeIfAbsent(texture, PlatformIdentifier::parse), x, y, 0, 0, size, size,
+        /*graphics.blit(TEXTURED, IDS.computeIfAbsent(texture, PlatformIdentifier::parse), x, y, 0, 0, size, size,
             textureSize, textureSize, textureSize, textureSize);
         *///?}
     }
@@ -100,13 +124,50 @@ final class GuiCanvas {
 
     /** Shows a tooltip made of one part at the mouse, above everything else. */
     void tooltip(Font font, TooltipComponent part, int mouseX, int mouseY) {
-        List<Either<FormattedText, TooltipComponent>> elements = List.of(Either.right(part));
-        //? if <26.1 {
+        //? if forge {
+        componentTooltip(font, ClientTooltipComponent.create(part), mouseX, mouseY);
+        //?} else if <26.1 {
+        /*List<Either<FormattedText, TooltipComponent>> elements = List.of(Either.right(part));
         graphics.renderComponentTooltipFromElements(font, elements, mouseX, mouseY, ItemStack.EMPTY);
-        //?} else {
-        /*graphics.setComponentTooltipFromElementsForNextFrame(font, elements, mouseX, mouseY, ItemStack.EMPTY);
+        *///?} else {
+        /*List<Either<FormattedText, TooltipComponent>> elements = List.of(Either.right(part));
+        graphics.setComponentTooltipFromElementsForNextFrame(font, elements, mouseX, mouseY, ItemStack.EMPTY);
         *///?}
     }
+
+    //? if forge {
+    /**
+     * A tooltip of one component, drawn the way {@code GuiGraphics.renderTooltipInternal} draws it, with Forge's
+     * tooltip events. {@code renderComponentTooltipFromElements} exists only from Forge 47.3.10, and the older
+     * {@code renderTooltip} with a component needs a text line before it (2026-12-18).
+     */
+    private void componentTooltip(Font font, ClientTooltipComponent component, int mouseX, int mouseY) {
+        List<ClientTooltipComponent> components = List.of(component);
+        int screenWidth = graphics.guiWidth();
+        int screenHeight = graphics.guiHeight();
+        RenderTooltipEvent.Pre pre = ForgeHooksClient.onRenderTooltipPre(ItemStack.EMPTY, graphics, mouseX, mouseY, screenWidth, screenHeight,
+            components, font, DefaultTooltipPositioner.INSTANCE);
+        if (pre.isCanceled()) {
+            return;
+        }
+        Font drawFont = pre.getFont();
+        int width = component.getWidth(drawFont);
+        int height = component.getHeight() - 2;
+        Vector2ic at = DefaultTooltipPositioner.INSTANCE.positionTooltip(screenWidth, screenHeight, pre.getX(), pre.getY(), width, height);
+        int x = at.x();
+        int y = at.y();
+        graphics.pose().pushPose();
+        graphics.drawManaged(() -> {
+            RenderTooltipEvent.Color color = ForgeHooksClient.onRenderTooltipColor(ItemStack.EMPTY, graphics, x, y, drawFont, components);
+            TooltipRenderUtil.renderTooltipBackground(graphics, x, y, width, height, 400, color.getBackgroundStart(), color.getBackgroundEnd(),
+                color.getBorderStart(), color.getBorderEnd());
+        });
+        graphics.pose().translate(0.0F, 0.0F, 400.0F);
+        component.renderText(drawFont, x, y, graphics.pose().last().pose(), graphics.bufferSource());
+        component.renderImage(drawFont, x, y, graphics);
+        graphics.pose().popPose();
+    }
+    //?}
 
     /** Shows a one-line tooltip at the mouse. */
     void tooltip(Font font, Component text, int mouseX, int mouseY) {

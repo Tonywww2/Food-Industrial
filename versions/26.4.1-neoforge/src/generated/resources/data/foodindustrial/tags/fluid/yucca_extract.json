@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:yucca_extract",
+    {
+      "id": "#forge:yucca_extract",
+      "required": false
+    },
+    {
+      "id": "#c:yucca_extract",
+      "required": false
+    }
+  ]
+}

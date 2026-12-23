@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:fruits/papaya",
+      "required": false
+    },
+    {
+      "id": "#forge:fruits/papaya",
+      "required": false
+    },
+    "foodindustrial:papaya"
+  ]
+}

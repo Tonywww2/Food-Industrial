@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:tridecatrienal",
+    {
+      "id": "#forge:tridecatrienal",
+      "required": false
+    },
+    {
+      "id": "#c:tridecatrienal",
+      "required": false
+    }
+  ]
+}

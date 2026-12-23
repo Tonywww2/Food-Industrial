@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:z_dodecenolactone",
+    {
+      "id": "#forge:z_dodecenolactone",
+      "required": false
+    },
+    {
+      "id": "#c:z_dodecenolactone",
+      "required": false
+    }
+  ]
+}

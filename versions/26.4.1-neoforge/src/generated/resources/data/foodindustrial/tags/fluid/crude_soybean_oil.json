@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:crude_soybean_oil",
+    {
+      "id": "#forge:crude_soybean_oil",
+      "required": false
+    },
+    {
+      "id": "#c:crude_soybean_oil",
+      "required": false
+    }
+  ]
+}

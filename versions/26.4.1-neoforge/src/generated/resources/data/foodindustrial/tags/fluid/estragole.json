@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:estragole",
+    {
+      "id": "#forge:estragole",
+      "required": false
+    },
+    {
+      "id": "#c:estragole",
+      "required": false
+    }
+  ]
+}

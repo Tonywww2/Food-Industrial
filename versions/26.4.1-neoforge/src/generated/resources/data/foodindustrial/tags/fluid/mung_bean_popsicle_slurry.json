@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:mung_bean_popsicle_slurry",
+    {
+      "id": "#forge:mung_bean_popsicle_slurry",
+      "required": false
+    },
+    {
+      "id": "#c:mung_bean_popsicle_slurry",
+      "required": false
+    }
+  ]
+}

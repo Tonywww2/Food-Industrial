@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dihydrocarveol",
+    {
+      "id": "#forge:dihydrocarveol",
+      "required": false
+    },
+    {
+      "id": "#c:dihydrocarveol",
+      "required": false
+    }
+  ]
+}

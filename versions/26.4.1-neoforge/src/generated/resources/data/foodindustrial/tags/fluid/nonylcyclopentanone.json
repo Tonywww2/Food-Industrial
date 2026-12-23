@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:nonylcyclopentanone",
+    {
+      "id": "#forge:nonylcyclopentanone",
+      "required": false
+    },
+    {
+      "id": "#c:nonylcyclopentanone",
+      "required": false
+    }
+  ]
+}

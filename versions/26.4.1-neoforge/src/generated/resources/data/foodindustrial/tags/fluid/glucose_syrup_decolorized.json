@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:glucose_syrup_decolorized",
+    {
+      "id": "#forge:glucose_syrup_decolorized",
+      "required": false
+    },
+    {
+      "id": "#c:glucose_syrup_decolorized",
+      "required": false
+    }
+  ]
+}

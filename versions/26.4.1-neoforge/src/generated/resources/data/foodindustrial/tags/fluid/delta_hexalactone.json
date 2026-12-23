@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:delta_hexalactone",
+    {
+      "id": "#forge:delta_hexalactone",
+      "required": false
+    },
+    {
+      "id": "#c:delta_hexalactone",
+      "required": false
+    }
+  ]
+}

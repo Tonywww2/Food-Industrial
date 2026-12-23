@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isoamyl_benzoate",
+    {
+      "id": "#forge:isoamyl_benzoate",
+      "required": false
+    },
+    {
+      "id": "#c:isoamyl_benzoate",
+      "required": false
+    }
+  ]
+}

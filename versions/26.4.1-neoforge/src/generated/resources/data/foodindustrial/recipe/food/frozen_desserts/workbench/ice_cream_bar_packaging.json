@@ -1,0 +1,15 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "semi_finished": "ice_cream_bar|dipped"
+    },
+    {
+      "ingredient": "#foodindustrial:containers/plastic_bag"
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "item": "foodindustrial:ice_cream_bar"
+  }
+}

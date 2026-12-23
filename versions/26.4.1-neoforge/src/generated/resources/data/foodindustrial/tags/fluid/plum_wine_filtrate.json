@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:plum_wine_filtrate",
+    {
+      "id": "#forge:plum_wine_filtrate",
+      "required": false
+    },
+    {
+      "id": "#c:plum_wine_filtrate",
+      "required": false
+    }
+  ]
+}

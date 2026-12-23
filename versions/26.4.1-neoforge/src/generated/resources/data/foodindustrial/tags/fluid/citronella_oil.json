@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:citronella_oil",
+    {
+      "id": "#forge:citronella_oil",
+      "required": false
+    },
+    {
+      "id": "#c:citronella_oil",
+      "required": false
+    }
+  ]
+}

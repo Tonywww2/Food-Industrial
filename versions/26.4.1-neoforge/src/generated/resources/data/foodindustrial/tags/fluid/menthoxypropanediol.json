@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:menthoxypropanediol",
+    {
+      "id": "#forge:menthoxypropanediol",
+      "required": false
+    },
+    {
+      "id": "#c:menthoxypropanediol",
+      "required": false
+    }
+  ]
+}

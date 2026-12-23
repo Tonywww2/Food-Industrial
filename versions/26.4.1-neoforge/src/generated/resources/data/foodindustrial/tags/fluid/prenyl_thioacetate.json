@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:prenyl_thioacetate",
+    {
+      "id": "#forge:prenyl_thioacetate",
+      "required": false
+    },
+    {
+      "id": "#c:prenyl_thioacetate",
+      "required": false
+    }
+  ]
+}

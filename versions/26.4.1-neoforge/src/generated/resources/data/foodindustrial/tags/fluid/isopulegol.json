@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isopulegol",
+    {
+      "id": "#forge:isopulegol",
+      "required": false
+    },
+    {
+      "id": "#c:isopulegol",
+      "required": false
+    }
+  ]
+}

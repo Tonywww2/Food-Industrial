@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:acetaldehyde",
+    {
+      "id": "#forge:acetaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:acetaldehyde",
+      "required": false
+    }
+  ]
+}

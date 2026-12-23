@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hyssop_oil",
+    {
+      "id": "#forge:hyssop_oil",
+      "required": false
+    },
+    {
+      "id": "#c:hyssop_oil",
+      "required": false
+    }
+  ]
+}

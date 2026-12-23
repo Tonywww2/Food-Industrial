@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylbutyric_acid",
+    {
+      "id": "#forge:methylbutyric_acid",
+      "required": false
+    },
+    {
+      "id": "#c:methylbutyric_acid",
+      "required": false
+    }
+  ]
+}

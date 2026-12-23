@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:lavender_oil",
+    {
+      "id": "#forge:lavender_oil",
+      "required": false
+    },
+    {
+      "id": "#c:lavender_oil",
+      "required": false
+    }
+  ]
+}

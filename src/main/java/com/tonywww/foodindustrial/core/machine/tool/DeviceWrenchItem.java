@@ -6,6 +6,7 @@ import com.tonywww.foodindustrial.core.machine.entity.MachineBlockEntity;
 import com.tonywww.foodindustrial.platform.item.PlatformItem;
 import com.tonywww.foodindustrial.platform.item.PlatformItemData;
 import com.tonywww.foodindustrial.platform.machine.PlatformEntityBlock;
+import com.tonywww.foodindustrial.platform.player.PlatformPlayers;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -46,7 +47,7 @@ public class DeviceWrenchItem extends PlatformItem implements MachineTool {
                 PlatformItemData.write(drop, MachineBlockEntity.CONFIG_ITEM_KEY, level.registryAccess(), machine::saveConfig);
             }
             level.removeBlock(machine.getBlockPos(), false);
-            player.getInventory().placeItemBackInInventory(drop);
+            PlatformPlayers.give(player, drop);
         } else {
             machine.rotate();
         }

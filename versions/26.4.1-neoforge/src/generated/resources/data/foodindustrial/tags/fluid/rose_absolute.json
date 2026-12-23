@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:rose_absolute",
+    {
+      "id": "#forge:rose_absolute",
+      "required": false
+    },
+    {
+      "id": "#c:rose_absolute",
+      "required": false
+    }
+  ]
+}

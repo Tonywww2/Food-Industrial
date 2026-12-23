@@ -10,11 +10,13 @@ import com.tonywww.foodindustrial.core.text.Lang;
 import com.tonywww.foodindustrial.core.text.Tooltips;
 import com.tonywww.foodindustrial.platform.PlatformEvents;
 import com.tonywww.foodindustrial.platform.fluid.PlatformFluidContainers;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks;
 import com.tonywww.foodindustrial.platform.item.PlatformItem;
 import com.tonywww.foodindustrial.platform.item.PlatformItems;
 import com.tonywww.foodindustrial.platform.PlatformRegistry;
 import com.tonywww.foodindustrial.platform.data.PlatformSavedData;
 import com.tonywww.foodindustrial.platform.data.PlatformTags;
+import com.tonywww.foodindustrial.platform.player.PlatformPlayers;
 import com.tonywww.foodindustrial.platform.recipe.PlatformRecipes;
 import com.tonywww.foodindustrial.platform.PlatformRandomTicks;
 import com.tonywww.foodindustrial.core.recipe.Environment;
@@ -222,7 +224,7 @@ public final class WorldInteractions {
             Cooldowns cooldowns = PlatformSavedData.get(level, "harvest_cooldowns", Cooldowns::new).value();
             long time = level.getGameTime();
             if (cooldowns.until(pos) > time) {
-                level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.5F, 0.8F);
+                level.playSound(null, pos, PlatformBlocks.woodHit(), SoundSource.BLOCKS, 0.5F, 0.8F);
                 return true;
             }
             ItemStack result = result(recipe, level.getRandom());
@@ -235,7 +237,7 @@ public final class WorldInteractions {
                 container.shrink(1);
             }
             if (!player.getInventory().add(result)) {
-                player.drop(result, false);
+                PlatformPlayers.drop(player, result);
             }
             PlatformItems.damage(tool, 1, player, InteractionHand.MAIN_HAND);
             level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.8F, 1.0F);

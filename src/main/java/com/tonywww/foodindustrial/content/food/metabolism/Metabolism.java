@@ -66,7 +66,7 @@ public final class Metabolism {
     public static void bootstrap() {
         clearOnDeath = PlatformConfig.commonBoolean(SECTION, "clear_on_death",
             "Clear caffeine, alcohol, fast sugar and impurity, and refill nutrient reserves, when a player dies", true);
-        impurity = PlatformConfig.commonBoolean(SECTION, "impurity", "Impurity from homemade and poor products and its effects", true);
+        impurity = PlatformConfig.commonBoolean(SECTION, "impurity", "Homemade and poor products build up impurity in the body, with its effects", true);
         List<String> nutrientIds = new ArrayList<>();
         for (Substance substance : Substance.all()) {
             if (substance.nutrient()) {

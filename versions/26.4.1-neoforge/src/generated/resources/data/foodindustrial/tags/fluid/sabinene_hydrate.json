@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sabinene_hydrate",
+    {
+      "id": "#forge:sabinene_hydrate",
+      "required": false
+    },
+    {
+      "id": "#c:sabinene_hydrate",
+      "required": false
+    }
+  ]
+}

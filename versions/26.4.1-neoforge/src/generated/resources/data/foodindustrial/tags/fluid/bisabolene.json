@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:bisabolene",
+    {
+      "id": "#forge:bisabolene",
+      "required": false
+    },
+    {
+      "id": "#c:bisabolene",
+      "required": false
+    }
+  ]
+}

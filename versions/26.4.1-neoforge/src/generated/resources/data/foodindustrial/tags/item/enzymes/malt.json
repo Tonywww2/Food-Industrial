@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:malt",
+    {
+      "id": "#foodindustrial:enzymes/barley_malt",
+      "required": false
+    }
+  ]
+}

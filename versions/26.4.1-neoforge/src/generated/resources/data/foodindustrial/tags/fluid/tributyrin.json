@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:tributyrin",
+    {
+      "id": "#forge:tributyrin",
+      "required": false
+    },
+    {
+      "id": "#c:tributyrin",
+      "required": false
+    }
+  ]
+}

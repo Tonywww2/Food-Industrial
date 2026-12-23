@@ -172,7 +172,7 @@ public class HandToolItem extends PlatformItem {
         }
         for (ItemStack product : products.items()) {
             if (!player.getInventory().add(product.copy())) {
-                player.drop(product, false);
+                PlatformPlayers.drop(player, product);
             }
         }
         player.level().playSound(null, player.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.3F, 1.2F);

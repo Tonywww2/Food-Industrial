@@ -1,0 +1,30 @@
+{
+  "type": "foodindustrial:frying",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "potato_chips|dry_flakes"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:foods/cooking_oil"
+      }
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "potato_chips|fried_slices"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 100
+}

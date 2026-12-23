@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:raw_baijiu",
+    {
+      "id": "#forge:raw_baijiu",
+      "required": false
+    },
+    {
+      "id": "#c:raw_baijiu",
+      "required": false
+    }
+  ]
+}

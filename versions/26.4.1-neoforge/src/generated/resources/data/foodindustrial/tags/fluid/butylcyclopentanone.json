@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:butylcyclopentanone",
+    {
+      "id": "#forge:butylcyclopentanone",
+      "required": false
+    },
+    {
+      "id": "#c:butylcyclopentanone",
+      "required": false
+    }
+  ]
+}

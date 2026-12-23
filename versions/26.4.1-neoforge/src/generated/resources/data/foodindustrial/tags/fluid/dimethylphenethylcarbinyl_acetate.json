@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dimethylphenethylcarbinyl_acetate",
+    {
+      "id": "#forge:dimethylphenethylcarbinyl_acetate",
+      "required": false
+    },
+    {
+      "id": "#c:dimethylphenethylcarbinyl_acetate",
+      "required": false
+    }
+  ]
+}

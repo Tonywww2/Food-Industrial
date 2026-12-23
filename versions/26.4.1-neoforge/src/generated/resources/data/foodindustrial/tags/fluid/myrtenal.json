@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:myrtenal",
+    {
+      "id": "#forge:myrtenal",
+      "required": false
+    },
+    {
+      "id": "#c:myrtenal",
+      "required": false
+    }
+  ]
+}

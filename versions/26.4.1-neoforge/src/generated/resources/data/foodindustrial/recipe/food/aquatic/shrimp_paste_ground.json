@@ -1,0 +1,22 @@
+{
+  "type": "foodindustrial:grinding",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:materials/shrimp"
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "shrimp_paste|ground_shrimp"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 100
+}

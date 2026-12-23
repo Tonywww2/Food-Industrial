@@ -1,0 +1,19 @@
+{
+  "type": "foodindustrial:chilling",
+  "inputs": [
+    {
+      "semi_finished": "gelatin_jelly|canned"
+    }
+  ],
+  "mode": "chilling",
+  "outputs": [
+    {
+      "item": "foodindustrial:gelatin_jelly"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "cooling"
+  },
+  "time": 400
+}

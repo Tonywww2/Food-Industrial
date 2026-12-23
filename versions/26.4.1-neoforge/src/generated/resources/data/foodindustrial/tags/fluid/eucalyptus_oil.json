@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:eucalyptus_oil",
+    {
+      "id": "#forge:eucalyptus_oil",
+      "required": false
+    },
+    {
+      "id": "#c:eucalyptus_oil",
+      "required": false
+    }
+  ]
+}

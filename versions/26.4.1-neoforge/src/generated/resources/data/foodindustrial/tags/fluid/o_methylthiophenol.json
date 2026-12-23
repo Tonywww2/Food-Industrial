@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:o_methylthiophenol",
+    {
+      "id": "#forge:o_methylthiophenol",
+      "required": false
+    },
+    {
+      "id": "#c:o_methylthiophenol",
+      "required": false
+    }
+  ]
+}

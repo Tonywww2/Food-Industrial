@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:citral",
+    {
+      "id": "#forge:citral",
+      "required": false
+    },
+    {
+      "id": "#c:citral",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:soda_lye",
+    {
+      "id": "#forge:soda_lye",
+      "required": false
+    },
+    {
+      "id": "#c:soda_lye",
+      "required": false
+    }
+  ]
+}

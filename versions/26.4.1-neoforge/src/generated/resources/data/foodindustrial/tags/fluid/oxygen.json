@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:oxygen",
+    {
+      "id": "#forge:oxygen",
+      "required": false
+    },
+    {
+      "id": "#c:oxygen",
+      "required": false
+    }
+  ]
+}

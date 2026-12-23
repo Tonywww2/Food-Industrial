@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:retinol",
+    {
+      "id": "#forge:retinol",
+      "required": false
+    },
+    {
+      "id": "#c:retinol",
+      "required": false
+    }
+  ]
+}

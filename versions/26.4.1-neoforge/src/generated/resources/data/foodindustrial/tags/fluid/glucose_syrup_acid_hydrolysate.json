@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:glucose_syrup_acid_hydrolysate",
+    {
+      "id": "#forge:glucose_syrup_acid_hydrolysate",
+      "required": false
+    },
+    {
+      "id": "#c:glucose_syrup_acid_hydrolysate",
+      "required": false
+    }
+  ]
+}

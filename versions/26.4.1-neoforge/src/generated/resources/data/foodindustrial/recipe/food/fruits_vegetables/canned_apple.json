@@ -1,0 +1,22 @@
+{
+  "type": "foodindustrial:sterilizing",
+  "inputs": [
+    {
+      "semi_finished": "canned_apple|canned"
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "retorting",
+  "outputs": [
+    {
+      "item": "foodindustrial:canned_apple"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

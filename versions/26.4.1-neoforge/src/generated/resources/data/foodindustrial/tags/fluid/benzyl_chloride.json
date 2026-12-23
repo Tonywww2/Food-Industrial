@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:benzyl_chloride",
+    {
+      "id": "#forge:benzyl_chloride",
+      "required": false
+    },
+    {
+      "id": "#c:benzyl_chloride",
+      "required": false
+    }
+  ]
+}

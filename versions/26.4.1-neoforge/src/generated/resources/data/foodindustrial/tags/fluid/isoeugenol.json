@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isoeugenol",
+    {
+      "id": "#forge:isoeugenol",
+      "required": false
+    },
+    {
+      "id": "#c:isoeugenol",
+      "required": false
+    }
+  ]
+}

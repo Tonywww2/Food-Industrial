@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "brine_tofu|curd_flower"
+    }
+  ],
+  "process": "forming",
+  "result": {
+    "count": 4,
+    "item": "foodindustrial:brine_tofu"
+  },
+  "tools": [
+    "#foodindustrial:molds/tofu_mold"
+  ]
+}

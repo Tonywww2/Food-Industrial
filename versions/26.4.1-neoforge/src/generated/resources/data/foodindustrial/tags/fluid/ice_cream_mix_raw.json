@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ice_cream_mix_raw",
+    {
+      "id": "#forge:ice_cream_mix_raw",
+      "required": false
+    },
+    {
+      "id": "#c:ice_cream_mix_raw",
+      "required": false
+    }
+  ]
+}

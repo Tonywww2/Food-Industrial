@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:chloropropanal",
+    {
+      "id": "#forge:chloropropanal",
+      "required": false
+    },
+    {
+      "id": "#c:chloropropanal",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:egg_white_powder_desugared"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "semi_finished": "egg_white_powder|powder"
+    }
+  ],
+  "requirements": {
+    "heat_sensitivity": "sensitive",
+    "min_tier": "t3",
+    "temperature": "heated"
+  },
+  "time": 200
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methyl_dihydrojasmonate",
+    {
+      "id": "#forge:methyl_dihydrojasmonate",
+      "required": false
+    },
+    {
+      "id": "#c:methyl_dihydrojasmonate",
+      "required": false
+    }
+  ]
+}

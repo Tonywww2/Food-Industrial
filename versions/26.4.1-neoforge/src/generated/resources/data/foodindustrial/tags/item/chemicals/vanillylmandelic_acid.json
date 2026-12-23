@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:vanillylmandelic_acid",
+    {
+      "id": "#forge:dusts/vanillylmandelic_acid",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/vanillylmandelic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/vanillylmandelic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:gems/vanillylmandelic_acid",
+      "required": false
+    }
+  ]
+}

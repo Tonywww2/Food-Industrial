@@ -1,0 +1,22 @@
+{
+  "type": "foodindustrial:sterilizing",
+  "inputs": [
+    {
+      "semi_finished": "agar_jelly_dessert|canned"
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "pasteurizing",
+  "outputs": [
+    {
+      "semi_finished": "agar_jelly_dessert|pasteurized"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

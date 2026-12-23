@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * purity of a bridge recipe and the food quality of what went in were lost; this hands the recipe the item being
  * cooked, kept on the skillet under {@code Cooking} until the result is given (I54, 用户定 2026-12-15). Only FD's own
  * names and a constructor are targeted, so no refmap is involved. Farmer's Delight 1.3 (1.21.1) passes the input
- * itself: empty there; skipped without Farmer's Delight (26.1.2).
+ * itself: empty there; skipped without Farmer's Delight (from 26.1 on).
  */
 @Pseudo
 @Mixin(targets = "vectorwing.farmersdelight.common.item.SkilletItem")

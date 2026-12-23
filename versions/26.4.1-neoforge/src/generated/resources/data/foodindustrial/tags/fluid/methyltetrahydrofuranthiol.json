@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methyltetrahydrofuranthiol",
+    {
+      "id": "#forge:methyltetrahydrofuranthiol",
+      "required": false
+    },
+    {
+      "id": "#c:methyltetrahydrofuranthiol",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:carbon_disulfide",
+    {
+      "id": "#forge:carbon_disulfide",
+      "required": false
+    },
+    {
+      "id": "#c:carbon_disulfide",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methyl_sorbate",
+    {
+      "id": "#forge:methyl_sorbate",
+      "required": false
+    },
+    {
+      "id": "#c:methyl_sorbate",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:tolualdehydes",
+    {
+      "id": "#forge:tolualdehydes",
+      "required": false
+    },
+    {
+      "id": "#c:tolualdehydes",
+      "required": false
+    }
+  ]
+}

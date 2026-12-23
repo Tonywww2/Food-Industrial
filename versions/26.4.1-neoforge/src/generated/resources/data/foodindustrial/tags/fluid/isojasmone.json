@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isojasmone",
+    {
+      "id": "#forge:isojasmone",
+      "required": false
+    },
+    {
+      "id": "#c:isojasmone",
+      "required": false
+    }
+  ]
+}

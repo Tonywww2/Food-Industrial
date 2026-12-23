@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethylene",
+    {
+      "id": "#forge:ethylene",
+      "required": false
+    },
+    {
+      "id": "#c:ethylene",
+      "required": false
+    }
+  ]
+}

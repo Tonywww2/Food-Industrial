@@ -1,0 +1,20 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "dragon_beard_candy|sugar_threads"
+    },
+    {
+      "ingredient": "#foodindustrial:materials/nuts"
+    }
+  ],
+  "process": "forming",
+  "result": {
+    "count": 4,
+    "semi_finished": "dragon_beard_candy|bulk"
+  },
+  "tools": [
+    "#foodindustrial:molds/filling_mold"
+  ]
+}

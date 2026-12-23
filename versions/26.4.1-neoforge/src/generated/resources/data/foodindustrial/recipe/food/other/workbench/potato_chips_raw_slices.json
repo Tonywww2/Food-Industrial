@@ -1,0 +1,16 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "ingredient": "#foodindustrial:materials/potato"
+    }
+  ],
+  "process": "cutting",
+  "result": {
+    "count": 4,
+    "semi_finished": "potato_chips|raw_slices"
+  },
+  "tools": [
+    "#foodindustrial:knives"
+  ]
+}

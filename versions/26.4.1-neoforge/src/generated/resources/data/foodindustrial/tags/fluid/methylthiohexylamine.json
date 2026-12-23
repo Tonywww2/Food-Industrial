@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylthiohexylamine",
+    {
+      "id": "#forge:methylthiohexylamine",
+      "required": false
+    },
+    {
+      "id": "#c:methylthiohexylamine",
+      "required": false
+    }
+  ]
+}

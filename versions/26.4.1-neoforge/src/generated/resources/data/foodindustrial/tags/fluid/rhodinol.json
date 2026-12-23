@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:rhodinol",
+    {
+      "id": "#forge:rhodinol",
+      "required": false
+    },
+    {
+      "id": "#c:rhodinol",
+      "required": false
+    }
+  ]
+}

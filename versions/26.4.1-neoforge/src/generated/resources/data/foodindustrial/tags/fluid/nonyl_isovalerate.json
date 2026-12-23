@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:nonyl_isovalerate",
+    {
+      "id": "#forge:nonyl_isovalerate",
+      "required": false
+    },
+    {
+      "id": "#c:nonyl_isovalerate",
+      "required": false
+    }
+  ]
+}

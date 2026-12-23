@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:phenethyl_propionate",
+    {
+      "id": "#forge:phenethyl_propionate",
+      "required": false
+    },
+    {
+      "id": "#c:phenethyl_propionate",
+      "required": false
+    }
+  ]
+}

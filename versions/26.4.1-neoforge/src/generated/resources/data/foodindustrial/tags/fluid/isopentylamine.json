@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isopentylamine",
+    {
+      "id": "#forge:isopentylamine",
+      "required": false
+    },
+    {
+      "id": "#c:isopentylamine",
+      "required": false
+    }
+  ]
+}

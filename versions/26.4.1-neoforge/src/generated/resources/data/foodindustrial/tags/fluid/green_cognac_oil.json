@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:green_cognac_oil",
+    {
+      "id": "#forge:green_cognac_oil",
+      "required": false
+    },
+    {
+      "id": "#c:green_cognac_oil",
+      "required": false
+    }
+  ]
+}

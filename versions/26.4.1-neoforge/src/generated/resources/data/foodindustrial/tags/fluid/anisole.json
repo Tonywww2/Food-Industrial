@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:anisole",
+    {
+      "id": "#forge:anisole",
+      "required": false
+    },
+    {
+      "id": "#c:anisole",
+      "required": false
+    }
+  ]
+}

@@ -12,7 +12,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 //? if >=26.1 {
 /*import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.block.FluidModel;
 *///?} else {
 import net.minecraft.client.gui.GuiGraphics;
@@ -23,6 +22,13 @@ import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 //?}
 //? if neoforge && <26.1 {
 /*import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+*///?}
+//? if >=26.1 && <26.4 {
+/*import com.mojang.blaze3d.pipeline.RenderPipeline;
+import net.minecraft.client.renderer.RenderPipelines;
+*///?}
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
 *///?}
 
 /**
@@ -47,6 +53,15 @@ public final class Canvas {
     }
     //?}
 
+    //? if >=26.1 && <26.4 {
+    /*/^* How the GUI draws a texture. ^/
+    private static final RenderPipeline TEXTURED = RenderPipelines.GUI_TEXTURED;
+    *///?}
+    //? if >=26.4 {
+    /*/^* How the GUI draws a texture. ^/
+    private static final GuiPipeline TEXTURED = GuiPipeline.TEXTURED;
+    *///?}
+
     private final Font font;
 
     public Font font() {
@@ -68,7 +83,7 @@ public final class Canvas {
     /** A region of a texture ({@code namespace:textures/…png}) at its own size. */
     public void blit(String texture, int x, int y, int u, int v, int w, int h, int textureWidth, int textureHeight) {
         //? if >=26.1 {
-        /*graphics.blit(RenderPipelines.GUI_TEXTURED, PlatformIdentifier.parse(texture), x, y, (float) u, (float) v, w, h, textureWidth, textureHeight);
+        /*graphics.blit(TEXTURED, PlatformIdentifier.parse(texture), x, y, (float) u, (float) v, w, h, textureWidth, textureHeight);
         *///?} else {
         graphics.blit(PlatformIdentifier.parse(texture), x, y, (float) u, (float) v, w, h, textureWidth, textureHeight);
         //?}
@@ -119,7 +134,7 @@ public final class Canvas {
                 int px = x + dx;
                 int py = y + h - dy - th;
                 //? if >=26.1 {
-                /*graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, px, py, tw, th, tint | 0xFF000000);
+                /*graphics.blitSprite(TEXTURED, sprite, px, py, tw, th, tint | 0xFF000000);
                 *///?} else {
                 graphics.blit(px, py, 0, tw, th, sprite, ((tint >> 16) & 255) / 255F, ((tint >> 8) & 255) / 255F, (tint & 255) / 255F, 1F);
                 //?}

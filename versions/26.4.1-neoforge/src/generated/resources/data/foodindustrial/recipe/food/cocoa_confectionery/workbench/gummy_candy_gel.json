@@ -1,0 +1,40 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "ingredient": "#foodindustrial:chemicals/gelatin"
+    },
+    {
+      "count": 2,
+      "ingredient": "#foodindustrial:chemicals/sucrose"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:glucose_syrup"
+      }
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/citric_acid"
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "thickener"
+        ],
+        "item": "state"
+      },
+      "taste",
+      "color",
+      "preservation"
+    ]
+  },
+  "result": {
+    "count": 4,
+    "semi_finished": "gummy_candy|gelatin_stock"
+  }
+}

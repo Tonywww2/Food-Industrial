@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:lactulose_syrup",
+    {
+      "id": "#forge:lactulose_syrup",
+      "required": false
+    },
+    {
+      "id": "#c:lactulose_syrup",
+      "required": false
+    }
+  ]
+}

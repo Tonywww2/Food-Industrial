@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sorbitol",
+    {
+      "id": "#forge:dusts/sorbitol",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/sorbitol",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/sorbitol",
+      "required": false
+    },
+    {
+      "id": "#c:gems/sorbitol",
+      "required": false
+    }
+  ]
+}

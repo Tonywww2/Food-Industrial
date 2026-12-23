@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethanedithiol",
+    {
+      "id": "#forge:ethanedithiol",
+      "required": false
+    },
+    {
+      "id": "#c:ethanedithiol",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sarsaparilla_extract",
+    {
+      "id": "#forge:sarsaparilla_extract",
+      "required": false
+    },
+    {
+      "id": "#c:sarsaparilla_extract",
+      "required": false
+    }
+  ]
+}

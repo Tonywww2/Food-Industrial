@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:orange_leaf_absolute",
+    {
+      "id": "#forge:orange_leaf_absolute",
+      "required": false
+    },
+    {
+      "id": "#c:orange_leaf_absolute",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "foodindustrial:block/homogenizing_sterilizer_shape",
+  "textures": {
+    "front": "foodindustrial:block/homogenizing_sterilizer_front_active",
+    "side": "foodindustrial:block/homogenizing_sterilizer_side",
+    "top": "foodindustrial:block/homogenizing_sterilizer_top"
+  }
+}

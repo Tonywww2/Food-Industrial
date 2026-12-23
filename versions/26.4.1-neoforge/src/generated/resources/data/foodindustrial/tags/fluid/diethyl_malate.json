@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:diethyl_malate",
+    {
+      "id": "#forge:diethyl_malate",
+      "required": false
+    },
+    {
+      "id": "#c:diethyl_malate",
+      "required": false
+    }
+  ]
+}

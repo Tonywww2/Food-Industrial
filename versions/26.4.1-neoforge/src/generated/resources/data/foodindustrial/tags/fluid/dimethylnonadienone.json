@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dimethylnonadienone",
+    {
+      "id": "#forge:dimethylnonadienone",
+      "required": false
+    },
+    {
+      "id": "#c:dimethylnonadienone",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:chlorobutanone",
+    {
+      "id": "#forge:chlorobutanone",
+      "required": false
+    },
+    {
+      "id": "#c:chlorobutanone",
+      "required": false
+    }
+  ]
+}

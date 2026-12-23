@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylhexenone",
+    {
+      "id": "#forge:methylhexenone",
+      "required": false
+    },
+    {
+      "id": "#c:methylhexenone",
+      "required": false
+    }
+  ]
+}

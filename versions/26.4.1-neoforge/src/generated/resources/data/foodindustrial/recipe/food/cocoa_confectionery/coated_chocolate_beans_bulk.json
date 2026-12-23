@@ -1,0 +1,29 @@
+{
+  "type": "foodindustrial:confectionery",
+  "catalyst": {
+    "ingredient": "#foodindustrial:molds/panning_drum"
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "chocolate_chips|bulk"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/sucrose"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/gum_arabic"
+    }
+  ],
+  "mode": "panning",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "coated_chocolate_beans|bulk"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 200
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:butenedial_bisacetal",
+    {
+      "id": "#forge:butenedial_bisacetal",
+      "required": false
+    },
+    {
+      "id": "#c:butenedial_bisacetal",
+      "required": false
+    }
+  ]
+}

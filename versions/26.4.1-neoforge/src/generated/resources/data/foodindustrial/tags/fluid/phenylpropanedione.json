@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:phenylpropanedione",
+    {
+      "id": "#forge:phenylpropanedione",
+      "required": false
+    },
+    {
+      "id": "#c:phenylpropanedione",
+      "required": false
+    }
+  ]
+}

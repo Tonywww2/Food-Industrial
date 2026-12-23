@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:benzenedisulfonic_acid",
+    {
+      "id": "#forge:benzenedisulfonic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:benzenedisulfonic_acid",
+      "required": false
+    }
+  ]
+}

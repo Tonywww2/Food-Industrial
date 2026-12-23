@@ -1,0 +1,12 @@
+{
+  "type": "foodindustrial:harvesting",
+  "age": 2,
+  "block": "foodindustrial:papaya_leaves",
+  "container": "minecraft:glass_bottle",
+  "cooldown": 6000,
+  "result": {
+    "amount": 250,
+    "fluid": "foodindustrial:papaya_latex"
+  },
+  "tool": "#foodindustrial:knives"
+}

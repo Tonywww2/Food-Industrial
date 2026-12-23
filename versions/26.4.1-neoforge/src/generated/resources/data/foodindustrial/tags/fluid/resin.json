@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:resin",
+    {
+      "id": "#forge:resin",
+      "required": false
+    },
+    {
+      "id": "#c:resin",
+      "required": false
+    }
+  ]
+}

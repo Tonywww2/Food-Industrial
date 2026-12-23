@@ -1,0 +1,22 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "semi_finished": "natural_casing|scraped"
+    },
+    {
+      "ingredient": "#foodindustrial:salt_position"
+    }
+  ],
+  "mode": "blending",
+  "outputs": [
+    {
+      "count": 4,
+      "item": "foodindustrial:natural_casing"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:diacetyl",
+    {
+      "id": "#forge:diacetyl",
+      "required": false
+    },
+    {
+      "id": "#c:diacetyl",
+      "required": false
+    }
+  ]
+}

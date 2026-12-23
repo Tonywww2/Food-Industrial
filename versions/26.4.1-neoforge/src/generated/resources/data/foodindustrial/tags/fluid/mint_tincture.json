@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:mint_tincture",
+    {
+      "id": "#forge:mint_tincture",
+      "required": false
+    },
+    {
+      "id": "#c:mint_tincture",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "foodindustrial:block/distillation_column_shape",
+  "textures": {
+    "front": "foodindustrial:block/distillation_column_front_active",
+    "side": "foodindustrial:block/distillation_column_side",
+    "top": "foodindustrial:block/distillation_column_top"
+  }
+}

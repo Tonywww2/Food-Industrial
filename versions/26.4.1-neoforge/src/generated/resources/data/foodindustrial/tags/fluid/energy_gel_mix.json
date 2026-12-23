@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:energy_gel_mix",
+    {
+      "id": "#forge:energy_gel_mix",
+      "required": false
+    },
+    {
+      "id": "#c:energy_gel_mix",
+      "required": false
+    }
+  ]
+}

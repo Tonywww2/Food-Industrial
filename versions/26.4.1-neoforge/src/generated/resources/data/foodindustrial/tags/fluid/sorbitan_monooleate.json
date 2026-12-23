@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sorbitan_monooleate",
+    {
+      "id": "#forge:sorbitan_monooleate",
+      "required": false
+    },
+    {
+      "id": "#c:sorbitan_monooleate",
+      "required": false
+    }
+  ]
+}

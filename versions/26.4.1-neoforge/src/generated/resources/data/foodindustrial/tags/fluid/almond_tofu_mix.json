@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:almond_tofu_mix",
+    {
+      "id": "#forge:almond_tofu_mix",
+      "required": false
+    },
+    {
+      "id": "#c:almond_tofu_mix",
+      "required": false
+    }
+  ]
+}

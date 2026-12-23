@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.IntSupplier;
 import java.util.function.Supplier;
+//? if >=26.4 {
+/*import com.tonywww.foodindustrial.core.ModInfo;
+*///?}
 //? if forge {
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -152,7 +155,7 @@ public final class PlatformConfig {
     //?} else {
     /*static void register(ModContainer container) {
         registered = true;
-        container.registerConfig(ModConfig.Type.COMMON, build(false));
+        registerCommon(container);
         if (!sorted(true).isEmpty()) {
             container.registerConfig(ModConfig.Type.CLIENT, build(true));
         }
@@ -192,6 +195,18 @@ public final class PlatformConfig {
             builder.pop();
         }
         return builder.build();
+    }
+    *///?}
+
+    //? if neoforge && <26.4 {
+    /*private static void registerCommon(ModContainer container) {
+        container.registerConfig(ModConfig.Type.COMMON, build(false));
+    }
+    *///?}
+    //? if >=26.4 {
+    /*/^* {@code LOCAL} is the new name of the common type; the file keeps the name it has on the other nodes. ^/
+    private static void registerCommon(ModContainer container) {
+        container.registerConfig(ModConfig.Type.LOCAL, build(false), ModInfo.MOD_ID + "-common.toml");
     }
     *///?}
 

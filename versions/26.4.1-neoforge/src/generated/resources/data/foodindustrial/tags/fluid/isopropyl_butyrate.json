@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isopropyl_butyrate",
+    {
+      "id": "#forge:isopropyl_butyrate",
+      "required": false
+    },
+    {
+      "id": "#c:isopropyl_butyrate",
+      "required": false
+    }
+  ]
+}

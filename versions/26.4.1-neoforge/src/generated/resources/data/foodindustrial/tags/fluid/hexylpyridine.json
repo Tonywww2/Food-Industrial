@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hexylpyridine",
+    {
+      "id": "#forge:hexylpyridine",
+      "required": false
+    },
+    {
+      "id": "#c:hexylpyridine",
+      "required": false
+    }
+  ]
+}

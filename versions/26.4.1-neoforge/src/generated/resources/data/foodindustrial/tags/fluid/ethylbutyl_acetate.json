@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethylbutyl_acetate",
+    {
+      "id": "#forge:ethylbutyl_acetate",
+      "required": false
+    },
+    {
+      "id": "#c:ethylbutyl_acetate",
+      "required": false
+    }
+  ]
+}

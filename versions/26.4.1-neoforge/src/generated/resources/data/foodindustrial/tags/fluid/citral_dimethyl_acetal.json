@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:citral_dimethyl_acetal",
+    {
+      "id": "#forge:citral_dimethyl_acetal",
+      "required": false
+    },
+    {
+      "id": "#c:citral_dimethyl_acetal",
+      "required": false
+    }
+  ]
+}

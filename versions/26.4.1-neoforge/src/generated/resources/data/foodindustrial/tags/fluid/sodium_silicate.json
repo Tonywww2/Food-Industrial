@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sodium_silicate",
+    {
+      "id": "#forge:sodium_silicate",
+      "required": false
+    },
+    {
+      "id": "#c:sodium_silicate",
+      "required": false
+    }
+  ]
+}

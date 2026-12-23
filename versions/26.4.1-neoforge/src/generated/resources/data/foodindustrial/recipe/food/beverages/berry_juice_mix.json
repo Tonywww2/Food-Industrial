@@ -1,0 +1,40 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:raw_berry_juice"
+      }
+    }
+  ],
+  "mode": "blending",
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:berry_juice"
+    }
+  ],
+  "quality": {
+    "items": [
+      "taste",
+      {
+        "accepts": [
+          "ascorbic_acid"
+        ],
+        "item": "color"
+      },
+      {
+        "accepts": [
+          "potassium_sorbate"
+        ],
+        "item": "preservation"
+      }
+    ]
+  },
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

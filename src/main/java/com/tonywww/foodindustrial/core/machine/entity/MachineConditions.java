@@ -218,7 +218,7 @@ final class MachineConditions {
         for (int i = 0; i < machine.inventory.count(SlotRole.FUEL); i++) {
             int slot = machine.inventory.slot(SlotRole.FUEL, i);
             ItemStack fuel = machine.inventory.get(slot);
-            int ticks = PlatformFuel.burnTime(machine.getLevel(), fuel);
+            int ticks = PlatformFuel.burnTime(machine, fuel);
             if (ticks > 0) {
                 machine.inventory.set(slot, PlatformFuel.afterBurning(fuel));
                 machine.heat.light(ticks);

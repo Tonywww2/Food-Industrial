@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:alpha_dihydroionone",
+    {
+      "id": "#forge:alpha_dihydroionone",
+      "required": false
+    },
+    {
+      "id": "#c:alpha_dihydroionone",
+      "required": false
+    }
+  ]
+}

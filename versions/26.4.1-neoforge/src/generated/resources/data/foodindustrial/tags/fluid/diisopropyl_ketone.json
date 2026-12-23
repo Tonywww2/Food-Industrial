@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:diisopropyl_ketone",
+    {
+      "id": "#forge:diisopropyl_ketone",
+      "required": false
+    },
+    {
+      "id": "#c:diisopropyl_ketone",
+      "required": false
+    }
+  ]
+}

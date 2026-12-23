@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:cinnamaldehyde",
+    {
+      "id": "#forge:cinnamaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:cinnamaldehyde",
+      "required": false
+    }
+  ]
+}

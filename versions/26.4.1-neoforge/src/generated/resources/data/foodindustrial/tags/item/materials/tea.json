@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:crops/tealeaf",
+      "required": false
+    },
+    {
+      "id": "#forge:crops/tealeaf",
+      "required": false
+    },
+    "foodindustrial:tea_leaf"
+  ]
+}

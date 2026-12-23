@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:garlic",
+    {
+      "id": "#c:crops/garlic",
+      "required": false
+    },
+    {
+      "id": "#forge:crops/garlic",
+      "required": false
+    }
+  ]
+}

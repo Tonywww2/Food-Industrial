@@ -1,0 +1,18 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "ingredient": "#foodindustrial:materials/duck"
+    },
+    {
+      "ingredient": "#foodindustrial:salt_position"
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": []
+  },
+  "result": {
+    "semi_finished": "salted_duck|salted"
+  }
+}

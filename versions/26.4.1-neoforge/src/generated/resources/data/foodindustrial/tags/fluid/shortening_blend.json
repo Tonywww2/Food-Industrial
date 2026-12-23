@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:shortening_blend",
+    {
+      "id": "#forge:shortening_blend",
+      "required": false
+    },
+    {
+      "id": "#c:shortening_blend",
+      "required": false
+    }
+  ]
+}

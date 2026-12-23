@@ -208,8 +208,8 @@ public final class PlatformNetwork {
         PayloadRegistrar registrar = event.registrar(PROTOCOL);
         for (Channel<?> channel : CHANNELS) {
             StreamCodec<RegistryFriendlyByteBuf, Envelope> codec = StreamCodec.of(
-                (buf, envelope) -> buf.writeNbt(PlatformData.writeCompound(buf.registryAccess(), out -> ((Payload) envelope.value()).write(out))),
-                buf -> new Envelope(channel.type, channel, channel.decoder.read(PlatformData.readCompound(buf.registryAccess(), buf.readNbt()))));
+                (buf, envelope) -> PlatformData.write(buf, out -> ((Payload) envelope.value()).write(out)),
+                buf -> new Envelope(channel.type, channel, channel.decoder.read(PlatformData.read(buf))));
             if (channel.serverHandler != null) {
                 registrar.playToServer(channel.type, codec, PlatformNetwork::handleServer);
             } else {

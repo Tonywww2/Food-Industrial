@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:trimethylthiazole",
+    {
+      "id": "#forge:trimethylthiazole",
+      "required": false
+    },
+    {
+      "id": "#c:trimethylthiazole",
+      "required": false
+    }
+  ]
+}

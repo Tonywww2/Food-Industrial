@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sour_plum_drink_broth",
+    {
+      "id": "#forge:sour_plum_drink_broth",
+      "required": false
+    },
+    {
+      "id": "#c:sour_plum_drink_broth",
+      "required": false
+    }
+  ]
+}

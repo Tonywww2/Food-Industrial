@@ -1,0 +1,22 @@
+{
+  "type": "foodindustrial:reacting",
+  "inputs": [
+    {
+      "semi_finished": "lactone_tofu|sealed_box"
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "coagulating",
+  "outputs": [
+    {
+      "item": "foodindustrial:lactone_tofu"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "heated"
+  },
+  "time": 200
+}

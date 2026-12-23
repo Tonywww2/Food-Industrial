@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:creosol",
+    {
+      "id": "#forge:creosol",
+      "required": false
+    },
+    {
+      "id": "#c:creosol",
+      "required": false
+    }
+  ]
+}

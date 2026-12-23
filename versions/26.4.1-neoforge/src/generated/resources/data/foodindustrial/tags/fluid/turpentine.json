@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:turpentine",
+    {
+      "id": "#forge:turpentine",
+      "required": false
+    },
+    {
+      "id": "#c:turpentine",
+      "required": false
+    }
+  ]
+}

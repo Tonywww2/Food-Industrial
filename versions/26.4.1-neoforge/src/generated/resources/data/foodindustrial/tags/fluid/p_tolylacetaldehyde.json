@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:p_tolylacetaldehyde",
+    {
+      "id": "#forge:p_tolylacetaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:p_tolylacetaldehyde",
+      "required": false
+    }
+  ]
+}

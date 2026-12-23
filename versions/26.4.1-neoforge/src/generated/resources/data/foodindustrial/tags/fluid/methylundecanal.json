@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylundecanal",
+    {
+      "id": "#forge:methylundecanal",
+      "required": false
+    },
+    {
+      "id": "#c:methylundecanal",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methoxymethylbenzylamine",
+    {
+      "id": "#forge:methoxymethylbenzylamine",
+      "required": false
+    },
+    {
+      "id": "#c:methoxymethylbenzylamine",
+      "required": false
+    }
+  ]
+}

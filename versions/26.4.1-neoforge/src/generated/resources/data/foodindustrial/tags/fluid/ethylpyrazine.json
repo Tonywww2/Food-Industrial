@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethylpyrazine",
+    {
+      "id": "#forge:ethylpyrazine",
+      "required": false
+    },
+    {
+      "id": "#c:ethylpyrazine",
+      "required": false
+    }
+  ]
+}

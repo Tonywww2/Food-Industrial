@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:furfuryl_valerate",
+    {
+      "id": "#forge:furfuryl_valerate",
+      "required": false
+    },
+    {
+      "id": "#c:furfuryl_valerate",
+      "required": false
+    }
+  ]
+}

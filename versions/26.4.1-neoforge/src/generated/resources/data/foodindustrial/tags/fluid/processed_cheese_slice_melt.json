@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:processed_cheese_slice_melt",
+    {
+      "id": "#forge:processed_cheese_slice_melt",
+      "required": false
+    },
+    {
+      "id": "#c:processed_cheese_slice_melt",
+      "required": false
+    }
+  ]
+}

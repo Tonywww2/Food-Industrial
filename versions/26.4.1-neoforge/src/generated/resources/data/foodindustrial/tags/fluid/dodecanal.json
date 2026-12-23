@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dodecanal",
+    {
+      "id": "#forge:dodecanal",
+      "required": false
+    },
+    {
+      "id": "#c:dodecanal",
+      "required": false
+    }
+  ]
+}

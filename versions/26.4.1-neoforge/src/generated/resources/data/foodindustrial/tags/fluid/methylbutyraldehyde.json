@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylbutyraldehyde",
+    {
+      "id": "#forge:methylbutyraldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:methylbutyraldehyde",
+      "required": false
+    }
+  ]
+}

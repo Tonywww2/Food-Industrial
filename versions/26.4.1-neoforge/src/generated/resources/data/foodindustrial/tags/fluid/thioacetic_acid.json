@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:thioacetic_acid",
+    {
+      "id": "#forge:thioacetic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:thioacetic_acid",
+      "required": false
+    }
+  ]
+}

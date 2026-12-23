@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:calcium_ferrocyanide",
+    {
+      "id": "#forge:calcium_ferrocyanide",
+      "required": false
+    },
+    {
+      "id": "#c:calcium_ferrocyanide",
+      "required": false
+    }
+  ]
+}

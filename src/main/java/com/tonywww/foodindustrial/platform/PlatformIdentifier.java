@@ -44,9 +44,30 @@ public final class PlatformIdentifier {
     public static Identifier parse(String value) {
         return Identifier.parse(value);
     }
-    *///?} else {
-    // Forge 47.4.x backports the 1.21 factory methods and deprecates the constructors.
+    *///?} else if forge {
+    // The constructors exist on every Forge 47.x; the factory methods only from 47.3.19 (fromNamespaceAndPath, parse)
+    // and 47.3.30 (withDefaultNamespace). 47.4.x deprecates the constructors (2026-12-18).
+    @SuppressWarnings("removal")
     public static ResourceLocation id(String path) {
+        return new ResourceLocation(ModInfo.MOD_ID, path);
+    }
+
+    @SuppressWarnings("removal")
+    public static ResourceLocation id(String namespace, String path) {
+        return new ResourceLocation(namespace, path);
+    }
+
+    @SuppressWarnings("removal")
+    public static ResourceLocation vanilla(String path) {
+        return new ResourceLocation("minecraft", path);
+    }
+
+    @SuppressWarnings("removal")
+    public static ResourceLocation parse(String value) {
+        return new ResourceLocation(value);
+    }
+    //?} else {
+    /*public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(ModInfo.MOD_ID, path);
     }
 
@@ -61,5 +82,5 @@ public final class PlatformIdentifier {
     public static ResourceLocation parse(String value) {
         return ResourceLocation.parse(value);
     }
-    //?}
+    *///?}
 }

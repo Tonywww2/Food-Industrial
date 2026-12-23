@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:tetrahydrofurfuryl_propionate",
+    {
+      "id": "#forge:tetrahydrofurfuryl_propionate",
+      "required": false
+    },
+    {
+      "id": "#c:tetrahydrofurfuryl_propionate",
+      "required": false
+    }
+  ]
+}

@@ -123,7 +123,7 @@ final class JeiSupport {
             if (!lines.isEmpty() && lines.get(0).left().isPresent()) {
                 net.minecraft.network.chat.FormattedText name = lines.get(0).left().get();
                 Component named = name instanceof Component component ? component.copy().append(" ").append(suffix)
-                    : Component.literal(name.getString()).append(" ").append(suffix);
+                    : Component.literal(com.tonywww.foodindustrial.platform.client.PlatformClient.plain(name)).append(" ").append(suffix);
                 lines.set(0, com.mojang.datafixers.util.Either.left(named));
                 return;
             }

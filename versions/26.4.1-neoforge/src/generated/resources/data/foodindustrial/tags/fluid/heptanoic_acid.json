@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:heptanoic_acid",
+    {
+      "id": "#forge:heptanoic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:heptanoic_acid",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ferric_citrate",
+    {
+      "id": "#forge:ferric_citrate",
+      "required": false
+    },
+    {
+      "id": "#c:ferric_citrate",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ocimene",
+    {
+      "id": "#forge:ocimene",
+      "required": false
+    },
+    {
+      "id": "#c:ocimene",
+      "required": false
+    }
+  ]
+}

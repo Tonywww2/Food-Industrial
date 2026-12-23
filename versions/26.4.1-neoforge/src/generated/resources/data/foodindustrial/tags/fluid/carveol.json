@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:carveol",
+    {
+      "id": "#forge:carveol",
+      "required": false
+    },
+    {
+      "id": "#c:carveol",
+      "required": false
+    }
+  ]
+}

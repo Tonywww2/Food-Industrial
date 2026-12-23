@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:pyruvaldehyde",
+    {
+      "id": "#forge:pyruvaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:pyruvaldehyde",
+      "required": false
+    }
+  ]
+}

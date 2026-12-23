@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:valerylfuran",
+    {
+      "id": "#forge:valerylfuran",
+      "required": false
+    },
+    {
+      "id": "#c:valerylfuran",
+      "required": false
+    }
+  ]
+}

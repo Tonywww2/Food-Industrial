@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isobutyl_methylthiobutyrate",
+    {
+      "id": "#forge:isobutyl_methylthiobutyrate",
+      "required": false
+    },
+    {
+      "id": "#c:isobutyl_methylthiobutyrate",
+      "required": false
+    }
+  ]
+}

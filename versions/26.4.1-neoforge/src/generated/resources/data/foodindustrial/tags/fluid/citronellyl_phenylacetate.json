@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:citronellyl_phenylacetate",
+    {
+      "id": "#forge:citronellyl_phenylacetate",
+      "required": false
+    },
+    {
+      "id": "#c:citronellyl_phenylacetate",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:xanthan_gum",
+    {
+      "id": "#forge:dusts/xanthan_gum",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/xanthan_gum",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/xanthan_gum",
+      "required": false
+    },
+    {
+      "id": "#c:gems/xanthan_gum",
+      "required": false
+    }
+  ]
+}

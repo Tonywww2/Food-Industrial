@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:abe_broth",
+    {
+      "id": "#forge:abe_broth",
+      "required": false
+    },
+    {
+      "id": "#c:abe_broth",
+      "required": false
+    }
+  ]
+}

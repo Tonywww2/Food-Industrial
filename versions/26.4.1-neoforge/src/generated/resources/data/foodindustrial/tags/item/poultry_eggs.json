@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#foodindustrial:materials/duck_egg",
+      "required": false
+    },
+    {
+      "id": "#foodindustrial:materials/egg",
+      "required": false
+    }
+  ]
+}

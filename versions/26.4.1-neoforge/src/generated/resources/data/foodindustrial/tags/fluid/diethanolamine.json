@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:diethanolamine",
+    {
+      "id": "#forge:diethanolamine",
+      "required": false
+    },
+    {
+      "id": "#c:diethanolamine",
+      "required": false
+    }
+  ]
+}

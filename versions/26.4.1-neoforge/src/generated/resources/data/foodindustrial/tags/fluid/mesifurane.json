@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:mesifurane",
+    {
+      "id": "#forge:mesifurane",
+      "required": false
+    },
+    {
+      "id": "#c:mesifurane",
+      "required": false
+    }
+  ]
+}

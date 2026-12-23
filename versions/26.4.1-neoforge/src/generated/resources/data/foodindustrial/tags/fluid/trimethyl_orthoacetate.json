@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:trimethyl_orthoacetate",
+    {
+      "id": "#forge:trimethyl_orthoacetate",
+      "required": false
+    },
+    {
+      "id": "#c:trimethyl_orthoacetate",
+      "required": false
+    }
+  ]
+}

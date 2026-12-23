@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:crops/cinnamon",
+      "required": false
+    },
+    {
+      "id": "#forge:crops/cinnamon",
+      "required": false
+    },
+    "foodindustrial:cassia_bark"
+  ]
+}

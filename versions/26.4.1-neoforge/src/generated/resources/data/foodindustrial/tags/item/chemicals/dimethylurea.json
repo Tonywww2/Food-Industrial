@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dimethylurea",
+    {
+      "id": "#forge:dusts/dimethylurea",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/dimethylurea",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/dimethylurea",
+      "required": false
+    },
+    {
+      "id": "#c:gems/dimethylurea",
+      "required": false
+    }
+  ]
+}

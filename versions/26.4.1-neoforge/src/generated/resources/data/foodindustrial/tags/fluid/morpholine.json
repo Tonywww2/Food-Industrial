@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:morpholine",
+    {
+      "id": "#forge:morpholine",
+      "required": false
+    },
+    {
+      "id": "#c:morpholine",
+      "required": false
+    }
+  ]
+}

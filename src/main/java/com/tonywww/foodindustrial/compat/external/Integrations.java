@@ -41,13 +41,19 @@ public final class Integrations {
     private Integrations() {
     }
 
-    /** Declares the config options and the recipe condition. Call during mod construction. */
+    /**
+     * Declares the config options and the recipe condition. Call during mod construction. Only the integrations this
+     * node has recipes for get options (2026-12-18); the others count as switched off.
+     */
     public static void bootstrap() {
         for (Mod mod : ALL) {
+            if (!PlatformIntegrationFormats.available(mod.id())) {
+                continue;
+            }
             ENABLED.put(mod.id(), PlatformConfig.commonBoolean("integration", mod.id(),
-                "Register this mod's physical steps for the machines of " + mod.name(), true));
+                "Add this mod's processing recipes to the machines of " + mod.name(), true));
             TIER.put(mod.id(), PlatformConfig.commonChoice("integration", mod.id() + "_tier",
-                "Device tier the machines of " + mod.name() + " count as; it fixes the purity of their products (t1-t4)",
+                "Device tier (t1-t4) the machines of " + mod.name() + " count as; it sets the purity of what they make",
                 mod.defaultTier().id(), TIERS));
         }
         PlatformRecipeConditions.setIntegrationTest((mod, tiers) -> enabled(mod) && (tiers.isEmpty() || tiers.contains(tier(mod).id())));

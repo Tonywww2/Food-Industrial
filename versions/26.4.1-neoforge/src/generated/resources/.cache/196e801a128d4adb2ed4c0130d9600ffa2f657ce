@@ -1,0 +1,17 @@
+// 26.4.1	2026-12-22T20:04:00.856657463	foodindustrial-global/Food Industrial: world interactions
+79923903921b113a7ca4f66caf5b7dbfd5cd5a2b assets/foodindustrial/items/flint_knife.json
+26e3edcf37599a902367402a0f1b69c082cc1862 assets/foodindustrial/items/fluid_bottle.json
+1d029bbcd7c423888a2f62810924aa1a909ac2d3 assets/foodindustrial/models/item/flint_knife.json
+6ded1aa7f4fea30c3c362eccce79b3a654b31a91 assets/foodindustrial/models/item/fluid_bottle.json
+fa8e3bddf0d2c5372fba585f46448171b3e687b3 data/c/tags/item/tools/knives.json
+cc82d0e4fc07993a237bb95b91a27ce0df5bb67f data/foodindustrial/recipe/flint_knife.json
+c6bce6a880f6b0097e216eeb743139492ada482f data/foodindustrial/recipe/fluid_bottle.json
+7ef3c5ffc1b1762c1ec234572d08cb9db69a2639 data/foodindustrial/recipe/world/harvest_latex.json
+5133ffcf23a2e2f3b991d6c624c7e463bfa44699 data/foodindustrial/recipe/world/harvest_resin.json
+9c58f40af212dc4becb8fd5b8da90dcd16a6ceb2 data/foodindustrial/recipe/world/nitre_soil.json
+43efa107c1285da15cd7595eb10c9330d1f70b8d data/foodindustrial/recipe/world/seawater.json
+9e22c4120fcfa78e39946e09275a9d053ab0fb96 data/foodindustrial/tags/block/harvest/latex.json
+fe8e31a9b337f6c975773d98af293768986cde88 data/foodindustrial/tags/block/harvest/resin.json
+5ace0f89987a7e4b3ed17887e275d51559dbba8d data/foodindustrial/tags/block/nitre_soil_sources.json
+56db32992c8ed9500170565b1986afeb97755976 data/foodindustrial/tags/entity_type/livestock.json
+e3abdb0d3747152ab78f1eed0487060271786aef data/foodindustrial/tags/item/knives.json

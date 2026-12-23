@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sulfanilic_diazonium",
+    {
+      "id": "#forge:sulfanilic_diazonium",
+      "required": false
+    },
+    {
+      "id": "#c:sulfanilic_diazonium",
+      "required": false
+    }
+  ]
+}

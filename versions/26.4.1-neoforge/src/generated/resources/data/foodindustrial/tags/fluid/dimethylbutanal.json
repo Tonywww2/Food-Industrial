@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dimethylbutanal",
+    {
+      "id": "#forge:dimethylbutanal",
+      "required": false
+    },
+    {
+      "id": "#c:dimethylbutanal",
+      "required": false
+    }
+  ]
+}

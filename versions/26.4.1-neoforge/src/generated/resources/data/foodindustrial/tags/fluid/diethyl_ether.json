@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:diethyl_ether",
+    {
+      "id": "#forge:diethyl_ether",
+      "required": false
+    },
+    {
+      "id": "#c:diethyl_ether",
+      "required": false
+    }
+  ]
+}

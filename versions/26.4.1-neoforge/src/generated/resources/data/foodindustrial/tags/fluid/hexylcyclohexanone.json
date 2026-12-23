@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hexylcyclohexanone",
+    {
+      "id": "#forge:hexylcyclohexanone",
+      "required": false
+    },
+    {
+      "id": "#c:hexylcyclohexanone",
+      "required": false
+    }
+  ]
+}

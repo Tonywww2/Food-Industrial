@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isoambrettolide",
+    {
+      "id": "#forge:isoambrettolide",
+      "required": false
+    },
+    {
+      "id": "#c:isoambrettolide",
+      "required": false
+    }
+  ]
+}

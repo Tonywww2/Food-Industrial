@@ -6,7 +6,6 @@ import com.tonywww.foodindustrial.platform.PlatformIdentifier;
 import com.tonywww.foodindustrial.platform.PlatformRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -25,6 +24,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.function.Supplier;
+//? if >=26.4 {
+/*import net.minecraft.world.entity.EntityTypes;
+*///?} else {
+import net.minecraft.world.entity.EntityType;
+//?}
 //? if <1.21 {
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import java.nio.charset.StandardCharsets;
@@ -384,8 +388,10 @@ public final class PlatformAttributes {
             for (PlayerAttribute attribute : PLAYER_ATTRIBUTES) {
                 //? if <1.21 {
                 event.add(EntityType.PLAYER, (Attribute) holder(attribute));
-                //?} else {
+                //?} else if <26.4 {
                 /*event.add(EntityType.PLAYER, (Holder<Attribute>) holder(attribute));
+                *///?} else {
+                /*event.add(EntityTypes.PLAYER, (Holder<Attribute>) holder(attribute));
                 *///?}
             }
         });

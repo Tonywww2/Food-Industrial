@@ -1,0 +1,37 @@
+{
+  "type": "foodindustrial:mixing",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:cooked_soy_milk"
+      }
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/glucono_delta_lactone"
+    }
+  ],
+  "mode": "blending",
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:lactone_tofu_mix"
+    }
+  ],
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "stabilizer"
+        ],
+        "item": "state"
+      },
+      "taste"
+    ]
+  },
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

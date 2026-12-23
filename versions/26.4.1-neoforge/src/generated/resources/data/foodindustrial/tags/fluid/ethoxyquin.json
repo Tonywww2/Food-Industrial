@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethoxyquin",
+    {
+      "id": "#forge:ethoxyquin",
+      "required": false
+    },
+    {
+      "id": "#c:ethoxyquin",
+      "required": false
+    }
+  ]
+}

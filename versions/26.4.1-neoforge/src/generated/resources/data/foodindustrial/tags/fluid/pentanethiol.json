@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:pentanethiol",
+    {
+      "id": "#forge:pentanethiol",
+      "required": false
+    },
+    {
+      "id": "#c:pentanethiol",
+      "required": false
+    }
+  ]
+}

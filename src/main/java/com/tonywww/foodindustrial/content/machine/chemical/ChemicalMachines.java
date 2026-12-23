@@ -19,11 +19,11 @@ import com.tonywww.foodindustrial.core.recipe.Capabilities;
 import com.tonywww.foodindustrial.core.recipe.ProcessTypes;
 import com.tonywww.foodindustrial.core.registry.ModCreativeTabs;
 import com.tonywww.foodindustrial.core.registry.SharedTags;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks.Sound;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -245,7 +245,7 @@ public final class ChemicalMachines {
 
     private static Supplier<CasingBlock> casing(String id, String zh, String en) {
         Supplier<CasingBlock> block = PlatformRegistry.block(id, CasingBlock::new,
-            BlockBehaviour.Properties.of().strength(4.0F, 8.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
+            PlatformBlocks.of(Sound.METAL).strength(4.0F, 8.0F).requiresCorrectToolForDrops());
         Supplier<BlockItem> item = PlatformRegistry.blockItem(id, block, new Item.Properties());
         Lang.add(Lang.block(id), zh, en);
         ModCreativeTabs.add(ModCreativeTabs.Tab.MACHINES, output -> output.accept(new ItemStack(item.get())));

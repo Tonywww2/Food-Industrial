@@ -1,6 +1,11 @@
 import java.util.zip.ZipFile
-// Shared node script for NeoForge nodes (1.21.1-neoforge, 26.1.2-neoforge): ModStitch + ModDevGradle.
+// Shared node script for NeoForge nodes (1.21.1-neoforge, 26.1.2-neoforge, 26.4.1-neoforge): ModStitch + ModDevGradle.
 // The Forge 1.20.1 node uses build.gradle.kts (Architectury Loom).
+buildscript {
+    // ModStitch 0.8.5, the newest, brings ModDevGradle 2.0.141, which does not find the libraries of Minecraft 26.4
+    // (Mojang's own LWJGL builds). 2.0.151 knows 26.4.1; besides that it only updates its NeoForm runtime (2026-12-22).
+    dependencies { classpath("net.neoforged:moddev-gradle:2.0.151") }
+}
 plugins {
     id("dev.isxander.modstitch.base") version "0.8.5"
 }
@@ -112,6 +117,7 @@ repositories {
         name = "BlameJared (JEI / Patchouli)"
         content {
             includeGroup("mezz.jei")
+            includeGroup("net.mezzdev.config")
             includeGroup("vazkii.patchouli")
         }
     }
@@ -196,6 +202,28 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
 }
 
+/**
+ * The pack format members of pack.mcmeta for the node's resource pack format: `pack_format` up to 64, `min_format` and
+ * `max_format` above it (Minecraft 1.21.9 on; a bare `pack_format` above 64 is an error there).
+ */
+fun packFormatFields(format: Int): String =
+    if (format <= 64) "\"pack_format\": $format" else "\"min_format\": $format,\n    \"max_format\": $format"
+
+/**
+ * The optional dependencies of this node as metadata tables: one `vers.optional.<mod id>=<version range>` key per mod
+ * in versions/<node>/gradle.properties (an empty range means any version, written as "*": Forge 47 reads a missing range
+ * as one that no version satisfies). Each is optional and loads before this mod.
+ * The text replaces `${optionalDependencies}` at the end of a comment line in the metadata file, so the file stays
+ * valid TOML before expansion.
+ */
+fun optionalDependencies(kind: String): String =
+    project.properties.keys.filter { it.startsWith("vers.optional.") }.sorted().joinToString("") { key ->
+        val range = project.property(key).toString()
+        "\n\n[[dependencies.$modId]]\n    modId = \"${key.removePrefix("vers.optional.")}\"\n" + kind +
+            "    versionRange = \"${range.ifEmpty { "*" }}\"\n" +
+            "    ordering = \"AFTER\"\n    side = \"BOTH\""
+    }
+
 tasks {
     withType<JavaCompile>().configureEach {
         options.encoding = "UTF-8"
@@ -218,9 +246,13 @@ tasks {
             "loaderRange" to project.property("vers.loaderRange"),
             "loaderDepRange" to project.property("vers.loaderDepRange"),
             "minecraftRange" to project.property("vers.minecraftRange"),
-            "packFormat" to project.property("vers.packFormat"),
+            "packFormat" to packFormatFields(project.property("vers.packFormat").toString().toInt()),
+            "issues" to project.property("mod.issues"),
+            "optionalDependencies" to optionalDependencies("    type = \"optional\"\n"),
         )
         inputs.properties(props)
+        // Read and write the templates as UTF-8 whatever the JVM default is.
+        filteringCharset = "UTF-8"
         filesMatching(listOf("META-INF/neoforge.mods.toml", "pack.mcmeta")) { expand(props) }
         // NeoForge ships META-INF/neoforge.mods.toml; the Forge metadata belongs to the 1.20.1 node.
         exclude("META-INF/mods.toml")
@@ -245,6 +277,8 @@ tasks {
 
     jar {
         from(generatedResources) { exclude(".cache/**") }
+        // The licence notice under a name no other mod's jar uses.
+        from(rootProject.file("LICENSE")) { rename { "LICENSE_$modId" } }
         manifest.attributes(
             "Specification-Title" to modId,
             "Specification-Vendor" to prop("mod.authors"),

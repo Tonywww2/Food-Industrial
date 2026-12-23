@@ -38,7 +38,6 @@ import net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.transfer.ItemAccessResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -118,10 +117,24 @@ final class FluidContainers {
         //? if neoforge && <26.1 {
         /*return bucket.content;
         *///?}
-        //? if >=26.1 {
+        //? if >=26.1 && <26.4 {
         /*return bucket.content;
         *///?}
+        //? if >=26.4 {
+        /*return bucket.getContent();
+        *///?}
     }
+
+    //? if >=26.1 && <26.4 {
+    /*private static ItemStack bucketOf(FluidStack stack) {
+        return stack.getFluidType().getBucket(stack);
+    }
+    *///?}
+    //? if >=26.4 {
+    /*private static ItemStack bucketOf(FluidStack stack) {
+        return stack.getFluid().getBucket(stack);
+    }
+    *///?}
 
     /** Liquid block that stamps {@code pickupPurity} on buckets filled from the world. */
     static final class Liquid extends LiquidBlock {
@@ -218,7 +231,7 @@ final class FluidContainers {
             if (!(access.getItem() instanceof BucketItem bucket)) {
                 return FluidResource.EMPTY;
             }
-            FluidResource resource = FluidResource.of(bucket.content);
+            FluidResource resource = FluidResource.of(fluidOf(bucket));
             Byte purity = access.get(PlatformPurity.COMPONENT.get());
             resource = purity == null ? resource : resource.with(PlatformPurity.COMPONENT.get(), purity);
             Integer quality = access.get(PlatformFoodData.QUALITY.get());
@@ -227,7 +240,7 @@ final class FluidContainers {
 
         @Override
         protected int getAmountFrom(ItemResource access, int index) {
-            return getResourceFrom(access, index).isEmpty() ? 0 : FluidType.BUCKET_VOLUME;
+            return getResourceFrom(access, index).isEmpty() ? 0 : PlatformWorldFluids.UNIT;
         }
 
         @Override
@@ -235,11 +248,11 @@ final class FluidContainers {
             if (amount == 0) {
                 return ItemResource.of(Items.BUCKET);
             }
-            if (amount != FluidType.BUCKET_VOLUME) {
+            if (amount != PlatformWorldFluids.UNIT) {
                 return ItemResource.EMPTY;
             }
             FluidStack stack = resource.toStack(amount);
-            ItemResource bucket = ItemResource.of(stack.getFluidType().getBucket(stack));
+            ItemResource bucket = ItemResource.of(bucketOf(stack));
             Byte purity = resource.get(PlatformPurity.COMPONENT.get());
             bucket = purity == null ? bucket : bucket.with(PlatformPurity.COMPONENT.get(), purity);
             Integer quality = resource.get(PlatformFoodData.QUALITY.get());
@@ -248,7 +261,7 @@ final class FluidContainers {
 
         @Override
         protected int getCapacity(int index, FluidResource resource) {
-            return FluidType.BUCKET_VOLUME;
+            return PlatformWorldFluids.UNIT;
         }
     }
     *///?}

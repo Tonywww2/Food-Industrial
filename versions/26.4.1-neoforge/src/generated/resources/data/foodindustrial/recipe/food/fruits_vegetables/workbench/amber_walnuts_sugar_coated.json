@@ -1,0 +1,20 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "amber_walnuts|deastringed"
+    },
+    {
+      "ingredient": "#foodindustrial:chemicals/sucrose"
+    },
+    {
+      "ingredient": "#foodindustrial:salt_position"
+    }
+  ],
+  "process": "confectionery",
+  "result": {
+    "count": 4,
+    "semi_finished": "amber_walnuts|sugar_coated"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:terpinyl_propionate",
+    {
+      "id": "#forge:terpinyl_propionate",
+      "required": false
+    },
+    {
+      "id": "#c:terpinyl_propionate",
+      "required": false
+    }
+  ]
+}

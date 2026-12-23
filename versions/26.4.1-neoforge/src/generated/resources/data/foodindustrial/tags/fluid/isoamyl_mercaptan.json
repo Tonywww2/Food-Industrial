@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isoamyl_mercaptan",
+    {
+      "id": "#forge:isoamyl_mercaptan",
+      "required": false
+    },
+    {
+      "id": "#c:isoamyl_mercaptan",
+      "required": false
+    }
+  ]
+}

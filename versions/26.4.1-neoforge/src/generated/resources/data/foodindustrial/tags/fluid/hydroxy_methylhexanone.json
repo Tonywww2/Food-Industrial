@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hydroxy_methylhexanone",
+    {
+      "id": "#forge:hydroxy_methylhexanone",
+      "required": false
+    },
+    {
+      "id": "#c:hydroxy_methylhexanone",
+      "required": false
+    }
+  ]
+}

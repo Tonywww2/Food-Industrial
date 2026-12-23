@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:caffeine",
+    {
+      "id": "#forge:dusts/caffeine",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/caffeine",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/caffeine",
+      "required": false
+    },
+    {
+      "id": "#c:gems/caffeine",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:rose_oxide",
+    {
+      "id": "#forge:rose_oxide",
+      "required": false
+    },
+    {
+      "id": "#c:rose_oxide",
+      "required": false
+    }
+  ]
+}

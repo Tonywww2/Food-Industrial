@@ -8,6 +8,15 @@ import net.minecraft.world.level.ItemLike;
 //? if <1.21 {
 import net.minecraft.world.level.block.ComposterBlock;
 //?}
+//? if >=26.4 {
+/*import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.component.Compostable;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
+*///?}
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -18,7 +27,7 @@ import java.util.function.Supplier;
 /**
  * Items the vanilla composter takes and their chance of adding a layer (I07). Forge 1.20.1 fills the
  * composter's table at common setup; NeoForge (1.21 on) reads the data map {@code neoforge:compostables},
- * which data generation writes.
+ * which data generation writes; from 26.4 on the item carries the component {@code minecraft:compostable}.
  */
 public final class PlatformCompost {
     private static final Map<Supplier<? extends ItemLike>, Float> CHANCES = new LinkedHashMap<>();
@@ -42,16 +51,36 @@ public final class PlatformCompost {
 
     /**
      * The data generator of the chances where the node reads them from data, the data map {@code neoforge:compostables}
-     * (1.21 on); none on 1.20.1, where common setup fills the vanilla table. The content catalogue adds it to its
-     * generators ({@code compostables}).
+     * (1.21 to 26.1); none on 1.20.1, where common setup fills the vanilla table, and from 26.4 on, where they are item
+     * components. The content catalogue adds it to its generators ({@code compostables}).
      */
     public static Optional<Consumer<PlatformDatagen.Sink>> generator() {
-        //? if <1.21 {
-        return Optional.empty();
-        //?} else {
+        //? if >=1.21 && <26.4 {
         /*return Optional.of(PlatformCompost::generate);
-        *///?}
+        *///?} else {
+        return Optional.empty();
+        //?}
     }
+
+    //? if >=26.4 {
+    /*/^* Gives the items their {@code minecraft:compostable} component. Called by the mod entrypoint. ^/
+    public static void bind(IEventBus modBus) {
+        modBus.addListener((ModifyDefaultComponentsEvent event) -> CHANCES.forEach((item, chance) ->
+            event.modify(item.get(), (components, context, owner) -> components.set(DataComponents.COMPOSTABLE, new Compostable(layers(chance))))));
+    }
+
+    /^* The vanilla provider that adds a layer with {@code chance}: vanilla has one for each chance its composter knew. ^/
+    private static ResourceKey<ContextIntProvider> layers(float chance) {
+        return switch (Math.round(chance * 100)) {
+            case 30 -> ContextIntProviders.COMPOSTABLE_LOW;
+            case 50 -> ContextIntProviders.COMPOSTABLE_LOW_MEDIUM;
+            case 65 -> ContextIntProviders.COMPOSTABLE_MEDIUM;
+            case 85 -> ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH;
+            case 100 -> ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE;
+            default -> throw new IllegalArgumentException("No vanilla provider for the compost chance " + chance);
+        };
+    }
+    *///?}
 
     private static void generate(PlatformDatagen.Sink sink) {
         JsonObject values = new JsonObject();

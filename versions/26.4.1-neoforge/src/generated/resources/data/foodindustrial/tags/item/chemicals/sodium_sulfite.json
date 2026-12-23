@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sodium_sulfite",
+    {
+      "id": "#forge:dusts/sodium_sulfite",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/sodium_sulfite",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/sodium_sulfite",
+      "required": false
+    },
+    {
+      "id": "#c:gems/sodium_sulfite",
+      "required": false
+    }
+  ]
+}

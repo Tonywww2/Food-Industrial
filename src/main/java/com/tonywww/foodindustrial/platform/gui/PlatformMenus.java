@@ -5,7 +5,6 @@ import com.tonywww.foodindustrial.core.data.DataWriter;
 import com.tonywww.foodindustrial.platform.PlatformRegistry;
 import com.tonywww.foodindustrial.platform.data.PlatformData;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -15,10 +14,16 @@ import net.minecraft.world.inventory.MenuType;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 //? if forge {
+import net.minecraft.nbt.CompoundTag;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.network.NetworkHooks;
 //?} else {
 /*import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+*///?}
+//? if >=26.4 {
+/*import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
 *///?}
 
 /**
@@ -42,7 +47,7 @@ public final class PlatformMenus {
             (containerId, inventory, buf) -> factory.create(containerId, inventory, PlatformData.readCompound(null, readTag(buf == null ? null : buf.readNbt())))));
         //?} else {
         /*return PlatformRegistry.register(Registries.MENU, name, () -> IMenuTypeExtension.create(
-            (containerId, inventory, buf) -> factory.create(containerId, inventory, PlatformData.readCompound(buf.registryAccess(), readTag(buf.readNbt())))));
+            (containerId, inventory, buf) -> factory.create(containerId, inventory, PlatformData.read(buf))));
         *///?}
     }
 
@@ -50,12 +55,43 @@ public final class PlatformMenus {
     public static void open(ServerPlayer player, MenuProvider provider, Consumer<DataWriter> extra) {
         //? if forge {
         NetworkHooks.openScreen(player, provider, buf -> buf.writeNbt(PlatformData.writeCompound(null, extra)));
-        //?} else {
-        /*player.openMenu(provider, buf -> buf.writeNbt(PlatformData.writeCompound(buf.registryAccess(), extra)));
+        //?}
+        //? if neoforge && <26.4 {
+        /*player.openMenu(provider, buf -> PlatformData.write(buf, extra));
+        *///?}
+        //? if >=26.4 {
+        /*player.openMenu(new WithExtra(provider, extra));
         *///?}
     }
 
+    //? if forge {
     private static CompoundTag readTag(CompoundTag tag) {
         return tag == null ? new CompoundTag() : tag;
     }
+    //?}
+
+    //? if >=26.4 {
+    /*/^* {@code provider}, sending {@code extra} to the client: from 26.4 on the provider writes the extra data. ^/
+    private record WithExtra(MenuProvider provider, Consumer<DataWriter> extra) implements MenuProvider {
+        @Override
+        public Component getDisplayName() {
+            return provider.getDisplayName();
+        }
+
+        @Override
+        public AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
+            return provider.createMenu(containerId, inventory, player);
+        }
+
+        @Override
+        public boolean shouldTriggerClientSideContainerClosingOnOpen() {
+            return provider.shouldTriggerClientSideContainerClosingOnOpen();
+        }
+
+        @Override
+        public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+            PlatformData.write(buffer, extra);
+        }
+    }
+    *///?}
 }

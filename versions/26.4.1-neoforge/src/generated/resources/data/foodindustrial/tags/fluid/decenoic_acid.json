@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:decenoic_acid",
+    {
+      "id": "#forge:decenoic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:decenoic_acid",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:carbonated_water",
+    {
+      "id": "#forge:carbonated_water",
+      "required": false
+    },
+    {
+      "id": "#c:carbonated_water",
+      "required": false
+    }
+  ]
+}

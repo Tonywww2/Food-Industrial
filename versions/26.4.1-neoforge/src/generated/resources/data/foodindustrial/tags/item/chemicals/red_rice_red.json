@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:red_rice_red",
+    {
+      "id": "#forge:dusts/red_rice_red",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/red_rice_red",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/red_rice_red",
+      "required": false
+    },
+    {
+      "id": "#c:gems/red_rice_red",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:pyrrolidine",
+    {
+      "id": "#forge:pyrrolidine",
+      "required": false
+    },
+    {
+      "id": "#c:pyrrolidine",
+      "required": false
+    }
+  ]
+}

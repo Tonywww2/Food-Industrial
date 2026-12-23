@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:menthofuran",
+    {
+      "id": "#forge:menthofuran",
+      "required": false
+    },
+    {
+      "id": "#c:menthofuran",
+      "required": false
+    }
+  ]
+}

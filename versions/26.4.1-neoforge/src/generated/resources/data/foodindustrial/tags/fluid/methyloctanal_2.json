@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methyloctanal_2",
+    {
+      "id": "#forge:methyloctanal_2",
+      "required": false
+    },
+    {
+      "id": "#c:methyloctanal_2",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "foodindustrial:wild_atractylodes",
+    "properties": {
+      "age": "3"
+    }
+  }
+}

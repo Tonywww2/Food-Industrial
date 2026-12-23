@@ -117,4 +117,4 @@ py tools\restructure\code_locations.py --check    # 列出找不到的包、类�
 py tools\restructure\code_locations.py            # 只列出 --apply 会改的行
 ```
 
-`gate.sh` 是每一步的关口（三节点编译、数据生成零差异、测试；`jars` 与 `compare` 比对 jar 条目），用法见文件开头的注释。它是 bash 脚本，云端用它验收了每一步。
+`gate.sh` 是每一步的关口（四节点编译，2026-12-22 起含 26.4.1、数据生成零差异、测试；`jars` 与 `compare` 比对 jar 条目），用法见文件开头的注释。它是 bash 脚本，云端用它验收了每一步。

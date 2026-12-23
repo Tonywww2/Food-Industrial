@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:advantame",
+    {
+      "id": "#forge:dusts/advantame",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/advantame",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/advantame",
+      "required": false
+    },
+    {
+      "id": "#c:gems/advantame",
+      "required": false
+    }
+  ]
+}

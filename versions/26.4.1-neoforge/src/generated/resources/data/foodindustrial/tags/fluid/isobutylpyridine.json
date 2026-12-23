@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isobutylpyridine",
+    {
+      "id": "#forge:isobutylpyridine",
+      "required": false
+    },
+    {
+      "id": "#c:isobutylpyridine",
+      "required": false
+    }
+  ]
+}

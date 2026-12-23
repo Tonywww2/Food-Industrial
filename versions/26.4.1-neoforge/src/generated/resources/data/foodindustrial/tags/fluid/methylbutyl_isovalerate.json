@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylbutyl_isovalerate",
+    {
+      "id": "#forge:methylbutyl_isovalerate",
+      "required": false
+    },
+    {
+      "id": "#c:methylbutyl_isovalerate",
+      "required": false
+    }
+  ]
+}

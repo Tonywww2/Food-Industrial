@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:monocalcium_phosphate",
+    {
+      "id": "#forge:dusts/monocalcium_phosphate",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/monocalcium_phosphate",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/monocalcium_phosphate",
+      "required": false
+    },
+    {
+      "id": "#c:gems/monocalcium_phosphate",
+      "required": false
+    }
+  ]
+}

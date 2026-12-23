@@ -1,0 +1,25 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "semi_finished": "roast_duck|scalded"
+    },
+    {
+      "ingredient": "#foodindustrial:salt_position"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:maltose_syrup"
+      }
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": []
+  },
+  "result": {
+    "semi_finished": "roast_duck|glazed"
+  }
+}

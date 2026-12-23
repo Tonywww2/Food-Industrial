@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:allyl_propyl_disulfide",
+    {
+      "id": "#forge:allyl_propyl_disulfide",
+      "required": false
+    },
+    {
+      "id": "#c:allyl_propyl_disulfide",
+      "required": false
+    }
+  ]
+}

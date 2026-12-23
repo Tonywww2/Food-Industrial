@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:red_yeast_wine_raw",
+    {
+      "id": "#forge:red_yeast_wine_raw",
+      "required": false
+    },
+    {
+      "id": "#c:red_yeast_wine_raw",
+      "required": false
+    }
+  ]
+}

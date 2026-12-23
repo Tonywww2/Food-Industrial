@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ammonium_sulfide",
+    {
+      "id": "#forge:ammonium_sulfide",
+      "required": false
+    },
+    {
+      "id": "#c:ammonium_sulfide",
+      "required": false
+    }
+  ]
+}

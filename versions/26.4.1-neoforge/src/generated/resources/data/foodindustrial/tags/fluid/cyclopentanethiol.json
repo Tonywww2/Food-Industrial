@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:cyclopentanethiol",
+    {
+      "id": "#forge:cyclopentanethiol",
+      "required": false
+    },
+    {
+      "id": "#c:cyclopentanethiol",
+      "required": false
+    }
+  ]
+}

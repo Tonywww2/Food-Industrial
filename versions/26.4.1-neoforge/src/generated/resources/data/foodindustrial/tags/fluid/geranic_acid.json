@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:geranic_acid",
+    {
+      "id": "#forge:geranic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:geranic_acid",
+      "required": false
+    }
+  ]
+}

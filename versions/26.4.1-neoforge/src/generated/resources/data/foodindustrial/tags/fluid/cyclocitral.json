@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:cyclocitral",
+    {
+      "id": "#forge:cyclocitral",
+      "required": false
+    },
+    {
+      "id": "#c:cyclocitral",
+      "required": false
+    }
+  ]
+}

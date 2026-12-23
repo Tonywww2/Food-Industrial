@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:cuminaldehyde",
+    {
+      "id": "#forge:cuminaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:cuminaldehyde",
+      "required": false
+    }
+  ]
+}

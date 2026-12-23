@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:santalol",
+    {
+      "id": "#forge:santalol",
+      "required": false
+    },
+    {
+      "id": "#c:santalol",
+      "required": false
+    }
+  ]
+}

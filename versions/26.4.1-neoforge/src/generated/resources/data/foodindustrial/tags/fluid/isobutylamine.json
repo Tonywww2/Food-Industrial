@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isobutylamine",
+    {
+      "id": "#forge:isobutylamine",
+      "required": false
+    },
+    {
+      "id": "#c:isobutylamine",
+      "required": false
+    }
+  ]
+}

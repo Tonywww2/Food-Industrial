@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:carvacrol",
+    {
+      "id": "#forge:carvacrol",
+      "required": false
+    },
+    {
+      "id": "#c:carvacrol",
+      "required": false
+    }
+  ]
+}

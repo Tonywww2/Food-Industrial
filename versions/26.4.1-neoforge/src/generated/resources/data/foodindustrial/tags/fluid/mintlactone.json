@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:mintlactone",
+    {
+      "id": "#forge:mintlactone",
+      "required": false
+    },
+    {
+      "id": "#c:mintlactone",
+      "required": false
+    }
+  ]
+}

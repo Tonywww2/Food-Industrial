@@ -1,0 +1,19 @@
+{
+  "type": "foodindustrial:chilling",
+  "inputs": [
+    {
+      "semi_finished": "caramel_custard|cooked_blank"
+    }
+  ],
+  "mode": "chilling",
+  "outputs": [
+    {
+      "item": "foodindustrial:caramel_custard"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0",
+    "temperature": "cooling"
+  },
+  "time": 400
+}

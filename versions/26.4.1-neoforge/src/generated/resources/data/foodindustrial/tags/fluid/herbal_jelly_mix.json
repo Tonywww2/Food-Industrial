@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:herbal_jelly_mix",
+    {
+      "id": "#forge:herbal_jelly_mix",
+      "required": false
+    },
+    {
+      "id": "#c:herbal_jelly_mix",
+      "required": false
+    }
+  ]
+}

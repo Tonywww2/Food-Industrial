@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:taurine",
+    {
+      "id": "#forge:dusts/taurine",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/taurine",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/taurine",
+      "required": false
+    },
+    {
+      "id": "#c:gems/taurine",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethyl_vanillylmandelic_acid",
+    {
+      "id": "#forge:ethyl_vanillylmandelic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:ethyl_vanillylmandelic_acid",
+      "required": false
+    }
+  ]
+}

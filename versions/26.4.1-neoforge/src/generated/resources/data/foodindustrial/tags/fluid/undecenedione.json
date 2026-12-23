@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:undecenedione",
+    {
+      "id": "#forge:undecenedione",
+      "required": false
+    },
+    {
+      "id": "#c:undecenedione",
+      "required": false
+    }
+  ]
+}

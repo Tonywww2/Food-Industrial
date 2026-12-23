@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:vodka_spirit",
+    {
+      "id": "#forge:vodka_spirit",
+      "required": false
+    },
+    {
+      "id": "#c:vodka_spirit",
+      "required": false
+    }
+  ]
+}

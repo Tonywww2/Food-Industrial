@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:plantoil",
+      "required": false
+    },
+    {
+      "id": "#forge:plantoil",
+      "required": false
+    },
+    "foodindustrial:refined_soybean_oil"
+  ]
+}

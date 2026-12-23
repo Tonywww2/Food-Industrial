@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:allyl_cyclohexaneacetate",
+    {
+      "id": "#forge:allyl_cyclohexaneacetate",
+      "required": false
+    },
+    {
+      "id": "#c:allyl_cyclohexaneacetate",
+      "required": false
+    }
+  ]
+}

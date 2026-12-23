@@ -1,0 +1,81 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "foodindustrial:gardenia_bush",
+        "state": {
+          "age": "3"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "foodindustrial:gardenia_fruit"
+        }
+      ],
+      "modifier": [
+        {
+          "type": "minecraft:set_count",
+          "add": false,
+          "count": {
+            "type": "minecraft:uniform",
+            "max": 3,
+            "min": 2
+          }
+        },
+        {
+          "type": "minecraft:apply_bonus",
+          "enchantment": "minecraft:fortune",
+          "formula": "minecraft:uniform_bonus_count",
+          "parameters": {
+            "bonusMultiplier": 1
+          }
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "bonus_rolls": 0.0,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "foodindustrial:gardenia_bush",
+        "state": {
+          "age": "2"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "foodindustrial:gardenia_flower"
+        }
+      ],
+      "modifier": [
+        {
+          "type": "minecraft:set_count",
+          "add": false,
+          "count": {
+            "type": "minecraft:uniform",
+            "max": 2,
+            "min": 1
+          }
+        },
+        {
+          "type": "minecraft:apply_bonus",
+          "enchantment": "minecraft:fortune",
+          "formula": "minecraft:uniform_bonus_count",
+          "parameters": {
+            "bonusMultiplier": 1
+          }
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "foodindustrial:blocks/gardenia_bush"
+}

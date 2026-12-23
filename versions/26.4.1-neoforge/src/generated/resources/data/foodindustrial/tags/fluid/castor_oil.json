@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:castor_oil",
+    {
+      "id": "#forge:castor_oil",
+      "required": false
+    },
+    {
+      "id": "#c:castor_oil",
+      "required": false
+    }
+  ]
+}

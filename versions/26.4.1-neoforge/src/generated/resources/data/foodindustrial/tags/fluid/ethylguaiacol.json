@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethylguaiacol",
+    {
+      "id": "#forge:ethylguaiacol",
+      "required": false
+    },
+    {
+      "id": "#c:ethylguaiacol",
+      "required": false
+    }
+  ]
+}

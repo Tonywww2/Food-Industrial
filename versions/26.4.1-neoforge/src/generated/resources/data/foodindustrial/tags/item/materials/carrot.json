@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:carrot",
+      "required": false
+    },
+    {
+      "id": "#c:crops/carrot",
+      "required": false
+    },
+    {
+      "id": "#c:vegetables/carrot",
+      "required": false
+    },
+    {
+      "id": "#forge:crops/carrot",
+      "required": false
+    },
+    {
+      "id": "#forge:vegetables/carrot",
+      "required": false
+    }
+  ]
+}

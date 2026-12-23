@@ -1,0 +1,25 @@
+{
+  "type": "foodindustrial:separating",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "tag": "foodindustrial:guilinggao_broth"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "amount": 950,
+      "fluid": "foodindustrial:herbal_jelly_clear"
+    },
+    {
+      "item": "foodindustrial:residue"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

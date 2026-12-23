@@ -4,16 +4,13 @@
 modLoader = "javafml"
 loaderVersion = "${loaderRange}"
 license = "${license}"
-#issueTrackerURL = ""
+issueTrackerURL = "${issues}"
 
 [[mods]]
 modId = "${id}"
 version = "${version}"
 displayName = "${name}"
-#updateJSONURL = ""
-#displayURL = ""
-#logoFile = ""
-#credits = ""
+logoFile = "foodindustrial_logo.png"
 authors = "${authors}"
 description = '''${description}'''
 
@@ -31,3 +28,5 @@ description = '''${description}'''
     versionRange = "${minecraftRange}"
     ordering = "NONE"
     side = "BOTH"
+
+# Optional integrations of this node (vers.optional.* in versions/<node>/gradle.properties) follow here: ${optionalDependencies}

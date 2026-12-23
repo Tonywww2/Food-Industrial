@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "foodindustrial:jasmine_sambac_bush",
+    "properties": {
+      "age": "3"
+    }
+  }
+}

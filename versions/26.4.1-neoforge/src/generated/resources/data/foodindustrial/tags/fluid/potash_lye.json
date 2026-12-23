@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:potash_lye",
+    {
+      "id": "#forge:potash_lye",
+      "required": false
+    },
+    {
+      "id": "#c:potash_lye",
+      "required": false
+    }
+  ]
+}

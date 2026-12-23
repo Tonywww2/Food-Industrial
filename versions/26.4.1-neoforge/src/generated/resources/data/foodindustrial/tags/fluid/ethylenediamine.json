@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethylenediamine",
+    {
+      "id": "#forge:ethylenediamine",
+      "required": false
+    },
+    {
+      "id": "#c:ethylenediamine",
+      "required": false
+    }
+  ]
+}

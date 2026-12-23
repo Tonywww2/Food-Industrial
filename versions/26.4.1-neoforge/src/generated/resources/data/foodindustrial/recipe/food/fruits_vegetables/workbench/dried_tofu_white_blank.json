@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:foods/tofu"
+    }
+  ],
+  "process": "forming",
+  "result": {
+    "count": 4,
+    "semi_finished": "dried_tofu|white_blank"
+  },
+  "tools": [
+    "#foodindustrial:molds/tofu_mold"
+  ]
+}

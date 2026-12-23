@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:mint_oil",
+    {
+      "id": "#forge:mint_oil",
+      "required": false
+    },
+    {
+      "id": "#c:mint_oil",
+      "required": false
+    }
+  ]
+}

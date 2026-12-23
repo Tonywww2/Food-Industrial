@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethyl_formylalaninate",
+    {
+      "id": "#forge:ethyl_formylalaninate",
+      "required": false
+    },
+    {
+      "id": "#c:ethyl_formylalaninate",
+      "required": false
+    }
+  ]
+}

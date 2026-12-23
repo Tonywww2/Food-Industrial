@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:fluorapatite",
+    {
+      "id": "#forge:dusts/fluorapatite",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/fluorapatite",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/fluorapatite",
+      "required": false
+    },
+    {
+      "id": "#c:gems/fluorapatite",
+      "required": false
+    }
+  ]
+}

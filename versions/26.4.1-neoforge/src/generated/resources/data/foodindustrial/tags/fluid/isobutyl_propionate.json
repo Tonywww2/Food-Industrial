@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isobutyl_propionate",
+    {
+      "id": "#forge:isobutyl_propionate",
+      "required": false
+    },
+    {
+      "id": "#c:isobutyl_propionate",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:styrax",
+    {
+      "id": "#forge:styrax",
+      "required": false
+    },
+    {
+      "id": "#c:styrax",
+      "required": false
+    }
+  ]
+}

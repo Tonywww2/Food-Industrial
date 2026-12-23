@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:p_phenetidine",
+    {
+      "id": "#forge:p_phenetidine",
+      "required": false
+    },
+    {
+      "id": "#c:p_phenetidine",
+      "required": false
+    }
+  ]
+}

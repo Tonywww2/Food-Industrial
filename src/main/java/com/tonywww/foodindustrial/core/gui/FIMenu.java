@@ -1,11 +1,13 @@
 package com.tonywww.foodindustrial.core.gui;
 
+import com.tonywww.foodindustrial.core.machine.component.SlotRole;
+import com.tonywww.foodindustrial.platform.gui.PlatformSlot;
+import com.tonywww.foodindustrial.platform.player.PlatformPlayers;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
@@ -79,12 +81,22 @@ public abstract class FIMenu extends AbstractContainerMenu {
     protected final void addPlayerInventory(Inventory inventory, int y) {
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, y + row * 18));
+                addSlot(new PlatformSlot(inventory, column + row * 9 + 9, 8 + column * 18, y + row * 18, PlatformSlot.Group.INVENTORY));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(inventory, column, 8 + column * 18, y + 58));
+            addSlot(new PlatformSlot(inventory, column, 8 + column * 18, y + 58, PlatformSlot.Group.HOTBAR));
         }
+    }
+
+    /** The slot group of a machine slot's role. */
+    protected static PlatformSlot.Group group(SlotRole role) {
+        return switch (role) {
+            case INPUT, CATALYST, ADDITIVE -> PlatformSlot.Group.INPUT;
+            case FUEL -> PlatformSlot.Group.FUEL;
+            case OUTPUT -> PlatformSlot.Group.OUTPUT;
+            case UPGRADE, MODULE -> PlatformSlot.Group.OTHER;
+        };
     }
 
     /**
@@ -102,7 +114,7 @@ public abstract class FIMenu extends AbstractContainerMenu {
     /** Puts {@code stack} into the player's inventory or drops it at their feet. */
     protected final void give(Player target, ItemStack stack) {
         if (!stack.isEmpty()) {
-            target.getInventory().placeItemBackInInventory(stack);
+            PlatformPlayers.give(target, stack);
         }
     }
 

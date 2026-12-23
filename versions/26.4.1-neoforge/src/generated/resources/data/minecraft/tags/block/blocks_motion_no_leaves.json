@@ -1,0 +1,628 @@
+{
+  "values": [
+    {
+      "id": "foodindustrial:gypsum_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:alunite_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:magnesite_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:rock_salt",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:apatite_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:sulfur_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:selenium_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:chromite_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:silver_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:nickel_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:cobalt_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:tin_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:aluminum_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:zinc_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:vanadium_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:rhodium_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:molybdenum_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:bismuth_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:platinum_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:tungsten_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:palladium_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:oil_shale",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:ilmenite",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:pyrolusite",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:attapulgite_deposit",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:bentonite_deposit",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:diatomite_deposit",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:perlite_deposit",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:talc_deposit",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:trona_ore",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:nitratine",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:nitre_soil",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:stripped_rubber_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:stripped_rubber_wood",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:rubber_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:rubber_wood",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:rubber_planks",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:rubber_stairs",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:rubber_slab",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:rubber_fence",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:rubber_fence_gate",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:rubber_door",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:rubber_trapdoor",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:rubber_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:quillaja_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:gum_ghatti_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:karaya_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:gum_arabic_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:fig_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:camphor_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:chinese_cypress_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:tolu_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:sugar_maple_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:guaiac_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:sandalwood_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:cascarilla_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:oriental_sweetgum_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:frankincense_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:myrrh_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:pine_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:rosewood_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:balsam_fir_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:cascara_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:peru_balsam_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:amyris_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:black_cherry_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:elemi_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:hickory_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:benzoin_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:quassia_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:cinchona_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:mountain_maple_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:copaiba_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:catechu_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:angostura_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:ceylon_cinnamon_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:massoia_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:cassia_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:balata_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:jelutong_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:sorva_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:sapodilla_log",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:item_port",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:fluid_port",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:energy_port",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:koji_room_wall",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:kiln_brick",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:drying_room_wall",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:condenser",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:stone_mill",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:screw_press",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:boiling_stove",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:steeping_vat",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:fermentation_vat",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:koji_room",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:earth_kiln",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:pot_still",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:crystallizing_tank",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:drying_room",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:seawater_pump",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:tower_wall",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:kiln_shell",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:air_intake",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:crusher",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:solid_liquid_separator",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:stirred_reactor",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:evaporating_crystallizer",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:dryer",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:extraction_tank",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:absorption_tower",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:rotary_kiln",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:mixer",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:chemical_tower_wall",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:refractory_bricks",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:furnace_tube",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:distillation_column",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:high_pressure_reactor",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:electrolyzer",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:adsorption_column",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:electric_arc_furnace",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:gas_phase_reactor",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:spray_dryer",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:sterile_vessel_wall",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:sterile_fermenter",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:culture_bench",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:membrane_separator",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:noodle_press",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:mixing_churn",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:brick_oven",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:meat_grinder",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:candy_table",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:ice_salt_freezer",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:filling_sealer",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:food_machine_casing",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:forming_line",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:homogenizing_sterilizer",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:baking_line",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:cooker_fryer",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:aging_cellar",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:cutting_station",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:confectionery_line",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:freezing_unit",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:filling_retort_line",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:wooden_tank",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:metal_tank",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:hand_seawater_pump",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:leach_barrel",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:salt_pan",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:drying_rack",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:fumigation_box",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:platform_test",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:dev_casing",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:dev_fuel_crystallizer",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:dev_reactor",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:dev_fermenter",
+      "required": false
+    },
+    {
+      "id": "foodindustrial:dev_multiblock",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:polydimethylsiloxane",
+    {
+      "id": "#forge:polydimethylsiloxane",
+      "required": false
+    },
+    {
+      "id": "#c:polydimethylsiloxane",
+      "required": false
+    }
+  ]
+}

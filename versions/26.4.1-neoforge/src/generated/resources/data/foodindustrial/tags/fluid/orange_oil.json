@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:orange_oil",
+    {
+      "id": "#forge:orange_oil",
+      "required": false
+    },
+    {
+      "id": "#c:orange_oil",
+      "required": false
+    }
+  ]
+}

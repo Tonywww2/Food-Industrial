@@ -24,6 +24,11 @@ import net.minecraft.world.entity.animal.fox.Fox;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 *///?}
+//? if >=26.4 {
+/*import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
+*///?}
 //? if neoforge && <26.1 {
 /*import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.HierarchicalModel;
@@ -54,8 +59,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 /**
  * Custom renderers and model-layer registration for the mod's animals (civet, beaver, duck).
  * Every animal uses its own adult + baby {@link PlatformAnimalModels} geometry and dedicated
- * {@code textures/entity/<id>.png} / {@code <id>_baby.png} Box-UV textures on all three nodes
- * ({@code 1.20.1-forge}, {@code 1.21.1-neoforge}, {@code 26.1.2-neoforge}). The client half of
+ * {@code textures/entity/<id>.png} / {@code <id>_baby.png} Box-UV textures on every node. The client half of
  * {@link PlatformAnimals}; bound by the mod entrypoint on the physical client.
  */
 public final class PlatformAnimalRenderers {
@@ -73,6 +77,13 @@ public final class PlatformAnimalRenderers {
             event.registerLayerDefinition(PlatformAnimalModels.DUCK_BABY, PlatformAnimalModels::duckBabyLayer);
         });
 
+        //? if >=26.4 {
+        /*modBus.addListener((RegisterEvent event) -> event.register(ClientRegistries.ENTITY_RENDERER, registry -> {
+            for (PlatformAnimals.Registered animal : PlatformAnimals.animals()) {
+                registry.register(BuiltInRegistries.ENTITY_TYPE.getKey(animal.type().get()), renderer(animal));
+            }
+        }));
+        *///?} else {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
             for (PlatformAnimals.Registered animal : PlatformAnimals.animals()) {
                 String id = animal.id();
@@ -85,7 +96,22 @@ public final class PlatformAnimalRenderers {
                 }
             }
         });
+        //?}
     }
+
+    //? if >=26.4 {
+    /*private static EntityRendererProvider<?> renderer(PlatformAnimals.Registered animal) {
+        String id = animal.id();
+        EntityRendererProvider<Ocelot> civet = ctx -> new CivetRenderer(ctx, id);
+        EntityRendererProvider<Chicken> duck = ctx -> new DuckRenderer(ctx, id);
+        EntityRendererProvider<Fox> beaver = ctx -> new BeaverRenderer(ctx, id);
+        return switch (animal.body()) {
+            case OCELOT -> civet;
+            case CHICKEN -> duck;
+            default -> beaver;
+        };
+    }
+    *///?}
 
     //? if >=26.1 {
     /*private abstract static class DualModelMobRenderer<T extends Mob, S extends LivingEntityRenderState, M extends EntityModel<? super S>>

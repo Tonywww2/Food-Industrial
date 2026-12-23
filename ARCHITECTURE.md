@@ -1,12 +1,12 @@
-# Food Industrial 架构总览
+# FI架构 · Food Industrial 架构总览
 
-先读这一份。它回答三个问题：项目怎么组织，某样东西在哪，谁可以依赖谁。
+**FI架构**（FI 取自 Food Industrial）是本项目为 Stonecutter 单源码树设计的跨版本、跨加载器架构。四层依赖规则决定模块之间能引用谁，同名的 `platform` 子包负责隔离版本差异，R1–R5 架构测试检查这些边界。
 
 本文描述项目现在的结构。架构重做（[docs/restructure-plan.md](docs/restructure-plan.md)，2026-12-01 批准）的 P0–P7 已于 2026-12-02 全部完成：代码在第 3 节的包里，依赖只向下、越层引用为零，由架构测试检查；数据生成在各模块的 `data` 子包；配方按领域归入 `content.recipes` 的 chemical、additive、food、flavor、culture，配方 ID 已随之改名；Python 工具按组放在 `tools/`、经 `tools/fi.py` 运行，工具写的资源在 `src/main/resources-tools`；五个大类（`MachineBlockEntity`、`MachineScreen`、`MetabolismClient`、`T0DeviceBlockEntity`、`RecipeProcessor`）按段拆成了组件；结构规范写进了 CONVENTIONS 第 12 节。规范以 [CONVENTIONS.md](CONVENTIONS.md) 为准，本文不重复。
 
 ## 1 项目是什么
 
-一个 Minecraft 模组，一棵源码树，用 Stonecutter 构建三个节点：`1.20.1-forge`（Forge 47.4.0，默认 / 激活）、`1.21.1-neoforge`（NeoForge 21.1.235）、`26.1.2-neoforge`（NeoForge 26.1.2.109）。内容是食品添加剂、化工中间体和成品食品的生产线，共 46 台机器。
+一个 Minecraft 模组，一棵源码树，用 Stonecutter 构建四个节点：`1.20.1-forge`（Forge 47.4.0，默认 / 激活）、`1.21.1-neoforge`（NeoForge 21.1.235）、`26.1.2-neoforge`（NeoForge 26.1.2.109）、`26.4.1-neoforge`（NeoForge 26.4.1.5-beta，2026-12-22 加）。内容是食品添加剂、化工中间体和成品食品的生产线，共 46 台机器。
 
 | 项 | 数量（2026-12-02 实测，重做完成后） |
 | --- | --- |
@@ -22,7 +22,7 @@
 
 | 目录 | 内容 |
 | --- | --- |
-| `src/main/java/com/tonywww/foodindustrial` | 全部 Java 代码（三个节点共用） |
+| `src/main/java/com/tonywww/foodindustrial` | 全部 Java 代码（四个节点共用） |
 | `src/create05/java` | 只给 `1.20.1-forge` 的机械动力 0.5.1 桥接（CONVENTIONS 第 6 节） |
 | `src/main/resources` | 手写的资源：`META-INF/mods.toml`、`META-INF/neoforge.mods.toml`、`pack.mcmeta`、mixin 配置 |
 | `src/main/resources-tools` | Python 工具写的资源：数据表、贴图、方块状态与模型（不手改，用 `tools/fi.py` 重新生成） |
@@ -61,7 +61,7 @@
 | 外围 | `compat`、`dev`、入口类 | 其他模组的联动、开发命令、把各层接起来 | 被下面三层引用 |
 | 内容 | `content` | 每一样具体的东西：物料、机器、手工设备、食品、世界、配方 | 引用 `compat`；内容模块之间随意互相引用 |
 | 框架 | `core` | 机制与框架：纯度、品质、配方、机器、界面 | 出现任何具体的机器、物料或食物 |
-| 适配 | `platform` 地基；`core` 的根目录（`ModInfo`）与 `data`、`storage`、`text` | 三个节点的 API 差异；各层都要用的基础类型 | 写业务规则 |
+| 适配 | `platform` 地基；`core` 的根目录（`ModInfo`）与 `data`、`storage`、`text` | 各节点的 API 差异；各层都要用的基础类型 | 写业务规则 |
 
 `api` 是纯度对外的门面，与 `core.purity` 算同一个模块。
 
@@ -168,7 +168,7 @@ com.tonywww.foodindustrial
 | 结构规范（CONVENTIONS 第 12 节） | 现行（P7 起） | 四层与依赖、包与模块布局、入口类、大类的参考线、架构测试各条规则的含义 |
 | `ArchitectureTest`（`src/test/java/com/tonywww/foodindustrial/`，随每个节点的 `test` 运行） | 现行（P0 起） | 读源码里的引用，对照层次表 `src/test/resources/architecture/layers.txt`：层的次序、客户端代码的可见性、版本条件的位置、包名与目录一致。越界引用的基线 `baseline.txt` 只许减少，P2 起为空；入口只能被外围引用（R2，不设基线）；内容模块之间允许的引用写在 `layers.txt` 的 `allow` 行，每行一条理由，用不到的允许行也算失败；包名里有 `data` 一段的数据生成类只被数据生成和 `layers.txt` 里 `data-wiring` 的类（`content.Content`）引用（R5，不设基线；`core.data`、`platform.data` 声明为 `not-data`） |
 | 注册顺序清单 `versions/<节点>/src/generated/registry-order.txt` | 现行（P0 起） | 数据生成时写出每个注册表里本模组 ID 的顺序和创造栏内容；重构后这份文件不许变 |
-| 关口脚本 `tools/restructure/gate.sh` | 现行（P0 起） | 一条命令跑完每一步的验收：三节点编译、数据生成零差异、测试；`jars`、`compare` 比对 jar 条目 |
+| 关口脚本 `tools/restructure/gate.sh` | 现行（P0 起） | 一条命令跑完每一步的验收：四节点编译、数据生成零差异、测试；`jars`、`compare` 比对 jar 条目 |
 | 实装计划表头的“代码位置”（`tools/restructure/code_locations.py --check`） | 现行（P7 起） | 表头里的包、类与路径都存在 |
 
 ## 6 内容管线
@@ -190,7 +190,7 @@ src/main/resources-tools/foodindustrial/*.json     10 张数据表，随 jar 发
 versions/<节点>/src/generated/resources      配方、模型、标签、语言、纯度数据
 ```
 
-两种生成物、两套重新生成的命令：改了设计文档的表格，先跑 `python tools/fi.py export`（或其中一步），再跑三个节点的数据生成。`python tools/fi.py check` 检查工具写的文件是否都已重新生成。
+两种生成物、两套重新生成的命令：改了设计文档的表格，先跑 `python tools/fi.py export`（或其中一步），再跑四个节点的数据生成。`python tools/fi.py check` 检查工具写的文件是否都已重新生成。
 
 ### 6.1 例子：生石灰 `quicklime`
 
@@ -255,7 +255,7 @@ versions/<节点>/src/generated/resources      配方、模型、标签、语言
 | --- | --- | --- | --- |
 | `src/main/resources` | 人 | 能 | 现行。4 个文件：`META-INF/mods.toml`、`META-INF/neoforge.mods.toml`、`pack.mcmeta`、`foodindustrial.mixins.json` |
 | `src/main/resources-tools` | Python 工具（`tools/fi.py`） | 不能，改设计文档或脚本后重新生成 | 现行（P5 起）。5,342 个文件：贴图 3,373 个、模型与方块状态 1,953 个、数据表 10 张、流体贴图的 `.mcmeta` 6 个。两个构建脚本把它加为主源码集的第二个资源目录（同一路径不能同时在两个目录里），数据生成以 `--existing` 读取 |
-| `versions/<节点>/src/generated/resources` | Java 数据生成 | 不能 | 现行；三个节点各一份，开发运行与打包原地读取（CONVENTIONS 第 5 节） |
+| `versions/<节点>/src/generated/resources` | Java 数据生成 | 不能 | 现行；四个节点各一份，开发运行与打包原地读取（CONVENTIONS 第 5 节） |
 
 ## 8 我要找某样东西，去哪
 

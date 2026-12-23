@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:allyl_cyclohexylpropionate",
+    {
+      "id": "#forge:allyl_cyclohexylpropionate",
+      "required": false
+    },
+    {
+      "id": "#c:allyl_cyclohexylpropionate",
+      "required": false
+    }
+  ]
+}

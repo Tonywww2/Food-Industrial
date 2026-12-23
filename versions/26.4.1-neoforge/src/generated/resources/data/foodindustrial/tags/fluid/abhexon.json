@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:abhexon",
+    {
+      "id": "#forge:abhexon",
+      "required": false
+    },
+    {
+      "id": "#c:abhexon",
+      "required": false
+    }
+  ]
+}

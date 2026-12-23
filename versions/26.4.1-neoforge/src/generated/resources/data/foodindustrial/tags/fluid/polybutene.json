@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:polybutene",
+    {
+      "id": "#forge:polybutene",
+      "required": false
+    },
+    {
+      "id": "#c:polybutene",
+      "required": false
+    }
+  ]
+}

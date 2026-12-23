@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:foods/chocolate"
+    }
+  ],
+  "process": "confectionery",
+  "result": {
+    "count": 4,
+    "semi_finished": "chocolate_chips|bulk"
+  },
+  "tools": [
+    "#foodindustrial:molds/chocolate_mold"
+  ]
+}

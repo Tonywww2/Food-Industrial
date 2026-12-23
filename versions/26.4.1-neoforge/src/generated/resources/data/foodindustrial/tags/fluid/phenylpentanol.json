@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:phenylpentanol",
+    {
+      "id": "#forge:phenylpentanol",
+      "required": false
+    },
+    {
+      "id": "#c:phenylpentanol",
+      "required": false
+    }
+  ]
+}

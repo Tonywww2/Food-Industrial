@@ -12,3 +12,8 @@ stonecutter parameters {
     // Enables `//? if forge {` and `//? if neoforge {` in Java sources (platform package only, see CONVENTIONS.md).
     constants { match(loader, "forge", "neoforge") }
 }
+
+// Keep the publishing plugin off the classpath for normal builds and IDE sync.
+if (gradle.startParameter.taskNames.any { it.substringAfterLast(':') == "publishAllVersions" }) {
+    apply(from = "scripts/curseforge.gradle.kts")
+}

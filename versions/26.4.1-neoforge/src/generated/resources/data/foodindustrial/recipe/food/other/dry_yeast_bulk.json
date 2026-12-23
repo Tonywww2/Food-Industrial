@@ -1,0 +1,19 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:materials/fresh_yeast"
+    }
+  ],
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "dry_yeast|bulk"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:milk_tofu_sour_milk",
+    {
+      "id": "#forge:milk_tofu_sour_milk",
+      "required": false
+    },
+    {
+      "id": "#c:milk_tofu_sour_milk",
+      "required": false
+    }
+  ]
+}

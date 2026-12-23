@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:terpinyl_acetate",
+    {
+      "id": "#forge:terpinyl_acetate",
+      "required": false
+    },
+    {
+      "id": "#c:terpinyl_acetate",
+      "required": false
+    }
+  ]
+}

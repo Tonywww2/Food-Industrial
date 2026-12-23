@@ -19,10 +19,15 @@ import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.common.MinecraftForge;
 //?} else {
-/*import net.neoforged.neoforge.client.event.RenderGuiEvent;
-import net.neoforged.neoforge.client.event.ScreenEvent;
+/*import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.common.NeoForge;
+*///?}
+//? if neoforge && <26.4 {
+/*import net.neoforged.neoforge.client.event.RenderGuiEvent;
+*///?}
+//? if >=26.4 {
+/*import net.neoforged.neoforge.client.event.RenderHudEvent;
 *///?}
 //? if <26.1 {
 import net.minecraft.client.gui.GuiGraphics;
@@ -147,7 +152,34 @@ public final class PlatformHud {
         if (!(screen instanceof InventoryScreen inventory) || panel == null || !open || !panel.available()) {
             return null;
         }
-        return new int[] {inventory.getGuiLeft() + inventory.getXSize() + GAP, inventory.getGuiTop(), WIDTH, height(panel.rows().size())};
+        return new int[] {panelX(inventory), top(inventory), WIDTH, height(panel.rows().size())};
+    }
+
+    /** The left edge of the inventory window. */
+    private static int left(InventoryScreen screen) {
+        //? if >=26.4 {
+        /*return screen.getLeftPos();
+        *///?} else {
+        return screen.getGuiLeft();
+        //?}
+    }
+
+    /** The top edge of the inventory window. */
+    private static int top(InventoryScreen screen) {
+        //? if >=26.4 {
+        /*return screen.getTopPos();
+        *///?} else {
+        return screen.getGuiTop();
+        //?}
+    }
+
+    /** The left edge of the panel, beside the inventory window. */
+    private static int panelX(InventoryScreen screen) {
+        //? if >=26.4 {
+        /*return left(screen) + screen.getImageWidth() + GAP;
+        *///?} else {
+        return left(screen) + screen.getXSize() + GAP;
+        //?}
     }
 
     private static int height(int rows) {
@@ -155,8 +187,8 @@ public final class PlatformHud {
     }
 
     private static boolean overButton(InventoryScreen screen, double mouseX, double mouseY) {
-        int x = screen.getGuiLeft() + BUTTON_X;
-        int y = screen.getGuiTop() + BUTTON_Y;
+        int x = left(screen) + BUTTON_X;
+        int y = top(screen) + BUTTON_Y;
         return mouseX >= x && mouseX < x + BUTTON && mouseY >= y && mouseY < y + BUTTON;
     }
 
@@ -205,24 +237,41 @@ public final class PlatformHud {
             event.setPitch(ANGLES.pitch);
             event.setRoll(ANGLES.roll);
         });
+        //? if >=26.4 {
+        /*bus.addListener((RenderHudEvent.Post event) -> {
+            int color = tint();
+            if (color != 0) {
+                tint(event.getGuiGraphics(), color);
+            }
+        });
+        *///?} else {
         bus.addListener((RenderGuiEvent.Post event) -> {
             int color = tint();
             if (color != 0) {
                 tint(event.getGuiGraphics(), color);
             }
         });
+        //?}
         //? if <26.1 {
         bus.addListener((ScreenEvent.Render.Post event) -> {
             if (showsButton(event.getScreen())) {
                 draw(GuiCanvas.of(event.getGuiGraphics()), (InventoryScreen) event.getScreen(), event.getMouseX(), event.getMouseY());
             }
         });
-        //?} else {
+        //?} else if <26.4 {
         /*// 26.1 draws tooltips deferred at the end of the screen's own pass, before Render.Post: drawing in the
         // foreground pass keeps the carried item and item tooltips above the panel and shows the row cards
         bus.addListener((ScreenEvent.Render.Foreground event) -> {
             if (showsButton(event.getScreen())) {
                 draw(GuiCanvas.of(event.getGuiGraphics()), (InventoryScreen) event.getScreen(), event.getMouseX(), event.getMouseY());
+            }
+        });
+        *///?} else {
+        /*// as on 26.1; the graphics know the mouse
+        bus.addListener((ScreenEvent.Render.Foreground event) -> {
+            if (showsButton(event.getScreen())) {
+                draw(GuiCanvas.of(event.getGuiGraphics()), (InventoryScreen) event.getScreen(), event.getGuiGraphics().mouseX(),
+                    event.getGuiGraphics().mouseY());
             }
         });
         *///?}
@@ -232,16 +281,16 @@ public final class PlatformHud {
 
     private static void draw(GuiCanvas canvas, InventoryScreen screen, int mouseX, int mouseY) {
         Font font = Minecraft.getInstance().font;
-        int bx = screen.getGuiLeft() + BUTTON_X;
-        int by = screen.getGuiTop() + BUTTON_Y;
+        int bx = left(screen) + BUTTON_X;
+        int by = top(screen) + BUTTON_Y;
         boolean hover = overButton(screen, mouseX, mouseY);
         frame(canvas, bx, by, BUTTON, BUTTON, hover || open);
         canvas.icon(panel.buttonIcon(), bx + 1, by + 1, 8, 8);
         int hovered = -1;
         if (open) {
             List<Row> rows = panel.rows();
-            int x = screen.getGuiLeft() + screen.getXSize() + GAP;
-            int y = screen.getGuiTop();
+            int x = panelX(screen);
+            int y = top(screen);
             for (int i = 0; i < rows.size(); i++) {
                 Row row = rows.get(i);
                 int rowY = y + i * (PILL + PILL_GAP);

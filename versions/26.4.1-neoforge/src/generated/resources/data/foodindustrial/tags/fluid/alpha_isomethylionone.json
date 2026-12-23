@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:alpha_isomethylionone",
+    {
+      "id": "#forge:alpha_isomethylionone",
+      "required": false
+    },
+    {
+      "id": "#c:alpha_isomethylionone",
+      "required": false
+    }
+  ]
+}

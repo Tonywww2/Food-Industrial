@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:thiazole",
+    {
+      "id": "#forge:thiazole",
+      "required": false
+    },
+    {
+      "id": "#c:thiazole",
+      "required": false
+    }
+  ]
+}

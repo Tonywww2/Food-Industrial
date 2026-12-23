@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:tetrahydrogeraniol",
+    {
+      "id": "#forge:tetrahydrogeraniol",
+      "required": false
+    },
+    {
+      "id": "#c:tetrahydrogeraniol",
+      "required": false
+    }
+  ]
+}

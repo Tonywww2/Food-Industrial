@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methialdol",
+    {
+      "id": "#forge:methialdol",
+      "required": false
+    },
+    {
+      "id": "#c:methialdol",
+      "required": false
+    }
+  ]
+}

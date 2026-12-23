@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:geranyl_ethylbutyrate",
+    {
+      "id": "#forge:geranyl_ethylbutyrate",
+      "required": false
+    },
+    {
+      "id": "#c:geranyl_ethylbutyrate",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:guaiacol",
+    {
+      "id": "#forge:guaiacol",
+      "required": false
+    },
+    {
+      "id": "#c:guaiacol",
+      "required": false
+    }
+  ]
+}

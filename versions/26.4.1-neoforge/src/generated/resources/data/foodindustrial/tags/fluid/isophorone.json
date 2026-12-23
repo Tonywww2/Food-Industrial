@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isophorone",
+    {
+      "id": "#forge:isophorone",
+      "required": false
+    },
+    {
+      "id": "#c:isophorone",
+      "required": false
+    }
+  ]
+}

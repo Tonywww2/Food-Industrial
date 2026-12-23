@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:aspartame",
+    {
+      "id": "#forge:dusts/aspartame",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/aspartame",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/aspartame",
+      "required": false
+    },
+    {
+      "id": "#c:gems/aspartame",
+      "required": false
+    }
+  ]
+}

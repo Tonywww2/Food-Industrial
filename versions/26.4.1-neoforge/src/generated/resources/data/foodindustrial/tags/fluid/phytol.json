@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:phytol",
+    {
+      "id": "#forge:phytol",
+      "required": false
+    },
+    {
+      "id": "#c:phytol",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethyl_oleate",
+    {
+      "id": "#forge:ethyl_oleate",
+      "required": false
+    },
+    {
+      "id": "#c:ethyl_oleate",
+      "required": false
+    }
+  ]
+}

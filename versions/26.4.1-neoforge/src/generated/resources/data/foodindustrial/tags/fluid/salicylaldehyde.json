@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:salicylaldehyde",
+    {
+      "id": "#forge:salicylaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:salicylaldehyde",
+      "required": false
+    }
+  ]
+}

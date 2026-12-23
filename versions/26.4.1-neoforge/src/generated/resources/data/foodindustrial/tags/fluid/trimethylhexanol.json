@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:trimethylhexanol",
+    {
+      "id": "#forge:trimethylhexanol",
+      "required": false
+    },
+    {
+      "id": "#c:trimethylhexanol",
+      "required": false
+    }
+  ]
+}

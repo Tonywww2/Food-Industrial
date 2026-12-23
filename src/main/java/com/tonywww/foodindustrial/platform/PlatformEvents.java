@@ -13,7 +13,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.Resource;
@@ -40,8 +39,6 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 //?} else {
 /*import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -52,9 +49,22 @@ import net.neoforged.neoforge.event.TagsUpdatedEvent;
 //? if neoforge && <26.1 {
 /*import net.neoforged.neoforge.event.AddReloadListenerEvent;
 *///?}
+//? if neoforge && <26.4 {
+/*import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.event.level.BlockEvent;
+*///?}
+//? if <26.4 {
+import net.minecraft.world.item.AxeItem;
+//?}
 //? if >=26.1 {
 /*import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
+*///?}
+//? if >=26.4 {
+/*import net.minecraft.core.Holder;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.context.UseOnContext;
 *///?}
 
 /**
@@ -283,7 +293,9 @@ public final class PlatformEvents {
         gameBus().addListener(PlatformEvents::datapackSync);
         gameBus().addListener(PlatformEvents::tagsUpdated);
         gameBus().addListener(PlatformEvents::registerCommands);
+        //? if <26.4 {
         gameBus().addListener(PlatformEvents::toolModification);
+        //?}
         gameBus().addListener(PlatformEvents::levelTick);
         gameBus().addListener(PlatformEvents::rightClickBlock);
         gameBus().addListener(PlatformLoot::onLoad);
@@ -348,6 +360,22 @@ public final class PlatformEvents {
         }
     }
 
+    //? if >=26.4 {
+    /*/^*
+     * A tool's transformer is about to change the block at the clicked position, with {@code sound}; server only. From
+     * 26.4 on axes strip by data and no event tells: what strips is known by the stripping sound. Called by
+     * {@code BlockTransformerMixin}.
+     ^/
+    public static void blockTransformed(UseOnContext context, @org.jetbrains.annotations.Nullable Holder<SoundEvent> sound) {
+        if (AXE_STRIP.isEmpty() || sound == null || sound.value() != SoundEvents.AXE_STRIP.value()
+            || !(context.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        BlockPos pos = context.getClickedPos();
+        BlockState state = level.getBlockState(pos);
+        AXE_STRIP.forEach(listener -> listener.stripped(level, pos, state));
+    }
+    *///?} else {
     private static void toolModification(BlockEvent.BlockToolModificationEvent event) {
         //? if forge {
         boolean strip = event.getToolAction() == ToolActions.AXE_STRIP;
@@ -362,6 +390,7 @@ public final class PlatformEvents {
             AXE_STRIP.forEach(listener -> listener.stripped(level, event.getPos(), state));
         }
     }
+    //?}
 
     private static void registerCommands(RegisterCommandsEvent event) {
         COMMANDS.forEach(registrar -> registrar.register(event.getDispatcher(), event.getBuildContext()));
@@ -377,7 +406,12 @@ public final class PlatformEvents {
 
     private static void tagsUpdated(TagsUpdatedEvent event) {
         TAGS_UPDATED.forEach(Runnable::run);
-        if (event.getUpdateCause() == TagsUpdatedEvent.UpdateCause.CLIENT_PACKET_RECEIVED) {
+        //? if >=26.4 {
+        /*boolean fromServer = event instanceof TagsUpdatedEvent.ClientPacketReceived;
+        *///?} else {
+        boolean fromServer = event.getUpdateCause() == TagsUpdatedEvent.UpdateCause.CLIENT_PACKET_RECEIVED;
+        //?}
+        if (fromServer) {
             CLIENT_TAGS_UPDATED.forEach(Runnable::run);
         }
     }

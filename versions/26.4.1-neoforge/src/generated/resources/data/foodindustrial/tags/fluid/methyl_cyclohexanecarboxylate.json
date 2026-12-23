@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methyl_cyclohexanecarboxylate",
+    {
+      "id": "#forge:methyl_cyclohexanecarboxylate",
+      "required": false
+    },
+    {
+      "id": "#c:methyl_cyclohexanecarboxylate",
+      "required": false
+    }
+  ]
+}

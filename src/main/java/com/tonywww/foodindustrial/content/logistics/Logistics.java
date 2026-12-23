@@ -4,13 +4,14 @@ import com.tonywww.foodindustrial.content.logistics.client.LogisticsClient;
 import com.tonywww.foodindustrial.core.text.Lang;
 import com.tonywww.foodindustrial.platform.Platform;
 import com.tonywww.foodindustrial.platform.PlatformRegistry;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks.Sound;
 import com.tonywww.foodindustrial.platform.machine.PlatformMachineCapabilities;
 import com.tonywww.foodindustrial.core.registry.ModCreativeTabs;
 import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.core.registry.SharedTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
@@ -31,10 +32,10 @@ public final class Logistics {
 
     public static final Tank WOODEN_TANK = tank(TankKind.WOODEN, "木桶罐", "Wooden Tank",
         "储存液体，空手按 Shift + 右键切换底部自动排液", "Stores liquids; Shift + right-click toggles draining",
-        BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.WOOD).noOcclusion());
+        PlatformBlocks.of(Sound.WOOD).strength(2.0F).noOcclusion());
     public static final Tank METAL_TANK = tank(TankKind.METAL, "金属储罐", "Metal Tank",
         "储存液体或气体，竖直叠放时最多 8 个储罐共用容量", "Stores liquids or gases; stacked tanks share storage",
-        BlockBehaviour.Properties.of().strength(3.5F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion());
+        PlatformBlocks.of(Sound.METAL).strength(3.5F).requiresCorrectToolForDrops().noOcclusion());
 
     public static final Supplier<GasCylinderItem> GAS_CYLINDER = cylinder();
 

@@ -41,7 +41,7 @@ layer 0 open foundation
   platform.network      platform.network
   platform.datagen      platform.datagen
   platform.client       platform.client..
-  platform.mixin        platform.mixin
+  platform.mixin        platform.mixin..
   core                  core
   core.data             core.data
   core.storage          core.storage
@@ -109,6 +109,6 @@ data-wiring content.Content dev.DevTestContent
 not-data core.data platform.data
 
 # Client code without a "client" segment in its package name. Format: client-only <pattern>...
-# JEI creates its plugins only in its client entry point (JustEnoughItemsClient, all three nodes), and
+# JEI creates its plugins only in its client entry point (JustEnoughItemsClient, on every node), and
 # nothing else in the mod uses the JEI integration.
 client-only platform.compat.jei..

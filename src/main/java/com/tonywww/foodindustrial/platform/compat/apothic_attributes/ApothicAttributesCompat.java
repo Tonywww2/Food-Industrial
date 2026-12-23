@@ -1,4 +1,5 @@
 package com.tonywww.foodindustrial.platform.compat.apothic_attributes;
+//? if <26.4 {
 
 import com.tonywww.foodindustrial.platform.player.PlatformAttributes;
 import com.tonywww.foodindustrial.platform.PlatformIdentifier;
@@ -101,3 +102,4 @@ public final class ApothicAttributesCompat {
         *///?}
     }
 }
+//?}

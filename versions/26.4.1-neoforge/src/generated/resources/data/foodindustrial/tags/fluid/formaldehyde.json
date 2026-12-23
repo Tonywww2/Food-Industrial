@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:formaldehyde",
+    {
+      "id": "#forge:formaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:formaldehyde",
+      "required": false
+    }
+  ]
+}

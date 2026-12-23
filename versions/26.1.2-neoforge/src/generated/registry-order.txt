@@ -12081,7 +12081,7 @@ foodindustrial:block_transform
 foodindustrial:harvesting
 foodindustrial:pumping
 
-[registry minecraft:test_function] 24
+[registry minecraft:test_function] 34
 foodindustrial:i42/forming_line
 foodindustrial:i42/homogenizing_sterilizer
 foodindustrial:i42/baking_line
@@ -12106,6 +12106,16 @@ foodindustrial:i56/vent_range_under_roof
 foodindustrial:i56/vent_range_open_sky
 foodindustrial:i56/vent_config_off
 foodindustrial:i56/drink_animation
+foodindustrial:world/fuels
+foodindustrial:world/composting
+foodindustrial:world/stripping
+foodindustrial:world/swimming
+foodindustrial:world/liquid_flow
+foodindustrial:world/washed_away
+foodindustrial:world/bucket_from_dispenser
+foodindustrial:world/heightmap
+foodindustrial:world/block_loot
+foodindustrial:world/sapling_grows
 
 [registry minecraft:worldgen/placement_modifier_type] 1
 foodindustrial:enabled

@@ -129,8 +129,8 @@ record NeoPurityIngredient(Ingredient base, PurityThreshold threshold) implement
     }
 *///?}
 //? if >=26.1 {
-/*
-    static Codec<Ingredient> ingredientCodec() {
+
+    /*static Codec<Ingredient> ingredientCodec() {
         return Ingredient.CODEC;
     }
 

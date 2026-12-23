@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:mint_ice_cream_base",
+    {
+      "id": "#forge:mint_ice_cream_base",
+      "required": false
+    },
+    {
+      "id": "#c:mint_ice_cream_base",
+      "required": false
+    }
+  ]
+}

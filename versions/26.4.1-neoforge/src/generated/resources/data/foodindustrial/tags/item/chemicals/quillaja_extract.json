@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:quillaja_extract",
+    {
+      "id": "#forge:dusts/quillaja_extract",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/quillaja_extract",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/quillaja_extract",
+      "required": false
+    },
+    {
+      "id": "#c:gems/quillaja_extract",
+      "required": false
+    }
+  ]
+}

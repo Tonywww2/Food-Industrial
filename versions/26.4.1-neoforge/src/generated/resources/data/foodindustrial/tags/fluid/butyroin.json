@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:butyroin",
+    {
+      "id": "#forge:butyroin",
+      "required": false
+    },
+    {
+      "id": "#c:butyroin",
+      "required": false
+    }
+  ]
+}

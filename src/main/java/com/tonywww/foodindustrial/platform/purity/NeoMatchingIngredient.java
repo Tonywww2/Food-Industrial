@@ -3,7 +3,7 @@ package com.tonywww.foodindustrial.platform.purity;
 //? if neoforge {
 /*import com.mojang.serialization.MapCodec;
 import com.tonywww.foodindustrial.platform.PlatformRegistry;
-import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -13,9 +13,7 @@ import net.neoforged.neoforge.common.crafting.IngredientType;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
@@ -56,8 +54,8 @@ record NeoMatchingIngredient(Predicate<ItemStack> test, Supplier<List<ItemStack>
         if (!stack.is(template.getItem())) {
             return false;
         }
-        for (Map.Entry<DataComponentType<?>, Optional<?>> entry : template.getComponentsPatch().entrySet()) {
-            if (entry.getValue().isPresent() && !Objects.equals(stack.get(entry.getKey()), entry.getValue().get())) {
+        for (TypedDataComponent<?> component : template.getComponentsPatch().split().added()) {
+            if (!Objects.equals(stack.get(component.type()), component.value())) {
                 return false;
             }
         }
@@ -87,8 +85,8 @@ record NeoMatchingIngredient(Predicate<ItemStack> test, Supplier<List<ItemStack>
     }
 *///?}
 //? if >=26.1 {
-/*
-    @Override
+
+    /*@Override
     @SuppressWarnings("deprecation")
     public Stream<Holder<Item>> items() {
         return stacks.get().stream().<Holder<Item>>map(stack -> stack.getItem().builtInRegistryHolder()).distinct();

@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "luncheon_meat|meat_mix"
+    }
+  ],
+  "process": "cutting",
+  "result": {
+    "count": 4,
+    "semi_finished": "luncheon_meat|meat_paste"
+  },
+  "tools": [
+    "#foodindustrial:knives"
+  ]
+}

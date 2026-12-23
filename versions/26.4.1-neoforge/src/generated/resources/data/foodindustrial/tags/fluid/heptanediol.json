@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:heptanediol",
+    {
+      "id": "#forge:heptanediol",
+      "required": false
+    },
+    {
+      "id": "#c:heptanediol",
+      "required": false
+    }
+  ]
+}

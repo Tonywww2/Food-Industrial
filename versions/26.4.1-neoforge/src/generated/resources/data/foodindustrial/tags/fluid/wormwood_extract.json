@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:wormwood_extract",
+    {
+      "id": "#forge:wormwood_extract",
+      "required": false
+    },
+    {
+      "id": "#c:wormwood_extract",
+      "required": false
+    }
+  ]
+}

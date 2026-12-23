@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methane",
+    {
+      "id": "#forge:methane",
+      "required": false
+    },
+    {
+      "id": "#c:methane",
+      "required": false
+    }
+  ]
+}

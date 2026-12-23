@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "foodindustrial:hawthorn_sapling"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "foodindustrial:blocks/hawthorn_sapling"
+}

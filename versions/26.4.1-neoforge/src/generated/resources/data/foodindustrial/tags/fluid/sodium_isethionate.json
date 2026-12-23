@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sodium_isethionate",
+    {
+      "id": "#forge:sodium_isethionate",
+      "required": false
+    },
+    {
+      "id": "#c:sodium_isethionate",
+      "required": false
+    }
+  ]
+}

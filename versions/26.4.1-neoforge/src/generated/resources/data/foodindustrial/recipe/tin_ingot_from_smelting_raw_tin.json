@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "tin_ingot",
+  "ingredient": "foodindustrial:raw_tin",
+  "result": {
+    "id": "foodindustrial:tin_ingot"
+  }
+}

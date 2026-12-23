@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:acetic_anhydride",
+    {
+      "id": "#forge:acetic_anhydride",
+      "required": false
+    },
+    {
+      "id": "#c:acetic_anhydride",
+      "required": false
+    }
+  ]
+}

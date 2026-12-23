@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:pentadienal",
+    {
+      "id": "#forge:pentadienal",
+      "required": false
+    },
+    {
+      "id": "#c:pentadienal",
+      "required": false
+    }
+  ]
+}

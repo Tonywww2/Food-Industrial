@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hexamethyldisiloxane",
+    {
+      "id": "#forge:hexamethyldisiloxane",
+      "required": false
+    },
+    {
+      "id": "#c:hexamethyldisiloxane",
+      "required": false
+    }
+  ]
+}

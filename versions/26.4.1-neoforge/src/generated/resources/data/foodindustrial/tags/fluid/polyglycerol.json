@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:polyglycerol",
+    {
+      "id": "#forge:polyglycerol",
+      "required": false
+    },
+    {
+      "id": "#c:polyglycerol",
+      "required": false
+    }
+  ]
+}

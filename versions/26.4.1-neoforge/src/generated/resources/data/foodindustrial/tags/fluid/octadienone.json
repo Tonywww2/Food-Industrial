@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:octadienone",
+    {
+      "id": "#forge:octadienone",
+      "required": false
+    },
+    {
+      "id": "#c:octadienone",
+      "required": false
+    }
+  ]
+}

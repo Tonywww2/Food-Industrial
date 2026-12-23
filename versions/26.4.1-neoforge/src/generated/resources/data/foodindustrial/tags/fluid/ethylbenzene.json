@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethylbenzene",
+    {
+      "id": "#forge:ethylbenzene",
+      "required": false
+    },
+    {
+      "id": "#c:ethylbenzene",
+      "required": false
+    }
+  ]
+}

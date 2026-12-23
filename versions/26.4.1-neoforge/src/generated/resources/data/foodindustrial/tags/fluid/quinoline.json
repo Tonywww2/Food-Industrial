@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:quinoline",
+    {
+      "id": "#forge:quinoline",
+      "required": false
+    },
+    {
+      "id": "#c:quinoline",
+      "required": false
+    }
+  ]
+}

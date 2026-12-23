@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "foodindustrial:rubber_door",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "foodindustrial:rubber_door"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "foodindustrial:blocks/rubber_door"
+}

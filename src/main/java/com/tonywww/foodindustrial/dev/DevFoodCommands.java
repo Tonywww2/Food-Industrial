@@ -10,6 +10,7 @@ import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.content.food.FoodCrafting;
 import com.tonywww.foodindustrial.core.quality.FoodStacks;
 import com.tonywww.foodindustrial.content.food.SemiFinished;
+import com.tonywww.foodindustrial.platform.PlatformCommands;
 import com.tonywww.foodindustrial.platform.recipe.PlatformRecipes;
 import com.tonywww.foodindustrial.core.recipe.ProcessRecipe;
 import com.tonywww.foodindustrial.core.recipe.ProcessType;
@@ -78,7 +79,7 @@ final class DevFoodCommands {
     static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("fidev").then(Commands.literal("foodsamples").executes(DevFoodCommands::samples)));
         dispatcher.register(Commands.literal("fidev").then(Commands.literal("setquality")
-            .then(Commands.argument("code", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0))
+            .then(Commands.argument("code", PlatformCommands.integer(0, Integer.MAX_VALUE))
                 .executes(DevFoodCommands::setQuality))));
     }
 

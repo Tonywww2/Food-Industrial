@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isobutyl_hexanoate",
+    {
+      "id": "#forge:isobutyl_hexanoate",
+      "required": false
+    },
+    {
+      "id": "#c:isobutyl_hexanoate",
+      "required": false
+    }
+  ]
+}

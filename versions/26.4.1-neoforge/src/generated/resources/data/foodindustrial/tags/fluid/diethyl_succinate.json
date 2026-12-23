@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:diethyl_succinate",
+    {
+      "id": "#forge:diethyl_succinate",
+      "required": false
+    },
+    {
+      "id": "#c:diethyl_succinate",
+      "required": false
+    }
+  ]
+}

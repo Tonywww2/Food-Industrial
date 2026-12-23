@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:butenediol",
+    {
+      "id": "#forge:butenediol",
+      "required": false
+    },
+    {
+      "id": "#c:butenediol",
+      "required": false
+    }
+  ]
+}

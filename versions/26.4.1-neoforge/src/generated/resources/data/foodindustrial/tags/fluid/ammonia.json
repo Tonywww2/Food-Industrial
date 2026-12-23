@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ammonia",
+    {
+      "id": "#forge:ammonia",
+      "required": false
+    },
+    {
+      "id": "#c:ammonia",
+      "required": false
+    }
+  ]
+}

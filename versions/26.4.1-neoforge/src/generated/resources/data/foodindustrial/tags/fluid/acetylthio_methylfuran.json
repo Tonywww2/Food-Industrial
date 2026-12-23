@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:acetylthio_methylfuran",
+    {
+      "id": "#forge:acetylthio_methylfuran",
+      "required": false
+    },
+    {
+      "id": "#c:acetylthio_methylfuran",
+      "required": false
+    }
+  ]
+}

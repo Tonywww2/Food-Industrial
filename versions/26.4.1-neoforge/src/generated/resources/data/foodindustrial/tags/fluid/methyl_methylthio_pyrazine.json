@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methyl_methylthio_pyrazine",
+    {
+      "id": "#forge:methyl_methylthio_pyrazine",
+      "required": false
+    },
+    {
+      "id": "#c:methyl_methylthio_pyrazine",
+      "required": false
+    }
+  ]
+}

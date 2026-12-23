@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ginger",
+    {
+      "id": "#c:crops/ginger",
+      "required": false
+    },
+    {
+      "id": "#forge:crops/ginger",
+      "required": false
+    }
+  ]
+}

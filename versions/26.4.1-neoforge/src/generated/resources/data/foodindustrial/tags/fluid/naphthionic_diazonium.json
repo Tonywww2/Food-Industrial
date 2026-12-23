@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:naphthionic_diazonium",
+    {
+      "id": "#forge:naphthionic_diazonium",
+      "required": false
+    },
+    {
+      "id": "#c:naphthionic_diazonium",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:perillaldehyde",
+    {
+      "id": "#forge:perillaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:perillaldehyde",
+      "required": false
+    }
+  ]
+}

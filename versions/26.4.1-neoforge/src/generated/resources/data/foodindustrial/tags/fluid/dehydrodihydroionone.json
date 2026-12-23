@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dehydrodihydroionone",
+    {
+      "id": "#forge:dehydrodihydroionone",
+      "required": false
+    },
+    {
+      "id": "#c:dehydrodihydroionone",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:propyl_heptanoate",
+    {
+      "id": "#forge:propyl_heptanoate",
+      "required": false
+    },
+    {
+      "id": "#c:propyl_heptanoate",
+      "required": false
+    }
+  ]
+}

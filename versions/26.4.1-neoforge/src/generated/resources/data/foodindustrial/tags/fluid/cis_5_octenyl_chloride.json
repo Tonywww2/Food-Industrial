@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:cis_5_octenyl_chloride",
+    {
+      "id": "#forge:cis_5_octenyl_chloride",
+      "required": false
+    },
+    {
+      "id": "#c:cis_5_octenyl_chloride",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isovaleric_acid",
+    {
+      "id": "#forge:isovaleric_acid",
+      "required": false
+    },
+    {
+      "id": "#c:isovaleric_acid",
+      "required": false
+    }
+  ]
+}

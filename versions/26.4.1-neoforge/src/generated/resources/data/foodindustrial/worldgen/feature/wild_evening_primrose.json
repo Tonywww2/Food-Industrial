@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "id": "foodindustrial:wild_evening_primrose",
+    "properties": {
+      "age": "3"
+    }
+  }
+}

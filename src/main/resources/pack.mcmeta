@@ -1,8 +1,8 @@
 {
   "pack": {
     "description": {
-      "text": "${id} resources"
+      "text": "${name} resources"
     },
-    "pack_format": ${packFormat}
+    ${packFormat}
   }
 }

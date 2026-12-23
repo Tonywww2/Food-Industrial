@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:formic_acid",
+    {
+      "id": "#forge:formic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:formic_acid",
+      "required": false
+    }
+  ]
+}

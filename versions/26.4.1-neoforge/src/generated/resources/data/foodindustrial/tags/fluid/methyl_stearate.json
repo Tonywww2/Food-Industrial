@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methyl_stearate",
+    {
+      "id": "#forge:methyl_stearate",
+      "required": false
+    },
+    {
+      "id": "#c:methyl_stearate",
+      "required": false
+    }
+  ]
+}

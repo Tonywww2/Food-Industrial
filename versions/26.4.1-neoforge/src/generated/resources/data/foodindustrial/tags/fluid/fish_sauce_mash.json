@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:fish_sauce_mash",
+    {
+      "id": "#forge:fish_sauce_mash",
+      "required": false
+    },
+    {
+      "id": "#c:fish_sauce_mash",
+      "required": false
+    }
+  ]
+}

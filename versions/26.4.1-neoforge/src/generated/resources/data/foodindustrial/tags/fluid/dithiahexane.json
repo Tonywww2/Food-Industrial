@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dithiahexane",
+    {
+      "id": "#forge:dithiahexane",
+      "required": false
+    },
+    {
+      "id": "#c:dithiahexane",
+      "required": false
+    }
+  ]
+}

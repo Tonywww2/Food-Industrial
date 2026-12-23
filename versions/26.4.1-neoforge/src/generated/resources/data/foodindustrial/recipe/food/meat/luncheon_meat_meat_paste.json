@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:cutting",
+  "catalyst": {
+    "ingredient": "#foodindustrial:knives"
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "luncheon_meat|meat_mix"
+    }
+  ],
+  "mode": "chopping",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "luncheon_meat|meat_paste"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

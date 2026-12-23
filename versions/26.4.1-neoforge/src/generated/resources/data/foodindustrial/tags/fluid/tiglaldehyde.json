@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:tiglaldehyde",
+    {
+      "id": "#forge:tiglaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:tiglaldehyde",
+      "required": false
+    }
+  ]
+}

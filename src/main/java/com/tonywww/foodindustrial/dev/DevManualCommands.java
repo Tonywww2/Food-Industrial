@@ -13,6 +13,7 @@ import com.tonywww.foodindustrial.content.handcraft.DeviceContents;
 import com.tonywww.foodindustrial.content.handcraft.Fumigation;
 import com.tonywww.foodindustrial.content.handcraft.HandToolItem;
 import com.tonywww.foodindustrial.content.handcraft.T0DeviceBlockEntity;
+import com.tonywww.foodindustrial.platform.PlatformCommands;
 import com.tonywww.foodindustrial.platform.data.PlatformTags;
 import com.tonywww.foodindustrial.core.recipe.Environment;
 import net.minecraft.commands.CommandSourceStack;
@@ -58,11 +59,11 @@ final class DevManualCommands {
                     .executes(context -> use(context, false))
                     .then(Commands.literal("sneak").executes(context -> use(context, true)))))
                 .then(Commands.literal("advance").then(Commands.argument("pos", BlockPosArgument.blockPos())
-                    .then(Commands.argument("ticks", IntegerArgumentType.integer(0)).executes(DevManualCommands::advance)))))
-            .then(Commands.literal("tool").then(Commands.argument("args", StringArgumentType.greedyString()).executes(DevManualCommands::tool)))
+                    .then(Commands.argument("ticks", PlatformCommands.integer(0, Integer.MAX_VALUE)).executes(DevManualCommands::advance)))))
+            .then(Commands.literal("tool").then(Commands.argument("args", PlatformCommands.text()).executes(DevManualCommands::tool)))
             .then(Commands.literal("env").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(DevManualCommands::env)))
             .then(Commands.literal("tartar").then(Commands.argument("pos", BlockPosArgument.blockPos())
-                .then(Commands.argument("ticks", IntegerArgumentType.integer(0)).executes(DevManualCommands::tartar)))));
+                .then(Commands.argument("ticks", PlatformCommands.integer(0, Integer.MAX_VALUE)).executes(DevManualCommands::tartar)))));
     }
 
     private static String[] args(CommandContext<CommandSourceStack> context) {

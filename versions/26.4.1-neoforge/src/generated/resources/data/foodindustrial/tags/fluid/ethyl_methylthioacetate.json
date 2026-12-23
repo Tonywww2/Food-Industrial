@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethyl_methylthioacetate",
+    {
+      "id": "#forge:ethyl_methylthioacetate",
+      "required": false
+    },
+    {
+      "id": "#c:ethyl_methylthioacetate",
+      "required": false
+    }
+  ]
+}

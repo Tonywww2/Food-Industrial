@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:laurel_leaf_oleoresin",
+    {
+      "id": "#forge:laurel_leaf_oleoresin",
+      "required": false
+    },
+    {
+      "id": "#c:laurel_leaf_oleoresin",
+      "required": false
+    }
+  ]
+}

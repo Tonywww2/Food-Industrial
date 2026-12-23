@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:duck_egg",
+    {
+      "id": "#c:eggs/duck",
+      "required": false
+    },
+    {
+      "id": "#theducksmod:eggs",
+      "required": false
+    },
+    {
+      "id": "#forge:eggs/duck",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:damascenone",
+    {
+      "id": "#forge:damascenone",
+      "required": false
+    },
+    {
+      "id": "#c:damascenone",
+      "required": false
+    }
+  ]
+}

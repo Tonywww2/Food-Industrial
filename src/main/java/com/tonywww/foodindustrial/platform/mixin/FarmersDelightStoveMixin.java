@@ -19,7 +19,7 @@ import java.util.Optional;
  * recipe and the food quality of what went in were lost; this drops what the vanilla campfire makes of the same item
  * ({@code PlatformCookingResults}, answered by the bridge; I54, 用户定 2026-12-15). Only FD's own names are targeted,
  * so no refmap is involved. Farmer's Delight 1.3 (1.21.1) assembles from the input itself: empty there; skipped
- * without Farmer's Delight (26.1.2).
+ * without Farmer's Delight (from 26.1 on).
  */
 @Pseudo
 @Mixin(targets = "vectorwing.farmersdelight.common.block.entity.StoveBlockEntity")

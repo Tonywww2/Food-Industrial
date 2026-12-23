@@ -1,0 +1,30 @@
+{
+  "type": "foodindustrial:reacting",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "collagen_casing|wet_tube"
+    },
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 250,
+        "tag": "foodindustrial:ammonia"
+      }
+    }
+  ],
+  "manual": {
+    "actions": 8
+  },
+  "mode": "coagulating",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "collagen_casing|set_tube"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

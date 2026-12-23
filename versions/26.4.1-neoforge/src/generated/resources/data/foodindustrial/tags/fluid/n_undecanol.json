@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:n_undecanol",
+    {
+      "id": "#forge:n_undecanol",
+      "required": false
+    },
+    {
+      "id": "#c:n_undecanol",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:stinky_brine",
+    {
+      "id": "#forge:stinky_brine",
+      "required": false
+    },
+    {
+      "id": "#c:stinky_brine",
+      "required": false
+    }
+  ]
+}

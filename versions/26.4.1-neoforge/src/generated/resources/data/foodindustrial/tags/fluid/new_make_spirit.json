@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:new_make_spirit",
+    {
+      "id": "#forge:new_make_spirit",
+      "required": false
+    },
+    {
+      "id": "#c:new_make_spirit",
+      "required": false
+    }
+  ]
+}

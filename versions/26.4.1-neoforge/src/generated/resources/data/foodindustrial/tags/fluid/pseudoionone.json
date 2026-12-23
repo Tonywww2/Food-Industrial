@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:pseudoionone",
+    {
+      "id": "#forge:pseudoionone",
+      "required": false
+    },
+    {
+      "id": "#c:pseudoionone",
+      "required": false
+    }
+  ]
+}

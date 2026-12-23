@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ammonium_carbonate",
+    {
+      "id": "#forge:dusts/ammonium_carbonate",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/ammonium_carbonate",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/ammonium_carbonate",
+      "required": false
+    },
+    {
+      "id": "#c:gems/ammonium_carbonate",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:furan",
+    {
+      "id": "#forge:furan",
+      "required": false
+    },
+    {
+      "id": "#c:furan",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:pentyl_furanone",
+    {
+      "id": "#forge:pentyl_furanone",
+      "required": false
+    },
+    {
+      "id": "#c:pentyl_furanone",
+      "required": false
+    }
+  ]
+}

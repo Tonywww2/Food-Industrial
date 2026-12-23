@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:peppermint_oil",
+    {
+      "id": "#forge:peppermint_oil",
+      "required": false
+    },
+    {
+      "id": "#c:peppermint_oil",
+      "required": false
+    }
+  ]
+}

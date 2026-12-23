@@ -26,6 +26,12 @@ import net.minecraft.nbt.Tag;
 //? if >=1.21 && <26.1 {
 /*import net.minecraft.resources.RegistryOps;
 *///?}
+//? if neoforge {
+/*import net.minecraft.network.RegistryFriendlyByteBuf;
+*///?}
+//? if >=26.4 {
+/*import net.minecraft.core.HolderGetter;
+*///?}
 
 /**
  * {@link DataWriter} / {@link DataReader} implementations: {@code CompoundTag} before 26.1,
@@ -59,6 +65,41 @@ public final class PlatformData {
         return new TagReader(tag, registries);
         //?}
     }
+
+    //? if >=26.4 {
+    /*/^* As the method above, with the lesser registry access the game hands over in many places from 26.4 on. ^/
+    public static CompoundTag writeCompound(HolderGetter.Provider registries, Consumer<DataWriter> body) {
+        TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
+        body.accept(new ValueWriter(output));
+        return output.buildResult();
+    }
+
+    public static DataReader readCompound(HolderGetter.Provider registries, CompoundTag tag) {
+        return new ValueReader(TagValueInput.create(ProblemReporter.DISCARDING, registries, tag));
+    }
+
+    private static HolderGetter.Provider registries(RegistryFriendlyByteBuf buf) {
+        return buf.registries();
+    }
+    *///?}
+    //? if neoforge && <26.4 {
+    /*private static HolderLookup.Provider registries(RegistryFriendlyByteBuf buf) {
+        return buf.registryAccess();
+    }
+    *///?}
+
+    //? if neoforge {
+    /*/^* Writes what {@code body} writes to a network buffer, as a compound; {@link #read} reads it. ^/
+    public static void write(RegistryFriendlyByteBuf buf, Consumer<DataWriter> body) {
+        buf.writeNbt(writeCompound(registries(buf), body));
+    }
+
+    /^* Reads what {@link #write} wrote; an absent compound reads as an empty one. ^/
+    public static DataReader read(RegistryFriendlyByteBuf buf) {
+        CompoundTag tag = buf.readNbt();
+        return readCompound(registries(buf), tag == null ? new CompoundTag() : tag);
+    }
+    *///?}
 
     private static HolderLookup.Provider requireRegistries(@Nullable HolderLookup.Provider registries) {
         if (registries == null) {

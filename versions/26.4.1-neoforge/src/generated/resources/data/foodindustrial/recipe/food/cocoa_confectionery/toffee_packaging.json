@@ -1,0 +1,21 @@
+{
+  "type": "foodindustrial:packaging",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "toffee|bulk"
+    },
+    {
+      "ingredient": "#foodindustrial:containers/paper_bag"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "foodindustrial:toffee"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 40
+}

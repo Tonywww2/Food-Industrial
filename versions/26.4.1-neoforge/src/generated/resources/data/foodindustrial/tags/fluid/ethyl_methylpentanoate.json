@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethyl_methylpentanoate",
+    {
+      "id": "#forge:ethyl_methylpentanoate",
+      "required": false
+    },
+    {
+      "id": "#c:ethyl_methylpentanoate",
+      "required": false
+    }
+  ]
+}

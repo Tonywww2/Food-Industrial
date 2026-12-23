@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:beta_guaiene",
+    {
+      "id": "#forge:beta_guaiene",
+      "required": false
+    },
+    {
+      "id": "#c:beta_guaiene",
+      "required": false
+    }
+  ]
+}

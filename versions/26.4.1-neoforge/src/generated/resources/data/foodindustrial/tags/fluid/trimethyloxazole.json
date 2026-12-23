@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:trimethyloxazole",
+    {
+      "id": "#forge:trimethyloxazole",
+      "required": false
+    },
+    {
+      "id": "#c:trimethyloxazole",
+      "required": false
+    }
+  ]
+}

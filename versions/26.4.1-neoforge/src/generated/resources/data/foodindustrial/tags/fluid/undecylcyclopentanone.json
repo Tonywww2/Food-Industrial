@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:undecylcyclopentanone",
+    {
+      "id": "#forge:undecylcyclopentanone",
+      "required": false
+    },
+    {
+      "id": "#c:undecylcyclopentanone",
+      "required": false
+    }
+  ]
+}

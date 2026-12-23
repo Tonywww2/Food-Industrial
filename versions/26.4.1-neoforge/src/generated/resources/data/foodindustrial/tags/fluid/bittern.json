@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:bittern",
+    {
+      "id": "#forge:bittern",
+      "required": false
+    },
+    {
+      "id": "#c:bittern",
+      "required": false
+    }
+  ]
+}

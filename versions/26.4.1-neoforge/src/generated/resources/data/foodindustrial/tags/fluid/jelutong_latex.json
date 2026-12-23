@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:jelutong_latex",
+    {
+      "id": "#forge:jelutong_latex",
+      "required": false
+    },
+    {
+      "id": "#c:jelutong_latex",
+      "required": false
+    }
+  ]
+}

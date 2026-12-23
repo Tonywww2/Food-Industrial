@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylthiopentylamine",
+    {
+      "id": "#forge:methylthiopentylamine",
+      "required": false
+    },
+    {
+      "id": "#c:methylthiopentylamine",
+      "required": false
+    }
+  ]
+}

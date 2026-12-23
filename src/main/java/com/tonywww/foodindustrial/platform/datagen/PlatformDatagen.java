@@ -10,6 +10,7 @@ import com.google.gson.JsonPrimitive;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JsonOps;
 import com.tonywww.foodindustrial.platform.PlatformIdentifier;
+import com.tonywww.foodindustrial.platform.data.PlatformLoot;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -46,7 +47,9 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
  * Data generation without version-specific providers. Business generators describe <em>what</em>
  * to write ({@link Kind} + namespace + path + JSON); this class maps each kind to the running node's
  * directory layout (plural folders on 1.20.1, singular from 1.21 on; {@code forge/} vs
- * {@code neoforge/} biome modifiers; item definitions only on 26.1) and writes the files.
+ * {@code neoforge/} biome modifiers; item definitions only from 26.1 on) and writes the files. Loot tables, features and
+ * biome modifiers are described in vanilla's form up to 26.1 and written in the node's ({@link PlatformLoot#nodeFormat},
+ * {@link WorldgenFormat}).
  * <p>
  * A generator that throws fails the data run; use that for content checks.
  */
@@ -69,7 +72,7 @@ public final class PlatformDatagen {
         BLOCKSTATE,
         /** {@code assets/<ns>/models/<path>.json} ({@code path} starts with {@code item/} or {@code block/}). */
         MODEL,
-        /** {@code assets/<ns>/items/<path>.json}; written on 26.1 only. */
+        /** {@code assets/<ns>/items/<path>.json}; written from 26.1 on. */
         ITEM_DEFINITION,
         /** Item tag. */
         ITEM_TAG,
@@ -85,7 +88,10 @@ public final class PlatformDatagen {
         ENTITY_LOOT,
         /** Recipe. */
         RECIPE,
-        /** {@code data/<ns>/worldgen/<path>.json} ({@code path} starts with the worldgen registry, e.g. {@code placed_feature/}). */
+        /**
+         * {@code data/<ns>/worldgen/<path>.json} ({@code path} starts with the worldgen registry of 26.1 and before, e.g.
+         * {@code configured_feature/}).
+         */
         WORLDGEN,
         /** Loader biome modifier ({@code forge/} or {@code neoforge/} folder). */
         BIOME_MODIFIER,
@@ -226,7 +232,7 @@ public final class PlatformDatagen {
     /**
      * Knife tags that mods of this node use besides {@code <common>:tools/knives}: Farmer's Delight 1.3 tags its knives
      * {@code c:tools/knife} on 1.21.1 (I54, 用户定 2026-12-15); none on 1.20.1 ({@code forge:tools/knives} for all) and
-     * 26.1.2 (no knife tag there).
+     * from 26.1 on (no knife tag there).
      */
     public static List<String> otherKnifeTags() {
         //? if >=1.21 && <26.1 {
@@ -234,6 +240,18 @@ public final class PlatformDatagen {
         *///?} else {
         return List.of();
         //?}
+    }
+
+    /**
+     * A tag entry that is skipped where the game has no such thing. For tags written from what is registered: the data run
+     * also has the development test content, which the released game lacks, and one missing plain entry would drop the whole
+     * tag, vanilla's part included.
+     */
+    public static JsonObject optionalTagEntry(String id) {
+        JsonObject entry = new JsonObject();
+        entry.addProperty("id", id);
+        entry.addProperty("required", false);
+        return entry;
     }
 
     /** A uniform int provider ({@code minecraft:uniform}); 1.20.1 nests the bounds under {@code value}. */
@@ -429,10 +447,18 @@ public final class PlatformDatagen {
             case BLOCK_LOOT -> "data/" + namespace + "/" + (plural ? "loot_tables" : "loot_table") + "/blocks/" + path + ".json";
             case ENTITY_LOOT -> "data/" + namespace + "/" + (plural ? "loot_tables" : "loot_table") + "/entities/" + path + ".json";
             case RECIPE -> "data/" + namespace + "/" + (plural ? "recipes/" : "recipe/") + path + ".json";
-            case WORLDGEN -> "data/" + namespace + "/worldgen/" + path + ".json";
+            case WORLDGEN -> "data/" + namespace + "/worldgen/" + WorldgenFormat.path(path) + ".json";
             case BIOME_MODIFIER -> "data/" + namespace + "/" + loaderNamespace() + "/biome_modifier/" + path + ".json";
             case DATA -> "data/" + namespace + "/" + path + ".json";
             case ASSET -> "assets/" + namespace + "/" + path + ".json";
+        };
+    }
+
+    private static JsonElement nodeFormat(Kind kind, JsonElement json) {
+        return switch (kind) {
+            case BLOCK_LOOT, ENTITY_LOOT -> PlatformLoot.nodeFormat(json.getAsJsonObject());
+            case WORLDGEN, BIOME_MODIFIER -> WorldgenFormat.json(json);
+            default -> json;
         };
     }
 
@@ -467,7 +493,7 @@ public final class PlatformDatagen {
                         runChecks(kind, namespace, path, json, ops);
                         String relative = relativePath(kind, namespace, path);
                         if (relative != null) {
-                            writes.add(DataProvider.saveStable(cache, json, root.resolve(relative)));
+                            writes.add(DataProvider.saveStable(cache, nodeFormat(kind, json), root.resolve(relative)));
                         }
                     }
 
@@ -543,24 +569,42 @@ public final class PlatformDatagen {
 
     private static void addProviders(GatherDataEvent event) {
         // the output folder is <node project>/src/generated/resources
-        Path generated = event.getGenerator().getPackOutput().getOutputFolder().getParent();
+        Path generated = outputFolder(event).getParent();
         for (Map.Entry<String, Supplier<String>> snapshot : SNAPSHOTS) {
             Path file = generated.resolve(snapshot.getKey());
             byte[] bytes = snapshot.getValue().get().getBytes(StandardCharsets.UTF_8);
             try {
                 if (!Files.isRegularFile(file) || !Arrays.equals(Files.readAllBytes(file), bytes)) {
+                    Files.createDirectories(generated);
                     Files.write(file, bytes);
                 }
             } catch (IOException exception) {
                 throw new UncheckedIOException(exception);
             }
         }
-        CompletableFuture<HolderLookup.Provider> lookup = event.getLookupProvider();
         for (Generator generator : GENERATORS) {
-            event.getGenerator().addProvider(true, provider(event.getGenerator().getPackOutput(), lookup, generator));
+            addProvider(event, generator);
         }
         for (Generator generator : LAST) {
-            event.getGenerator().addProvider(true, provider(event.getGenerator().getPackOutput(), lookup, generator));
+            addProvider(event, generator);
         }
     }
+
+    //? if >=26.4 {
+    /*private static Path outputFolder(GatherDataEvent event) {
+        return event.getGenerator().getOutputFolder();
+    }
+
+    private static void addProvider(GatherDataEvent event, Generator generator) {
+        event.addProvider(output -> provider(output, event.registries(), generator));
+    }
+    *///?} else {
+    private static Path outputFolder(GatherDataEvent event) {
+        return event.getGenerator().getPackOutput().getOutputFolder();
+    }
+
+    private static void addProvider(GatherDataEvent event, Generator generator) {
+        event.getGenerator().addProvider(true, provider(event.getGenerator().getPackOutput(), event.getLookupProvider(), generator));
+    }
+    //?}
 }

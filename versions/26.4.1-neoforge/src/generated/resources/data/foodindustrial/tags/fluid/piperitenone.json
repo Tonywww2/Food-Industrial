@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:piperitenone",
+    {
+      "id": "#forge:piperitenone",
+      "required": false
+    },
+    {
+      "id": "#c:piperitenone",
+      "required": false
+    }
+  ]
+}

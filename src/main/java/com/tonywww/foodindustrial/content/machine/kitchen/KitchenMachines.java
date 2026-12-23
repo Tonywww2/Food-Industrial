@@ -11,7 +11,8 @@ import com.tonywww.foodindustrial.core.machine.definition.TickPhase;
 import com.tonywww.foodindustrial.core.recipe.Capabilities;
 import com.tonywww.foodindustrial.core.recipe.ProcessTypes;
 import com.tonywww.foodindustrial.core.registry.SharedTags;
-import net.minecraft.world.level.block.SoundType;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks.Sound;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.List;
@@ -187,6 +188,6 @@ public final class KitchenMachines {
     }
 
     private static BlockBehaviour.Properties wood() {
-        return BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.WOOD);
+        return PlatformBlocks.of(Sound.WOOD).strength(2.0F);
     }
 }

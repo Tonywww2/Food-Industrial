@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethyl_lactate",
+    {
+      "id": "#forge:ethyl_lactate",
+      "required": false
+    },
+    {
+      "id": "#c:ethyl_lactate",
+      "required": false
+    }
+  ]
+}

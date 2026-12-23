@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:octamethylcyclotetrasiloxane",
+    {
+      "id": "#forge:octamethylcyclotetrasiloxane",
+      "required": false
+    },
+    {
+      "id": "#c:octamethylcyclotetrasiloxane",
+      "required": false
+    }
+  ]
+}

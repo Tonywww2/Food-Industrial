@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:n_pentanol",
+    {
+      "id": "#forge:n_pentanol",
+      "required": false
+    },
+    {
+      "id": "#c:n_pentanol",
+      "required": false
+    }
+  ]
+}

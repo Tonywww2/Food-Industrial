@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:undecenol",
+    {
+      "id": "#forge:undecenol",
+      "required": false
+    },
+    {
+      "id": "#c:undecenol",
+      "required": false
+    }
+  ]
+}

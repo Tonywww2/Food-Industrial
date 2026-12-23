@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:benzyl_acetate",
+    {
+      "id": "#forge:benzyl_acetate",
+      "required": false
+    },
+    {
+      "id": "#c:benzyl_acetate",
+      "required": false
+    }
+  ]
+}

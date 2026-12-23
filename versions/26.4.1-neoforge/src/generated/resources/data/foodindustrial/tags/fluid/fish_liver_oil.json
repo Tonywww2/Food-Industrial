@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:fish_liver_oil",
+    {
+      "id": "#forge:fish_liver_oil",
+      "required": false
+    },
+    {
+      "id": "#c:fish_liver_oil",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:chloropropionic_acid",
+    {
+      "id": "#forge:chloropropionic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:chloropropionic_acid",
+      "required": false
+    }
+  ]
+}

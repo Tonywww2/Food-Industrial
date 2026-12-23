@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:citronellal",
+    {
+      "id": "#forge:citronellal",
+      "required": false
+    },
+    {
+      "id": "#c:citronellal",
+      "required": false
+    }
+  ]
+}

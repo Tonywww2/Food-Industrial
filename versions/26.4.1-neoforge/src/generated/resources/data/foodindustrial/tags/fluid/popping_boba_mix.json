@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:popping_boba_mix",
+    {
+      "id": "#forge:popping_boba_mix",
+      "required": false
+    },
+    {
+      "id": "#c:popping_boba_mix",
+      "required": false
+    }
+  ]
+}

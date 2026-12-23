@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:ingots/zinc",
+      "required": false
+    },
+    "foodindustrial:zinc_ingot",
+    {
+      "id": "#forge:ingots/zinc",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:nitrogen_dioxide",
+    {
+      "id": "#forge:nitrogen_dioxide",
+      "required": false
+    },
+    {
+      "id": "#c:nitrogen_dioxide",
+      "required": false
+    }
+  ]
+}

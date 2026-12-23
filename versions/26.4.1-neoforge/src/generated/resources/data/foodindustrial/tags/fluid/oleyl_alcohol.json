@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:oleyl_alcohol",
+    {
+      "id": "#forge:oleyl_alcohol",
+      "required": false
+    },
+    {
+      "id": "#c:oleyl_alcohol",
+      "required": false
+    }
+  ]
+}

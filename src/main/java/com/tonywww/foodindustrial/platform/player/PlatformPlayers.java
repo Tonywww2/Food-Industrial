@@ -14,6 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
@@ -23,6 +24,9 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.clock.WorldClock;
 import net.minecraft.world.clock.WorldClocks;
+*///?}
+//? if >=26.4 {
+/*import net.minecraft.util.Prediction;
 *///?}
 
 /** Player helpers whose vanilla signatures differ between versions. */
@@ -47,6 +51,24 @@ public final class PlatformPlayers {
         /*player.sendOverlayMessage(message);
         *///?} else {
         player.displayClientMessage(message, true);
+        //?}
+    }
+
+    /** Drops {@code stack} at the player's feet, not thrown; server only. */
+    public static void drop(Player player, ItemStack stack) {
+        //? if >=26.4 {
+        /*player.drop(stack, false, Prediction.SERVER_ONLY);
+        *///?} else {
+        player.drop(stack, false);
+        //?}
+    }
+
+    /** Puts {@code stack} into the player's inventory, and at their feet what does not fit; server only. */
+    public static void give(Player player, ItemStack stack) {
+        //? if >=26.4 {
+        /*player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
+        *///?} else {
+        player.getInventory().placeItemBackInInventory(stack);
         //?}
     }
 
@@ -102,11 +124,22 @@ public final class PlatformPlayers {
             clock = new OverworldClock(access, access.get(WorldClocks.OVERWORLD).orElse(null));
             overworldClock = clock;
         }
-        return clock.clock() == null ? 0L : overworld.clockManager().getTotalTicks(clock.clock());
+        return clock.clock() == null ? 0L : totalTicks(overworld, clock.clock());
         *///?} else {
         return overworld.getDayTime();
         //?}
     }
+
+    //? if >=26.1 && <26.4 {
+    /*private static long totalTicks(ServerLevel overworld, Holder<WorldClock> clock) {
+        return overworld.clockManager().getTotalTicks(clock);
+    }
+    *///?}
+    //? if >=26.4 {
+    /*private static long totalTicks(ServerLevel overworld, Holder<WorldClock> clock) {
+        return overworld.clockManager().getInstance(clock).totalTicks();
+    }
+    *///?}
 
     //? if >=26.1 {
     /*/^* The overworld clock of one registry access (26.1, {@link #overworldDayTime}). ^/

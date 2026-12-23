@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:acetoin",
+    {
+      "id": "#forge:acetoin",
+      "required": false
+    },
+    {
+      "id": "#c:acetoin",
+      "required": false
+    }
+  ]
+}

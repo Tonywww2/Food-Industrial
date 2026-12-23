@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hydroxycitronellol",
+    {
+      "id": "#forge:hydroxycitronellol",
+      "required": false
+    },
+    {
+      "id": "#c:hydroxycitronellol",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:vanilla_ice_cream_base",
+    {
+      "id": "#forge:vanilla_ice_cream_base",
+      "required": false
+    },
+    {
+      "id": "#c:vanilla_ice_cream_base",
+      "required": false
+    }
+  ]
+}

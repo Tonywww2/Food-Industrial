@@ -1,0 +1,16 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "ingredient": "#foodindustrial:materials/apple"
+    }
+  ],
+  "process": "cutting",
+  "result": {
+    "count": 2,
+    "item": "foodindustrial:apple_slices"
+  },
+  "tools": [
+    "#foodindustrial:knives"
+  ]
+}

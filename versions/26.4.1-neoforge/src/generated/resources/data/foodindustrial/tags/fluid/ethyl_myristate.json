@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethyl_myristate",
+    {
+      "id": "#forge:ethyl_myristate",
+      "required": false
+    },
+    {
+      "id": "#c:ethyl_myristate",
+      "required": false
+    }
+  ]
+}

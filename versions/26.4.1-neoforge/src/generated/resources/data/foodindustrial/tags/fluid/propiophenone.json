@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:propiophenone",
+    {
+      "id": "#forge:propiophenone",
+      "required": false
+    },
+    {
+      "id": "#c:propiophenone",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:indigo_ferment",
+    {
+      "id": "#forge:indigo_ferment",
+      "required": false
+    },
+    {
+      "id": "#c:indigo_ferment",
+      "required": false
+    }
+  ]
+}

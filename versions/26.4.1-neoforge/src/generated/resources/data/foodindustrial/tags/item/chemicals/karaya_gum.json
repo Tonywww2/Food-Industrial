@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:karaya_gum",
+    {
+      "id": "#forge:dusts/karaya_gum",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/karaya_gum",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/karaya_gum",
+      "required": false
+    },
+    {
+      "id": "#c:gems/karaya_gum",
+      "required": false
+    }
+  ]
+}

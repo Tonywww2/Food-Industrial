@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:phytone",
+    {
+      "id": "#forge:phytone",
+      "required": false
+    },
+    {
+      "id": "#c:phytone",
+      "required": false
+    }
+  ]
+}

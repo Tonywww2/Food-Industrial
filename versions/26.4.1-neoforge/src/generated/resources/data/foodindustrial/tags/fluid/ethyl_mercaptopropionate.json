@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethyl_mercaptopropionate",
+    {
+      "id": "#forge:ethyl_mercaptopropionate",
+      "required": false
+    },
+    {
+      "id": "#c:ethyl_mercaptopropionate",
+      "required": false
+    }
+  ]
+}

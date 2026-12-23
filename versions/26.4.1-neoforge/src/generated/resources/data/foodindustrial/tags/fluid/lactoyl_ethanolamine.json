@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:lactoyl_ethanolamine",
+    {
+      "id": "#forge:lactoyl_ethanolamine",
+      "required": false
+    },
+    {
+      "id": "#c:lactoyl_ethanolamine",
+      "required": false
+    }
+  ]
+}

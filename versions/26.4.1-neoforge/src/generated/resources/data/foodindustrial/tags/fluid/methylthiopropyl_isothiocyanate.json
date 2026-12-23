@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylthiopropyl_isothiocyanate",
+    {
+      "id": "#forge:methylthiopropyl_isothiocyanate",
+      "required": false
+    },
+    {
+      "id": "#c:methylthiopropyl_isothiocyanate",
+      "required": false
+    }
+  ]
+}

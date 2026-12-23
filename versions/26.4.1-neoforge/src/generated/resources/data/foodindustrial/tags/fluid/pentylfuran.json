@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:pentylfuran",
+    {
+      "id": "#forge:pentylfuran",
+      "required": false
+    },
+    {
+      "id": "#c:pentylfuran",
+      "required": false
+    }
+  ]
+}

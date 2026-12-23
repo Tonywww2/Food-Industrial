@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ricinoleic_acid",
+    {
+      "id": "#forge:ricinoleic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:ricinoleic_acid",
+      "required": false
+    }
+  ]
+}

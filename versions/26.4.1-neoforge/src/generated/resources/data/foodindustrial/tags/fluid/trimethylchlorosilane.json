@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:trimethylchlorosilane",
+    {
+      "id": "#forge:trimethylchlorosilane",
+      "required": false
+    },
+    {
+      "id": "#c:trimethylchlorosilane",
+      "required": false
+    }
+  ]
+}

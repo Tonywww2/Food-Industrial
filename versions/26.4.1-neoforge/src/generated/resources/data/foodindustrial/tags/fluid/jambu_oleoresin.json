@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:jambu_oleoresin",
+    {
+      "id": "#forge:jambu_oleoresin",
+      "required": false
+    },
+    {
+      "id": "#c:jambu_oleoresin",
+      "required": false
+    }
+  ]
+}

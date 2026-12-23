@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:fennel_tincture",
+    {
+      "id": "#forge:fennel_tincture",
+      "required": false
+    },
+    {
+      "id": "#c:fennel_tincture",
+      "required": false
+    }
+  ]
+}

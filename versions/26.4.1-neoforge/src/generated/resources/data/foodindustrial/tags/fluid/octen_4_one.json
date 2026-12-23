@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:octen_4_one",
+    {
+      "id": "#forge:octen_4_one",
+      "required": false
+    },
+    {
+      "id": "#c:octen_4_one",
+      "required": false
+    }
+  ]
+}

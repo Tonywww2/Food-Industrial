@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethylamine",
+    {
+      "id": "#forge:ethylamine",
+      "required": false
+    },
+    {
+      "id": "#c:ethylamine",
+      "required": false
+    }
+  ]
+}

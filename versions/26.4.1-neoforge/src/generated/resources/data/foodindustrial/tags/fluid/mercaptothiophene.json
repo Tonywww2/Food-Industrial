@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:mercaptothiophene",
+    {
+      "id": "#forge:mercaptothiophene",
+      "required": false
+    },
+    {
+      "id": "#c:mercaptothiophene",
+      "required": false
+    }
+  ]
+}

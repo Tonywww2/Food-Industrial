@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:thiogeraniol",
+    {
+      "id": "#forge:thiogeraniol",
+      "required": false
+    },
+    {
+      "id": "#c:thiogeraniol",
+      "required": false
+    }
+  ]
+}

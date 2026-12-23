@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:cellulose",
+    {
+      "id": "#forge:dusts/cellulose",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/cellulose",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/cellulose",
+      "required": false
+    },
+    {
+      "id": "#c:gems/cellulose",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:lemon_soda_syrup",
+    {
+      "id": "#forge:lemon_soda_syrup",
+      "required": false
+    },
+    {
+      "id": "#c:lemon_soda_syrup",
+      "required": false
+    }
+  ]
+}

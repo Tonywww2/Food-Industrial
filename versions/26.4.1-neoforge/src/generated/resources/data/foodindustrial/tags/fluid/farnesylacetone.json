@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:farnesylacetone",
+    {
+      "id": "#forge:farnesylacetone",
+      "required": false
+    },
+    {
+      "id": "#c:farnesylacetone",
+      "required": false
+    }
+  ]
+}

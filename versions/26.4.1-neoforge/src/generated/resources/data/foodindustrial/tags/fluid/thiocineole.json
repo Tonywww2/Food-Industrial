@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:thiocineole",
+    {
+      "id": "#forge:thiocineole",
+      "required": false
+    },
+    {
+      "id": "#c:thiocineole",
+      "required": false
+    }
+  ]
+}

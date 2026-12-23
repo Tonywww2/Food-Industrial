@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hydrogen_cyanide",
+    {
+      "id": "#forge:hydrogen_cyanide",
+      "required": false
+    },
+    {
+      "id": "#c:hydrogen_cyanide",
+      "required": false
+    }
+  ]
+}

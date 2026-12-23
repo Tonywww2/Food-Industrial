@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:trimethylamine",
+    {
+      "id": "#forge:trimethylamine",
+      "required": false
+    },
+    {
+      "id": "#c:trimethylamine",
+      "required": false
+    }
+  ]
+}

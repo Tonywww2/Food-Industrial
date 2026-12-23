@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:soda_water_base",
+    {
+      "id": "#forge:soda_water_base",
+      "required": false
+    },
+    {
+      "id": "#c:soda_water_base",
+      "required": false
+    }
+  ]
+}

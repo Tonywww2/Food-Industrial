@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:mercaptoacetone",
+    {
+      "id": "#forge:mercaptoacetone",
+      "required": false
+    },
+    {
+      "id": "#c:mercaptoacetone",
+      "required": false
+    }
+  ]
+}

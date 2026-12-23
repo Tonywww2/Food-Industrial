@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "ice_cream_bar|ice_cream_stick"
+    },
+    {
+      "ingredient": "#foodindustrial:foods/chocolate"
+    }
+  ],
+  "process": "confectionery",
+  "result": {
+    "count": 4,
+    "semi_finished": "ice_cream_bar|dipped"
+  }
+}

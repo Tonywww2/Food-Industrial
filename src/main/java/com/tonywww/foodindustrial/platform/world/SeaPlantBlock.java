@@ -8,6 +8,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SeagrassBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.BonemealSource;
+*///?}
 
 /**
  * An underwater plant like seagrass. Bone meal spreads it to a nearby water source block with a valid
@@ -20,8 +23,19 @@ final class SeaPlantBlock extends SeagrassBlock {
         super(properties);
     }
 
+    //? if >=26.4 {
+    /*@Override
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+        spread(level, random, pos);
+    }
+    *///?} else {
     @Override
     public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+        spread(level, random, pos);
+    }
+    //?}
+
+    private void spread(ServerLevel level, RandomSource random, BlockPos pos) {
         for (int i = 0; i < TRIES; i++) {
             BlockPos target = pos.offset(random.nextInt(5) - 2, random.nextInt(3) - 1, random.nextInt(5) - 2);
             if (level.getBlockState(target).is(Blocks.WATER) && level.getFluidState(target).isSource()

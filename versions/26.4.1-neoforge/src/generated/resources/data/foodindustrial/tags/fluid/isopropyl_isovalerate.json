@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isopropyl_isovalerate",
+    {
+      "id": "#forge:isopropyl_isovalerate",
+      "required": false
+    },
+    {
+      "id": "#c:isopropyl_isovalerate",
+      "required": false
+    }
+  ]
+}

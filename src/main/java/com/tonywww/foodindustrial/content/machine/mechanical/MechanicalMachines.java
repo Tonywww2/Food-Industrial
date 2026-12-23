@@ -24,11 +24,12 @@ import com.tonywww.foodindustrial.core.recipe.ProcessTypes;
 import com.tonywww.foodindustrial.core.registry.ModCreativeTabs;
 import com.tonywww.foodindustrial.core.ModInfo;
 import com.tonywww.foodindustrial.core.registry.SharedTags;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks.Sound;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.List;
@@ -324,6 +325,7 @@ public final class MechanicalMachines {
     public static void bootstrap() {
         machines();
         sharedTags();
+        ModCreativeTabs.icon(ModCreativeTabs.Tab.MACHINES, () -> new ItemStack(STIRRED_REACTOR.item()));
     }
 
     /**
@@ -338,7 +340,7 @@ public final class MechanicalMachines {
     }
 
     private static BlockBehaviour.Properties metal() {
-        return BlockBehaviour.Properties.of().strength(3.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops();
+        return PlatformBlocks.of(Sound.METAL).strength(3.5F, 6.0F).requiresCorrectToolForDrops();
     }
 
     private static Supplier<CasingBlock> casing(String id, String zh, String en) {

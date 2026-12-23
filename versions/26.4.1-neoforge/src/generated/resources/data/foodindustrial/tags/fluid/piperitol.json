@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:piperitol",
+    {
+      "id": "#forge:piperitol",
+      "required": false
+    },
+    {
+      "id": "#c:piperitol",
+      "required": false
+    }
+  ]
+}

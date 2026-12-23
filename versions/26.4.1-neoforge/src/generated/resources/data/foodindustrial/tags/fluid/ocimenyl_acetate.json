@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ocimenyl_acetate",
+    {
+      "id": "#forge:ocimenyl_acetate",
+      "required": false
+    },
+    {
+      "id": "#c:ocimenyl_acetate",
+      "required": false
+    }
+  ]
+}

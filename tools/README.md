@@ -18,7 +18,7 @@ Linux / macOS 用 `python3 tools/fi.py …`。每一步在自己的 Python 进�
 
 | 改了什么 | 运行 | 之后 |
 | --- | --- | --- |
-| `docs/additives`、`docs/foods`、`docs/tag-names.md` 的表格 | `fi.py export`（或其中一步） | 物料或成品增减时 `fi.py art items`；三个节点的 `runData` |
+| `docs/additives`、`docs/foods`、`docs/tag-names.md` 的表格 | `fi.py export`（或其中一步） | 物料或成品增减时 `fi.py art items`；四个节点的 `runData` |
 | `export/inputs/*.json`、`export/nutrition/batch*.json` | `fi.py export` | 同上 |
 | 贴图脚本（`art/`） | `fi.py art` 或其中一步 | 进游戏看 |
 | 机器形状（`models/machines.py`）、部件贴图 | `fi.py models parts`；Blockbench 流程见 CONVENTIONS 第 11 节 | `models install` |

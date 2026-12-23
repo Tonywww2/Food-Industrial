@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:diisopropylbenzene",
+    {
+      "id": "#forge:diisopropylbenzene",
+      "required": false
+    },
+    {
+      "id": "#c:diisopropylbenzene",
+      "required": false
+    }
+  ]
+}

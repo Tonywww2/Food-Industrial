@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:phenethyl_octanoate",
+    {
+      "id": "#forge:phenethyl_octanoate",
+      "required": false
+    },
+    {
+      "id": "#c:phenethyl_octanoate",
+      "required": false
+    }
+  ]
+}

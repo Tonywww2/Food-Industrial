@@ -1,5 +1,7 @@
 # 成品子系统 · 设计文档
 
+> 2026-12-19 [首发设计定稿](../review-2026-12.md)。原始卡片与本轮决定有出入时，按审定记录第 2–5 节执行。三个版本生成配方各覆盖 330 种成品。
+>
 > 项目：Food Industrial（`foodindustrial`）· Stonecutter 三节点：1.20.1 Forge（默认）、1.21.1 NeoForge、26.1.2 NeoForge
 > 范围：成品（[../additives/12-finished-products.md](../additives/12-finished-products.md) 的 333 种）的配方、食品中间体、调配香精、食品加工设备与工艺、成品品质与数值、代谢系统。添加剂本身见 [../additives/](../additives/README.md)，机器与配方框架见 [../machines/](../machines/README.md)。
 

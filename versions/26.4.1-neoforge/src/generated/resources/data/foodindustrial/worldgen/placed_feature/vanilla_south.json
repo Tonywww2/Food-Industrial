@@ -1,0 +1,54 @@
+{
+  "feature": "foodindustrial:vanilla_south",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 16
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+    },
+    {
+      "type": "minecraft:offset",
+      "x": 0,
+      "y": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 8,
+        "min_inclusive": 1
+      },
+      "z": 0
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:vine"
+            ]
+          },
+          {
+            "type": "minecraft:would_survive",
+            "state": {
+              "id": "foodindustrial:vanilla",
+              "properties": {
+                "age": "2",
+                "facing": "south"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sulfuric_acid",
+    {
+      "id": "#forge:sulfuric_acid",
+      "required": false
+    },
+    {
+      "id": "#c:sulfuric_acid",
+      "required": false
+    }
+  ]
+}

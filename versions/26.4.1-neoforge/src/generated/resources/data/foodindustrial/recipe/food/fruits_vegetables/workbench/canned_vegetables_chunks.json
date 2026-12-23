@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "#foodindustrial:materials/carrot"
+    },
+    {
+      "ingredient": "#foodindustrial:materials/potato"
+    },
+    {
+      "ingredient": "#foodindustrial:materials/soybean"
+    }
+  ],
+  "process": "cutting",
+  "result": {
+    "count": 4,
+    "semi_finished": "canned_vegetables|vegetable_chunks"
+  },
+  "tools": [
+    "#foodindustrial:knives"
+  ]
+}

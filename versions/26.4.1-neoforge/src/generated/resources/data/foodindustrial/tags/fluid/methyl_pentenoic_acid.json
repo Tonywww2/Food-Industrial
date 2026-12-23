@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methyl_pentenoic_acid",
+    {
+      "id": "#forge:methyl_pentenoic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:methyl_pentenoic_acid",
+      "required": false
+    }
+  ]
+}

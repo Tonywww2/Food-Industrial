@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:acetyl_pyrroline",
+    {
+      "id": "#forge:acetyl_pyrroline",
+      "required": false
+    },
+    {
+      "id": "#c:acetyl_pyrroline",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dimethylformamide",
+    {
+      "id": "#forge:dimethylformamide",
+      "required": false
+    },
+    {
+      "id": "#c:dimethylformamide",
+      "required": false
+    }
+  ]
+}

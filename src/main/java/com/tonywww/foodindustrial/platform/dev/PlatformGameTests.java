@@ -44,12 +44,15 @@ import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.registries.RegisterEvent;
 *///?}
+//? if >=26.4 {
+/*import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+*///?}
 //? if <26.1 {
 import com.tonywww.foodindustrial.platform.compat.create.CreateTransmission;
 //?}
 
 /**
- * GameTests (D9, 2026-12-15, user: written for the T2 lines of I42 and the automation of I41, run on all three nodes in the
+ * GameTests (D9, 2026-12-15, user: written for the T2 lines of I42 and the automation of I41, run on every node in the
  * cloud). Business code declares each test during mod construction ({@link #register}); this class hands them to the
  * node's test framework: up to 1.21.1 a test generator registered through the loader's event (vanilla's {@code TestFunction}),
  * from 26.1 a test function in the built-in registry and a test instance (vanilla's data-driven tests, 1.21.5).
@@ -133,7 +136,12 @@ public final class PlatformGameTests {
         tag.put("palette", new ListTag());
         tag.put("blocks", new ListTag());
         tag.put("entities", new ListTag());
+        //? if >=26.4 {
+        /*server.getStructureTemplateManager().store(PlatformIdentifier.id(AREA),
+            StructureTemplate.load(server.registryAccess().lookupOrThrow(Registries.BLOCK), tag));
+        *///?} else {
         server.getStructureManager().getOrCreate(PlatformIdentifier.id(AREA)).load(server.registryAccess().lookupOrThrow(Registries.BLOCK), tag);
+        //?}
         ModInfo.LOGGER.info("GameTest area {}x{}x{} ready for {} tests", AREA_X, AREA_Y, AREA_Z, TESTS.size());
     }
 

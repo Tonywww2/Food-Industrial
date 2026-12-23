@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hexanethiol",
+    {
+      "id": "#forge:hexanethiol",
+      "required": false
+    },
+    {
+      "id": "#c:hexanethiol",
+      "required": false
+    }
+  ]
+}

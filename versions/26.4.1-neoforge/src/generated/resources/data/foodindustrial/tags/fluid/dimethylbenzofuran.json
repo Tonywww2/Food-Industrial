@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dimethylbenzofuran",
+    {
+      "id": "#forge:dimethylbenzofuran",
+      "required": false
+    },
+    {
+      "id": "#c:dimethylbenzofuran",
+      "required": false
+    }
+  ]
+}

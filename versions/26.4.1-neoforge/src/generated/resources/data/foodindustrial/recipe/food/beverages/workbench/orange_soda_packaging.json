@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "ingredient": "foodindustrial:orange_soda_bucket"
+    },
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:containers/aluminum_can"
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "count": 4,
+    "item": "foodindustrial:orange_soda"
+  }
+}

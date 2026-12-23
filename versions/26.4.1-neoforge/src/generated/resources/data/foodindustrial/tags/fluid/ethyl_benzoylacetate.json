@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethyl_benzoylacetate",
+    {
+      "id": "#forge:ethyl_benzoylacetate",
+      "required": false
+    },
+    {
+      "id": "#c:ethyl_benzoylacetate",
+      "required": false
+    }
+  ]
+}

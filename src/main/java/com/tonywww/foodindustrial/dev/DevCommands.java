@@ -10,6 +10,7 @@ import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import com.tonywww.foodindustrial.api.purity.FluidPurityIngredient;
 import com.tonywww.foodindustrial.api.purity.PurityGrade;
+import com.tonywww.foodindustrial.platform.PlatformCommands;
 import com.tonywww.foodindustrial.platform.purity.PlatformIngredients;
 import com.tonywww.foodindustrial.platform.recipe.PlatformRecipes;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -52,41 +53,41 @@ final class DevCommands {
                 .then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(DevCommands::purity)))
             .then(Commands.literal("setpurity")
                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                    .then(Commands.argument("slot", IntegerArgumentType.integer(0))
-                        .then(Commands.argument("percent", StringArgumentType.word()).executes(DevCommands::setPurity)))))
+                    .then(Commands.argument("slot", PlatformCommands.integer(0, Integer.MAX_VALUE))
+                        .then(Commands.argument("percent", PlatformCommands.word()).executes(DevCommands::setPurity)))))
             .then(Commands.literal("fluidpurity")
-                .then(Commands.argument("fluid", StringArgumentType.greedyString()).executes(DevCommands::fluidPurity)))
+                .then(Commands.argument("fluid", PlatformCommands.text()).executes(DevCommands::fluidPurity)))
             .then(Commands.literal("rules").executes(DevCommands::rules))
             .then(Commands.literal("recipe")
-                .then(Commands.argument("id", StringArgumentType.greedyString()).executes(DevCommands::recipe)))
+                .then(Commands.argument("id", PlatformCommands.text()).executes(DevCommands::recipe)))
             .then(Commands.literal("ingredient")
                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                    .then(Commands.argument("json", StringArgumentType.greedyString()).executes(DevCommands::ingredient))))
+                    .then(Commands.argument("json", PlatformCommands.text()).executes(DevCommands::ingredient))))
             .then(Commands.literal("container")
                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                    .then(Commands.argument("slot", IntegerArgumentType.integer(0)).executes(DevCommands::containerContents))))
+                    .then(Commands.argument("slot", PlatformCommands.integer(0, Integer.MAX_VALUE)).executes(DevCommands::containerContents))))
             .then(Commands.literal("fill")
                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                    .then(Commands.argument("slot", IntegerArgumentType.integer(0))
-                        .then(Commands.argument("percent", StringArgumentType.word())
-                            .then(Commands.argument("fluid", StringArgumentType.greedyString()).executes(DevCommands::fill))))))
+                    .then(Commands.argument("slot", PlatformCommands.integer(0, Integer.MAX_VALUE))
+                        .then(Commands.argument("percent", PlatformCommands.word())
+                            .then(Commands.argument("fluid", PlatformCommands.text()).executes(DevCommands::fill))))))
             .then(Commands.literal("drain")
                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                    .then(Commands.argument("slot", IntegerArgumentType.integer(0)).executes(DevCommands::drain))))
+                    .then(Commands.argument("slot", PlatformCommands.integer(0, Integer.MAX_VALUE)).executes(DevCommands::drain))))
             .then(Commands.literal("fluidingredient")
-                .then(Commands.argument("json", StringArgumentType.greedyString()).executes(DevCommands::fluidIngredient)))
+                .then(Commands.argument("json", PlatformCommands.text()).executes(DevCommands::fluidIngredient)))
             .then(Commands.literal("placed")
                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                    .then(Commands.argument("feature", StringArgumentType.greedyString()).executes(DevCommands::placed))))
+                    .then(Commands.argument("feature", PlatformCommands.text()).executes(DevCommands::placed))))
             .then(Commands.literal("scan")
                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                    .then(Commands.argument("radius", IntegerArgumentType.integer(0, 8)).executes(DevCommands::scan))))
+                    .then(Commands.argument("radius", PlatformCommands.integer(0, 8)).executes(DevCommands::scan))))
             .then(Commands.literal("fallbacks").executes(DevCommands::fallbacks))
             .then(Commands.literal("tag")
                 .then(Commands.literal("item")
-                    .then(Commands.argument("tag", StringArgumentType.greedyString()).executes(context -> tag(context, false))))
+                    .then(Commands.argument("tag", PlatformCommands.text()).executes(context -> tag(context, false))))
                 .then(Commands.literal("fluid")
-                    .then(Commands.argument("tag", StringArgumentType.greedyString()).executes(context -> tag(context, true))))));
+                    .then(Commands.argument("tag", PlatformCommands.text()).executes(context -> tag(context, true))))));
     }
 
     /** Places a placed feature at a position as world generation would. */

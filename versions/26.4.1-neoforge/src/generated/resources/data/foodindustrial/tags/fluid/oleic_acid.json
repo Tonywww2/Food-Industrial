@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:oleic_acid",
+    {
+      "id": "#forge:oleic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:oleic_acid",
+      "required": false
+    }
+  ]
+}

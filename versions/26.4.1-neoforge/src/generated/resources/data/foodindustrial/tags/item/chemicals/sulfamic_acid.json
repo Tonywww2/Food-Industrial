@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sulfamic_acid",
+    {
+      "id": "#forge:dusts/sulfamic_acid",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/sulfamic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/sulfamic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:gems/sulfamic_acid",
+      "required": false
+    }
+  ]
+}

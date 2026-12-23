@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-16T00:25:29.626334519	Food Industrial: workshop
+// 26.1.2	2026-12-18T05:31:14.719108056	Food Industrial: workshop
 3eb2e3902aaf3f7d6a73339d645a0313af534414 assets/foodindustrial/blockstates/condenser.json
 3aefbb1a2e0223fb0719b17f524a3be906a915ab assets/foodindustrial/blockstates/drying_room_wall.json
 21c216120815b80073212dfbd5385c96a9bd61e1 assets/foodindustrial/blockstates/hand_crank.json
@@ -49,4 +49,3 @@ beddc19084728125c3c0b3f902ef241b1ba36e31 data/foodindustrial/recipe/pot_still.js
 09c52c9cc18f7b764926f3abfee4e57fcdcf4ffc data/foodindustrial/recipe/seawater_pump.json
 0802330746e57c54dc2036b6d44b698c39a1b754 data/foodindustrial/recipe/steeping_vat.json
 eec4ddbc0306ea65cecdd6d7d7f626dc24235cd8 data/foodindustrial/recipe/stone_mill.json
-8a0e0c70c35e5d457350a278bded3516afc652ee data/foodindustrial/recipe/transmission_interface.json

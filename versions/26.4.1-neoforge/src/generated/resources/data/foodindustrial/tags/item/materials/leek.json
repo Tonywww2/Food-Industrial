@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:leek",
+    {
+      "id": "#c:crops/leek",
+      "required": false
+    },
+    {
+      "id": "#forge:crops/leek",
+      "required": false
+    }
+  ]
+}

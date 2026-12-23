@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "throat_lozenge|lozenge_mix"
+    }
+  ],
+  "process": "confectionery",
+  "result": {
+    "count": 4,
+    "semi_finished": "throat_lozenge|bulk"
+  },
+  "tools": [
+    "#foodindustrial:molds/hard_candy_mold"
+  ]
+}

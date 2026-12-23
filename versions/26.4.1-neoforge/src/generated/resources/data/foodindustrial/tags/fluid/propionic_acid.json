@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:propionic_acid",
+    {
+      "id": "#forge:propionic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:propionic_acid",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:nerolidol",
+    {
+      "id": "#forge:nerolidol",
+      "required": false
+    },
+    {
+      "id": "#c:nerolidol",
+      "required": false
+    }
+  ]
+}

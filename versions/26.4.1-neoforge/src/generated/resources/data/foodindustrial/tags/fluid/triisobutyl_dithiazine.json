@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:triisobutyl_dithiazine",
+    {
+      "id": "#forge:triisobutyl_dithiazine",
+      "required": false
+    },
+    {
+      "id": "#c:triisobutyl_dithiazine",
+      "required": false
+    }
+  ]
+}

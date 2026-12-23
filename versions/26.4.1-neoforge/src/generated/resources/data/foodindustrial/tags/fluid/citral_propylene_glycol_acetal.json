@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:citral_propylene_glycol_acetal",
+    {
+      "id": "#forge:citral_propylene_glycol_acetal",
+      "required": false
+    },
+    {
+      "id": "#c:citral_propylene_glycol_acetal",
+      "required": false
+    }
+  ]
+}

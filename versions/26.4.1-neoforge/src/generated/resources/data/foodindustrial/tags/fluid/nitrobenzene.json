@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:nitrobenzene",
+    {
+      "id": "#forge:nitrobenzene",
+      "required": false
+    },
+    {
+      "id": "#c:nitrobenzene",
+      "required": false
+    }
+  ]
+}

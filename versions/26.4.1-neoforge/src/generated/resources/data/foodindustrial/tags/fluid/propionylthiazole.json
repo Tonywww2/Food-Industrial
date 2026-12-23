@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:propionylthiazole",
+    {
+      "id": "#forge:propionylthiazole",
+      "required": false
+    },
+    {
+      "id": "#c:propionylthiazole",
+      "required": false
+    }
+  ]
+}

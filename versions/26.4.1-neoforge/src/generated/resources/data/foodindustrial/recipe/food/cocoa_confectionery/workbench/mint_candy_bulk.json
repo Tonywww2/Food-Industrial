@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "mint_candy|tablet_mix"
+    }
+  ],
+  "process": "forming",
+  "result": {
+    "count": 4,
+    "semi_finished": "mint_candy|bulk"
+  },
+  "tools": [
+    "#foodindustrial:molds/tablet_die"
+  ]
+}

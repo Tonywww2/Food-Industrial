@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sec_butyl_chloride",
+    {
+      "id": "#forge:sec_butyl_chloride",
+      "required": false
+    },
+    {
+      "id": "#c:sec_butyl_chloride",
+      "required": false
+    }
+  ]
+}

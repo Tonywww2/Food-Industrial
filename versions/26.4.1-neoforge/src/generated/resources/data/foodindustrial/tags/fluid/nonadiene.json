@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:nonadiene",
+    {
+      "id": "#forge:nonadiene",
+      "required": false
+    },
+    {
+      "id": "#c:nonadiene",
+      "required": false
+    }
+  ]
+}

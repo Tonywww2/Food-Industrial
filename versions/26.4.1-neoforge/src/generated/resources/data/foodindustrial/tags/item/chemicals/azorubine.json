@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:azorubine",
+    {
+      "id": "#forge:dusts/azorubine",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/azorubine",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/azorubine",
+      "required": false
+    },
+    {
+      "id": "#c:gems/azorubine",
+      "required": false
+    }
+  ]
+}

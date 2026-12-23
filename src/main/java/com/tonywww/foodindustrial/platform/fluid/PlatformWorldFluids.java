@@ -25,6 +25,7 @@ import org.jetbrains.annotations.Nullable;
  * pick-up purity, or none); a placed block keeps no purity.
  */
 public final class PlatformWorldFluids {
+    /** One bucket, one source block, in mB. */
     public static final int UNIT = 1000;
 
     private PlatformWorldFluids() {
@@ -67,8 +68,16 @@ public final class PlatformWorldFluids {
 
     /** Whether {@code fluid} can stand in the world as a block (liquids with a source form). */
     public static boolean placeable(Fluid fluid) {
-        return fluid instanceof FlowingFluid flowing && !PlatformFluids.isGas(fluid) && flowing.getSource().defaultFluidState().createLegacyBlock() != null
-            && !flowing.getSource().defaultFluidState().createLegacyBlock().isAir();
+        return fluid instanceof FlowingFluid flowing && !PlatformFluids.isGas(fluid) && sourceBlock(flowing) != null && !sourceBlock(flowing).isAir();
+    }
+
+    /** The source block of {@code fluid} (air for a fluid without one). */
+    private static BlockState sourceBlock(FlowingFluid fluid) {
+        //? if >=26.4 {
+        /*return fluid.getSource().createLegacyBlock();
+        *///?} else {
+        return fluid.getSource().defaultFluidState().createLegacyBlock();
+        //?}
     }
 
     /** Places a source block of {@code fluid} at {@code pos} if the position is empty or replaceable. */
@@ -80,12 +89,11 @@ public final class PlatformWorldFluids {
         if (!current.isAir() && !current.canBeReplaced(fluid)) {
             return false;
         }
-        Fluid source = ((FlowingFluid) fluid).getSource();
         if (!level.isClientSide()) {
             if (!current.isAir() && current.getFluidState().isEmpty()) {
                 level.destroyBlock(pos, true);
             }
-            level.setBlock(pos, source.defaultFluidState().createLegacyBlock(), 11);
+            level.setBlock(pos, sourceBlock((FlowingFluid) fluid), 11);
         }
         level.playSound((Player) null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
         return true;

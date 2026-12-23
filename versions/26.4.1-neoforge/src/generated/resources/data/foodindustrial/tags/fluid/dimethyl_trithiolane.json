@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dimethyl_trithiolane",
+    {
+      "id": "#forge:dimethyl_trithiolane",
+      "required": false
+    },
+    {
+      "id": "#c:dimethyl_trithiolane",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:ingots/tin",
+      "required": false
+    },
+    "foodindustrial:tin_ingot",
+    {
+      "id": "#forge:ingots/tin",
+      "required": false
+    }
+  ]
+}

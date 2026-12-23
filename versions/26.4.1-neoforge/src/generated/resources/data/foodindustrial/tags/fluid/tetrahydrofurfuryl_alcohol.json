@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:tetrahydrofurfuryl_alcohol",
+    {
+      "id": "#forge:tetrahydrofurfuryl_alcohol",
+      "required": false
+    },
+    {
+      "id": "#c:tetrahydrofurfuryl_alcohol",
+      "required": false
+    }
+  ]
+}

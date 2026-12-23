@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:monopotassium_glycyrrhizinate",
+    {
+      "id": "#forge:dusts/monopotassium_glycyrrhizinate",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/monopotassium_glycyrrhizinate",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/monopotassium_glycyrrhizinate",
+      "required": false
+    },
+    {
+      "id": "#c:gems/monopotassium_glycyrrhizinate",
+      "required": false
+    }
+  ]
+}

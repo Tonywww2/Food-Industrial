@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:oxystearin",
+    {
+      "id": "#forge:dusts/oxystearin",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/oxystearin",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/oxystearin",
+      "required": false
+    },
+    {
+      "id": "#c:gems/oxystearin",
+      "required": false
+    }
+  ]
+}

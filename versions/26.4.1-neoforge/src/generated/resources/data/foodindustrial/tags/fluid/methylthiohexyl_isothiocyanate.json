@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylthiohexyl_isothiocyanate",
+    {
+      "id": "#forge:methylthiohexyl_isothiocyanate",
+      "required": false
+    },
+    {
+      "id": "#c:methylthiohexyl_isothiocyanate",
+      "required": false
+    }
+  ]
+}

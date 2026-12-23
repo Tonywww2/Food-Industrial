@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:brine",
+    {
+      "id": "#forge:brine",
+      "required": false
+    },
+    {
+      "id": "#c:brine",
+      "required": false
+    }
+  ]
+}

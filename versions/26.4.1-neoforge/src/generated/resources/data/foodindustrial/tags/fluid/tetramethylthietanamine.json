@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:tetramethylthietanamine",
+    {
+      "id": "#forge:tetramethylthietanamine",
+      "required": false
+    },
+    {
+      "id": "#c:tetramethylthietanamine",
+      "required": false
+    }
+  ]
+}

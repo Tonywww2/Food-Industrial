@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:furfural",
+    {
+      "id": "#forge:furfural",
+      "required": false
+    },
+    {
+      "id": "#c:furfural",
+      "required": false
+    }
+  ]
+}

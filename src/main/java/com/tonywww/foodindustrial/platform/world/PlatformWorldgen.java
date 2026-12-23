@@ -14,15 +14,21 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementFilter;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
 import java.util.function.Predicate;
+//? if <26.4 {
+import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
+
 import java.util.function.Supplier;
+//?}
 //? if >=1.21 {
 /*import com.mojang.serialization.MapCodec;
+*///?}
+//? if >=26.4 {
+/*import net.minecraft.world.level.levelgen.placement.FeaturePlacer;
 *///?}
 
 /**
@@ -36,7 +42,9 @@ public final class PlatformWorldgen {
     public static final String ENABLED_FILTER = ModInfo.MOD_ID + ":enabled";
 
     private static volatile Predicate<String> switches = name -> true;
+    //? if <26.4 {
     private static Supplier<PlacementModifierType<EnabledFilter>> type;
+    //?}
 
     private PlatformWorldgen() {
     }
@@ -56,8 +64,12 @@ public final class PlatformWorldgen {
         *///?} else {
         Optional<PlacedFeature> feature = level.registryAccess().registryOrThrow(Registries.PLACED_FEATURE).getOptional(PlatformIdentifier.parse(id));
         //?}
-        return feature.orElseThrow(() -> new IllegalArgumentException("unknown placed feature " + id))
-            .placeWithBiomeCheck(level, level.getChunkSource().getGenerator(), level.getRandom(), pos);
+        PlacedFeature placed = feature.orElseThrow(() -> new IllegalArgumentException("unknown placed feature " + id));
+        //? if >=26.4 {
+        /*return new FeaturePlacer(level, level.getChunkSource().getGenerator()).placeWithBiomeCheck(placed, level.getRandom(), pos);
+        *///?} else {
+        return placed.placeWithBiomeCheck(level, level.getChunkSource().getGenerator(), level.getRandom(), pos);
+        //?}
     }
 
     /**
@@ -105,9 +117,28 @@ public final class PlatformWorldgen {
     }
 
     public static void bind() {
+        //? if >=26.4 {
+        /*PlatformRegistry.register(Registries.PLACEMENT_MODIFIER_TYPE, "enabled", () -> EnabledFilter.CODEC);
+        *///?} else {
         type = PlatformRegistry.register(Registries.PLACEMENT_MODIFIER_TYPE, "enabled", () -> (PlacementModifierType<EnabledFilter>) () -> EnabledFilter.CODEC);
+        //?}
     }
 
+    //? if >=26.4 {
+    /*private record EnabledFilter(String name) implements PlacementFilter {
+        private static final MapCodec<EnabledFilter> CODEC = Codec.STRING.fieldOf("switch").xmap(EnabledFilter::new, EnabledFilter::name);
+
+        @Override
+        public boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
+            return switches.test(name);
+        }
+
+        @Override
+        public MapCodec<EnabledFilter> codec() {
+            return CODEC;
+        }
+    }
+    *///?} else {
     private static final class EnabledFilter extends PlacementFilter {
         //? if >=1.21 {
         /*private static final MapCodec<EnabledFilter> CODEC = Codec.STRING.fieldOf("switch").xmap(EnabledFilter::new, filter -> filter.name);
@@ -131,4 +162,5 @@ public final class PlatformWorldgen {
             return type.get();
         }
     }
+    //?}
 }

@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:maltose",
+    {
+      "id": "#forge:dusts/maltose",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/maltose",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/maltose",
+      "required": false
+    },
+    {
+      "id": "#c:gems/maltose",
+      "required": false
+    }
+  ]
+}

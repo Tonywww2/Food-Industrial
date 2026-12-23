@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:tetrahydrolinalool",
+    {
+      "id": "#forge:tetrahydrolinalool",
+      "required": false
+    },
+    {
+      "id": "#c:tetrahydrolinalool",
+      "required": false
+    }
+  ]
+}

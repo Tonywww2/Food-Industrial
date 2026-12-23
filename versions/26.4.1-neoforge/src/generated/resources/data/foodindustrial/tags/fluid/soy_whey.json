@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:soy_whey",
+    {
+      "id": "#forge:soy_whey",
+      "required": false
+    },
+    {
+      "id": "#c:soy_whey",
+      "required": false
+    }
+  ]
+}

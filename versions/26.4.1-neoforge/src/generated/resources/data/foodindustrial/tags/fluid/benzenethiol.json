@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:benzenethiol",
+    {
+      "id": "#forge:benzenethiol",
+      "required": false
+    },
+    {
+      "id": "#c:benzenethiol",
+      "required": false
+    }
+  ]
+}

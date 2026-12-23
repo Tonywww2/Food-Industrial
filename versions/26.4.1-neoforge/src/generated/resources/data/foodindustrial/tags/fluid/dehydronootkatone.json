@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dehydronootkatone",
+    {
+      "id": "#forge:dehydronootkatone",
+      "required": false
+    },
+    {
+      "id": "#c:dehydronootkatone",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:octenyl_succinic_anhydride",
+    {
+      "id": "#forge:octenyl_succinic_anhydride",
+      "required": false
+    },
+    {
+      "id": "#c:octenyl_succinic_anhydride",
+      "required": false
+    }
+  ]
+}

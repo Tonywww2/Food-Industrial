@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:trithioacetone",
+    {
+      "id": "#forge:trithioacetone",
+      "required": false
+    },
+    {
+      "id": "#c:trithioacetone",
+      "required": false
+    }
+  ]
+}

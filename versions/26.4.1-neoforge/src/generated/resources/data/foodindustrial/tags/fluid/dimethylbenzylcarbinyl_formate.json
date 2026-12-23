@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dimethylbenzylcarbinyl_formate",
+    {
+      "id": "#forge:dimethylbenzylcarbinyl_formate",
+      "required": false
+    },
+    {
+      "id": "#c:dimethylbenzylcarbinyl_formate",
+      "required": false
+    }
+  ]
+}

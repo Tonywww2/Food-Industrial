@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:ingots/platinum",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/platinum",
+      "required": false
+    },
+    "foodindustrial:platinum_ingot",
+    {
+      "id": "#forge:ingots/platinum",
+      "required": false
+    },
+    {
+      "id": "#forge:dusts/platinum",
+      "required": false
+    }
+  ]
+}

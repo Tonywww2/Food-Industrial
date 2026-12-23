@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:leek_oil",
+    {
+      "id": "#forge:leek_oil",
+      "required": false
+    },
+    {
+      "id": "#c:leek_oil",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dibutyl_sulfide",
+    {
+      "id": "#forge:dibutyl_sulfide",
+      "required": false
+    },
+    {
+      "id": "#c:dibutyl_sulfide",
+      "required": false
+    }
+  ]
+}

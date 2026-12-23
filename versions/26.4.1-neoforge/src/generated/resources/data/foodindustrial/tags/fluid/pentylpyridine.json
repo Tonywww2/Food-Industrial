@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:pentylpyridine",
+    {
+      "id": "#forge:pentylpyridine",
+      "required": false
+    },
+    {
+      "id": "#c:pentylpyridine",
+      "required": false
+    }
+  ]
+}

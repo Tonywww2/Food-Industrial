@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:fruits/pineapple",
+      "required": false
+    },
+    {
+      "id": "#forge:fruits/pineapple",
+      "required": false
+    },
+    "foodindustrial:pineapple"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:limonene_oxide",
+    {
+      "id": "#forge:limonene_oxide",
+      "required": false
+    },
+    {
+      "id": "#c:limonene_oxide",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:rosefuran",
+    {
+      "id": "#forge:rosefuran",
+      "required": false
+    },
+    {
+      "id": "#c:rosefuran",
+      "required": false
+    }
+  ]
+}

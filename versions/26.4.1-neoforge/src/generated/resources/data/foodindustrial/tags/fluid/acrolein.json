@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:acrolein",
+    {
+      "id": "#forge:acrolein",
+      "required": false
+    },
+    {
+      "id": "#c:acrolein",
+      "required": false
+    }
+  ]
+}

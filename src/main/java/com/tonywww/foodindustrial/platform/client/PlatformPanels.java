@@ -27,7 +27,13 @@ import java.util.function.Supplier;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 //?} else {
 /*import com.tonywww.foodindustrial.platform.item.RenderBounds;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+*///?}
+//? if neoforge && <26.4 {
+/*import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+*///?}
+//? if >=26.4 {
+/*import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.neoforged.neoforge.registries.RegisterEvent;
 *///?}
 //? if <26.1 {
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -48,7 +54,7 @@ import net.minecraft.util.FormattedCharSequence;
 /**
  * Flat panels that float at a block and face the camera (I37): rectangles of one texture, item icons,
  * fluid squares and small texts, all at full brightness. Business code fills a {@link Panel} each frame;
- * the renderer here draws it on the three nodes. Register on the physical client during mod construction.
+ * the renderer here draws it on every node. Register on the physical client during mod construction.
  */
 public final class PlatformPanels {
     private static final List<Entry<?>> ENTRIES = new ArrayList<>();
@@ -221,6 +227,18 @@ public final class PlatformPanels {
         ENTRIES.add(new Entry<>(type, texture, textureSize, viewDistance, provider));
     }
 
+    //? if >=26.4 {
+    /*/^* Called by {@link PlatformBlockRenderers#bind}. ^/
+    static void register(RegisterEvent.RegisterHelper<BlockEntityRendererProvider<?, ?>> registry) {
+        for (Entry<?> entry : ENTRIES) {
+            registry.register(PlatformBlockRenderers.id(entry.type()), renderer(entry));
+        }
+    }
+
+    private static <T extends BlockEntity> BlockEntityRendererProvider<T, PanelState> renderer(Entry<T> entry) {
+        return context -> new PanelRenderer<>(entry, context.itemModelResolver());
+    }
+    *///?} else {
     /** Called by {@link PlatformBlockRenderers#bind}. */
     static void register(EntityRenderersEvent.RegisterRenderers event) {
         for (Entry<?> entry : ENTRIES) {
@@ -235,6 +253,7 @@ public final class PlatformPanels {
         event.registerBlockEntityRenderer(entry.type().get(), context -> new PanelRenderer<>(entry));
         //?}
     }
+    //?}
 
     // ---- shared drawing ----
 
@@ -252,8 +271,8 @@ public final class PlatformPanels {
     private static void enter(PoseStack poseStack, Panel panel) {
         NORMALS.set(poseStack.last().normal()).mul(FRONT_UP);
         poseStack.translate(panel.x, panel.y, panel.z);
-        poseStack.mulPose(Axis.YP.rotation(panel.yaw));
-        poseStack.mulPose(Axis.XP.rotation(-panel.pitch));
+        PlatformBlockRenderers.rotate(poseStack, Axis.YP.rotation(panel.yaw));
+        PlatformBlockRenderers.rotate(poseStack, Axis.XP.rotation(-panel.pitch));
         poseStack.scale(panel.unit, panel.unit, panel.unit);
         poseStack.last().normal().set(NORMALS);
     }
@@ -308,7 +327,7 @@ public final class PlatformPanels {
         float size = panel.item[i + 2];
         poseStack.translate(panel.item[i], panel.item[i + 1], ITEM_DEPTH);
         if (panel.item[i + 5] != 0) {
-            poseStack.mulPose(Axis.ZP.rotation(panel.item[i + 5]));
+            PlatformBlockRenderers.rotate(poseStack, Axis.ZP.rotation(panel.item[i + 5]));
         }
         poseStack.scale(size * panel.item[i + 3], size * panel.item[i + 4], size * FLATTEN);
         poseStack.last().normal().set(NORMALS);

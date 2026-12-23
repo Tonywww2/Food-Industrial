@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:paraffin_wax",
+    {
+      "id": "#forge:dusts/paraffin_wax",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/paraffin_wax",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/paraffin_wax",
+      "required": false
+    },
+    {
+      "id": "#c:gems/paraffin_wax",
+      "required": false
+    }
+  ]
+}

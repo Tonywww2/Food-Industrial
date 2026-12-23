@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:decyl_acetate",
+    {
+      "id": "#forge:decyl_acetate",
+      "required": false
+    },
+    {
+      "id": "#c:decyl_acetate",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:light_naphtha",
+    {
+      "id": "#forge:light_naphtha",
+      "required": false
+    },
+    {
+      "id": "#c:light_naphtha",
+      "required": false
+    }
+  ]
+}

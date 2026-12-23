@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylbutyl_methylbutyrate",
+    {
+      "id": "#forge:methylbutyl_methylbutyrate",
+      "required": false
+    },
+    {
+      "id": "#c:methylbutyl_methylbutyrate",
+      "required": false
+    }
+  ]
+}

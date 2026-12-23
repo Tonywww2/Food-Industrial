@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "nougat|candy_blank"
+    }
+  ],
+  "process": "cutting",
+  "result": {
+    "count": 4,
+    "semi_finished": "nougat|bulk"
+  },
+  "tools": [
+    "#foodindustrial:knives"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:geniposide",
+    {
+      "id": "#forge:geniposide",
+      "required": false
+    },
+    {
+      "id": "#c:geniposide",
+      "required": false
+    }
+  ]
+}

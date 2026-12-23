@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:chitin",
+    {
+      "id": "#forge:dusts/chitin",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/chitin",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/chitin",
+      "required": false
+    },
+    {
+      "id": "#c:gems/chitin",
+      "required": false
+    }
+  ]
+}

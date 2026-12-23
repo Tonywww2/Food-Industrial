@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:theaspirane",
+    {
+      "id": "#forge:theaspirane",
+      "required": false
+    },
+    {
+      "id": "#c:theaspirane",
+      "required": false
+    }
+  ]
+}

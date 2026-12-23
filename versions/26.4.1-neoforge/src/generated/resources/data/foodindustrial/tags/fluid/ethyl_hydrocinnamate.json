@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethyl_hydrocinnamate",
+    {
+      "id": "#forge:ethyl_hydrocinnamate",
+      "required": false
+    },
+    {
+      "id": "#c:ethyl_hydrocinnamate",
+      "required": false
+    }
+  ]
+}

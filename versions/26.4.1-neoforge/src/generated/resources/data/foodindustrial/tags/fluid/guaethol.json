@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:guaethol",
+    {
+      "id": "#forge:guaethol",
+      "required": false
+    },
+    {
+      "id": "#c:guaethol",
+      "required": false
+    }
+  ]
+}

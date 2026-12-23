@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:acetylmethylfuran",
+    {
+      "id": "#forge:acetylmethylfuran",
+      "required": false
+    },
+    {
+      "id": "#c:acetylmethylfuran",
+      "required": false
+    }
+  ]
+}

@@ -371,7 +371,7 @@ public final class MachineDefinition {
         if (coolant) {
             return slotFilters.containsKey(SlotRole.FUEL) && slotAccepts(SlotRole.FUEL, index, stack);
         }
-        return PlatformFuel.burnTime(level, stack) > 0;
+        return PlatformFuel.isFuel(level, stack);
     }
 
     /** The device entry of the recipe framework. */

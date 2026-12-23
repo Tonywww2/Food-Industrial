@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:anethole",
+    {
+      "id": "#forge:anethole",
+      "required": false
+    },
+    {
+      "id": "#c:anethole",
+      "required": false
+    }
+  ]
+}

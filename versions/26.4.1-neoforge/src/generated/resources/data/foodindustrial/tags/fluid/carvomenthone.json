@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:carvomenthone",
+    {
+      "id": "#forge:carvomenthone",
+      "required": false
+    },
+    {
+      "id": "#c:carvomenthone",
+      "required": false
+    }
+  ]
+}

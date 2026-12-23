@@ -10,6 +10,7 @@ import com.tonywww.foodindustrial.core.machine.definition.IoLayout;
 import com.tonywww.foodindustrial.core.machine.definition.MachineDefinition;
 import com.tonywww.foodindustrial.core.machine.entity.MultiblockControllerBlockEntity;
 import com.tonywww.foodindustrial.core.machine.entity.PortBlockEntity;
+import com.tonywww.foodindustrial.platform.gui.PlatformSlot;
 import com.tonywww.foodindustrial.platform.item.PlatformItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -140,11 +141,11 @@ public class PortMenu extends FIMenu {
         return port == null || (!port.isRemoved() && Container.stillValidBlockEntity(port, player));
     }
 
-    private final class PortSlot extends Slot {
+    private final class PortSlot extends PlatformSlot {
         private final SlotRole role;
 
         PortSlot(Container container, int index, int x, int y, SlotRole role) {
-            super(container, index, x, y);
+            super(container, index, x, y, group(role));
             this.role = role;
         }
 

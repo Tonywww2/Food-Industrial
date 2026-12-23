@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:coal_coke",
+      "required": false
+    },
+    {
+      "id": "#c:gems/coke",
+      "required": false
+    },
+    "foodindustrial:coke",
+    {
+      "id": "#forge:coal_coke",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/coke",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hotrienol",
+    {
+      "id": "#forge:hotrienol",
+      "required": false
+    },
+    {
+      "id": "#c:hotrienol",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethylene_glycol",
+    {
+      "id": "#forge:ethylene_glycol",
+      "required": false
+    },
+    {
+      "id": "#c:ethylene_glycol",
+      "required": false
+    }
+  ]
+}

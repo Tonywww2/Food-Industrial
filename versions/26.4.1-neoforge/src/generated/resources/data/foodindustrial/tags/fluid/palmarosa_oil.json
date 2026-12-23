@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:palmarosa_oil",
+    {
+      "id": "#forge:palmarosa_oil",
+      "required": false
+    },
+    {
+      "id": "#c:palmarosa_oil",
+      "required": false
+    }
+  ]
+}

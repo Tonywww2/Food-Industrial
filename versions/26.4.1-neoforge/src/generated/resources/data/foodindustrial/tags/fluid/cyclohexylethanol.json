@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:cyclohexylethanol",
+    {
+      "id": "#forge:cyclohexylethanol",
+      "required": false
+    },
+    {
+      "id": "#c:cyclohexylethanol",
+      "required": false
+    }
+  ]
+}

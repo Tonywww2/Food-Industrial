@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dimethylfuranone",
+    {
+      "id": "#forge:dimethylfuranone",
+      "required": false
+    },
+    {
+      "id": "#c:dimethylfuranone",
+      "required": false
+    }
+  ]
+}

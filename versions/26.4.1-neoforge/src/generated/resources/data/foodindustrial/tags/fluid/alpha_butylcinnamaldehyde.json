@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:alpha_butylcinnamaldehyde",
+    {
+      "id": "#forge:alpha_butylcinnamaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:alpha_butylcinnamaldehyde",
+      "required": false
+    }
+  ]
+}

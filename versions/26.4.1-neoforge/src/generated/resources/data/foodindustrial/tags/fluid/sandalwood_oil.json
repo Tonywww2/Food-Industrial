@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sandalwood_oil",
+    {
+      "id": "#forge:sandalwood_oil",
+      "required": false
+    },
+    {
+      "id": "#c:sandalwood_oil",
+      "required": false
+    }
+  ]
+}

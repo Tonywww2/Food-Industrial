@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:crops/corn",
+      "required": false
+    },
+    {
+      "id": "#forge:crops/corn",
+      "required": false
+    },
+    "foodindustrial:corn"
+  ]
+}

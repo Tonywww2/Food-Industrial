@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:acetylpropionyl",
+    {
+      "id": "#forge:acetylpropionyl",
+      "required": false
+    },
+    {
+      "id": "#c:acetylpropionyl",
+      "required": false
+    }
+  ]
+}

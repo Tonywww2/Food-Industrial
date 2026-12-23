@@ -5,7 +5,6 @@ import com.tonywww.foodindustrial.core.data.DataWriter;
 import com.tonywww.foodindustrial.platform.data.PlatformData;
 import com.tonywww.foodindustrial.platform.item.RenderBounds;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.Packet;
@@ -20,6 +19,11 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.Direction;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
+//?}
+//? if >=26.4 {
+/*import net.minecraft.core.HolderGetter;
+*///?} else {
+import net.minecraft.core.HolderLookup;
 //?}
 //? if >=26.1 {
 /*import net.minecraft.world.level.storage.ValueInput;
@@ -214,11 +218,6 @@ public abstract class PlatformBlockEntity extends BlockEntity implements RenderB
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return PlatformData.writeCompound(registries, this::saveSyncData);
-    }
-
-    @Override
     public void handleUpdateTag(ValueInput input) {
         loadSyncData(PlatformData.reader(input));
     }
@@ -226,6 +225,19 @@ public abstract class PlatformBlockEntity extends BlockEntity implements RenderB
     @Override
     public void onDataPacket(Connection connection, ValueInput input) {
         loadSyncData(PlatformData.reader(input));
+    }
+    *///?}
+
+    //? if >=26.4 {
+    /*@Override
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
+        return PlatformData.writeCompound(registries, this::saveSyncData);
+    }
+    *///?}
+    //? if >=26.1 && <26.4 {
+    /*@Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return PlatformData.writeCompound(registries, this::saveSyncData);
     }
     *///?}
 

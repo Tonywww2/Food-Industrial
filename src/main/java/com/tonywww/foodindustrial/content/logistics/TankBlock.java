@@ -109,12 +109,12 @@ public class TankBlock extends PlatformEntityBlock {
             if (!level.isClientSide()) {
                 ItemStack scraped = Tartar.stack(tank.scrapeTartar());
                 if (!player.getInventory().add(scraped)) {
-                    player.drop(scraped, false);
+                    PlatformPlayers.drop(player, scraped);
                 }
                 // the lees settle with the tartar (08 §C 葡萄酒酒脚, 2026-12-17 user)
                 ItemStack lees = Tartar.lees();
                 if (!lees.isEmpty() && !player.getInventory().add(lees)) {
-                    player.drop(lees, false);
+                    PlatformPlayers.drop(player, lees);
                 }
                 PlatformItems.damage(held, 1, player, hand);
             }
@@ -172,7 +172,7 @@ public class TankBlock extends PlatformEntityBlock {
                     player.setItemInHand(hand, result);
                 } else {
                     held.shrink(1);
-                    player.getInventory().placeItemBackInInventory(result);
+                    PlatformPlayers.give(player, result);
                 }
             }
         }

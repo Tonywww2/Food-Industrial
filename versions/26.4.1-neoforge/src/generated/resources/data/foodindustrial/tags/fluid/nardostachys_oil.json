@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:nardostachys_oil",
+    {
+      "id": "#forge:nardostachys_oil",
+      "required": false
+    },
+    {
+      "id": "#c:nardostachys_oil",
+      "required": false
+    }
+  ]
+}

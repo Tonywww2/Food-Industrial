@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:titanyl_sulfate",
+    {
+      "id": "#forge:titanyl_sulfate",
+      "required": false
+    },
+    {
+      "id": "#c:titanyl_sulfate",
+      "required": false
+    }
+  ]
+}

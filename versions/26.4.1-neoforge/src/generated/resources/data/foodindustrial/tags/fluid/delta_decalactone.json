@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:delta_decalactone",
+    {
+      "id": "#forge:delta_decalactone",
+      "required": false
+    },
+    {
+      "id": "#c:delta_decalactone",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isomaltulose",
+    {
+      "id": "#forge:dusts/isomaltulose",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/isomaltulose",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/isomaltulose",
+      "required": false
+    },
+    {
+      "id": "#c:gems/isomaltulose",
+      "required": false
+    }
+  ]
+}

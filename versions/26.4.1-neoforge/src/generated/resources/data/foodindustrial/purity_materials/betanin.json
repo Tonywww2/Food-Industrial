@@ -1,0 +1,10 @@
+{
+  "id": "foodindustrial:betanin",
+  "category": "foodindustrial:k5_natural_extract",
+  "grades": {
+    "crude": 0.05,
+    "refined": 0.1,
+    "food": 0.27,
+    "lab": 90
+  }
+}

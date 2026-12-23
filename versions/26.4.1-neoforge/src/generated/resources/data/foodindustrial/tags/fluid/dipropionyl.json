@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dipropionyl",
+    {
+      "id": "#forge:dipropionyl",
+      "required": false
+    },
+    {
+      "id": "#c:dipropionyl",
+      "required": false
+    }
+  ]
+}

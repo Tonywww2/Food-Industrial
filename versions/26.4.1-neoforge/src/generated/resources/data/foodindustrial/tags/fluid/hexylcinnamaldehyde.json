@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hexylcinnamaldehyde",
+    {
+      "id": "#forge:hexylcinnamaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:hexylcinnamaldehyde",
+      "required": false
+    }
+  ]
+}

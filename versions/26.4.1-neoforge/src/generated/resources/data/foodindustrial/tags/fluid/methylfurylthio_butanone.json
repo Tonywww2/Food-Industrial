@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylfurylthio_butanone",
+    {
+      "id": "#forge:methylfurylthio_butanone",
+      "required": false
+    },
+    {
+      "id": "#c:methylfurylthio_butanone",
+      "required": false
+    }
+  ]
+}

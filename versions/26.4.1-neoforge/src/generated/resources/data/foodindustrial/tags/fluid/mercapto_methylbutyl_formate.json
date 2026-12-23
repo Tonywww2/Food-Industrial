@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:mercapto_methylbutyl_formate",
+    {
+      "id": "#forge:mercapto_methylbutyl_formate",
+      "required": false
+    },
+    {
+      "id": "#c:mercapto_methylbutyl_formate",
+      "required": false
+    }
+  ]
+}

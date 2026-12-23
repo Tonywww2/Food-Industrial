@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:bornyl_isovalerate",
+    {
+      "id": "#forge:bornyl_isovalerate",
+      "required": false
+    },
+    {
+      "id": "#c:bornyl_isovalerate",
+      "required": false
+    }
+  ]
+}

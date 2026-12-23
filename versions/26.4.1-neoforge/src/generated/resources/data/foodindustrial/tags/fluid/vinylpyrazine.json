@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:vinylpyrazine",
+    {
+      "id": "#forge:vinylpyrazine",
+      "required": false
+    },
+    {
+      "id": "#c:vinylpyrazine",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#foodindustrial:foods/dark_chocolate",
+    "#foodindustrial:foods/milk_chocolate",
+    "#foodindustrial:foods/white_chocolate"
+  ]
+}

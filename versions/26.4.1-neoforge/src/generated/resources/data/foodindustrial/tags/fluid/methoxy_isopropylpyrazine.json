@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methoxy_isopropylpyrazine",
+    {
+      "id": "#forge:methoxy_isopropylpyrazine",
+      "required": false
+    },
+    {
+      "id": "#c:methoxy_isopropylpyrazine",
+      "required": false
+    }
+  ]
+}

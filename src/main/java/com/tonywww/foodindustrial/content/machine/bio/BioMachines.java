@@ -22,11 +22,11 @@ import com.tonywww.foodindustrial.core.recipe.Capabilities;
 import com.tonywww.foodindustrial.core.recipe.ProcessTypes;
 import com.tonywww.foodindustrial.core.registry.ModCreativeTabs;
 import com.tonywww.foodindustrial.core.registry.SharedTags;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks.Sound;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -43,7 +43,7 @@ public final class BioMachines {
     // ---- members and items ----
 
     public static final Supplier<CasingBlock> STERILE_VESSEL_WALL = PlatformRegistry.block("sterile_vessel_wall", CasingBlock::new,
-        BlockBehaviour.Properties.of().strength(4.0F, 8.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
+        PlatformBlocks.of(Sound.METAL).strength(4.0F, 8.0F).requiresCorrectToolForDrops());
 
     public static final Supplier<Item> CLEAN_FRAME = described("clean_frame", 64, "洁净框架", "Clean Frame",
         "用于合成 T4 机器", "Shared frame of the T4 machines");

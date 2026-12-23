@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:phenylethyl_anthranilate",
+    {
+      "id": "#forge:phenylethyl_anthranilate",
+      "required": false
+    },
+    {
+      "id": "#c:phenylethyl_anthranilate",
+      "required": false
+    }
+  ]
+}

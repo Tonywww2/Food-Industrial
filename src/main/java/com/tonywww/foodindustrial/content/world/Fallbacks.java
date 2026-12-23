@@ -59,7 +59,7 @@ public enum Fallbacks {
     static void bootstrap() {
         for (Fallbacks fallback : values()) {
             fallback.force = PlatformConfig.commonBoolean("fallbacks", "force_" + fallback.id,
-                "Also provide the fallback " + fallback.id.replace('_', ' ') + " when " + fallback.providerName + " is installed", false);
+                "Keep this mod's own " + fallback.id.replace('_', ' ') + " source even when " + fallback.providerName + " is installed", false);
         }
         PlatformWorldgen.setSwitches(name -> {
             for (Fallbacks fallback : values()) {

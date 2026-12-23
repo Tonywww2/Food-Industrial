@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:carrageenan",
+    {
+      "id": "#forge:dusts/carrageenan",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/carrageenan",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/carrageenan",
+      "required": false
+    },
+    {
+      "id": "#c:gems/carrageenan",
+      "required": false
+    }
+  ]
+}

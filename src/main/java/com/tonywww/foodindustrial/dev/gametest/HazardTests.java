@@ -12,7 +12,6 @@ import com.tonywww.foodindustrial.platform.dev.PlatformGameTests;
 import com.tonywww.foodindustrial.platform.item.PlatformItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -70,8 +69,8 @@ final class HazardTests {
      */
     private static void venting(GameTestContext context, String gas, boolean harms) {
         MachineBlockEntity machine = reactor(context, gas);
-        LivingEntity near = context.spawnStill(EntityType.PIG, MACHINE_X + 1, 0, MACHINE_Z);
-        LivingEntity far = context.spawnStill(EntityType.PIG, MACHINE_X + 4, 0, MACHINE_Z);
+        LivingEntity near = context.spawnStill(MACHINE_X + 1, 0, MACHINE_Z);
+        LivingEntity far = context.spawnStill(MACHINE_X + 4, 0, MACHINE_Z);
         int start = vented(machine);
         Steps steps = new Steps(context).idle(5).run(() -> {
             machine.setVent(machine.tanks().inputs(), VentMode.ALL);
@@ -114,8 +113,8 @@ final class HazardTests {
      */
     private static void range(GameTestContext context, boolean openSky) {
         MachineBlockEntity machine = reactor(context, "chlorine");
-        LivingEntity near = context.spawnStill(EntityType.PIG, MACHINE_X + 1, 0, MACHINE_Z);
-        LivingEntity far = context.spawnStill(EntityType.PIG, MACHINE_X + 4, 0, MACHINE_Z);
+        LivingEntity near = context.spawnStill(MACHINE_X + 1, 0, MACHINE_Z);
+        LivingEntity far = context.spawnStill(MACHINE_X + 4, 0, MACHINE_Z);
         int start = vented(machine);
         new Steps(context).idle(5).run(() -> {
             ventOnce(machine, true, openSky);
@@ -129,7 +128,7 @@ final class HazardTests {
     /** With {@code [hazards] toxic_gas_venting} off, chlorine goes out without harm, then and after. */
     private static void configOff(GameTestContext context) {
         MachineBlockEntity machine = reactor(context, "chlorine");
-        LivingEntity near = context.spawnStill(EntityType.PIG, MACHINE_X + 1, 0, MACHINE_Z);
+        LivingEntity near = context.spawnStill(MACHINE_X + 1, 0, MACHINE_Z);
         int start = vented(machine);
         new Steps(context).idle(5).run(() -> {
             ventOnce(machine, false, false);

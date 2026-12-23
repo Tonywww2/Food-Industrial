@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:menthoxyethanol",
+    {
+      "id": "#forge:menthoxyethanol",
+      "required": false
+    },
+    {
+      "id": "#c:menthoxyethanol",
+      "required": false
+    }
+  ]
+}

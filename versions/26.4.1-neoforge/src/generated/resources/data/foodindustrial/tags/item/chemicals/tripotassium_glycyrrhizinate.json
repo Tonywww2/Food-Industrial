@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:tripotassium_glycyrrhizinate",
+    {
+      "id": "#forge:dusts/tripotassium_glycyrrhizinate",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/tripotassium_glycyrrhizinate",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/tripotassium_glycyrrhizinate",
+      "required": false
+    },
+    {
+      "id": "#c:gems/tripotassium_glycyrrhizinate",
+      "required": false
+    }
+  ]
+}

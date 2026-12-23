@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:p_anisaldehyde",
+    {
+      "id": "#forge:p_anisaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:p_anisaldehyde",
+      "required": false
+    }
+  ]
+}

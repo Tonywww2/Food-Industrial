@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:phenylpropyl_acetate",
+    {
+      "id": "#forge:phenylpropyl_acetate",
+      "required": false
+    },
+    {
+      "id": "#c:phenylpropyl_acetate",
+      "required": false
+    }
+  ]
+}

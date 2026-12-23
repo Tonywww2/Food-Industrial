@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:carnosic_acid",
+    {
+      "id": "#forge:dusts/carnosic_acid",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/carnosic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/carnosic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:gems/carnosic_acid",
+      "required": false
+    }
+  ]
+}

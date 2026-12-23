@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:acetoxybutanone",
+    {
+      "id": "#forge:acetoxybutanone",
+      "required": false
+    },
+    {
+      "id": "#c:acetoxybutanone",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:benzyl_methyl_sulfide",
+    {
+      "id": "#forge:benzyl_methyl_sulfide",
+      "required": false
+    },
+    {
+      "id": "#c:benzyl_methyl_sulfide",
+      "required": false
+    }
+  ]
+}

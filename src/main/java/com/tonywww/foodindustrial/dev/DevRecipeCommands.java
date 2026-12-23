@@ -14,6 +14,7 @@ import com.tonywww.foodindustrial.core.purity.Purity;
 import com.tonywww.foodindustrial.core.purity.PurityData;
 import com.tonywww.foodindustrial.core.purity.PurityScale;
 import com.tonywww.foodindustrial.core.storage.FluidAmount;
+import com.tonywww.foodindustrial.platform.PlatformCommands;
 import com.tonywww.foodindustrial.platform.data.PlatformTags;
 import com.tonywww.foodindustrial.platform.datagen.PlatformDatagen;
 import com.tonywww.foodindustrial.platform.recipe.PlatformRecipes;
@@ -64,9 +65,9 @@ final class DevRecipeCommands {
         dispatcher.register(Commands.literal("fidev")
             .then(Commands.literal("recipes").executes(DevRecipeCommands::recipes))
             .then(Commands.literal("process")
-                .then(Commands.argument("args", StringArgumentType.greedyString()).executes(DevRecipeCommands::process)))
+                .then(Commands.argument("args", PlatformCommands.text()).executes(DevRecipeCommands::process)))
             .then(Commands.literal("findrecipe")
-                .then(Commands.argument("args", StringArgumentType.greedyString()).executes(DevRecipeCommands::find)))
+                .then(Commands.argument("args", PlatformCommands.text()).executes(DevRecipeCommands::find)))
             .then(Commands.literal("purityreport").executes(DevRecipeCommands::report))
             .then(Commands.literal("catalysts").executes(DevRecipeCommands::catalysts)));
     }

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sapodilla_latex",
+    {
+      "id": "#forge:sapodilla_latex",
+      "required": false
+    },
+    {
+      "id": "#c:sapodilla_latex",
+      "required": false
+    }
+  ]
+}

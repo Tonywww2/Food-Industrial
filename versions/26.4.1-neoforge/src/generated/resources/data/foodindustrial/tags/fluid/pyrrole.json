@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:pyrrole",
+    {
+      "id": "#forge:pyrrole",
+      "required": false
+    },
+    {
+      "id": "#c:pyrrole",
+      "required": false
+    }
+  ]
+}

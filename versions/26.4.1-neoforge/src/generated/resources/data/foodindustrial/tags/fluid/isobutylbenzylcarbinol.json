@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isobutylbenzylcarbinol",
+    {
+      "id": "#forge:isobutylbenzylcarbinol",
+      "required": false
+    },
+    {
+      "id": "#c:isobutylbenzylcarbinol",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:liangpi_batter",
+    {
+      "id": "#forge:liangpi_batter",
+      "required": false
+    },
+    {
+      "id": "#c:liangpi_batter",
+      "required": false
+    }
+  ]
+}

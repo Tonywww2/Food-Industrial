@@ -26,6 +26,7 @@ import com.tonywww.foodindustrial.core.machine.entity.MultiblockControllerBlockE
 import com.tonywww.foodindustrial.core.machine.entity.PortBlockEntity;
 import com.tonywww.foodindustrial.core.machine.entity.ProcessingMachineBlockEntity;
 import com.tonywww.foodindustrial.core.machine.tool.MachineTool;
+import com.tonywww.foodindustrial.platform.PlatformCommands;
 import com.tonywww.foodindustrial.platform.data.PlatformTags;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -56,11 +57,11 @@ final class DevMachineCommands {
         dispatcher.register(Commands.literal("fidev").then(Commands.literal("machine")
             .then(Commands.argument("pos", BlockPosArgument.blockPos())
                 .executes(DevMachineCommands::show)
-                .then(Commands.literal("energy").then(Commands.argument("fe", IntegerArgumentType.integer(0)).executes(DevMachineCommands::energy)))
-                .then(Commands.literal("set").then(Commands.argument("args", StringArgumentType.greedyString()).executes(DevMachineCommands::set))))));
+                .then(Commands.literal("energy").then(Commands.argument("fe", PlatformCommands.integer(0, Integer.MAX_VALUE)).executes(DevMachineCommands::energy)))
+                .then(Commands.literal("set").then(Commands.argument("args", PlatformCommands.text()).executes(DevMachineCommands::set))))));
         dispatcher.register(Commands.literal("fidev").then(Commands.literal("bench")
-            .then(Commands.argument("running", IntegerArgumentType.integer(0, 4096))
-                .then(Commands.argument("sleeping", IntegerArgumentType.integer(0, 4096)).executes(DevMachineCommands::bench)))));
+            .then(Commands.argument("running", PlatformCommands.integer(0, 4096))
+                .then(Commands.argument("sleeping", PlatformCommands.integer(0, 4096)).executes(DevMachineCommands::bench)))));
         dispatcher.register(Commands.literal("fidev").then(Commands.literal("benchfill").executes(DevMachineCommands::benchFill)));
         dispatcher.register(Commands.literal("foodindustrial").then(Commands.literal("perf")
             .then(Commands.literal("start").executes(context -> {

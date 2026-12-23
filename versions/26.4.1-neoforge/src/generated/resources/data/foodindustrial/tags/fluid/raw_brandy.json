@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:raw_brandy",
+    {
+      "id": "#forge:raw_brandy",
+      "required": false
+    },
+    {
+      "id": "#c:raw_brandy",
+      "required": false
+    }
+  ]
+}

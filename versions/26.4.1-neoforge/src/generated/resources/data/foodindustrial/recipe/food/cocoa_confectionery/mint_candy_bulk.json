@@ -1,0 +1,23 @@
+{
+  "type": "foodindustrial:forming",
+  "catalyst": {
+    "ingredient": "#foodindustrial:molds/tablet_die"
+  },
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "mint_candy|tablet_mix"
+    }
+  ],
+  "mode": "molding",
+  "outputs": [
+    {
+      "count": 4,
+      "semi_finished": "mint_candy|bulk"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 100
+}

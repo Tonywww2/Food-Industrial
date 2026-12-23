@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:homoveratrylamine",
+    {
+      "id": "#forge:homoveratrylamine",
+      "required": false
+    },
+    {
+      "id": "#c:homoveratrylamine",
+      "required": false
+    }
+  ]
+}

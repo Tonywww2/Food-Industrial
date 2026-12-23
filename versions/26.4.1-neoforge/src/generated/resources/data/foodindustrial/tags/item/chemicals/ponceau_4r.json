@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ponceau_4r",
+    {
+      "id": "#forge:dusts/ponceau_4r",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/ponceau_4r",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/ponceau_4r",
+      "required": false
+    },
+    {
+      "id": "#c:gems/ponceau_4r",
+      "required": false
+    }
+  ]
+}

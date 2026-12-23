@@ -10,6 +10,7 @@ import com.tonywww.foodindustrial.core.quality.client.QualityClient;
 import com.tonywww.foodindustrial.core.registry.SharedTags;
 import com.tonywww.foodindustrial.platform.Platform;
 import com.tonywww.foodindustrial.platform.item.PlatformItem;
+import com.tonywww.foodindustrial.platform.player.PlatformPlayers;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -97,7 +98,7 @@ public final class FoodLine {
             if (entity instanceof net.minecraft.world.entity.player.Player player && !level.isClientSide()) {
                 ItemStack container = new ItemStack(back);
                 if (!player.getInventory().add(container)) {
-                    player.drop(container, false);
+                    PlatformPlayers.drop(player, container);
                 }
             }
             return rest;

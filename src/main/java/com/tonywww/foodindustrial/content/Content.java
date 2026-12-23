@@ -39,8 +39,11 @@ import com.tonywww.foodindustrial.core.machine.data.MachineData;
 import com.tonywww.foodindustrial.core.recipe.ProcessTypes;
 import com.tonywww.foodindustrial.core.recipe.gen.RecipeGen;
 import com.tonywww.foodindustrial.platform.datagen.PlatformDatagen;
+import com.tonywww.foodindustrial.platform.fluid.PlatformFluids;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks;
 import com.tonywww.foodindustrial.platform.item.PlatformCompost;
 import com.tonywww.foodindustrial.platform.item.PlatformFuel;
+import com.tonywww.foodindustrial.platform.world.PlatformPlants;
 
 /**
  * The content catalogue: the entry of every content module, one line each (the world module's in two parts, its
@@ -82,14 +85,18 @@ public final class Content {
 
     /**
      * The content's data generators ({@link Generators}), one line each, in the order of the data run: the generators of
-     * the modules' data packages, with the framework's process recipes and machines and, on the NeoForge nodes, the
-     * platform's composter data map at their place. The framework's catalogue adds its generators before these.
+     * the modules' data packages, with the framework's process recipes and machines and, on the nodes that read such things
+     * from data, what the platform writes (movement in fluids and against blocks, composting, fuels, stripping) at their place. The
+     * framework's catalogue adds its generators before these.
      */
     private static void generators() {
         Generators.add("materials", MaterialData::generate);
         Generators.add("tags", TagData::generate);
+        PlatformFluids.movementTags().ifPresent(generator -> Generators.add("fluid movement", generator));
+        PlatformBlocks.motionTags().ifPresent(generator -> Generators.add("block motion", generator));
         PlatformCompost.generator().ifPresent(generator -> Generators.add("compostables", generator));
         PlatformFuel.generator().ifPresent(generator -> Generators.add("furnace fuels", generator));
+        PlatformPlants.strippingGenerator().ifPresent(generator -> Generators.add("stripping", generator));
         Generators.add("world blocks", ModWorldData::generate);
         Generators.add("worldgen", ModWorldgen::generate);
         Generators.add("animals", AnimalData::generate);

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hydrobromic_acid",
+    {
+      "id": "#forge:hydrobromic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:hydrobromic_acid",
+      "required": false
+    }
+  ]
+}

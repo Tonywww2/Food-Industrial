@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:agar_jelly_dessert_sol",
+    {
+      "id": "#forge:agar_jelly_dessert_sol",
+      "required": false
+    },
+    {
+      "id": "#c:agar_jelly_dessert_sol",
+      "required": false
+    }
+  ]
+}

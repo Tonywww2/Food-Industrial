@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:pentenone",
+    {
+      "id": "#forge:pentenone",
+      "required": false
+    },
+    {
+      "id": "#c:pentenone",
+      "required": false
+    }
+  ]
+}

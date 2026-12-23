@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:trichloroethane",
+    {
+      "id": "#forge:trichloroethane",
+      "required": false
+    },
+    {
+      "id": "#c:trichloroethane",
+      "required": false
+    }
+  ]
+}

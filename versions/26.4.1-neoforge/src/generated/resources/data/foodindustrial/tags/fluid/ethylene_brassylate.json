@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethylene_brassylate",
+    {
+      "id": "#forge:ethylene_brassylate",
+      "required": false
+    },
+    {
+      "id": "#c:ethylene_brassylate",
+      "required": false
+    }
+  ]
+}

@@ -342,6 +342,28 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
 }
 
+/**
+ * The pack format members of pack.mcmeta for the node's resource pack format: `pack_format` up to 64, `min_format` and
+ * `max_format` above it (Minecraft 1.21.9 on; a bare `pack_format` above 64 is an error there).
+ */
+fun packFormatFields(format: Int): String =
+    if (format <= 64) "\"pack_format\": $format" else "\"min_format\": $format,\n    \"max_format\": $format"
+
+/**
+ * The optional dependencies of this node as metadata tables: one `vers.optional.<mod id>=<version range>` key per mod
+ * in versions/<node>/gradle.properties (an empty range means any version, written as "*": Forge 47 reads a missing range
+ * as one that no version satisfies). Each is optional and loads before this mod.
+ * The text replaces `${optionalDependencies}` at the end of a comment line in the metadata file, so the file stays
+ * valid TOML before expansion.
+ */
+fun optionalDependencies(kind: String): String =
+    project.properties.keys.filter { it.startsWith("vers.optional.") }.sorted().joinToString("") { key ->
+        val range = project.property(key).toString()
+        "\n\n[[dependencies.$modId]]\n    modId = \"${key.removePrefix("vers.optional.")}\"\n" + kind +
+            "    versionRange = \"${range.ifEmpty { "*" }}\"\n" +
+            "    ordering = \"AFTER\"\n    side = \"BOTH\""
+    }
+
 tasks {
     // Build from Stonecutter-preprocessed sources. Loom registers createMinecraftArtifacts lazily.
     configureEach { if (name == "createMinecraftArtifacts") dependsOn("stonecutterGenerate") }
@@ -387,9 +409,13 @@ tasks {
             "loaderRange" to project.property("vers.loaderRange"),
             "loaderDepRange" to project.property("vers.loaderDepRange"),
             "minecraftRange" to project.property("vers.minecraftRange"),
-            "packFormat" to project.property("vers.packFormat"),
+            "packFormat" to packFormatFields(project.property("vers.packFormat").toString().toInt()),
+            "issues" to project.property("mod.issues"),
+            "optionalDependencies" to optionalDependencies("    mandatory = false\n"),
         )
         inputs.properties(props)
+        // Read and write the templates as UTF-8 whatever the JVM default is.
+        filteringCharset = "UTF-8"
         filesMatching(listOf("META-INF/mods.toml", "pack.mcmeta")) { expand(props) }
         // Forge ships META-INF/mods.toml; the NeoForge metadata belongs to the other nodes.
         exclude("META-INF/neoforge.mods.toml")
@@ -401,6 +427,8 @@ tasks {
 
     jar {
         from(generatedResources) { exclude(".cache/**") }
+        // The licence notice under a name no other mod's jar uses.
+        from(rootProject.file("LICENSE")) { rename { "LICENSE_$modId" } }
         manifest.attributes(
             "Specification-Title" to modId,
             "Specification-Vendor" to prop("mod.authors"),

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isophytol",
+    {
+      "id": "#forge:isophytol",
+      "required": false
+    },
+    {
+      "id": "#c:isophytol",
+      "required": false
+    }
+  ]
+}

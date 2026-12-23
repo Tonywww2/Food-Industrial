@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylpentenal",
+    {
+      "id": "#forge:methylpentenal",
+      "required": false
+    },
+    {
+      "id": "#c:methylpentenal",
+      "required": false
+    }
+  ]
+}

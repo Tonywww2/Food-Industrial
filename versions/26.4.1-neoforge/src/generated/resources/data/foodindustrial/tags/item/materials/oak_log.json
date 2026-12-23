@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#minecraft:oak_logs",
+      "required": false
+    }
+  ]
+}

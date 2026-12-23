@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:gpe_polyether",
+    {
+      "id": "#forge:gpe_polyether",
+      "required": false
+    },
+    {
+      "id": "#c:gpe_polyether",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isobutyl_tiglate",
+    {
+      "id": "#forge:isobutyl_tiglate",
+      "required": false
+    },
+    {
+      "id": "#c:isobutyl_tiglate",
+      "required": false
+    }
+  ]
+}

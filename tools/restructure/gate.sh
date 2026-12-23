@@ -4,7 +4,7 @@
 # Usage (from any folder):
 #   gate.sh TREE                    compile main, test and create05 sources; data run and `git status` of versions/;
 #                                   unit tests with totals; active Stonecutter project is 1.20.1-forge
-#   gate.sh TREE jars OUTDIR        build the three jars and write one entry list per node to OUTDIR/<node>.txt
+#   gate.sh TREE jars OUTDIR        build the jars and write one entry list per node to OUTDIR/<node>.txt
 #                                   (non-class entries with their CRC, classes by name)
 #   gate.sh compare DIR_A DIR_B     compare two such listings: non-class entries, and the number of classes
 #
@@ -12,7 +12,7 @@
 # Prints one PASS/FAIL line per check and a summary; exits non-zero if any check failed.
 set -uo pipefail
 
-NODES=(1.20.1-forge 1.21.1-neoforge 26.1.2-neoforge)
+NODES=(1.20.1-forge 1.21.1-neoforge 26.1.2-neoforge 26.4.1-neoforge)
 LOGS=$(mktemp -d "${TMPDIR:-/tmp}/fi-gate.XXXXXX")
 FAILED=0
 PASSED=0

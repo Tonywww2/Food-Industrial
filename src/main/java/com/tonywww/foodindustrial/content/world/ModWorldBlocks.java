@@ -246,6 +246,23 @@ public final class ModWorldBlocks {
         }
     }
 
+    /** Coke, and the rubber wood as vanilla's. */
+    private static void registerFuels() {
+        PlatformFuel.register(COKE, COKE_BURN_TIME);
+        for (Entry entry : BY_ID.values()) {
+            switch (entry.kind()) {
+                case LOG, WOOD, PLANKS, STAIRS, FENCE, FENCE_GATE, TRAPDOOR, PRESSURE_PLATE ->
+                    PlatformFuel.registerTagged(entry.item(), PlatformFuel.WOOD_BLOCK);
+                case SLAB -> PlatformFuel.registerTagged(entry.item(), PlatformFuel.WOOD_SLAB);
+                case DOOR -> PlatformFuel.registerTagged(entry.item(), PlatformFuel.WOOD_DOOR);
+                case BUTTON -> PlatformFuel.registerTagged(entry.item(), PlatformFuel.WOOD_BUTTON);
+                case SAPLING -> PlatformFuel.registerTagged(entry.item(), PlatformFuel.SAPLING);
+                default -> {
+                }
+            }
+        }
+    }
+
     private static Entry put(Entry entry) {
         BY_ID.put(entry.id(), entry);
         return entry;
@@ -301,7 +318,7 @@ public final class ModWorldBlocks {
         });
         PlatformEvents.onCommonSetup(ModWorldBlocks::setFlammability);
         registerCompostables();
-        PlatformFuel.register(COKE, COKE_BURN_TIME);
+        registerFuels();
         PlatformEvents.onAxeStrip((level, pos, original) -> {
             if (Fallbacks.TREE_BARK.enabled()) {
                 Block.popResource(level, pos, new ItemStack(ModMaterials.get("tree_bark").item().get()));

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:benzyl_mercaptan",
+    {
+      "id": "#forge:benzyl_mercaptan",
+      "required": false
+    },
+    {
+      "id": "#c:benzyl_mercaptan",
+      "required": false
+    }
+  ]
+}

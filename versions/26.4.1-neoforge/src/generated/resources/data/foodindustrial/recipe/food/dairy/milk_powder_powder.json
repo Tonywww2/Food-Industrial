@@ -1,0 +1,24 @@
+{
+  "type": "foodindustrial:drying",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 2000,
+        "tag": "foodindustrial:pasteurized_milk"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "count": 2,
+      "semi_finished": "milk_powder|powder"
+    }
+  ],
+  "requirements": {
+    "heat_sensitivity": "sensitive",
+    "min_tier": "t3",
+    "temperature": "heated"
+  },
+  "time": 200
+}

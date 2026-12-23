@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:o_toluenesulfonyl_chloride",
+    {
+      "id": "#forge:o_toluenesulfonyl_chloride",
+      "required": false
+    },
+    {
+      "id": "#c:o_toluenesulfonyl_chloride",
+      "required": false
+    }
+  ]
+}

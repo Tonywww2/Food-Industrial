@@ -1,0 +1,17 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "hard_candy|flavored_mass"
+    }
+  ],
+  "process": "confectionery",
+  "result": {
+    "count": 4,
+    "semi_finished": "hard_candy|bulk"
+  },
+  "tools": [
+    "#foodindustrial:molds/hard_candy_mold"
+  ]
+}

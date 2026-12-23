@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isobutylthiazole",
+    {
+      "id": "#forge:isobutylthiazole",
+      "required": false
+    },
+    {
+      "id": "#c:isobutylthiazole",
+      "required": false
+    }
+  ]
+}

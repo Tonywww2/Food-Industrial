@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:raw_berry_juice",
+    {
+      "id": "#forge:raw_berry_juice",
+      "required": false
+    },
+    {
+      "id": "#c:raw_berry_juice",
+      "required": false
+    }
+  ]
+}

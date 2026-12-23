@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylpyridylethylamine",
+    {
+      "id": "#forge:methylpyridylethylamine",
+      "required": false
+    },
+    {
+      "id": "#c:methylpyridylethylamine",
+      "required": false
+    }
+  ]
+}

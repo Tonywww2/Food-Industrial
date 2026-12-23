@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:retinyl_palmitate",
+    {
+      "id": "#forge:retinyl_palmitate",
+      "required": false
+    },
+    {
+      "id": "#c:retinyl_palmitate",
+      "required": false
+    }
+  ]
+}

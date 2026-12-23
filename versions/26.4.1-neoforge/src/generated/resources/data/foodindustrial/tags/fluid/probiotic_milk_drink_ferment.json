@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:probiotic_milk_drink_ferment",
+    {
+      "id": "#forge:probiotic_milk_drink_ferment",
+      "required": false
+    },
+    {
+      "id": "#c:probiotic_milk_drink_ferment",
+      "required": false
+    }
+  ]
+}

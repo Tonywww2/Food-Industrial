@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:geranyl_benzoate",
+    {
+      "id": "#forge:geranyl_benzoate",
+      "required": false
+    },
+    {
+      "id": "#c:geranyl_benzoate",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:delta_damascone",
+    {
+      "id": "#forge:delta_damascone",
+      "required": false
+    },
+    {
+      "id": "#c:delta_damascone",
+      "required": false
+    }
+  ]
+}

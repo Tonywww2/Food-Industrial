@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:indoxyl",
+    {
+      "id": "#forge:dusts/indoxyl",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/indoxyl",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/indoxyl",
+      "required": false
+    },
+    {
+      "id": "#c:gems/indoxyl",
+      "required": false
+    }
+  ]
+}

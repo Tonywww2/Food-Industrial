@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hexanedithiol",
+    {
+      "id": "#forge:hexanedithiol",
+      "required": false
+    },
+    {
+      "id": "#c:hexanedithiol",
+      "required": false
+    }
+  ]
+}

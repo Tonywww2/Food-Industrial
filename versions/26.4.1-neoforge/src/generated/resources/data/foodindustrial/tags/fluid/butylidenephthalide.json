@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:butylidenephthalide",
+    {
+      "id": "#forge:butylidenephthalide",
+      "required": false
+    },
+    {
+      "id": "#c:butylidenephthalide",
+      "required": false
+    }
+  ]
+}

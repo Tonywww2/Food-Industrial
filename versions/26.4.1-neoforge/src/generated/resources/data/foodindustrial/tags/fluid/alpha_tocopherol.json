@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:alpha_tocopherol",
+    {
+      "id": "#forge:alpha_tocopherol",
+      "required": false
+    },
+    {
+      "id": "#c:alpha_tocopherol",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isopropylmethylhexenal",
+    {
+      "id": "#forge:isopropylmethylhexenal",
+      "required": false
+    },
+    {
+      "id": "#c:isopropylmethylhexenal",
+      "required": false
+    }
+  ]
+}

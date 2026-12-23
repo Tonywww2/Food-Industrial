@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:geranium_extract",
+    {
+      "id": "#forge:geranium_extract",
+      "required": false
+    },
+    {
+      "id": "#c:geranium_extract",
+      "required": false
+    }
+  ]
+}

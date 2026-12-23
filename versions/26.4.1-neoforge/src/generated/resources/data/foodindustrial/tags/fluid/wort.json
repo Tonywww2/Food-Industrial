@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:wort",
+    {
+      "id": "#forge:wort",
+      "required": false
+    },
+    {
+      "id": "#c:wort",
+      "required": false
+    }
+  ]
+}

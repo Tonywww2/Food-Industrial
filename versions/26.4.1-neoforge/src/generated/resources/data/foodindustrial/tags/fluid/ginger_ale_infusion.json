@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ginger_ale_infusion",
+    {
+      "id": "#forge:ginger_ale_infusion",
+      "required": false
+    },
+    {
+      "id": "#c:ginger_ale_infusion",
+      "required": false
+    }
+  ]
+}

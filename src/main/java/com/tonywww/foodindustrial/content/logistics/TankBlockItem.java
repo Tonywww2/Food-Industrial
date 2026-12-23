@@ -207,7 +207,7 @@ public class TankBlockItem extends PlatformBlockItem implements FluidHoldingItem
         ItemStack one = stack.copyWithCount(1);
         stack.shrink(1);
         setFluid(one, contents, level.registryAccess());
-        player.getInventory().placeItemBackInInventory(one);
+        PlatformPlayers.give(player, one);
     }
 
     private static void toggle(Level level, Player player, InteractionHand hand) {

@@ -23,6 +23,11 @@ import java.util.function.Supplier;
 public final class PlatformWood {
     /** Ticks a wooden button stays pressed (vanilla). */
     private static final int WOODEN_BUTTON_TICKS = 30;
+    //? if >=26.4 {
+    /*private static final BlockSetType OAK = BlockSetType.DEFAULT_WOOD;
+    *///?} else {
+    private static final BlockSetType OAK = BlockSetType.OAK;
+    //?}
 
     private PlatformWood() {
     }
@@ -33,33 +38,33 @@ public final class PlatformWood {
 
     public static Function<BlockBehaviour.Properties, Block> door() {
         //? if forge {
-        return properties -> new DoorBlock(properties, BlockSetType.OAK);
+        return properties -> new DoorBlock(properties, OAK);
         //?} else {
-        /*return properties -> new DoorBlock(BlockSetType.OAK, properties);
+        /*return properties -> new DoorBlock(OAK, properties);
         *///?}
     }
 
     public static Function<BlockBehaviour.Properties, Block> trapdoor() {
         //? if forge {
-        return properties -> new TrapDoorBlock(properties, BlockSetType.OAK);
+        return properties -> new TrapDoorBlock(properties, OAK);
         //?} else {
-        /*return properties -> new TrapDoorBlock(BlockSetType.OAK, properties);
+        /*return properties -> new TrapDoorBlock(OAK, properties);
         *///?}
     }
 
     public static Function<BlockBehaviour.Properties, Block> button() {
         //? if forge {
-        return properties -> new ButtonBlock(properties, BlockSetType.OAK, WOODEN_BUTTON_TICKS, true);
+        return properties -> new ButtonBlock(properties, OAK, WOODEN_BUTTON_TICKS, true);
         //?} else {
-        /*return properties -> new ButtonBlock(BlockSetType.OAK, WOODEN_BUTTON_TICKS, properties);
+        /*return properties -> new ButtonBlock(OAK, WOODEN_BUTTON_TICKS, properties);
         *///?}
     }
 
     public static Function<BlockBehaviour.Properties, Block> pressurePlate() {
         //? if forge {
-        return properties -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, properties, BlockSetType.OAK);
+        return properties -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, properties, OAK);
         //?} else {
-        /*return properties -> new PressurePlateBlock(BlockSetType.OAK, properties);
+        /*return properties -> new PressurePlateBlock(OAK, properties);
         *///?}
     }
 

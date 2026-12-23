@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:furfurylpyrrole",
+    {
+      "id": "#forge:furfurylpyrrole",
+      "required": false
+    },
+    {
+      "id": "#c:furfurylpyrrole",
+      "required": false
+    }
+  ]
+}

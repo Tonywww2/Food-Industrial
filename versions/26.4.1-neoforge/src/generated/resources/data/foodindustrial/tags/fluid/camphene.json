@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:camphene",
+    {
+      "id": "#forge:camphene",
+      "required": false
+    },
+    {
+      "id": "#c:camphene",
+      "required": false
+    }
+  ]
+}

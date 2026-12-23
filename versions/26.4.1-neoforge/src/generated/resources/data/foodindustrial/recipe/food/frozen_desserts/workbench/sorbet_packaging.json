@@ -1,0 +1,15 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "semi_finished": "sorbet|soft"
+    },
+    {
+      "ingredient": "#foodindustrial:containers/paper_cup"
+    }
+  ],
+  "process": "packaging",
+  "result": {
+    "item": "foodindustrial:sorbet"
+  }
+}

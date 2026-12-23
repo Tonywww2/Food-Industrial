@@ -10,11 +10,15 @@ import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.UUID;
+//? if >=26.4 {
+/*import net.minecraft.world.entity.EntityTypes;
+*///?} else {
+import net.minecraft.world.entity.EntityType;
+//?}
 //? if >=1.21 {
 /*import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.world.level.GameType;
@@ -68,9 +72,13 @@ public final class GameTestContext {
         return new IllegalStateException(message);
     }
 
-    /** Spawns a mob without AI at ({@code x}, {@code y}, {@code z}) of the test area (it stays where it is put). */
-    public <E extends Mob> E spawnStill(EntityType<E> type, int x, int y, int z) {
-        return helper.spawnWithNoFreeWill(type, new BlockPos(x, y, z));
+    /** Spawns a pig without AI at ({@code x}, {@code y}, {@code z}) of the test area (it stays where it is put). */
+    public LivingEntity spawnStill(int x, int y, int z) {
+        //? if >=26.4 {
+        /*return helper.spawnWithNoFreeWill(EntityTypes.PIG, new BlockPos(x, y, z));
+        *///?} else {
+        return helper.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(x, y, z));
+        //?}
     }
 
     /** A player standing in the test area, for code that needs one (menus); survival mode. */

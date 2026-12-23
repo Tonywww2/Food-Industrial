@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methyl_mercaptan",
+    {
+      "id": "#forge:methyl_mercaptan",
+      "required": false
+    },
+    {
+      "id": "#c:methyl_mercaptan",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:pentyl_pyrone",
+    {
+      "id": "#forge:pentyl_pyrone",
+      "required": false
+    },
+    {
+      "id": "#c:pentyl_pyrone",
+      "required": false
+    }
+  ]
+}

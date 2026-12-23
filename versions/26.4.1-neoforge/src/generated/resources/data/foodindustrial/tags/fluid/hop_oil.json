@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hop_oil",
+    {
+      "id": "#forge:hop_oil",
+      "required": false
+    },
+    {
+      "id": "#c:hop_oil",
+      "required": false
+    }
+  ]
+}

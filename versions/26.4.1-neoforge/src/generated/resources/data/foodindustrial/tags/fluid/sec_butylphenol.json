@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sec_butylphenol",
+    {
+      "id": "#forge:sec_butylphenol",
+      "required": false
+    },
+    {
+      "id": "#c:sec_butylphenol",
+      "required": false
+    }
+  ]
+}

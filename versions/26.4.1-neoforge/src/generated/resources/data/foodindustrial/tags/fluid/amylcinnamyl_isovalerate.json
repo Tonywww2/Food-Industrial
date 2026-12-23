@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:amylcinnamyl_isovalerate",
+    {
+      "id": "#forge:amylcinnamyl_isovalerate",
+      "required": false
+    },
+    {
+      "id": "#c:amylcinnamyl_isovalerate",
+      "required": false
+    }
+  ]
+}

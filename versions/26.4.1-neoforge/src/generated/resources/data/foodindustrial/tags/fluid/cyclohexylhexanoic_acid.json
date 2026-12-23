@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:cyclohexylhexanoic_acid",
+    {
+      "id": "#forge:cyclohexylhexanoic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:cyclohexylhexanoic_acid",
+      "required": false
+    }
+  ]
+}

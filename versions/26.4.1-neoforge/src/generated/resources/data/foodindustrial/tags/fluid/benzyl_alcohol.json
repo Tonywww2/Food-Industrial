@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:benzyl_alcohol",
+    {
+      "id": "#forge:benzyl_alcohol",
+      "required": false
+    },
+    {
+      "id": "#c:benzyl_alcohol",
+      "required": false
+    }
+  ]
+}

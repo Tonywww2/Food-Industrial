@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:triethylamine",
+    {
+      "id": "#forge:triethylamine",
+      "required": false
+    },
+    {
+      "id": "#c:triethylamine",
+      "required": false
+    }
+  ]
+}

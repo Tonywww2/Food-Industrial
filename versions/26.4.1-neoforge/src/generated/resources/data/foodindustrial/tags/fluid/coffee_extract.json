@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:coffee_extract",
+    {
+      "id": "#forge:coffee_extract",
+      "required": false
+    },
+    {
+      "id": "#c:coffee_extract",
+      "required": false
+    }
+  ]
+}

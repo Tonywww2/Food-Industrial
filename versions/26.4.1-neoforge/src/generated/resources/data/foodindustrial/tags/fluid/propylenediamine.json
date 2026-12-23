@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:propylenediamine",
+    {
+      "id": "#forge:propylenediamine",
+      "required": false
+    },
+    {
+      "id": "#c:propylenediamine",
+      "required": false
+    }
+  ]
+}

@@ -84,8 +84,8 @@ public final class WorkshopData {
 
     /**
      * Create's transmission interface (I25): a low andesite casing; the half shaft on top is drawn by
-     * Create. Written on every node, used where Create registers the block; the recipe loads only with
-     * Create installed and the integration enabled.
+     * Create. The model is written on every node, used where Create registers the block; the recipe is written where
+     * a Create version exists and loads only with Create installed and the integration enabled.
      */
     private static void transmission(PlatformDatagen.Sink sink) {
         String id = PlatformKinetics.INTERFACE_ID;
@@ -112,9 +112,12 @@ public final class WorkshopData {
         sink.json(PlatformDatagen.Kind.MODEL, NS, "block/" + id, model);
         Models.blockItem(sink, id);
         // No loot table: the block drops itself in code (a table would name a block missing without Create).
-        JsonObject recipe = Crafting.shapeless("misc", id, 1, "create:andesite_casing", "create:shaft");
-        sink.json(PlatformDatagen.Kind.RECIPE, NS, id, PlatformRecipeConditions.conditional(
-            recipe, "create", CREATE_INTEGRATION, List.of()));
+        // No recipe on a node without Create (26.1, 2026-12-18): it could never load there.
+        if (create) {
+            JsonObject recipe = Crafting.shapeless("misc", id, 1, "create:andesite_casing", "create:shaft");
+            sink.json(PlatformDatagen.Kind.RECIPE, NS, id, PlatformRecipeConditions.conditional(
+                recipe, "create", CREATE_INTEGRATION, List.of()));
+        }
     }
 
     private static JsonObject variant(String model, int y) {

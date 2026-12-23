@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:benzaldehyde",
+    {
+      "id": "#forge:benzaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:benzaldehyde",
+      "required": false
+    }
+  ]
+}

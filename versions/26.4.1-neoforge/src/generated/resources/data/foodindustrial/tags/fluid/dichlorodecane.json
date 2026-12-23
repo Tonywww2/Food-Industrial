@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dichlorodecane",
+    {
+      "id": "#forge:dichlorodecane",
+      "required": false
+    },
+    {
+      "id": "#c:dichlorodecane",
+      "required": false
+    }
+  ]
+}

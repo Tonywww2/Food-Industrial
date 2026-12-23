@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:sulfur_dichloride",
+    {
+      "id": "#forge:sulfur_dichloride",
+      "required": false
+    },
+    {
+      "id": "#c:sulfur_dichloride",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dichlorobutane",
+    {
+      "id": "#forge:dichlorobutane",
+      "required": false
+    },
+    {
+      "id": "#c:dichlorobutane",
+      "required": false
+    }
+  ]
+}

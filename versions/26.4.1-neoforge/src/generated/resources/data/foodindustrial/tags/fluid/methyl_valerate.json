@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methyl_valerate",
+    {
+      "id": "#forge:methyl_valerate",
+      "required": false
+    },
+    {
+      "id": "#c:methyl_valerate",
+      "required": false
+    }
+  ]
+}

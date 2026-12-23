@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dha",
+    {
+      "id": "#forge:dha",
+      "required": false
+    },
+    {
+      "id": "#c:dha",
+      "required": false
+    }
+  ]
+}

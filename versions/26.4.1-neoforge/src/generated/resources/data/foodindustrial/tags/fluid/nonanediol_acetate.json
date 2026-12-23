@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:nonanediol_acetate",
+    {
+      "id": "#forge:nonanediol_acetate",
+      "required": false
+    },
+    {
+      "id": "#c:nonanediol_acetate",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylthioethanol",
+    {
+      "id": "#forge:methylthioethanol",
+      "required": false
+    },
+    {
+      "id": "#c:methylthioethanol",
+      "required": false
+    }
+  ]
+}

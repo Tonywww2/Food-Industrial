@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dimethylanisole_2_4",
+    {
+      "id": "#forge:dimethylanisole_2_4",
+      "required": false
+    },
+    {
+      "id": "#c:dimethylanisole_2_4",
+      "required": false
+    }
+  ]
+}

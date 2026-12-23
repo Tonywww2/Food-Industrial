@@ -1,0 +1,21 @@
+{
+  "type": "foodindustrial:packaging",
+  "inputs": [
+    {
+      "count": 4,
+      "semi_finished": "roasted_pumpkin_seeds|bulk"
+    },
+    {
+      "ingredient": "#foodindustrial:containers/paper_bag"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "foodindustrial:roasted_pumpkin_seeds"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t1"
+  },
+  "time": 40
+}

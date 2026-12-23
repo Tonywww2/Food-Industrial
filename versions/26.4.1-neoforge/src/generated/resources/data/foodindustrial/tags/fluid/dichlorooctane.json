@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dichlorooctane",
+    {
+      "id": "#forge:dichlorooctane",
+      "required": false
+    },
+    {
+      "id": "#c:dichlorooctane",
+      "required": false
+    }
+  ]
+}

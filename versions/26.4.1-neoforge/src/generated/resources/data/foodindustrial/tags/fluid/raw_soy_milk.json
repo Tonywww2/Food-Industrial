@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:raw_soy_milk",
+    {
+      "id": "#forge:raw_soy_milk",
+      "required": false
+    },
+    {
+      "id": "#c:raw_soy_milk",
+      "required": false
+    }
+  ]
+}

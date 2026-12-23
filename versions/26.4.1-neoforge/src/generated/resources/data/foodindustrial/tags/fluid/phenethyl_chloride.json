@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:phenethyl_chloride",
+    {
+      "id": "#forge:phenethyl_chloride",
+      "required": false
+    },
+    {
+      "id": "#c:phenethyl_chloride",
+      "required": false
+    }
+  ]
+}

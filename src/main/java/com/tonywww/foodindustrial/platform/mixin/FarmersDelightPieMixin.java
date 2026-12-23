@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Reports each bite of a Farmer's Delight pie as one serving eaten (I35). {@code PieBlock#consumeBite} is the
- * same on 1.20.1 and 1.21.1; without Farmer's Delight (26.1.2) the mixin is skipped.
+ * same on 1.20.1 and 1.21.1; without Farmer's Delight (from 26.1 on) the mixin is skipped.
  */
 @Pseudo
 @Mixin(targets = "vectorwing.farmersdelight.common.block.PieBlock")

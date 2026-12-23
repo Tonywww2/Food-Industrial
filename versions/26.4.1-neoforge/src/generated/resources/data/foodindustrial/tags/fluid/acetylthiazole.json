@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:acetylthiazole",
+    {
+      "id": "#forge:acetylthiazole",
+      "required": false
+    },
+    {
+      "id": "#c:acetylthiazole",
+      "required": false
+    }
+  ]
+}

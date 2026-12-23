@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:bromine",
+    {
+      "id": "#forge:bromine",
+      "required": false
+    },
+    {
+      "id": "#c:bromine",
+      "required": false
+    }
+  ]
+}

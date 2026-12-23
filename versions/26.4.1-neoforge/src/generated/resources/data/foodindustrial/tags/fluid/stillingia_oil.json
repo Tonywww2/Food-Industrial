@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:stillingia_oil",
+    {
+      "id": "#forge:stillingia_oil",
+      "required": false
+    },
+    {
+      "id": "#c:stillingia_oil",
+      "required": false
+    }
+  ]
+}

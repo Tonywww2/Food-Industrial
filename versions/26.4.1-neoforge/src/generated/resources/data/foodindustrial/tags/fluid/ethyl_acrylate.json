@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethyl_acrylate",
+    {
+      "id": "#forge:ethyl_acrylate",
+      "required": false
+    },
+    {
+      "id": "#c:ethyl_acrylate",
+      "required": false
+    }
+  ]
+}

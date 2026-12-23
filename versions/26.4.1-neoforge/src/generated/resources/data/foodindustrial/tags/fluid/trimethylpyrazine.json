@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:trimethylpyrazine",
+    {
+      "id": "#forge:trimethylpyrazine",
+      "required": false
+    },
+    {
+      "id": "#c:trimethylpyrazine",
+      "required": false
+    }
+  ]
+}

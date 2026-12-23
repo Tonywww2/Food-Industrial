@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dimethyl_thioacetoxyfuran",
+    {
+      "id": "#forge:dimethyl_thioacetoxyfuran",
+      "required": false
+    },
+    {
+      "id": "#c:dimethyl_thioacetoxyfuran",
+      "required": false
+    }
+  ]
+}

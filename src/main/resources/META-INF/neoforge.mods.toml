@@ -1,19 +1,19 @@
-# NeoForge metadata (1.21.1-neoforge and 26.1.2-neoforge nodes). Placeholders are expanded per node
+# NeoForge metadata (the NeoForge nodes, 1.21.1 and later). Placeholders are expanded per node
 # from gradle.properties + versions/<node>/gradle.properties by processResources.
 # The Forge 1.20.1 node ships META-INF/mods.toml instead.
 modLoader = "javafml"
 loaderVersion = "${loaderRange}"
 license = "${license}"
-#issueTrackerURL = ""
+issueTrackerURL = "${issues}"
 
 [[mods]]
 modId = "${id}"
 version = "${version}"
 displayName = "${name}"
-#updateJSONURL = ""
-#displayURL = ""
-#logoFile = ""
-#credits = ""
+logoFile = "foodindustrial_logo.png"
+# The mod list's own square icon, shown by NeoForge 26.2 and later; loaders before do not know these two keys.
+iconFile = "foodindustrial_logo.png"
+iconBlur = true
 authors = "${authors}"
 description = '''${description}'''
 
@@ -34,3 +34,5 @@ config = "foodindustrial.mixins.json"
     versionRange = "${minecraftRange}"
     ordering = "NONE"
     side = "BOTH"
+
+# Optional integrations of this node (vers.optional.* in versions/<node>/gradle.properties) follow here: ${optionalDependencies}

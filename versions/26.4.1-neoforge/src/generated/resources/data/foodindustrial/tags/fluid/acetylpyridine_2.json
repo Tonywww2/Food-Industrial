@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:acetylpyridine_2",
+    {
+      "id": "#forge:acetylpyridine_2",
+      "required": false
+    },
+    {
+      "id": "#c:acetylpyridine_2",
+      "required": false
+    }
+  ]
+}

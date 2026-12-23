@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:cyclopropylamine",
+    {
+      "id": "#forge:cyclopropylamine",
+      "required": false
+    },
+    {
+      "id": "#c:cyclopropylamine",
+      "required": false
+    }
+  ]
+}

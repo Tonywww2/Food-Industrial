@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:crotonaldehyde",
+    {
+      "id": "#forge:crotonaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:crotonaldehyde",
+      "required": false
+    }
+  ]
+}

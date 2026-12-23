@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:gallic_acid",
+    {
+      "id": "#forge:dusts/gallic_acid",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/gallic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/gallic_acid",
+      "required": false
+    },
+    {
+      "id": "#c:gems/gallic_acid",
+      "required": false
+    }
+  ]
+}

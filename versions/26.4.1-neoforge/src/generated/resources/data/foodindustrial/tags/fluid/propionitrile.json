@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:propionitrile",
+    {
+      "id": "#forge:propionitrile",
+      "required": false
+    },
+    {
+      "id": "#c:propionitrile",
+      "required": false
+    }
+  ]
+}

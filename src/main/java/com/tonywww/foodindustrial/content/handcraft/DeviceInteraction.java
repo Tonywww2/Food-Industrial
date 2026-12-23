@@ -252,7 +252,7 @@ final class DeviceInteraction {
 
     private static void give(Player player, ItemStack stack) {
         if (!player.getInventory().add(stack.copy())) {
-            player.drop(stack.copy(), false);
+            PlatformPlayers.drop(player, stack.copy());
         }
     }
 
@@ -297,7 +297,7 @@ final class DeviceInteraction {
                 player.setItemInHand(hand, result);
             } else {
                 held.shrink(1);
-                player.getInventory().placeItemBackInInventory(result);
+                PlatformPlayers.give(player, result);
             }
         }
         device.getLevel().playSound(null, device.getBlockPos(), inside.isEmpty() ? SoundEvents.BUCKET_FILL : SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.6F, 1.0F);

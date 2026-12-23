@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:decatrienal",
+    {
+      "id": "#forge:decatrienal",
+      "required": false
+    },
+    {
+      "id": "#c:decatrienal",
+      "required": false
+    }
+  ]
+}

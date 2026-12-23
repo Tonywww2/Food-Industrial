@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dimethylbenzylcarbinol",
+    {
+      "id": "#forge:dimethylbenzylcarbinol",
+      "required": false
+    },
+    {
+      "id": "#c:dimethylbenzylcarbinol",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:dehydrocholesterol",
+    {
+      "id": "#forge:dusts/dehydrocholesterol",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/dehydrocholesterol",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/dehydrocholesterol",
+      "required": false
+    },
+    {
+      "id": "#c:gems/dehydrocholesterol",
+      "required": false
+    }
+  ]
+}

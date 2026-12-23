@@ -3,10 +3,10 @@ package com.tonywww.foodindustrial.content.machine.workshop;
 import com.tonywww.foodindustrial.core.machine.block.MachineBlock;
 import com.tonywww.foodindustrial.core.machine.definition.PowerKind;
 import com.tonywww.foodindustrial.core.machine.entity.MachineBlockEntity;
+import com.tonywww.foodindustrial.platform.item.PlatformBlocks;
 import com.tonywww.foodindustrial.platform.machine.PlatformEntityBlock;
 import com.tonywww.foodindustrial.platform.machine.PlatformUsableBlock;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -67,7 +67,7 @@ public class HandCrankBlock extends PlatformUsableBlock {
         }
         if (!level.isClientSide() && level.getBlockEntity(pos.below()) instanceof MachineBlockEntity machine && machine.crank()) {
             level.setBlock(pos, state.setValue(TURN, (state.getValue(TURN) + 1) & 3), 3);
-            level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.5F, 0.8F + level.getRandom().nextFloat() * 0.3F);
+            level.playSound(null, pos, PlatformBlocks.woodHit(), SoundSource.BLOCKS, 0.5F, 0.8F + level.getRandom().nextFloat() * 0.3F);
         }
         return PlatformEntityBlock.UseResult.SUCCESS;
     }

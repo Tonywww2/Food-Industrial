@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isobutyraldehyde_pg_acetal",
+    {
+      "id": "#forge:isobutyraldehyde_pg_acetal",
+      "required": false
+    },
+    {
+      "id": "#c:isobutyraldehyde_pg_acetal",
+      "required": false
+    }
+  ]
+}

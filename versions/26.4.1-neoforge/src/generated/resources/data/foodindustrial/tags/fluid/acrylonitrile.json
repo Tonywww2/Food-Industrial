@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:acrylonitrile",
+    {
+      "id": "#forge:acrylonitrile",
+      "required": false
+    },
+    {
+      "id": "#c:acrylonitrile",
+      "required": false
+    }
+  ]
+}

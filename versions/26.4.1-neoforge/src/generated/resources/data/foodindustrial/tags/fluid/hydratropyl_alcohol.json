@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hydratropyl_alcohol",
+    {
+      "id": "#forge:hydratropyl_alcohol",
+      "required": false
+    },
+    {
+      "id": "#c:hydratropyl_alcohol",
+      "required": false
+    }
+  ]
+}

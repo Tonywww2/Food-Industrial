@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:diisobutylene",
+    {
+      "id": "#forge:diisobutylene",
+      "required": false
+    },
+    {
+      "id": "#c:diisobutylene",
+      "required": false
+    }
+  ]
+}

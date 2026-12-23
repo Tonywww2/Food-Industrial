@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:isobutyl_mercaptan",
+    {
+      "id": "#forge:isobutyl_mercaptan",
+      "required": false
+    },
+    {
+      "id": "#c:isobutyl_mercaptan",
+      "required": false
+    }
+  ]
+}

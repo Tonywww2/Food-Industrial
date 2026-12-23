@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:styrene",
+    {
+      "id": "#forge:styrene",
+      "required": false
+    },
+    {
+      "id": "#c:styrene",
+      "required": false
+    }
+  ]
+}

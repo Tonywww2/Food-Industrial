@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:ingots/cobalt",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/cobalt",
+      "required": false
+    },
+    "foodindustrial:cobalt_ingot",
+    {
+      "id": "#forge:ingots/cobalt",
+      "required": false
+    },
+    {
+      "id": "#forge:dusts/cobalt",
+      "required": false
+    }
+  ]
+}

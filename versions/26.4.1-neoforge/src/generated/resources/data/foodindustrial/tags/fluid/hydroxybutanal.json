@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:hydroxybutanal",
+    {
+      "id": "#forge:hydroxybutanal",
+      "required": false
+    },
+    {
+      "id": "#c:hydroxybutanal",
+      "required": false
+    }
+  ]
+}

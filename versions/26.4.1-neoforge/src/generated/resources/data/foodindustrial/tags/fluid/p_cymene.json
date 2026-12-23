@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:p_cymene",
+    {
+      "id": "#forge:p_cymene",
+      "required": false
+    },
+    {
+      "id": "#c:p_cymene",
+      "required": false
+    }
+  ]
+}

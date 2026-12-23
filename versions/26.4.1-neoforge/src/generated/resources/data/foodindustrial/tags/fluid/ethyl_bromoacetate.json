@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:ethyl_bromoacetate",
+    {
+      "id": "#forge:ethyl_bromoacetate",
+      "required": false
+    },
+    {
+      "id": "#c:ethyl_bromoacetate",
+      "required": false
+    }
+  ]
+}

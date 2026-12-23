@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:safranal",
+    {
+      "id": "#forge:safranal",
+      "required": false
+    },
+    {
+      "id": "#c:safranal",
+      "required": false
+    }
+  ]
+}

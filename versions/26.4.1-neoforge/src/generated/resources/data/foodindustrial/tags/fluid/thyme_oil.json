@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:thyme_oil",
+    {
+      "id": "#forge:thyme_oil",
+      "required": false
+    },
+    {
+      "id": "#c:thyme_oil",
+      "required": false
+    }
+  ]
+}

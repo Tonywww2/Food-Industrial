@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:chlorooctanol",
+    {
+      "id": "#forge:chlorooctanol",
+      "required": false
+    },
+    {
+      "id": "#c:chlorooctanol",
+      "required": false
+    }
+  ]
+}

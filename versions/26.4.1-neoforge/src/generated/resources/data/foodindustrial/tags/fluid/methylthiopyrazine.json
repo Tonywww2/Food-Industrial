@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:methylthiopyrazine",
+    {
+      "id": "#forge:methylthiopyrazine",
+      "required": false
+    },
+    {
+      "id": "#c:methylthiopyrazine",
+      "required": false
+    }
+  ]
+}

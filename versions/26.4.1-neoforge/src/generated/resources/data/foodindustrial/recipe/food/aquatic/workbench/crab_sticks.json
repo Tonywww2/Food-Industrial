@@ -1,0 +1,14 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 4,
+      "semi_finished": "crab_sticks|cooked_sheet"
+    }
+  ],
+  "process": "forming",
+  "result": {
+    "count": 8,
+    "item": "foodindustrial:crab_sticks"
+  }
+}

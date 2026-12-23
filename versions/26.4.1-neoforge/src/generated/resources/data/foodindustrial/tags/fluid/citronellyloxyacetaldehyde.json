@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:citronellyloxyacetaldehyde",
+    {
+      "id": "#forge:citronellyloxyacetaldehyde",
+      "required": false
+    },
+    {
+      "id": "#c:citronellyloxyacetaldehyde",
+      "required": false
+    }
+  ]
+}

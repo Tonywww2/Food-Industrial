@@ -16,6 +16,7 @@ import com.tonywww.foodindustrial.core.machine.definition.MachineModule;
 import com.tonywww.foodindustrial.core.machine.definition.Upgrade;
 import com.tonywww.foodindustrial.core.machine.entity.MachineBlockEntity;
 import com.tonywww.foodindustrial.platform.fluid.PlatformFluidContainers;
+import com.tonywww.foodindustrial.platform.gui.PlatformSlot;
 import com.tonywww.foodindustrial.platform.item.PlatformItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -189,11 +190,11 @@ public class MachineMenu extends FIMenu {
         return (role != SlotRole.UPGRADE && role != SlotRole.MODULE) || upgradesOpen;
     }
 
-    private final class MachineSlot extends Slot {
+    private final class MachineSlot extends PlatformSlot {
         private final SlotRole role;
 
         MachineSlot(Container container, int index, int x, int y, SlotRole role) {
-            super(container, index, x, y);
+            super(container, index, x, y, group(role));
             this.role = role;
         }
 

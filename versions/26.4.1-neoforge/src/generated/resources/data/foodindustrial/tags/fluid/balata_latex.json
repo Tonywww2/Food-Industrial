@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:balata_latex",
+    {
+      "id": "#forge:balata_latex",
+      "required": false
+    },
+    {
+      "id": "#c:balata_latex",
+      "required": false
+    }
+  ]
+}

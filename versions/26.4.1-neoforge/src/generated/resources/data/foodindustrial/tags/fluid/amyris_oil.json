@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:amyris_oil",
+    {
+      "id": "#forge:amyris_oil",
+      "required": false
+    },
+    {
+      "id": "#c:amyris_oil",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:barley",
+    {
+      "id": "#c:crops/barley",
+      "required": false
+    },
+    {
+      "id": "#forge:crops/barley",
+      "required": false
+    }
+  ]
+}

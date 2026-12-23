@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:undecanal",
+    {
+      "id": "#forge:undecanal",
+      "required": false
+    },
+    {
+      "id": "#c:undecanal",
+      "required": false
+    }
+  ]
+}

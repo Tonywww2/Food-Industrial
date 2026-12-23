@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:geraniol",
+    {
+      "id": "#forge:geraniol",
+      "required": false
+    },
+    {
+      "id": "#c:geraniol",
+      "required": false
+    }
+  ]
+}

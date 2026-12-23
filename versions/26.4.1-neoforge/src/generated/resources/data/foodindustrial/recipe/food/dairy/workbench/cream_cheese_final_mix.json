@@ -1,0 +1,33 @@
+{
+  "type": "foodindustrial:food_crafting",
+  "ingredients": [
+    {
+      "count": 2,
+      "semi_finished": "cream_cheese|curd_block"
+    },
+    {
+      "ingredient": "#foodindustrial:salt_position"
+    }
+  ],
+  "process": "mixing",
+  "quality": {
+    "items": [
+      {
+        "accepts": [
+          "thickener"
+        ],
+        "item": "state"
+      },
+      {
+        "accepts": [
+          "acidity_regulator"
+        ],
+        "item": "taste"
+      }
+    ]
+  },
+  "result": {
+    "count": 2,
+    "semi_finished": "cream_cheese|final_mix"
+  }
+}

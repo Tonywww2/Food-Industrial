@@ -1,0 +1,27 @@
+{
+  "type": "foodindustrial:extracting",
+  "inputs": [
+    {
+      "fluid": {
+        "type": "foodindustrial:fluid",
+        "amount": 1000,
+        "min_purity": "food",
+        "tag": "foodindustrial:ethanol"
+      }
+    },
+    {
+      "count": 4,
+      "ingredient": "#foodindustrial:materials/herbs"
+    }
+  ],
+  "outputs": [
+    {
+      "amount": 1000,
+      "fluid": "foodindustrial:herbal_tincture"
+    }
+  ],
+  "requirements": {
+    "min_tier": "t0"
+  },
+  "time": 200
+}

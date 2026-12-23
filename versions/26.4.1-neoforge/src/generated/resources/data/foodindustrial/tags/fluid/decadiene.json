@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:decadiene",
+    {
+      "id": "#forge:decadiene",
+      "required": false
+    },
+    {
+      "id": "#c:decadiene",
+      "required": false
+    }
+  ]
+}

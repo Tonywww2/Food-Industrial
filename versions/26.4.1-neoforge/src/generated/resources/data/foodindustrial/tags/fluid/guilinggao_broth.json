@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:guilinggao_broth",
+    {
+      "id": "#forge:guilinggao_broth",
+      "required": false
+    },
+    {
+      "id": "#c:guilinggao_broth",
+      "required": false
+    }
+  ]
+}

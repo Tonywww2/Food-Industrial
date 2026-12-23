@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:salt",
+    {
+      "id": "#forge:dusts/salt",
+      "required": false
+    },
+    {
+      "id": "#forge:gems/salt",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/salt",
+      "required": false
+    },
+    {
+      "id": "#c:gems/salt",
+      "required": false
+    }
+  ]
+}

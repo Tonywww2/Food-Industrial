@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "foodindustrial:n_heptanol",
+    {
+      "id": "#forge:n_heptanol",
+      "required": false
+    },
+    {
+      "id": "#c:n_heptanol",
+      "required": false
+    }
+  ]
+}
