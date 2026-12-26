@@ -1,0 +1,11 @@
+version:3465
+onboardAccessibility:false
+tutorialStep:none
+joinedFirstServer:true
+skipMultiplayerWarning:true
+pauseOnLostFocus:false
+narrator:0
+enableVsync:false
+maxFps:120
+guiScale:0
+lang:zh_cn

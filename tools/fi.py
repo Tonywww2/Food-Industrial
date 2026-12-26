@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""The single entry of the Food Industrial tools: design documents -> data tables, textures, models, reports.
+"""The single entry of the Food Industrial tools: design documents -> data tables, textures, models, reports; films.
 
   python tools/fi.py all                      export, art and models: every step that needs nothing from outside the
                                               repository (the world models also need a Minecraft 1.21.1 client jar,
                                               found in the Gradle cache or given with --jar)
   python tools/fi.py check                    runs `all` on a temporary copy and lists every file it would change;
                                               exit 1 on any change or failed step
-  python tools/fi.py <group>                  the group's default steps, in order (groups: export, art, models, reports)
+  python tools/fi.py <group>                  the group's default steps, in order (groups: export, art, models, reports;
+                                              trailer has none)
   python tools/fi.py <group> <step> [args]    one step; args go to the step
   python tools/fi.py list                     every step: what it reads and writes, whether `all` runs it
 
@@ -98,8 +99,16 @@ STEPS = [
     Step('reports', 'purity-stages', 'reports.purity_stages', note='[node]: appends the documents\' stages to the purity report'),
     Step('reports', 'no-source', 'reports.no_source',
          note='[node]: build/reports/foodindustrial/no_source.md (information only: a non-empty list does not fail)'),
+    # trailer: films and screenshots from a scripted instance of the game (Windows, tools/trailer/README.md)
+    Step('trailer', 'setup', 'trailer.powershell', ['setup'], default=False,
+         note='[-Jar <mod jar>]: makes the recording instance in Prism, or puts the newest build into it (network)'),
+    Step('trailer', 'build', 'trailer.powershell', ['build'], default=False, note='compiles the driver mod and installs it'),
+    Step('trailer', 'run', 'trailer.powershell', ['run'], default=False, note='<script.txt> [seconds]: runs a script in the instance'),
+    Step('trailer', 'stop', 'trailer.powershell', ['stop'], default=False, note='ends the game of the instance'),
+    Step('trailer', 'check', 'trailer.check', default=False, note='<film.mp4> [frames per bar]: cuts, sudden changes, standing pictures'),
+    Step('trailer', 'srg', 'trailer.srg', default=False, note='<class> [member]... or <SRG name>...: names the driver is written in'),
 ]
-GROUPS = ['export', 'art', 'models', 'reports']
+GROUPS = ['export', 'art', 'models', 'reports', 'trailer']
 ALL_GROUPS = ['export', 'art', 'models']
 INFO_ONLY = {('reports', 'no-source')}
 

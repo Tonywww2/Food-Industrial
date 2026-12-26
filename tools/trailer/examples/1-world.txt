@@ -1,0 +1,27 @@
+# The world the other examples use, seen from the air. Seed 7 has a flower meadow below a snowy mountain here.
+# -> driver/shots/example-world.png
+record off
+view 20
+newworld FI-Example 7
+size 1920 1080
+hud off
+fov 60
+cmd gamerule sendCommandFeedback false
+cmd gamerule doWeatherCycle false
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamerule randomTickSpeed 0
+cmd weather clear
+cmd time set 1500
+cmd gamemode spectator @a
+cmd tp @a -1680 120 1925 0 10
+wait 100
+chunks 150
+wait 60
+fly
+fk 0 -1730 135 1850 -18 18
+hold
+wait 60
+shot example-world
+land
+leave

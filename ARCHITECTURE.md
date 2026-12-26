@@ -28,7 +28,7 @@
 | `src/main/resources-tools` | Python 工具写的资源：数据表、贴图、方块状态与模型（不手改，用 `tools/fi.py` 重新生成） |
 | `src/test/java` | 不启动 Minecraft 的 JUnit 测试 |
 | `versions/<节点>/` | 节点的 `gradle.properties` 与数据生成输出 `src/generated/resources` |
-| `tools/` | Python：导出数据表（`export/`）、画贴图（`art/`）、方块模型与 Blockbench（`models/`）、报表（`reports/`），公用部分在 `lib/`；统一入口 `tools/fi.py`，说明在 `tools/README.md` |
+| `tools/` | Python：导出数据表（`export/`）、画贴图（`art/`）、方块模型与 Blockbench（`models/`）、报表（`reports/`）、录片与截图（`trailer/`，含一个不随模组发布的驱动模组），公用部分在 `lib/`；统一入口 `tools/fi.py`，说明在 `tools/README.md` |
 | `docs/` | 设计文档（`additives`、`foods`、`machines`）与实装计划（`implementations`） |
 
 ## 2 四层与一条规则

@@ -171,6 +171,7 @@ public final class GuiText {
         add("slot", "fuel", "燃料", "Fuel");
         add("slot", "upgrade", "升级", "Upgrade");
         add("slot", "module", "模块", "Module");
+        add("slot", "additive", "添加剂", "Additive");
         add("slot", "culture", "菌种", "Culture");
         add("slot", "mold", "模具", "Mold");
         add("slot", "tool", "刀具或灌肠嘴", "Knife or nozzle");

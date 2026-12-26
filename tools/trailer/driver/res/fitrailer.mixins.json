@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "package": "fi.trailer.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "ShiftMixin",
+    "BackdropMixin",
+    "SteveMixin",
+    "DayMixin",
+    "PanelMixin",
+    "ShadowMixin",
+    "BigFrameMixin",
+    "SmallFrameMixin",
+    "PipeMixin",
+    "LightMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8"
+}

@@ -315,22 +315,23 @@ sprite('tofu_mold', ('oak', 'cloth'), """
 ................
 """)
 
-sprite('chocolate_mold', ('glass', 'choco'), """
+# An empty mold (2026-12-24, user): six hollows, three by two like the blocks of the bars, darkest at the upper left.
+sprite('chocolate_mold', ('glass',), """
 ................
-..111111111111..
-.18855555555531.
-.18bbbbbbbbbb31.
-.15bgfebbgfeb31.
-.15beeecbeeec31.
-.15becccbeccc31.
-.15bbbbbbbbbb31.
-.15bgfebbgfeb31.
-.15beeecbeeec31.
-.15becccbeccc31.
-.15bbbbbbbbbb31.
-.15555555555531.
-.13333333333331.
-..111111111111..
+................
+.11111111111111.
+1888887777776641
+1801160116011541
+1712361236123541
+1723562356235541
+1766666666666541
+1701160116011541
+1712361236123541
+1723562356235541
+1766666666665541
+1444444444444331
+1322222222222221
+.11111111111111.
 ................
 """)
 

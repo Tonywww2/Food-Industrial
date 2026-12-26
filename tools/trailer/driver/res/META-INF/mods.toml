@@ -1,0 +1,15 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+[[mods]]
+modId="fitrailerdriver"
+version="1.0.0"
+displayName="FI Trailer Driver"
+description='''Runs filming scripts from the driver folder. For the FI-Trailer instance only.'''
+displayTest="IGNORE_ALL_VERSION"
+[[dependencies.fitrailerdriver]]
+modId="reforgedplaymod"
+mandatory=true
+versionRange="[0.3,)"
+ordering="AFTER"
+side="CLIENT"

@@ -1,0 +1,37 @@
+# The window of a machine with a drawn pointer, before a flat colour that is easy to cut out.
+# -> driver/shots/example-window.png, driver/video/example-window.mp4
+record off
+view 4
+world FI-Example
+size 1920 1080
+guiscale 4
+hud off
+immersive off
+cmd gamemode creative @a
+cmd fill -1702 139 1948 -1698 139 1952 barrier
+cmd tp @a -1699.5 140 1950 0 25
+cmd clear @a
+backdrop FF010C05
+cmd setblock -1700 140 1952 foodindustrial:mixer[facing=north]
+wait 40
+slot -1700 140 1952 INPUT 0 minecraft:sweet_berries 32
+slot -1700 140 1952 INPUT 1 sucrose 16
+slot -1700 140 1952 ADDITIVE 0 pectin@lab 16
+give 9 potassium_sorbate@lab 16
+wait 10
+use -1700 140 1952 NORTH
+wait 12
+slots
+pointer slot:27
+wait 12
+shot example-window
+rec example-window 60
+wait 12
+glide slot:9 520
+wait 40
+stop
+close
+pointer off
+backdrop off
+cmd setblock -1700 140 1952 air
+leave

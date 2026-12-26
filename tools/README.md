@@ -1,11 +1,11 @@
 # 工具
 
-设计文档的表格 → 数据表，贴图，方块模型，报表。全部经一个入口运行，各脚本不再按路径单独运行（2026-12-02 用户定）：
+设计文档的表格 → 数据表，贴图，方块模型，报表；另有录片与截图。全部经一个入口运行，各脚本不再按路径单独运行（2026-12-02 用户定）：
 
 ```powershell
 py tools\fi.py all                  # 导出、贴图、模型：仓库里就有输入的全部步骤
 py tools\fi.py check                # 在临时副本上跑 all，列出会改动的文件；有改动或有步骤失败时退出码 1
-py tools\fi.py export               # 一组的默认步骤，按顺序（组：export、art、models、reports）
+py tools\fi.py export               # 一组的默认步骤，按顺序（组：export、art、models、reports；trailer 没有默认步骤）
 py tools\fi.py export materials     # 单独一步；其后的参数交给这一步
 py tools\fi.py list                 # 全部步骤与说明
 ```
@@ -60,6 +60,7 @@ Linux / macOS 用 `python3 tools/fi.py …`。每一步在自己的 Python 进�
 | `models install <导出目录> <id>…` | Blockbench 导出 | `models/block/<id>_shape.json`；`models/bbmodel/<id>.bbmodel` | 不在 `all` 里 |
 | `reports purity-stages [节点]` | 数据生成的 `purity_report.md`；`docs/additives/03`、`13`–`15`、`17` | 追加到同一报表 | `runData` 之后 |
 | `reports no-source [节点]` | 数据表；节点的生成数据 | `build/reports/foodindustrial/no_source.md` | `runData` 之后；只供参考，名单不空也不算失败 |
+| `trailer setup`、`build`、`run`、`stop`、`check`、`srg` | 1.20.1 节点构建出的 jar；网络 | Prism 实例 `FI-Trailer`、`build/trailer` | 不在 `all` 里；录片与截图，只能在 Windows 上用，说明在 [trailer/README.md](trailer/README.md) |
 
 表中 `foodindustrial/*.json`、`textures/…`、`models/…`、方块状态都在工具写的资源目录 `src/main/resources-tools` 下。
 
